@@ -1,0 +1,34 @@
+{
+  "city": "Milán",
+  "country": "Italia",
+  "status": "pilot_draft",
+  "dishes": [
+    {
+      "name": "Panzerotto",
+      "queries": [
+        "Milan panzerotto",
+        "fried panzerotti",
+        "panzerotto pomodoro mozzarella",
+        "panzerotti milanesi"
+      ]
+    },
+    {
+      "name": "Risotto alla milanese",
+      "queries": [
+        "Risotto alla milanese",
+        "Milanese saffron risotto",
+        "Italian saffron risotto",
+        "risotto giallo milanese"
+      ]
+    },
+    {
+      "name": "Cotoletta alla milanese",
+      "queries": [
+        "Cotoletta alla milanese",
+        "Milanese veal cutlet",
+        "breaded bone-in veal chop",
+        "costoletta alla milanese"
+      ]
+    }
+  ]
+}
