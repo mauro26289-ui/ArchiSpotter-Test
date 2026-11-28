@@ -28,6 +28,13 @@ jobs:
           else
             python studio/photo_search.py studio/manifests/milan.json
           fi
+      - name: Visual review
+        if: ${{ !inputs.dry_run }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python -m py_compile studio/photo_review.py
+          python studio/photo_review.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
