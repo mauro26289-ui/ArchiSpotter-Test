@@ -1,0 +1,25 @@
+name: Studio editorial drafts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate editorial drafts
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python -m py_compile studio/food_editorial.py
+          python studio/food_editorial.py studio/manifests/milan-editorial.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-milan-editorial
+          path: studio-editorial/
