@@ -6,9 +6,9 @@ def main():
     out=Path("studio-editorial"); out.mkdir(exist_ok=True)
     report={"city":seed["city"],"publication_allowed":False,"status":"draft_pending_review","dishes":[]}
     for dish in seed["dishes"]:
-        prompt=("Write concise engaging tourist food descriptions in Spanish, English and Italian using ONLY the supplied facts. "
+        prompt=("Write informative tourist food descriptions in Spanish, English and Italian using ONLY the supplied facts. Every supplied fact must be explicitly expressed in each language, including all ingredients, origin details, dates and uncertainty. Avoid promotional filler. Use natural culinary terminology: panzerotto is not a sweet pastry or pasticcino. "
                 "Do not add ingredients, dates, names or history. Label legends explicitly in every language. "
-                "If facts are sparse, write a shorter text rather than padding. Spanish uses ti, not vos. "
+                "Aim for 100–150 words only when evidence permits; otherwise include all available facts without padding. Spanish uses ti, not vos. "
                 "Return JSON with es,en,it strings and fact_ids array. No invented citations. "
                 "The input is unapproved editorial seed data, not certified evidence.\n"+json.dumps(dish,ensure_ascii=False))
         schema={"type":"object","properties":{**{k:{"type":"string"} for k in ("es","en","it")},"fact_ids":{"type":"array","items":{"type":"string","enum":[f["id"] for f in dish["facts"]]}}},"required":["es","en","it","fact_ids"],"additionalProperties":False}
@@ -20,6 +20,9 @@ def main():
             if choice["finish_reason"]!="stop" or choice["message"].get("refusal"): raise ValueError("Incomplete generation")
             result=json.loads(choice["message"]["content"])
             if not all(result[k].strip() for k in ("es","en","it")) or set(result["fact_ids"])!={f["id"] for f in dish["facts"]}: raise ValueError("Missing text or fact references")
+            if any(f["kind"]=="legend" for f in dish["facts"]):
+                markers={"es":"leyenda","en":"legend","it":"leggenda"}
+                if any(markers[k] not in result[k].lower() for k in markers): raise ValueError("Missing explicit legend in one or more languages")
             row={"name":dish["name"],"status":"draft_pending_review","languages":{k:result[k] for k in ("es","en","it")},"fact_ids":result["fact_ids"],"facts":dish["facts"],"word_counts":{k:len(result[k].split()) for k in ("es","en","it")},"usage":data.get("usage",{})}
         except Exception as exc:
             row={"name":dish["name"],"status":"blocked","error":str(exc)}
