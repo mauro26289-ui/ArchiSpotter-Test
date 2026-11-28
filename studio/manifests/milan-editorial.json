@@ -1,0 +1,65 @@
+{
+  "city": "Milán",
+  "publication_allowed": false,
+  "status": "editorial_seed_pending_review",
+  "dishes": [
+    {
+      "name": "Panzerotto",
+      "facts": [
+        {
+          "id": "p1",
+          "claim": "Giuseppina Luini and her family came from Puglia; their Milan bakery popularized panzerotti from 1949.",
+          "kind": "documented",
+          "source": "https://www.yesmilano.it/en/see-and-do/itineraries/5-historical-places-eat-milano"
+        }
+      ],
+      "excluded": [
+        "Exact invention date",
+        "Meat filling as the standard recipe"
+      ]
+    },
+    {
+      "name": "Risotto alla milanese",
+      "facts": [
+        {
+          "id": "r1",
+          "claim": "Saffron gives the Milanese rice dish its golden color; the published traditional recipe includes stock, butter, onion, veal marrow and Parmesan.",
+          "kind": "recipe",
+          "source": "https://www.yesmilano.it/en/articles/risotto-alla-milanese"
+        },
+        {
+          "id": "r2",
+          "claim": "A traditional account associates the dish with a painter experimenting with saffron in 1574; the precise origin is uncertain.",
+          "kind": "legend",
+          "source": "https://www.yesmilano.it/en/articles/risotto-alla-milanese"
+        }
+      ],
+      "excluded": [
+        "Romantic wedding story details",
+        "First documented recipe date"
+      ]
+    },
+    {
+      "name": "Cotoletta alla milanese",
+      "facts": [
+        {
+          "id": "c1",
+          "claim": "Traditional Milanese cutlet uses bone-in veal, eggs, breadcrumbs and clarified butter.",
+          "kind": "recipe",
+          "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
+        },
+        {
+          "id": "c2",
+          "claim": "Milan and Austria have competing origin traditions; the precise origin is disputed.",
+          "kind": "uncertain",
+          "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
+        }
+      ],
+      "excluded": [
+        "Definitive medieval origin",
+        "Maria Theresa story",
+        "First use of name"
+      ]
+    }
+  ]
+}
