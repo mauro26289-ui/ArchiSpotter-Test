@@ -1,0 +1,37 @@
+name: Studio documentary audit
+on:
+  workflow_dispatch:
+    inputs:
+      research_run_id:
+        description: Successful documentary research run ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-milan-research
+          path: studio-research
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.research_run_id }}
+      - name: Audit existing research
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python -m py_compile studio/food_audit.py
+          python studio/food_audit.py studio-research/milan-research.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-milan-audit
+          path: studio-audit/
