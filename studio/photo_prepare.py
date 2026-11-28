@@ -67,10 +67,30 @@ def main():
     root.mkdir(parents=True,exist_ok=True)
     report={"city":m["city"],"publication_allowed":False,"photos":[]}
     seen={}
+    previous = json.loads((root/"credits.json").read_text()) if (root/"credits.json").exists() else {"photos":[]}
+    cached = {x["dish"]:x for x in previous["photos"]}
+    reused = 0
     for dish in m["dishes"]:
         row={"dish":dish["name"]}
         try:
             s=dish["editorial_selection"]
+            name=slug(dish["name"])+".webp"
+            old=cached.get(dish["name"],{})
+            identity={k:s[k] for k in ("provider","id","source","author","license","license_url")}
+            if old.get("selection")==identity and old.get("status")=="prepared_pending_final_review" and old.get("file")==name and (root/name).is_file():
+                data=(root/name).read_bytes()
+                if hashlib.sha256(data).hexdigest()==old.get("optimized_sha256"):
+                    with Image.open(io.BytesIO(data)) as im:
+                        im.load()
+                        check_dimensions(im.size)
+                        if im.format!="WEBP" or max(im.size)>1600 or list(im.size)!=[old["width"],old["height"]]:
+                            raise ValueError("Invalid stored image")
+                    digest=old["original_sha256"]
+                    if digest in seen: raise ValueError("Duplicate image")
+                    seen[digest]=name
+                    report["photos"].append(old)
+                    reused+=1
+                    continue
             info, rights=metadata(s)
             raw=get(info["url"],"upload.wikimedia.org",35000000)
             digest=hashlib.sha256(raw).hexdigest()
@@ -80,12 +100,16 @@ def main():
             name=slug(dish["name"])+".webp"
             (root/name).write_bytes(data)
             seen[digest]=name
-            row.update(rights,file=name,width=size[0],height=size[1],bytes=len(data),original_sha256=digest,quality_exception=s.get("quality_exception",False),status="prepared_pending_final_review")
+            row.update(rights,selection=identity,optimized_sha256=hashlib.sha256(data).hexdigest(),file=name,width=size[0],height=size[1],bytes=len(data),original_sha256=digest,quality_exception=s.get("quality_exception",False),status="prepared_pending_final_review")
         except Exception as e:
             row.update(status="blocked",error=str(e))
         report["photos"].append(row)
     (root/"credits.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print(json.dumps(report,ensure_ascii=False,indent=2))
+    print(f"Reused: {reused}/{len(m['dishes'])}")
+    if "GITHUB_STEP_SUMMARY" in __import__("os").environ:
+        with open(__import__("os").environ["GITHUB_STEP_SUMMARY"],"a") as summary:
+            summary.write(f"Photos reused: {reused}/{len(m['dishes'])}\n")
     if any(x["status"]=="blocked" for x in report["photos"]):
         raise SystemExit("Some images require review")
 if __name__=="__main__":
