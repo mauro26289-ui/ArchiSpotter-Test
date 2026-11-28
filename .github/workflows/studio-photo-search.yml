@@ -28,6 +28,12 @@ jobs:
           else
             python studio/photo_search.py studio/manifests/milan.json
           fi
+      - uses: actions/cache@v4
+        if: ${{ !inputs.dry_run }}
+        with:
+          path: studio-cache/
+          key: studio-review-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: studio-review-v2-
       - name: Visual review
         if: ${{ !inputs.dry_run }}
         env:
