@@ -1,4 +1,4 @@
-import json, os, urllib.request, urllib.error, time
+import hashlib, json, os, urllib.request, urllib.error, time
 from pathlib import Path
 
 def main():
@@ -10,6 +10,9 @@ def main():
     if not key:
         raise SystemExit("Missing OPENAI_API_KEY")
     criteria={"Panzerotto":"small fried folded dough pocket, not open pizza or potato croquette","Risotto alla milanese":"creamy yellow saffron risotto, visible rice grains, not soup or mash","Cotoletta alla milanese":"breaded fried veal cutlet, traditionally bone-in, not raw meat or fish"}
+    cache_path=Path("studio-cache/reviews.json")
+    cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    cache_hits=0
     calls=0
     errors=0
     halted=False
@@ -21,11 +24,23 @@ def main():
         rows=dish["candidates"]
         # Prioritize specific metadata, then provider diversity.
         rows.sort(key=lambda x: (dish["name"].lower() not in x.get("description","").lower(), x["provider"]!="Wikimedia Commons"))
-        for row in rows[:8]:
+        dish_calls=0
+        for row in rows:
+            cache_key=hashlib.sha256(json.dumps(["v2",dish["name"],row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
+            if cache_key in cache:
+                result=cache[cache_key]
+                cache_hits+=1
+                cache[cache_key]=result
+                row["visual_review"]=result
+                row["review_status"]="visual_candidate" if result["match"]=="yes" and result["quality"]>=85 else "visual_rejected" if result["match"]=="no" else "visual_uncertain"
+                continue
+            if dish_calls>=8:
+                break
             if calls>=16 or errors>=3 or halted:
                 break
             calls+=1
-            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+criteria.get(dish["name"],dish["name"])+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Quality means photographic editorial aesthetics, independently of dish match. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes."
+            dish_calls+=1
+            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+criteria.get(dish["name"],dish["name"])+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes."
             payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":row["preview"],"detail":"low"}}]}],"response_format":{"type":"json_object"},"max_tokens":180,"temperature":0}
             req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
             try:
@@ -46,6 +61,11 @@ def main():
                     halted=True
             time.sleep(1)
         dish["shortlist"]=[x["id"] for x in sorted((x for x in rows if x["review_status"]=="visual_candidate"),key=lambda x:-x["visual_review"]["quality"])[:3]]
+        if not dish["shortlist"] and dish.get("fallback") and not errors and any(a.get("status")=="ok" for a in dish["attempts"]):
+            dish["fallback_selection"]=dish["fallback"]
+    cache_path.parent.mkdir(parents=True,exist_ok=True)
+    cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2))
+    report["cache_hits"]=cache_hits
     report["visual_validation"]="partial_pilot"
     report["usage"]=usage
     report["visual_calls"]=calls
@@ -66,6 +86,8 @@ def main():
                         out.write("- "+str(row["visual_review"]["quality"])+"/100 — "+row["source"]+"\n")
                 if not dish["shortlist"]:
                     out.write("No qualifying candidates.\n")
+                    if dish.get("fallback_selection"):
+                        out.write("Retained fallback: "+dish["fallback_selection"]["source"]+"\n")
             out.write("\nRequests: "+str(calls)+"; errors: "+str(errors)+"; tokens: "+str(usage)+"\n")
     print("Visual requests:",calls,"errors:",errors)
     if errors:
