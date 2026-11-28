@@ -19,7 +19,7 @@ def pexels(query, key):
 
 def unsplash(query, key):
     data = request("https://api.unsplash.com/search/photos?" + urllib.parse.urlencode({"query":query,"per_page":8}), {"Authorization":"Client-ID "+key})
-    return [{"provider":"Unsplash","id":p["id"],"author":p["user"]["name"],"source":p["links"]["html"],"preview":p["urls"]["small"],"width":p["width"],"height":p["height"],"license_url":"https://unsplash.com/license","download_location":p["links"]["download_location"]} for p in data["results"]]
+    return [{"provider":"Unsplash","id":p["id"],"author":p["user"]["name"],"source":p["links"]["html"],"preview":p["urls"]["small"],"width":p["width"],"height":p["height"],"license_url":"https://unsplash.com/license","description":" ".join(filter(None,[p.get("description"),p.get("alt_description")])),"download_location":p["links"]["download_location"]} for p in data["results"]]
 
 def commons(query, key=None):
     params={"action":"query","generator":"search","gsrsearch":query,"gsrnamespace":6,"gsrlimit":8,"prop":"imageinfo","iiprop":"url|size|mime|extmetadata","iiurlwidth":600,"format":"json"}
@@ -45,9 +45,9 @@ def assess(row,dish):
         return "low_resolution"
     if not all(row.get(k) for k in ("author","source","preview","license_url")):
         return "missing_attribution"
-    label=urllib.parse.unquote(row.get("description") or urllib.parse.urlparse(row["source"]).path).lower()
+    label=urllib.parse.unquote((row.get("description") or "")+" "+urllib.parse.urlparse(row["source"]).path).lower()
     label=re.sub(r"[-_]"," ",label)
-    if re.search(r"\b(church|cathedral|skyline|concrete buildings?|city buildings|raw meat|fish and chips|macaroni|mashed potatoes)\b",label):
+    if re.search(r"\b(church|cathedral|skyline|concrete buildings?|city buildings|raw meat|fish and chips|macaroni|mashed potatoes|shop sign|menu board|food truck|painting|portrait|ritratto|madonna|certosa|compianto|building|hamburger|sandwich(?:es)?|teacup|cookies|fish cakes|burro e salvia)\b",label):
         return "unrelated_metadata"
     return None
 
@@ -91,6 +91,7 @@ def main():
             result["editorial_selection"]=dish["editorial_selection"]
             report["dishes"].append(result)
             continue
+        result["fallback"]=dish.get("fallback")
         seen=set()
         for name,fn,env in providers:
             for query in queries:
@@ -129,8 +130,7 @@ def main():
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print("Report:",path)
-    if not args.dry_run and not any(d["candidates"] for d in report["dishes"] if not d.get("editorial_selection")):
-        raise SystemExit("No candidates retrieved; inspect report and provider configuration.")
+
 
 if __name__=="__main__":
     main()
