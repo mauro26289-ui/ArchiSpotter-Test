@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import urllib.request
+import urllib.error
 import urllib.parse
 from pathlib import Path
 
@@ -29,6 +30,7 @@ def main():
     report={"city":manifest["city"],"dry_run":args.dry_run,"providers":{},"dishes":[]}
     for name,fn,env in providers:
         report["providers"][name]="configured" if os.getenv(env) else "missing_key"
+    print("Provider configuration:", report["providers"], flush=True)
     for dish in manifest["dishes"]:
         queries=list(dict.fromkeys(dish["queries"]))
         if not 3<=len(queries)<=4:
@@ -52,6 +54,9 @@ def main():
                                 result["candidates"].append(row)
                     except Exception as exc:
                         attempt.update(status="error",error=type(exc).__name__)
+                        if isinstance(exc, urllib.error.HTTPError):
+                            attempt["http_status"]=exc.code
+                        print(name, query, attempt["error"], attempt.get("http_status",""), flush=True)
                 result["attempts"].append(attempt)
         report["dishes"].append(result)
     path=Path(args.output)
