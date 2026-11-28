@@ -1,6 +1,8 @@
 import argparse
 import json
 import os
+import re
+import html
 import urllib.request
 import urllib.error
 import urllib.parse
@@ -19,6 +21,36 @@ def unsplash(query, key):
     data = request("https://api.unsplash.com/search/photos?" + urllib.parse.urlencode({"query":query,"per_page":8}), {"Authorization":"Client-ID "+key})
     return [{"provider":"Unsplash","id":p["id"],"author":p["user"]["name"],"source":p["links"]["html"],"preview":p["urls"]["small"],"width":p["width"],"height":p["height"],"license_url":"https://unsplash.com/license","download_location":p["links"]["download_location"]} for p in data["results"]]
 
+def commons(query, key=None):
+    params={"action":"query","generator":"search","gsrsearch":query,"gsrnamespace":6,"gsrlimit":8,"prop":"imageinfo","iiprop":"url|size|mime|extmetadata","iiurlwidth":600,"format":"json"}
+    data=request("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params))
+    if "error" in data:
+        raise ValueError("Commons API error")
+    rows=[]
+    for page in data.get("query",{}).get("pages",{}).values():
+        info=page.get("imageinfo",[{}])[0]
+        meta=info.get("extmetadata",{})
+        def field(name):
+            return html.unescape(re.sub(r"<[^>]*>","",meta.get(name,{}).get("value",""))).strip()
+        license=field("LicenseShortName")
+        if not re.fullmatch(r"CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0)|CC0 1\.0|Public domain",license,re.I):
+            continue
+        if info.get("mime") not in ("image/jpeg","image/png") or not field("Artist"):
+            continue
+        rows.append({"provider":"Wikimedia Commons","id":str(page["pageid"]),"author":field("Artist"),"source":info.get("descriptionurl",""),"preview":info.get("thumburl",info.get("url","")),"original":info.get("url",""),"width":info.get("width",0),"height":info.get("height",0),"license":license,"license_url":field("LicenseUrl"),"description":page["title"]+" "+field("ImageDescription")})
+    return rows
+
+def assess(row,dish):
+    if min(row["width"],row["height"])<600:
+        return "low_resolution"
+    if not all(row.get(k) for k in ("author","source","preview","license_url")):
+        return "missing_attribution"
+    label=urllib.parse.unquote(row.get("description") or urllib.parse.urlparse(row["source"]).path).lower()
+    label=re.sub(r"[-_]"," ",label)
+    if re.search(r"\b(church|cathedral|skyline|concrete building|city buildings|raw meat|fish and chips|macaroni|mashed potatoes)\b",label):
+        return "unrelated_metadata"
+    return None
+
 def normalize_key(raw):
     key = raw.strip().strip('"').strip("'").strip()
     if not key or not key.isascii() or any(ch.isspace() or ord(ch)<33 or ord(ch)==127 for ch in key):
@@ -32,10 +64,14 @@ def main():
     parser.add_argument("--dry-run",action="store_true")
     args=parser.parse_args()
     manifest=json.loads(Path(args.manifest).read_text())
-    providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY")]
+    providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY"),("Wikimedia Commons",commons,None)]
     report={"city":manifest["city"],"dry_run":args.dry_run,"providers":{},"dishes":[]}
     keys={}
     for name,fn,env in providers:
+        if env is None:
+            keys[name]=None
+            report["providers"][name]="configured_no_key"
+            continue
         raw=os.getenv(env,"")
         if not raw:
             report["providers"][name]="missing_key"
@@ -50,7 +86,7 @@ def main():
         queries=list(dict.fromkeys(dish["queries"]))
         if not 3<=len(queries)<=4:
             raise ValueError("Expected 3-4 distinct queries: "+dish["name"])
-        result={"name":dish["name"],"queries":queries,"candidates":[],"attempts":[]}
+        result={"name":dish["name"],"queries":queries,"candidates":[],"rejected":[],"attempts":[]}
         seen=set()
         for name,fn,env in providers:
             for query in queries:
@@ -66,7 +102,12 @@ def main():
                             if k not in seen:
                                 seen.add(k)
                                 row.update(review_status="pending",matched_query=query)
-                                result["candidates"].append(row)
+                                reason=assess(row,dish)
+                                if reason:
+                                    row.update(review_status="rejected_metadata",reason=reason)
+                                    result["rejected"].append(row)
+                                else:
+                                    result["candidates"].append(row)
                     except Exception as exc:
                         attempt.update(status="error",error=type(exc).__name__)
                         if isinstance(exc, json.JSONDecodeError):
@@ -78,6 +119,8 @@ def main():
                         print(name, query, attempt["error"], attempt.get("http_status",""), flush=True)
                 result["attempts"].append(attempt)
         report["dishes"].append(result)
+    report["visual_validation"]="not_performed"
+    report["publication_allowed"]=False
     path=Path(args.output)
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(report,ensure_ascii=False,indent=2))
