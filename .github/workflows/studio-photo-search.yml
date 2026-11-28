@@ -1,0 +1,35 @@
+name: Studio photo search
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Plan only (no API calls)
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and search
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python -m py_compile studio/photo_search.py
+          if [ "$DRY_RUN" = "true" ]; then
+            python studio/photo_search.py studio/manifests/milan.json --dry-run
+          else
+            python studio/photo_search.py studio/manifests/milan.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-photo-candidates
+          path: studio-output/
