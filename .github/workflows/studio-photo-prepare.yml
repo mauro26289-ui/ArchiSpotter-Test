@@ -2,9 +2,13 @@ name: Studio prepare approved photos
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: studio-photo-library-main
+  cancel-in-progress: false
 jobs:
   prepare:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +20,26 @@ jobs:
         run: |
           python -m py_compile studio/photo_prepare.py
           python studio/photo_prepare.py studio/manifests/milan.json
+      - name: Persist verified library
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- studio-assets/italia/milan/
+          if ! git diff --cached --quiet; then
+            git commit -m "Studio: persist Milan photo library"
+            git push origin HEAD:main
+          fi
+      - name: Verify reuse without network
+        run: |
+          PYTHONPATH=studio python - <<'PY'
+          import photo_prepare as p, sys
+          def blocked(*args, **kwargs):
+              raise RuntimeError("Unexpected network request during reuse")
+          p.get = blocked
+          sys.argv = ["photo_prepare.py", "studio/manifests/milan.json"]
+          p.main()
+          PY
+          git diff --exit-code -- studio-assets/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
