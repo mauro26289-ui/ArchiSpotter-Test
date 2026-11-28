@@ -42,6 +42,18 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0",
         "quality": 75,
         "status": "conditional_editorial_selection"
+      },
+      "editorial_selection": {
+        "provider": "Wikimedia Commons",
+        "id": "141825413",
+        "author": "Saggittarius A",
+        "source": "https://commons.wikimedia.org/wiki/File:Puglia_-_panzerotti_-_Artigiano_in_Fiera_2023.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "quality": 75,
+        "status": "editorial_selected_pending_license_check",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Puglia_-_panzerotti_-_Artigiano_in_Fiera_2023.jpg",
+        "quality_exception": true
       }
     },
     {
