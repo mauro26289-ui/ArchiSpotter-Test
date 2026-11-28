@@ -1,0 +1,25 @@
+name: Studio documentary research
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Research Milan dishes
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python -m py_compile studio/food_research.py
+          python studio/food_research.py studio/manifests/milan.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-milan-research
+          path: studio-research/
