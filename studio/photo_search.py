@@ -47,7 +47,7 @@ def assess(row,dish):
         return "missing_attribution"
     label=urllib.parse.unquote(row.get("description") or urllib.parse.urlparse(row["source"]).path).lower()
     label=re.sub(r"[-_]"," ",label)
-    if re.search(r"\b(church|cathedral|skyline|concrete building|city buildings|raw meat|fish and chips|macaroni|mashed potatoes)\b",label):
+    if re.search(r"\b(church|cathedral|skyline|concrete buildings?|city buildings|raw meat|fish and chips|macaroni|mashed potatoes)\b",label):
         return "unrelated_metadata"
     return None
 
@@ -87,6 +87,10 @@ def main():
         if not 3<=len(queries)<=4:
             raise ValueError("Expected 3-4 distinct queries: "+dish["name"])
         result={"name":dish["name"],"queries":queries,"candidates":[],"rejected":[],"attempts":[]}
+        if dish.get("editorial_selection"):
+            result["editorial_selection"]=dish["editorial_selection"]
+            report["dishes"].append(result)
+            continue
         seen=set()
         for name,fn,env in providers:
             for query in queries:
@@ -102,7 +106,7 @@ def main():
                             if k not in seen:
                                 seen.add(k)
                                 row.update(review_status="pending",matched_query=query)
-                                reason=assess(row,dish)
+                                reason="editorial_exclusion" if row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[]) else assess(row,dish)
                                 if reason:
                                     row.update(review_status="rejected_metadata",reason=reason)
                                     result["rejected"].append(row)
@@ -125,7 +129,7 @@ def main():
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print("Report:",path)
-    if not args.dry_run and not any(d["candidates"] for d in report["dishes"]):
+    if not args.dry_run and not any(d["candidates"] for d in report["dishes"] if not d.get("editorial_selection")):
         raise SystemExit("No candidates retrieved; inspect report and provider configuration.")
 
 if __name__=="__main__":
