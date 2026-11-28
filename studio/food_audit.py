@@ -31,7 +31,10 @@ def main():
         report["dishes"].append(row)
         (out/"milan-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
         if row["status"]=="blocked": break
-    if len(report["dishes"])!=len(source["dishes"]) or any(x["status"]!="pending_editorial_review" for x in report["dishes"]):
-        raise SystemExit("Audit incomplete; inspect artifact")
+    report["status"]="partial_editorial_review" if any(x["status"]!="pending_editorial_review" for x in report["dishes"]) else "pending_editorial_review"
+    (out/"milan-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    if len(report["dishes"])!=len(source["dishes"]) or any(x["status"]=="blocked" for x in report["dishes"]):
+        raise SystemExit("Technical failure; inspect artifact")
+    print("Editorial review required; insufficient evidence is not a technical failure.")
 if __name__=="__main__":
     main()
