@@ -6,15 +6,23 @@
     {
       "name": "Panzerotto",
       "queries": [
-        "panzerotti",
-        "panzerotto",
-        "calzone fritto pugliese",
-        "panzerotti Luini"
+        "panzerotti fritti pugliesi",
+        "panzerotti pomodoro mozzarella",
+        "fried pizza pockets Italy",
+        "intitle:panzerotti"
       ],
       "excluded_ids": [
         "155889756",
         "1273724",
-        "181601122"
+        "181601122",
+        "157627721",
+        "50465034",
+        "57741161",
+        "77650427",
+        "141825413",
+        "50081569",
+        "79371277",
+        "79453551"
       ],
       "excluded_unsplash_ids": [
         "4BEoNXTWy90",
@@ -24,7 +32,17 @@
         "y7qmvIh7HDQ",
         "CF9_kbjCAio",
         "UCDnSpqusj8"
-      ]
+      ],
+      "fallback": {
+        "provider": "Wikimedia Commons",
+        "id": "141825413",
+        "author": "Saggittarius A",
+        "source": "https://commons.wikimedia.org/wiki/File:Puglia_-_panzerotti_-_Artigiano_in_Fiera_2023.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "quality": 75,
+        "status": "conditional_editorial_selection"
+      }
     },
     {
       "name": "Risotto alla milanese",
