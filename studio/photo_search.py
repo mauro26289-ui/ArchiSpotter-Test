@@ -106,7 +106,7 @@ def main():
                             if k not in seen:
                                 seen.add(k)
                                 row.update(review_status="pending",matched_query=query)
-                                reason="editorial_exclusion" if row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[]) else assess(row,dish)
+                                reason="editorial_exclusion" if ((row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[])) or (row["provider"]=="Unsplash" and row["id"] in dish.get("excluded_unsplash_ids",[]))) else assess(row,dish)
                                 if reason:
                                     row.update(review_status="rejected_metadata",reason=reason)
                                     result["rejected"].append(row)
