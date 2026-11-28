@@ -19,6 +19,12 @@ def unsplash(query, key):
     data = request("https://api.unsplash.com/search/photos?" + urllib.parse.urlencode({"query":query,"per_page":8}), {"Authorization":"Client-ID "+key})
     return [{"provider":"Unsplash","id":p["id"],"author":p["user"]["name"],"source":p["links"]["html"],"preview":p["urls"]["small"],"width":p["width"],"height":p["height"],"license_url":"https://unsplash.com/license","download_location":p["links"]["download_location"]} for p in data["results"]]
 
+def normalize_key(raw):
+    key = raw.strip().strip('"').strip("'").strip()
+    if not key or not key.isascii() or any(ch.isspace() or ord(ch)<33 or ord(ch)==127 for ch in key):
+        raise ValueError("invalid credential format")
+    return key
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("manifest")
@@ -28,8 +34,17 @@ def main():
     manifest=json.loads(Path(args.manifest).read_text())
     providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY")]
     report={"city":manifest["city"],"dry_run":args.dry_run,"providers":{},"dishes":[]}
+    keys={}
     for name,fn,env in providers:
-        report["providers"][name]="configured" if os.getenv(env) else "missing_key"
+        raw=os.getenv(env,"")
+        if not raw:
+            report["providers"][name]="missing_key"
+            continue
+        try:
+            keys[name]=normalize_key(raw)
+            report["providers"][name]="configured"
+        except ValueError:
+            report["providers"][name]="invalid_key_format"
     print("Provider configuration:", report["providers"], flush=True)
     for dish in manifest["dishes"]:
         queries=list(dict.fromkeys(dish["queries"]))
@@ -40,11 +55,11 @@ def main():
         for name,fn,env in providers:
             for query in queries:
                 attempt={"provider":name,"query":query}
-                if args.dry_run or not os.getenv(env):
-                    attempt["status"]="planned" if args.dry_run else "missing_key"
+                if args.dry_run or name not in keys:
+                    attempt["status"]="planned" if args.dry_run else report["providers"][name]
                 else:
                     try:
-                        rows=fn(query,os.environ[env])
+                        rows=fn(query,keys[name])
                         attempt.update(status="ok",count=len(rows))
                         for row in rows:
                             k=(name,row["id"])
@@ -54,6 +69,10 @@ def main():
                                 result["candidates"].append(row)
                     except Exception as exc:
                         attempt.update(status="error",error=type(exc).__name__)
+                        if isinstance(exc, json.JSONDecodeError):
+                            attempt["error"]="invalid_json_response"
+                        elif isinstance(exc, ValueError):
+                            attempt["error"]="request_value_error"
                         if isinstance(exc, urllib.error.HTTPError):
                             attempt["http_status"]=exc.code
                         print(name, query, attempt["error"], attempt.get("http_status",""), flush=True)
