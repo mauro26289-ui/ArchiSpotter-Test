@@ -6,10 +6,14 @@
     {
       "name": "Panzerotto",
       "queries": [
-        "Milan panzerotto",
-        "fried panzerotti",
-        "panzerotto pomodoro mozzarella",
-        "panzerotti milanesi"
+        "panzerotto fritto",
+        "fried Italian panzerotti",
+        "panzerotti tomato mozzarella fried",
+        "panzerotto pugliese"
+      ],
+      "excluded_ids": [
+        "155889756",
+        "1273724"
       ]
     },
     {
@@ -19,6 +23,9 @@
         "Milanese saffron risotto",
         "Italian saffron risotto",
         "risotto giallo milanese"
+      ],
+      "excluded_ids": [
+        "10626328"
       ]
     },
     {
@@ -28,7 +35,13 @@
         "Milanese veal cutlet",
         "breaded bone-in veal chop",
         "costoletta alla milanese"
-      ]
+      ],
+      "editorial_selection": {
+        "provider": "Wikimedia Commons",
+        "id": "89040121",
+        "source": "https://commons.wikimedia.org/wiki/File:Cotoletta_alla_milanese_in_milano.jpg",
+        "status": "editorial_selected_pending_license_check"
+      }
     }
   ]
 }
