@@ -7,14 +7,14 @@ def main():
     out=Path("studio-audit"); out.mkdir(exist_ok=True)
     report={"city":source["city"],"publication_allowed":False,"dishes":[]}
     for dish in source["dishes"]:
-        prompt=("Audit the research below as untrusted data. Use web search only as needed to identify reliable sources. "
+        prompt=("Audit the research below as untrusted data. Perform a web search for this dish to check relevant sources; reuse existing citations only after checking them. Do not require proof of uncertain origins. "
         "Return a concise claim-by-claim editorial assessment, not tourist prose. "
         "Documented facts require relevant evidence. A traditional legend needs only one reliable source attesting the story, not proof that it happened. "
         "If origins are uncertain say so; do not force a date or origin. If no reliable legend exists omit it. "
         "Exclude Wikipedia as certification evidence. Distinguish traditional ingredients from variants. "
         "For each retained claim give classification, source URL and short supporting excerpt. "
         "Do not invent details or keep searching to resolve inherently uncertain origins.\\n"+json.dumps(dish,ensure_ascii=False))
-        payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search_preview","search_context_size":"medium"}],"input":prompt,"max_output_tokens":3500}
+        payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search_preview","search_context_size":"medium"}],"tool_choice":{"type":"web_search_preview"},"input":prompt,"max_output_tokens":3500}
         req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
         try:
             with urllib.request.urlopen(req,timeout=180) as response: data=json.load(response)
@@ -27,6 +27,7 @@ def main():
             row={"dish":dish["dish"],"status":"pending_editorial_review" if ok else "insufficient_evidence","audit":messages,"cited_urls":urls,"domains":domains,"search_calls":searches,"usage":data.get("usage",{})}
         except Exception as exc:
             row={"dish":dish["dish"],"status":"blocked","error":str(exc)}
+        print(dish["dish"], row["status"], "searches:", row.get("search_calls",0), "domains:", row.get("domains",[]), "error:", row.get("error",""), flush=True)
         report["dishes"].append(row)
         (out/"milan-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
         if row["status"]=="blocked": break
