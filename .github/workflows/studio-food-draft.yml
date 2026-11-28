@@ -1,0 +1,24 @@
+name: Studio gastronomic drafts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate unverified multilingual drafts
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python -m py_compile studio/food_draft.py
+          python studio/food_draft.py studio/manifests/milan.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-milan-food-drafts
+          path: studio-content/
