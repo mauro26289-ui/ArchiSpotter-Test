@@ -1,0 +1,90 @@
+{
+  "city": "Milán",
+  "publication_allowed": false,
+  "photos": [
+    {
+      "dish": "Panzerotto",
+      "author": "Saggittarius A",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Puglia_-_panzerotti_-_Artigiano_in_Fiera_2023.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Puglia_-_panzerotti_-_Artigiano_in_Fiera_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Puglia - panzerotti - Artigiano in Fiera 2023.jpg",
+      "credit": "Own work",
+      "attribution": "",
+      "changes": "Resized if necessary and converted to WebP",
+      "selection": {
+        "provider": "Wikimedia Commons",
+        "id": "141825413",
+        "source": "https://commons.wikimedia.org/wiki/File:Puglia_-_panzerotti_-_Artigiano_in_Fiera_2023.jpg",
+        "author": "Saggittarius A",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "optimized_sha256": "e4b0e73b44fc5aacd1b6f14f84e95e4a16cd753023fcfcd8fec6365cab3bfa22",
+      "file": "panzerotto.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 243414,
+      "original_sha256": "608b3f3a207c071b903878f683d3dafc10f8c2986169932e3033eb53c73d101f",
+      "quality_exception": true,
+      "status": "prepared_pending_final_review"
+    },
+    {
+      "dish": "Risotto alla milanese",
+      "author": "Michele Ursino",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Risotto_giallo_(6954045202).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/65/Risotto_giallo_%286954045202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Risotto giallo (6954045202).jpg",
+      "credit": "Risotto Giallo",
+      "attribution": "",
+      "changes": "Resized if necessary and converted to WebP",
+      "selection": {
+        "provider": "Wikimedia Commons",
+        "id": "55048642",
+        "source": "https://commons.wikimedia.org/wiki/File:Risotto_giallo_(6954045202).jpg",
+        "author": "Michele Ursino",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "optimized_sha256": "66a174e46e5a3c0c581a3ec01915417ffa566105d2df094831eb448370c0a1d4",
+      "file": "risotto-alla-milanese.webp",
+      "width": 1600,
+      "height": 1060,
+      "bytes": 112674,
+      "original_sha256": "1d3fcdcb0621dfc09d40c19a27d89862a4f760f971c8be8ddae19055cb06b2d3",
+      "quality_exception": false,
+      "status": "prepared_pending_final_review"
+    },
+    {
+      "dish": "Cotoletta alla milanese",
+      "author": "Vaselineeeeeeee",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cotoletta_alla_milanese_in_milano.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/34/Cotoletta_alla_milanese_in_milano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Cotoletta alla milanese in milano.jpg",
+      "credit": "Cotoletta alla milanese taken at Peck in Milano.",
+      "attribution": "",
+      "changes": "Resized if necessary and converted to WebP",
+      "selection": {
+        "provider": "Wikimedia Commons",
+        "id": "89040121",
+        "source": "https://commons.wikimedia.org/wiki/File:Cotoletta_alla_milanese_in_milano.jpg",
+        "author": "Vaselineeeeeeee",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "optimized_sha256": "1d77eb7c91455c0e479555b6c83ac2d3c3fef7c07487631a29192285f714384a",
+      "file": "cotoletta-alla-milanese.webp",
+      "width": 1294,
+      "height": 1600,
+      "bytes": 265630,
+      "original_sha256": "a66e49a0e1e2bf55943dc9a2335d81839d5553596644269f861b16f254f1ebf7",
+      "quality_exception": false,
+      "status": "prepared_pending_final_review"
+    }
+  ]
+}
