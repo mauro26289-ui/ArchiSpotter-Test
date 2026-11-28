@@ -45,14 +45,18 @@ def metadata(s):
     if info["mime"] not in ("image/jpeg","image/png"):
         raise ValueError("Unsupported image format")
     return info, {"author":author,"license":license,"license_url":expected,"source":s["source"],"original":info["url"],"title":page["title"],"credit":val("Credit"),"attribution":val("Attribution"),"changes":"Resized if necessary and converted to WebP"}
+def check_dimensions(size):
+    w,h = size
+    if min(w,h)<600 or max(w,h)>2*min(w,h):
+        raise ValueError("Image must have both sides >=600px and aspect ratio between 1:2 and 2:1")
 def optimize(raw):
     with Image.open(io.BytesIO(raw)) as im:
         if im.format not in ("JPEG","PNG"):
             raise ValueError("Unexpected image format")
         im = ImageOps.exif_transpose(im)
-        if min(im.size)<600:
-            raise ValueError("Insufficient resolution")
+        check_dimensions(im.size)
         im.thumbnail((1600,1600),Image.Resampling.LANCZOS)
+        check_dimensions(im.size)
         im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
         out = io.BytesIO()
         im.save(out,"WEBP",quality=85,method=6)
