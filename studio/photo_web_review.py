@@ -1,0 +1,30 @@
+import json,os,urllib.request
+from pathlib import Path
+def main():
+    path=Path("studio-city/web-photos.json")
+    report=json.loads(path.read_text())
+    manifest=json.loads(Path("studio-city/photo-manifest.json").read_text())
+    criteria={d["name"]:d for d in manifest["dishes"]}
+    calls=0
+    for dish in report["dishes"]:
+        seen=set()
+        for row in dish["candidates"]:
+            url=row.get("preview")
+            if not url or url in seen or len(seen)>=5 or calls>=16: continue
+            seen.add(url);calls+=1
+            d=criteria[dish["name"]]
+            prompt="Identify whether the actual photo shows "+dish["name"]+". "+d["visual_criteria"]+". Confusers: "+str(d["visual_confusers"])+". Allow authentic variants. Judge photographic aesthetics separately. Return JSON with match yes/no/uncertain, quality integer 0-100, reason. Do not infer licensing."
+            payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":url,"detail":"low"}}]}],"response_format":{"type":"json_object"},"max_tokens":200}
+            try:
+                req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
+                with urllib.request.urlopen(req,timeout=60) as response: data=json.load(response)
+                v=json.loads(data["choices"][0]["message"]["content"])
+                if v.get("match") not in ("yes","no","uncertain") or type(v.get("quality")) is not int or not 0<=v["quality"]<=100: raise ValueError("Invalid visual result")
+                row["visual_review"]=v;row["usage"]=data.get("usage")
+                row["visual_pass"]=v["match"]=="yes" and v["quality"]>=85
+            except Exception as exc: row["review_error"]=type(exc).__name__
+            row["publication_allowed"]=False
+            Path("studio-city/web-photo-review.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    report["visual_calls"]=calls
+    Path("studio-city/web-photo-review.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+if __name__=="__main__": main()
