@@ -51,7 +51,15 @@
       "location_note": "Merchant page confirms CAP 20152; second independent venue coordinate unavailable. Street centroid excluded.",
       "location_corroboration_pending": "https://www.italiamappe.it/stradario/milano/via-valle-antrona/",
       "reputation_review": {
-        "status": "pending"
+        "status": "rating_target_met_pending_recent_reviews_and_gps",
+        "google_rating": 4.5,
+        "google_review_count": 703,
+        "tripadvisor_rating": 4.6,
+        "tripadvisor_review_count": 81,
+        "mean": 4.55,
+        "google_source": "https://restaurantguru.it/panzerottis-Milan-m9741",
+        "tripadvisor_source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d12542801-Reviews-Panzerotto_Mio_Baggio-Milan_Lombardy.html",
+        "checked_on": "2026-11-29"
       }
     },
     {
@@ -382,5 +390,51 @@
     "prefer_replacement_below_target": true,
     "missing_platform_status": "pending",
     "scope": "standard for future city editorial selection"
-  }
+  },
+  "reputation_replacement_shortlist": [
+    {
+      "name": "Panzer",
+      "google": 4.7,
+      "google_count": 289,
+      "tripadvisor": 4.9,
+      "mean": 4.8,
+      "dish": "Panzerotti",
+      "source": "https://restaurantguru.it/panzerottis-Milan-m9741",
+      "status": "discovery_pending_official_menu_address_gps_recent_reviews",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "name": "I Love Panzerotti",
+      "google": 4.9,
+      "google_count": 425,
+      "tripadvisor": 4.3,
+      "mean": 4.6,
+      "dish": "Panzerotti",
+      "source": "https://restaurantguru.it/panzerottis-Milan-m9741",
+      "status": "discovery_pending_official_menu_address_gps_recent_reviews",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "name": "Officina Zero",
+      "google": 4.6,
+      "google_count": 1600,
+      "tripadvisor": 4.6,
+      "mean": 4.6,
+      "dish": "Panzerotti",
+      "source": "https://restaurantguru.it/panzerottis-Milan-m9741",
+      "status": "discovery_pending_official_menu_address_gps_recent_reviews",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "name": "Osteria Conchetta",
+      "google": 4.5,
+      "google_count": 2815,
+      "tripadvisor": 4.5,
+      "mean": 4.5,
+      "dish": "Cotoletta / risotto",
+      "source": "https://wanderlog.com/it/place/details/479908/osteria-conchetta",
+      "status": "discovery_pending_official_menu_address_gps_recent_reviews",
+      "checked_on": "2026-11-29"
+    }
+  ]
 }
