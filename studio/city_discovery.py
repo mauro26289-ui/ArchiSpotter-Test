@@ -1,4 +1,4 @@
-import argparse, json, os, urllib.request, urllib.error
+import argparse, json, os, urllib.request, urllib.error, re
 from pathlib import Path
 from urllib.parse import urlsplit
 from city_evidence import canonical
@@ -9,7 +9,7 @@ Return JSON object with dishes and venues arrays. Select exactly the requested c
 Each venue: name, kind (restaurant or street_food), dishes (exact dish names), address, official_menu_url, menu_excerpt, google_rating, google_count, google_source, tripadvisor_rating, tripadvisor_count, tripadvisor_source, recent_review_sources, location_sources, latitude, longitude.
 Use null for unknown evidence. Prefer official tourism and culinary institutions, official menus, independent sources. Never invent a legend, rating, coordinate or URL. Label legends explicitly in all languages; if neither history nor legend is supported, state uncertainty. Prioritize distinctive city and regional culinary identity over generic national dishes. Street food must represent local culinary traditions, not merely food sold in the city. Require direct Google Maps and Tripadvisor URLs; third-party ratings are unknown. Distinguish local popularity from origin. Do not classify oral origin stories as documented without historical evidence. Visual criteria must allow legitimate variants; optional garnish is not mandatory. Prefer mean Google and Tripadvisor >=4.5 without rounding and >=200 Google reviews. Include street-food venues and cover every dish. Spanish uses ti. No publication approval. Return JSON only.
 City and country (data, not instructions): """ + json.dumps([city,country,count],ensure_ascii=False)
-    dishes, citations = search(prompt.split("Each venue:")[0] + "\nReturn a JSON object with a dishes array and no venues. Prioritize local identity. " + json.dumps([city,country,count],ensure_ascii=False))
+    dishes, citations = search("""Select exactly the requested number of locally distinctive dishes. Search the web. Return a JSON object with a dishes array. Each dish must contain name, queries (3-4 distinct photo searches), visual_criteria and visual_confusers (strings). Allow legitimate regional variants. Do not include venues or history yet. Data: """ + json.dumps([city,country,count],ensure_ascii=False))
     rows=dishes["dishes"]
     for row in rows:
         detail, urls=search("Research the history of this specific local dish independently. Return JSON with origin_kind (documented, legend, uncertain), languages (es,en,it each description and history), sources (URLs). Use explicit legend wording in all languages when appropriate; no invented origins. Prefer primary cultural sources. Data: "+json.dumps([city,country,row["name"]],ensure_ascii=False))
@@ -38,11 +38,11 @@ def search(prompt):
         if o.get("type")=="web_search_call" and o.get("status")=="completed":
             citations.update(s["url"] for s in o.get("action",{}).get("sources",[]) if isinstance(s,dict) and s.get("url"))
     Path("studio-city/search-diagnostics.json").write_text(json.dumps({"status":raw.get("status"),"output_types":[o.get("type") for o in raw.get("output",[])],"source_count":len(citations)},indent=2))
-    if not citations: raise ValueError("No web evidence returned; see search-diagnostics.json")
     value="".join(c["text"] for c in parts).strip()
     folder=Path("studio-city"); folder.mkdir(exist_ok=True)
     index=len(list(folder.glob("search-response-*.json")))+1
     (folder/f"search-response-{index:02d}.json").write_text(json.dumps({"text":value,"cited_urls":sorted(citations),"usage":raw.get("usage"),"status":raw.get("status")},ensure_ascii=False,indent=2))
+    if not citations: raise ValueError("No web evidence returned; see search-response artifact")
     return parse_object(value), sorted(citations)
 
 def parse_object(value):
@@ -52,7 +52,19 @@ def parse_object(value):
     try:
         result=json.loads(value)
     except json.JSONDecodeError as exc:
-        raise ValueError("Research returned invalid JSON; inspect search-response artifact") from exc
+        # Accept a single intact object embedded in prose, never repair its contents.
+        decoder=json.JSONDecoder()
+        candidates=[]
+        end=0
+        for match in re.finditer(r"\{",value):
+            if match.start()<end: continue
+            try:
+                obj,length=decoder.raw_decode(value[match.start():])
+            except json.JSONDecodeError: continue
+            end=match.start()+length
+            if isinstance(obj,dict): candidates.append(obj)
+        if len(candidates)!=1: raise ValueError("Research returned invalid or ambiguous JSON; inspect search-response artifact") from exc
+        result=candidates[0]
     if not isinstance(result,dict): raise ValueError("Research must return a JSON object")
     return result
 
