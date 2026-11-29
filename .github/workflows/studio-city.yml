@@ -56,6 +56,11 @@ jobs:
       - name: Audit evidence coverage
         if: ${{ inputs.live && success() }}
         run: python studio/city_audit.py
+      - name: Independent second pass
+        if: ${{ inputs.live && success() }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python studio/city_second_pass.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
