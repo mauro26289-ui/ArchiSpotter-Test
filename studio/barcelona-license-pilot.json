@@ -1,0 +1,61 @@
+{
+  "city": "Barcelona",
+  "publication_allowed": false,
+  "dishes": [
+    {
+      "name": "Pa amb tomàquet",
+      "candidates": [
+        {
+          "source": "https://www.flickr.com/photos/145100037%40N05/53946776937/",
+          "preview": "https://live.staticflickr.com/65535/53946776937_090da8a0b7_b.jpg",
+          "visual_pass": true,
+          "visual_review": {
+            "match": "yes",
+            "quality": 85
+          },
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "name": "Escudella i carn d'olla",
+      "candidates": [
+        {
+          "source": "https://www.flickr.com/photos/auguas/23531886906/",
+          "preview": "https://live.staticflickr.com/768/23531886906_3e2a9c1b64_b.jpg",
+          "visual_pass": true,
+          "visual_review": {
+            "match": "yes",
+            "quality": 85
+          },
+          "publication_allowed": false
+        }
+      ]
+    },
+    {
+      "name": "Crema catalana",
+      "candidates": [
+        {
+          "source": "https://www.flickr.com/photos/moritzbarcelona/14591160701",
+          "preview": "https://live.staticflickr.com/5506/14591160701_48825d23e3_b.jpg",
+          "visual_pass": true,
+          "visual_review": {
+            "match": "yes",
+            "quality": 85
+          },
+          "publication_allowed": false
+        },
+        {
+          "source": "https://www.flickr.com/photos/sabreur/2069634518/",
+          "preview": "https://live.staticflickr.com/2105/2069634518_080bbeafc8_b.jpg",
+          "visual_pass": true,
+          "visual_review": {
+            "match": "yes",
+            "quality": 85
+          },
+          "publication_allowed": false
+        }
+      ]
+    }
+  ]
+}
