@@ -47,8 +47,17 @@
     {
       "name": "Trattoria del Nuovo Macello",
       "dishes": [
-        "Risotto alla milanese"
-      ]
+        "Risotto alla milanese",
+        "Cotoletta alla milanese"
+      ],
+      "official_menu_url": "https://www.trattoriadelnuovomacello.it/en/menu/",
+      "menu_excerpt": "Risotto with saffron stigmas; High veal Coteletta, pinkish cooked with bone",
+      "menu_reviewed": true,
+      "verified_address": "Via Cesare Lombroso 20, 20137 Milano, Italia",
+      "address_source": "https://guide.michelin.com/en/lombardia/milano/restaurant/trattoria-del-nuovo-macello",
+      "location_reviewed": false,
+      "reviewed_on": "2026-11-29",
+      "note": "Menu and street address checked; coordinates pending. Cotoletta is thick and uses matured veal."
     },
     {
       "name": "Olmetto",
