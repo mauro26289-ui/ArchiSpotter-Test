@@ -394,13 +394,13 @@
   "reputation_replacement_shortlist": [
     {
       "name": "Panzer",
-      "google": null,
-      "google_count": null,
-      "tripadvisor": null,
-      "mean": null,
+      "google": 4.7,
+      "google_count": 289,
+      "tripadvisor": 4.9,
+      "mean": 4.8,
       "dish": "Panzerotti",
       "source": "https://restaurantguru.it/panzerottis-Milan-m9741",
-      "status": "rating_identity_or_count_conflict_pending",
+      "status": "rating_target_met_pending_independent_gps_and_full_review",
       "checked_on": "2026-11-29",
       "previous_rating_snapshot": {
         "google": 4.7,
@@ -414,7 +414,22 @@
       "official_address": "Via Rosolino Pilo 9, Milano",
       "official_address_source": "https://www.eatpanzer.com/",
       "provider_rating": 4.9,
-      "provider_count": 121
+      "provider_count": 121,
+      "tripadvisor_count": 121,
+      "google_source": "https://restaurantguru.it/Panzer-Milan",
+      "google_corroboration": "https://wanderlog.com/place/details/7335424/panzer",
+      "tripadvisor_source": "https://fr.tripadvisor.ch/Restaurant_Review-g187849-d25341545-Reviews-Panzer-Milan_Lombardy.html",
+      "verified_address": "Via Rosolino Pilo 9, 20129 Milano, Italia",
+      "address_source": "https://fr.tripadvisor.ch/Restaurant_Review-g187849-d25341545-Reviews-Panzer-Milan_Lombardy.html",
+      "menu_reviewed": true,
+      "latitude": 45.47353,
+      "longitude": 9.21236,
+      "location_source": "https://www.oggimilano.it/milano/street-food/panzer-milano/",
+      "location_corroboration": "https://findit.city/it/italy/milan/places/restaurants/panzer-10702314167",
+      "location_reviewed": false,
+      "location_note": "Both coordinate listings derive from OSM; independent pin required.",
+      "recent_review_source": "https://restaurantguru.com/Panzer-Milan",
+      "recent_review_note": "Three favorable displayed Google reviews 3–5 months old; not representative full audit."
     },
     {
       "name": "I Love Panzerotti",
