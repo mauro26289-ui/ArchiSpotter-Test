@@ -602,7 +602,21 @@
       ],
       "status": "official_menu_verified_pending_gps_and_recent_reviews",
       "checked_on": "2026-11-29",
-      "tripadvisor_count": 252
+      "tripadvisor_count": 252,
+      "official_english_menu_url": "https://www.osterialasemivuota.it/english-menu/",
+      "menu_prices_eur": {
+        "saffron_risotto": 16,
+        "risotto_ossobuco": 27,
+        "bone_in_veal_cutlet": 33
+      },
+      "official_address_source": "https://www.osterialasemivuota.it/",
+      "address_source": "https://www.tuttamilano.it/osteria-la-semivuota-milano-56312",
+      "latitude": 45.4821673,
+      "longitude": 9.1969363,
+      "location_source": "https://www.tuttamilano.it/osteria-la-semivuota-milano-56312",
+      "location_reviewed": false,
+      "location_note": "One venue pin. Official homepage CAP 20124, reservation page CAP 20123; street and telephone match. Independent pin pending.",
+      "recent_review_note": "Business listing qualitative summary praises risotto and traditional cuisine; occasional complaints about service and portions. Dated review audit pending."
     },
     {
       "name": "Il Panzerotto da Ettore",
