@@ -23,7 +23,10 @@
       "location_note": "OSM-derived listing and separate listing agree within 5 m; historical guide within 14 m. Not surveyed entrance coordinates.",
       "location_corroboration": "https://www.searchspot.ai/places/panzerotti-luini-italy",
       "official_address_source": "https://www.luini.it/dove_siamo.html",
-      "municipal_address_source": "https://www.comune.milano.it/documents/d/fare-impresa/dd-1682-riconoscimento-bs-2025?download=true"
+      "municipal_address_source": "https://www.comune.milano.it/documents/d/fare-impresa/dd-1682-riconoscimento-bs-2025?download=true",
+      "reputation_review": {
+        "status": "pending"
+      }
     },
     {
       "name": "Panzerotto Mio Baggio",
@@ -46,7 +49,10 @@
       "menu_corroboration": "https://restaurantguru.it/Panzerotto-Mio-Baggio-Milan",
       "official_address_source": "https://panzerotto-mio-baggio.it/",
       "location_note": "Merchant page confirms CAP 20152; second independent venue coordinate unavailable. Street centroid excluded.",
-      "location_corroboration_pending": "https://www.italiamappe.it/stradario/milano/via-valle-antrona/"
+      "location_corroboration_pending": "https://www.italiamappe.it/stradario/milano/via-valle-antrona/",
+      "reputation_review": {
+        "status": "pending"
+      }
     },
     {
       "name": "Il Panzerotto",
@@ -58,7 +64,10 @@
       "longitude": 9.23424,
       "location_source": "https://oggimilano.it/milano/street-food/il-panzerotto-milano/",
       "location_reviewed": false,
-      "note": "OSM listing at Via Padova 147; similarly named Spontini business is distinct. Official menu pending."
+      "note": "OSM listing at Via Padova 147; similarly named Spontini business is distinct. Official menu pending.",
+      "reputation_review": {
+        "status": "pending"
+      }
     },
     {
       "name": "Panzeró Panzerotti Per Passione",
@@ -83,7 +92,10 @@
       "location_source": "https://www.tuttamilano.it/il-panzerotto-milano-5497",
       "location_corroboration_pending": "https://mapstr.com/place/hLGkHByRJLg/il-panzerotto-milano-street_food-italien-ristorante-panzerotti-lunch",
       "location_note": "Two points within about 9 m under Il Panzerotto alias; same civic number also hosts Spontini pizzeria. Venue identity at pin not conclusively established.",
-      "menu_corroboration": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d4288887-Reviews-Panzero_Panzerotti_Per_Passione-Milan_Lombardy.html"
+      "menu_corroboration": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d4288887-Reviews-Panzero_Panzerotti_Per_Passione-Milan_Lombardy.html",
+      "reputation_review": {
+        "status": "pending"
+      }
     },
     {
       "name": "Trattoria Arlati",
@@ -102,7 +114,10 @@
       "location_reviewed": true,
       "reviewed_on": "2026-11-29",
       "replaces": "Ristorante Giallo Milano",
-      "note": "Municipal register and official menu confirm address; map points agree within 7 m. Risotto al salto is distinct, excluded."
+      "note": "Municipal register and official menu confirm address; map points agree within 7 m. Risotto al salto is distinct, excluded.",
+      "reputation_review": {
+        "status": "pending"
+      }
     },
     {
       "name": "Trattoria Burla Giò",
@@ -122,7 +137,15 @@
       "latitude": 45.46592,
       "longitude": 9.1807,
       "location_source": "https://oggimilano.it/milano/ristoranti/burla-gio-milano/",
-      "location_corroboration": "https://www.tuttamilano.it/trattoria-burla-gio-milano-4626"
+      "location_corroboration": "https://www.tuttamilano.it/trattoria-burla-gio-milano-4626",
+      "reputation_review": {
+        "tripadvisor_rating": 3.7,
+        "source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d2475478-Reviews-Trattoria_Burla_Gio-Milan_Lombardy.html",
+        "notes": "Recent mixed feedback on service, positive risotto and lunch value; further review",
+        "status": "review",
+        "checked_on": "2026-11-29",
+        "google_verified": false
+      }
     },
     {
       "name": "Trattoria del Nuovo Macello",
@@ -141,7 +164,10 @@
       "latitude": 45.45608,
       "longitude": 9.226086,
       "location_source": "https://www.impresaitalia.info/mstdb80288505/trattoria-del-nuovo-macello-snc-di-giovanni-traversone-e-c/milano.aspx",
-      "location_corroboration": "https://directindex.org/r/trattoriadelnuovomacello.it"
+      "location_corroboration": "https://directindex.org/r/trattoriadelnuovomacello.it",
+      "reputation_review": {
+        "status": "pending"
+      }
     },
     {
       "name": "Ratanà",
@@ -160,7 +186,15 @@
       "location_reviewed": true,
       "note": "Official GPS matches Mapstr; Mapstr street number differs, official and Michelin agree on 28. Risotto traditional variant; October tasting menu evidence.",
       "reviewed_on": "2026-11-29",
-      "replaces": "Olmetto"
+      "replaces": "Olmetto",
+      "reputation_review": {
+        "tripadvisor_rating": 3.7,
+        "source": null,
+        "notes": "Michelin recognition and signature risotto; mixed service and value; verify recent dated reviews",
+        "status": "review",
+        "checked_on": "2026-11-29",
+        "google_verified": false
+      }
     },
     {
       "name": "Antica Trattoria della Pesa",
@@ -180,7 +214,18 @@
       "location_reviewed": true,
       "reviewed_on": "2026-11-29",
       "note": "Corriere venue coordinates from 2009 corroborated by 2020 geotagged facade photograph (camera position, not entrance) within 9 m; 2026 Corner listing and official menu confirm unchanged address. No photo imported. Approximate venue pin.",
-      "replaces": "Osteria Brunello"
+      "replaces": "Osteria Brunello",
+      "reputation_review": {
+        "tripadvisor_rating": 3.6,
+        "source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d1065415-Reviews-Antica_Trattoria_della_Pesa-Milan_Lombardy.html",
+        "notes": "Mixed recent food/service/value feedback; seek alternative",
+        "status": "hold",
+        "checked_on": "2026-11-29",
+        "google_verified": true,
+        "google_rating": 4.3,
+        "google_review_count": 1479,
+        "google_source": "https://restaurantguru.it/Antica-Trattoria-Della-Pesa-Milan"
+      }
     },
     {
       "name": "Valentino Legend",
@@ -199,7 +244,10 @@
       "location_source": "https://oggimilano.it/milano/ristoranti/valentino-legend-milano/",
       "location_corroboration": "https://www.tuttamilano.it/valentino-legend-milano-7490",
       "location_reviewed": true,
-      "reviewed_on": "2026-11-29"
+      "reviewed_on": "2026-11-29",
+      "reputation_review": {
+        "status": "pending"
+      }
     },
     {
       "name": "Bistrot Bertarelli 1894",
@@ -221,7 +269,15 @@
       "longitude": 9.1876463,
       "location_source": "https://www.tuttamilano.it/bertarelli-milano-4113",
       "location_corroboration": "https://it.wikipedia.org/wiki/Palazzo_del_Touring_Club_Italiano",
-      "location_note": "Venue listing matches building coordinates within 11 m; official site confirms restaurant is inside palace. Approximate venue point."
+      "location_note": "Venue listing matches building coordinates within 11 m; official site confirms restaurant is inside palace. Approximate venue point.",
+      "reputation_review": {
+        "tripadvisor_rating": 3.8,
+        "source": null,
+        "notes": "Positive risotto feedback, mixed value; verify recent dated reviews",
+        "status": "review",
+        "checked_on": "2026-11-29",
+        "google_verified": false
+      }
     }
   ],
   "archived_candidates": [
@@ -305,5 +361,15 @@
       "replacement": "Antica Trattoria della Pesa",
       "archive_reason": "Official menu PDF inaccessible; equivalent fully documented candidate"
     }
-  ]
+  ],
+  "reputation_policy": {
+    "google_min": 4.3,
+    "google_review_count_min": 200,
+    "tripadvisor_preferred_min": 4,
+    "require_recent_review_audit": true,
+    "require_dish_specialization": true,
+    "prioritize_local_tradition": true,
+    "publication_requires_editorial_approval": true,
+    "checked_on": "2026-11-29"
+  }
 }
