@@ -163,25 +163,24 @@
       "replaces": "Olmetto"
     },
     {
-      "name": "Osteria Brunello",
+      "name": "Antica Trattoria della Pesa",
       "dishes": [
         "Risotto alla milanese",
         "Cotoletta alla milanese"
       ],
-      "official_menu_url": "https://www.osteriabrunello.it/la-cucina",
-      "menu_excerpt": "La vera cotoletta alla milanese; Risotto alla milanese",
-      "menu_reviewed": false,
-      "commercial_menu_url": "https://www.thefork.it/ristorante/osteria-brunello-r48736/menu",
-      "verified_address": "Corso Garibaldi 117, 20121 Milano, Italia",
-      "address_source": "https://www.gamberorosso.it/luoghi/locali/osteria/osteria-brunello/",
-      "latitude": 45.47931,
-      "longitude": 9.18578,
-      "location_source": "https://www.oggimilano.it/milano/ristoranti/osteria-brunello-milano/",
-      "location_corroboration": "https://www.tuttamilano.it/osteria-brunello-milano-2373",
+      "official_menu_url": "https://www.anticatrattoriadellapesa.com/menu",
+      "menu_excerpt": "Risotto alla milanese; Costoletta alla milanese",
+      "menu_reviewed": true,
+      "verified_address": "Viale Pasubio 10, 20154 Milano, Italia",
+      "address_source": "https://intergrafconference.com/exhibitor-list-2025/item/2459-what-to-do",
+      "latitude": 45.481646,
+      "longitude": 9.18416,
+      "location_source": "https://milano.corriere.it/milano/ristoranti/868_scheda.shtml",
+      "location_corroboration": "https://commons.wikimedia.org/wiki/File:Milano_-_viale_Pasubio_10_-_Antica_Trattoria_della_Pesa_-_02.jpg",
       "location_reviewed": true,
-      "note": "Official cuisine page confirms both signature dishes; linked October menu PDF returned 403, so strict menu review remains pending. Coordinate sources agree within 2 m.",
       "reviewed_on": "2026-11-29",
-      "replaces": "Brasserie Milanese"
+      "note": "Corriere venue coordinates from 2009 corroborated by 2020 geotagged facade photograph (camera position, not entrance) within 9 m; 2026 Corner listing and official menu confirm unchanged address. No photo imported. Approximate venue pin.",
+      "replaces": "Osteria Brunello"
     },
     {
       "name": "Valentino Legend",
@@ -282,6 +281,29 @@
       "registered_office_source": "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx",
       "replacement": "Trattoria Arlati",
       "archive_reason": "Unresolved coordinate conflict"
+    },
+    {
+      "name": "Osteria Brunello",
+      "dishes": [
+        "Risotto alla milanese",
+        "Cotoletta alla milanese"
+      ],
+      "official_menu_url": "https://www.osteriabrunello.it/la-cucina",
+      "menu_excerpt": "La vera cotoletta alla milanese; Risotto alla milanese",
+      "menu_reviewed": false,
+      "commercial_menu_url": "https://www.thefork.it/ristorante/osteria-brunello-r48736/menu",
+      "verified_address": "Corso Garibaldi 117, 20121 Milano, Italia",
+      "address_source": "https://www.gamberorosso.it/luoghi/locali/osteria/osteria-brunello/",
+      "latitude": 45.47931,
+      "longitude": 9.18578,
+      "location_source": "https://www.oggimilano.it/milano/ristoranti/osteria-brunello-milano/",
+      "location_corroboration": "https://www.tuttamilano.it/osteria-brunello-milano-2373",
+      "location_reviewed": true,
+      "note": "Official cuisine page confirms both signature dishes; linked October menu PDF returned 403, so strict menu review remains pending. Coordinate sources agree within 2 m.",
+      "reviewed_on": "2026-11-29",
+      "replaces": "Brasserie Milanese",
+      "replacement": "Antica Trattoria della Pesa",
+      "archive_reason": "Official menu PDF inaccessible; equivalent fully documented candidate"
     }
   ]
 }
