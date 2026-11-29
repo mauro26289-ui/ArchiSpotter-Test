@@ -26,7 +26,7 @@ def main():
         rows.sort(key=lambda x: (dish["name"].lower() not in x.get("description","").lower(), x["provider"]!="Wikimedia Commons"))
         dish_calls=0
         for row in rows:
-            cache_key=hashlib.sha256(json.dumps(["v2",dish["name"],row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
+            cache_key=hashlib.sha256(json.dumps(["v3",dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
             if cache_key in cache:
                 result=cache[cache_key]
                 cache_hits+=1
@@ -40,8 +40,8 @@ def main():
                 break
             calls+=1
             dish_calls+=1
-            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+criteria.get(dish["name"],dish["name"])+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes."
-            payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":row["preview"],"detail":"low"}}]}],"response_format":{"type":"json_object"},"max_tokens":180,"temperature":0}
+            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+(dish.get("visual_criteria") or criteria.get(dish["name"],dish["name"]))+". Confusable dishes: "+json.dumps(dish.get("visual_confusers",[]),ensure_ascii=False)+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes."
+            payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":row["preview"],"detail":"high"}}]}],"response_format":{"type":"json_object"},"max_tokens":180,"temperature":0}
             req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
             try:
                 with urllib.request.urlopen(req,timeout=60) as response:
