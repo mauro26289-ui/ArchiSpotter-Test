@@ -1,16 +1,28 @@
 {
   "city": "Milán",
   "publication_allowed": false,
-  "status": "editorial_seed_pending_review",
+  "status": "expanded_editorial_seed_pending_review",
   "dishes": [
     {
       "name": "Panzerotto",
       "facts": [
         {
           "id": "p1",
-          "claim": "Giuseppina Luini and her family came from Puglia; their Milan bakery popularized panzerotti from 1949.",
           "kind": "documented",
-          "source": "https://www.yesmilano.it/en/see-and-do/itineraries/5-historical-places-eat-milano"
+          "claim": "According to the Luini bakery's own history, Giuseppina moved from Puglia to Milan in 1949 and took over a bakery on Via Santa Radegonda; she later introduced her family's panzerotti recipe.",
+          "source": "https://www.luini.it/storia.html"
+        },
+        {
+          "id": "p2",
+          "kind": "recipe",
+          "claim": "Luini's classic fried panzerotto is a savory dough pocket filled with tomato and mozzarella.",
+          "source": "https://www.luini.it/prodotti/centro.htm"
+        },
+        {
+          "id": "p3",
+          "kind": "recipe",
+          "claim": "The bakery prepares them fresh and also offers baked versions and seasonal fillings such as ricotta and spinach.",
+          "source": "https://www.luini.it/prodotti/centro.htm"
         }
       ],
       "excluded": [
@@ -28,9 +40,15 @@
           "source": "https://www.yesmilano.it/en/articles/risotto-alla-milanese"
         },
         {
-          "id": "r2",
-          "claim": "A traditional account associates the dish with a painter experimenting with saffron in 1574; the precise origin is uncertain.",
-          "kind": "legend",
+          "id": "r3",
+          "kind": "recipe",
+          "claim": "The rice is cooked by gradually adding hot broth; butter and grated cheese are stirred in at the end. The finished risotto should flow gently while individual grains remain distinct.",
+          "source": "https://www.yesmilano.it/en/articles/risotto-alla-milanese"
+        },
+        {
+          "id": "r4",
+          "kind": "documented",
+          "claim": "Leftover risotto can be shaped into a flat cake and pan-fried in butter until crisp on both sides, a preparation called risotto al salto.",
           "source": "https://www.yesmilano.it/en/articles/risotto-alla-milanese"
         }
       ],
@@ -52,6 +70,18 @@
           "id": "c2",
           "claim": "Milan and Austria have competing origin traditions; the precise origin is disputed.",
           "kind": "uncertain",
+          "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
+        },
+        {
+          "id": "c3",
+          "kind": "recipe",
+          "claim": "The chop is kept as thick as its bone, dipped in beaten egg, coated in breadcrumbs and cooked in a pan. YesMilano suggests serving it with lemon slices.",
+          "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
+        },
+        {
+          "id": "c4",
+          "kind": "documented",
+          "claim": "YesMilano describes the Viennese schnitzel as using a different cut from the traditional Milanese loin chop.",
           "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
         }
       ],
