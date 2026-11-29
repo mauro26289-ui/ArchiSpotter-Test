@@ -86,24 +86,23 @@
       "menu_corroboration": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d4288887-Reviews-Panzero_Panzerotti_Per_Passione-Milan_Lombardy.html"
     },
     {
-      "name": "Ristorante Giallo Milano",
+      "name": "Trattoria Arlati",
       "dishes": [
-        "Risotto alla milanese"
+        "Cotoletta alla milanese"
       ],
-      "official_menu_url": "https://www.ristorantegiallomilano.com/cucina/menu/",
-      "menu_excerpt": "Risotto mantecato alla milanese",
+      "official_menu_url": "https://www.trattoriaarlati.it/menu/",
+      "menu_excerpt": "Cotoletta alla milanese",
       "menu_reviewed": true,
-      "verified_address": "Via Giuseppe Ripamonti 606, 20141 Milano, Italia",
-      "official_address_source": "https://www.ristorantegiallomilano.com/contatti/",
-      "location_reviewed": false,
-      "note": "Municipal planning document confirms address in Milano; official venue also references access from Opera. Coordinate conflict unresolved.",
-      "secondary_evidence": [
-        "https://www.tuttamilano.it/giallo-milano-31016",
-        "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx"
-      ],
-      "address_source": "https://www.comune.milano.it/documents/20118/5820898/Allegato%2BB_modifiche%2Bcartografiche.pdf/6566306d-9434-5955-1533-cd92187a9e94?t=1771271684559",
-      "location_note": "Official site confirms both access references; Impresa Italia coordinate refers to registered office at 608, not verified restaurant entrance.",
-      "registered_office_source": "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx"
+      "verified_address": "Via Alberto Nota 47, 20126 Milano, Italia",
+      "address_source": "https://www.comune.milano.it/documents/d/fare-impresa/dd-1682-riconoscimento-bs-2025?download=true",
+      "latitude": 45.5181,
+      "longitude": 9.20866,
+      "location_source": "https://oggimilano.it/milano/ristoranti/premiata-trattoria-arlati-milano/",
+      "location_corroboration": "https://www.tuttamilano.it/trattoria-arlati-dal-1936-milano-256",
+      "location_reviewed": true,
+      "reviewed_on": "2026-11-29",
+      "replaces": "Ristorante Giallo Milano",
+      "note": "Municipal register and official menu confirm address; map points agree within 7 m. Risotto al salto is distinct, excluded."
     },
     {
       "name": "Trattoria Burla Giò",
@@ -261,6 +260,28 @@
       "address_source": "https://www.thefork.com/restaurant/brasserie-milanese-r718342/menu",
       "replacement": "Osteria Brunello",
       "archive_reason": "Insufficient official menu evidence"
+    },
+    {
+      "name": "Ristorante Giallo Milano",
+      "dishes": [
+        "Risotto alla milanese"
+      ],
+      "official_menu_url": "https://www.ristorantegiallomilano.com/cucina/menu/",
+      "menu_excerpt": "Risotto mantecato alla milanese",
+      "menu_reviewed": true,
+      "verified_address": "Via Giuseppe Ripamonti 606, 20141 Milano, Italia",
+      "official_address_source": "https://www.ristorantegiallomilano.com/contatti/",
+      "location_reviewed": false,
+      "note": "Municipal planning document confirms address in Milano; official venue also references access from Opera. Coordinate conflict unresolved.",
+      "secondary_evidence": [
+        "https://www.tuttamilano.it/giallo-milano-31016",
+        "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx"
+      ],
+      "address_source": "https://www.comune.milano.it/documents/20118/5820898/Allegato%2BB_modifiche%2Bcartografiche.pdf/6566306d-9434-5955-1533-cd92187a9e94?t=1771271684559",
+      "location_note": "Official site confirms both access references; Impresa Italia coordinate refers to registered office at 608, not verified restaurant entrance.",
+      "registered_office_source": "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx",
+      "replacement": "Trattoria Arlati",
+      "archive_reason": "Unresolved coordinate conflict"
     }
   ]
 }
