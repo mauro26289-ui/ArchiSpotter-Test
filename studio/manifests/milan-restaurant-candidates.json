@@ -370,6 +370,17 @@
     "require_dish_specialization": true,
     "prioritize_local_tradition": true,
     "publication_requires_editorial_approval": true,
-    "checked_on": "2026-11-29"
+    "checked_on": "2026-11-29",
+    "platforms": [
+      "Google",
+      "Tripadvisor"
+    ],
+    "cross_platform_mean_target": 4.5,
+    "mean_method": "unweighted arithmetic mean of verified ratings on 5-point scale; compare before rounding",
+    "require_both_platforms": true,
+    "below_target_requires_editorial_exception": true,
+    "prefer_replacement_below_target": true,
+    "missing_platform_status": "pending",
+    "scope": "standard for future city editorial selection"
   }
 }
