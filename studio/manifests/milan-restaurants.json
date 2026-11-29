@@ -1,0 +1,38 @@
+{
+  "city": "Milán",
+  "country": "Italia",
+  "publication_allowed": false,
+  "status": "discovery_pending",
+  "dishes": [
+    {
+      "name": "Panzerotto",
+      "queries": [
+        "panzerotti Milano",
+        "panzerotti pugliesi Milano",
+        "panzerotti fritti centro Milano"
+      ]
+    },
+    {
+      "name": "Risotto alla milanese",
+      "queries": [
+        "risotto alla milanese ristorante Milano",
+        "risotto giallo trattoria Milano",
+        "risotto alla milanese menu Milano"
+      ]
+    },
+    {
+      "name": "Cotoletta alla milanese",
+      "queries": [
+        "cotoletta alla milanese ristorante Milano",
+        "costoletta di vitello Milano",
+        "cotoletta alla milanese menu trattoria Milano"
+      ]
+    }
+  ],
+  "requirements": {
+    "official_menu_evidence": true,
+    "coordinates_verified": true,
+    "exclude_unverified_ratings": true,
+    "publication_requires_review": true
+  }
+}
