@@ -1,0 +1,21 @@
+{
+  "city": "Barcelona",
+  "country": "España",
+  "dishes": [
+    {
+      "name": "Pa amb tomàquet",
+      "visual_criteria": "Bread rubbed with ripe tomato, olive oil and salt; toppings optional",
+      "visual_confusers": "bruschetta with chopped tomatoes, pizza"
+    },
+    {
+      "name": "Escudella i carn d'olla",
+      "visual_criteria": "Catalan broth with galets or other pasta and cooked meats and vegetables, may be served separately",
+      "visual_confusers": "generic minestrone, ramen"
+    },
+    {
+      "name": "Crema catalana",
+      "visual_criteria": "Catalan custard with caramelized sugar, often in shallow earthenware",
+      "visual_confusers": "flan, crème brûlée; visually indistinguishable cases uncertain"
+    }
+  ]
+}
