@@ -16,7 +16,11 @@
       "verified_address": "Via Santa Radegonda 16, 20121 Milano, Italia",
       "address_source": "https://www.confcommerciomilano.it/it/associazioni/club_imprese_storiche/dettaglio.html?id=640093",
       "location_reviewed": false,
-      "reviewed_on": "2026-11-29"
+      "reviewed_on": "2026-11-29",
+      "latitude": 45.46583,
+      "longitude": 9.19139,
+      "location_source": "https://www.visitus.fedegari.com/_files/ugd/e079b2_f694d1ea3511453583242d3d3ef1b1ec.pdf",
+      "location_note": "Historical guide supplies GPS; current official address agrees, but independent current coordinate corroboration pending. Unrelated business lookup discarded."
     },
     {
       "name": "Panzerotto Mio Baggio",
@@ -58,7 +62,12 @@
       "official_menu_url": "https://burlagiomilano.it/trattoria-burlagio-menu/",
       "menu_excerpt": "Risotto alla milanese con ossobuco; Cotoletta alla milanese",
       "menu_reviewed": true,
-      "location_reviewed": false
+      "location_reviewed": false,
+      "verified_address": "Via San Giovanni sul Muro 21, 20123 Milano, Italia",
+      "address_source": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d2475478-Reviews-Trattoria_Burla_Gio-Milan_Lombardy.html",
+      "official_address_source": "https://burlagiomilano.it/",
+      "reviewed_on": "2026-11-29",
+      "note": "Original location only; separate Duomo branch excluded. GPS pending."
     },
     {
       "name": "Trattoria del Nuovo Macello",
@@ -71,9 +80,13 @@
       "menu_reviewed": true,
       "verified_address": "Via Cesare Lombroso 20, 20137 Milano, Italia",
       "address_source": "https://guide.michelin.com/en/lombardia/milano/restaurant/trattoria-del-nuovo-macello",
-      "location_reviewed": false,
+      "location_reviewed": true,
       "reviewed_on": "2026-11-29",
-      "note": "Menu and street address checked; coordinates pending. Cotoletta is thick and uses matured veal."
+      "note": "Menu and address checked; coordinate values agree across two published listings; Michelin confirms address. Final publication review pending.",
+      "latitude": 45.45608,
+      "longitude": 9.226086,
+      "location_source": "https://www.impresaitalia.info/mstdb80288505/trattoria-del-nuovo-macello-snc-di-giovanni-traversone-e-c/milano.aspx",
+      "location_corroboration": "https://directindex.org/r/trattoriadelnuovomacello.it"
     },
     {
       "name": "Olmetto",
@@ -121,7 +134,11 @@
       "menu_reviewed": true,
       "address_hint": "Corso Italia 10, Milano",
       "location_reviewed": false,
-      "note": "Thin elephant-ear variant; bone not confirmed. Address from restaurant website, independent verification pending."
+      "note": "Thin elephant-ear variant; bone not confirmed. Address from restaurant website, independent verification pending.",
+      "verified_address": "Corso Italia 10, 20122 Milano, Italia",
+      "address_source": "https://www.thefork.it/ristorante/bistrot-bertarelli-1894-r705881",
+      "official_address_source": "https://www.bistrotbertarelli1894.com/bistrot-bertarelli-1894-cortile",
+      "reviewed_on": "2026-11-29"
     }
   ]
 }
