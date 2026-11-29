@@ -35,7 +35,13 @@
       "menu_excerpt": "Panzerotto Classico — Pomodoro mozzarella",
       "menu_source_type": "restaurant_branded_ordering_page",
       "menu_reviewed": false,
-      "note": "Menu inspected; dedicated ordering page ownership not independently confirmed; street matches business listing but postcode differs. GPS pending."
+      "note": "Ordering site and merchant profile agree on postcode; business listing address field differs. Ordering site ownership and second GPS source pending.",
+      "verified_address": "Via Valle Antrona 1, 20152 Milano, Italia",
+      "address_source": "https://www.justeat.it/restaurants-panzerotto-mio-baggio-milano/menu",
+      "latitude": 45.4577068,
+      "longitude": 9.090028,
+      "location_source": "https://www.tuttamilano.it/panzerotto-mio-baggio-milano-933",
+      "location_reviewed": false
     },
     {
       "name": "Il Panzerotto",
@@ -64,7 +70,7 @@
       ],
       "menu_reviewed": false,
       "location_reviewed": false,
-      "note": "Merchant ordering platform menu found; official hosted menu not inspected. Postal codes conflict. Dutch panzero.it belongs to different venue."
+      "note": "Hosted merchant site has matching telephone and tax ID, advertises panzerotti; detailed official menu not retrieved. Postal code conflict remains."
     },
     {
       "name": "Ristorante Giallo Milano",
@@ -149,7 +155,9 @@
       "address_hint": "Via Benedetto Marcello 34, Milano",
       "menu_reviewed": false,
       "location_reviewed": false,
-      "note": "TheFork states menu last updated January 2025; do not confuse with Braceria Milanese."
+      "note": "Address agrees with independent business lookup; menu last updated January 2025; official menu and GPS pending.",
+      "verified_address": "Via Benedetto Marcello 34, 20124 Milano, Italia",
+      "address_source": "https://www.thefork.com/restaurant/brasserie-milanese-r718342/menu"
     },
     {
       "name": "Valentino Legend",
@@ -180,12 +188,17 @@
       "menu_excerpt": "Classico risotto alla milanese; Cotoletta alla Milanese Orecchia d'Elefante",
       "menu_reviewed": true,
       "address_hint": "Corso Italia 10, Milano",
-      "location_reviewed": false,
-      "note": "Thin elephant-ear variant; bone not confirmed. Address from restaurant website, independent verification pending.",
+      "location_reviewed": true,
+      "note": "Cotoletta thin variant, bone unconfirmed; risotto independently eligible.",
       "verified_address": "Corso Italia 10, 20122 Milano, Italia",
       "address_source": "https://www.thefork.it/ristorante/bistrot-bertarelli-1894-r705881",
-      "official_address_source": "https://www.bistrotbertarelli1894.com/bistrot-bertarelli-1894-cortile",
-      "reviewed_on": "2026-11-29"
+      "official_address_source": "https://www.bistrotbertarelli1894.com/en/milano-eng",
+      "reviewed_on": "2026-11-29",
+      "latitude": 45.4589951,
+      "longitude": 9.1876463,
+      "location_source": "https://www.tuttamilano.it/bertarelli-milano-4113",
+      "location_corroboration": "https://it.wikipedia.org/wiki/Palazzo_del_Touring_Club_Italiano",
+      "location_note": "Venue listing matches building coordinates within 11 m; official site confirms restaurant is inside palace. Approximate venue point."
     }
   ]
 }
