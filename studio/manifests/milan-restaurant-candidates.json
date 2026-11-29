@@ -1,0 +1,74 @@
+{
+  "city": "Milán",
+  "publication_allowed": false,
+  "status": "unverified_candidates",
+  "candidates": [
+    {
+      "name": "Luini",
+      "dishes": [
+        "Panzerotto"
+      ],
+      "menu_hint": "https://www.luini.it/prodotti/centro.htm",
+      "address_hint": "Via Santa Radegonda, Milano"
+    },
+    {
+      "name": "Panzerotto Mio Baggio",
+      "dishes": [
+        "Panzerotto"
+      ],
+      "menu_hint": "https://panzerotto-mio-baggio.it/",
+      "address_hint": "Via Valle Antrona 1, Milano"
+    },
+    {
+      "name": "Il Panzerotto",
+      "dishes": [
+        "Panzerotto"
+      ],
+      "address_hint": "Via Padova 147, Milano"
+    },
+    {
+      "name": "Panzeró Panzerotti Per Passione",
+      "dishes": [
+        "Panzerotto"
+      ]
+    },
+    {
+      "name": "Ristorante Giallo Milano",
+      "dishes": [
+        "Risotto alla milanese"
+      ]
+    },
+    {
+      "name": "Trattoria Burlagio",
+      "dishes": [
+        "Risotto alla milanese"
+      ]
+    },
+    {
+      "name": "Trattoria del Nuovo Macello",
+      "dishes": [
+        "Risotto alla milanese"
+      ]
+    },
+    {
+      "name": "Olmetto",
+      "dishes": [
+        "Cotoletta alla milanese"
+      ],
+      "address_hint": "Via Disciplini 20, Milano"
+    },
+    {
+      "name": "Brasserie Milanese",
+      "dishes": [
+        "Cotoletta alla milanese"
+      ]
+    },
+    {
+      "name": "Valentino Legend",
+      "dishes": [
+        "Cotoletta alla milanese"
+      ],
+      "note": "Reported reinterpretation; verify traditional version before acceptance"
+    }
+  ]
+}
