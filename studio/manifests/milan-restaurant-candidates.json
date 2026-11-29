@@ -33,15 +33,17 @@
       "menu_hint": "https://panzerotto-mio-baggio.it/",
       "address_hint": "Via Valle Antrona 1, Milano",
       "menu_excerpt": "Panzerotto Classico — Pomodoro mozzarella",
-      "menu_source_type": "restaurant_branded_ordering_page",
-      "menu_reviewed": false,
-      "note": "Ordering site and merchant profile agree on postcode; business listing address field differs. Ordering site ownership and second GPS source pending.",
+      "menu_source_type": "restaurant_branded_ordering_page_corroborated_by_directory",
+      "menu_reviewed": true,
+      "note": "Dedicated ordering domain independently listed as venue website; classic tomato mozzarella panzerotto confirmed. GPS corroboration pending; postcode discrepancy retained.",
       "verified_address": "Via Valle Antrona 1, 20152 Milano, Italia",
       "address_source": "https://www.justeat.it/restaurants-panzerotto-mio-baggio-milano/menu",
       "latitude": 45.4577068,
       "longitude": 9.090028,
       "location_source": "https://www.tuttamilano.it/panzerotto-mio-baggio-milano-933",
-      "location_reviewed": false
+      "location_reviewed": false,
+      "official_menu_url": "https://panzerotto-mio-baggio.it/",
+      "menu_corroboration": "https://restaurantguru.it/Panzerotto-Mio-Baggio-Milan"
     },
     {
       "name": "Il Panzerotto",
@@ -70,7 +72,7 @@
       ],
       "menu_reviewed": false,
       "location_reviewed": false,
-      "note": "Hosted merchant site has matching telephone and tax ID, advertises panzerotti; detailed official menu not retrieved. Postal code conflict remains."
+      "note": "Merchant hosted site confirms street and phone matching independent listing; postcode discrepancy 20129 vs 20131. Detailed menu and GPS remain pending."
     },
     {
       "name": "Ristorante Giallo Milano",
@@ -80,14 +82,15 @@
       "official_menu_url": "https://www.ristorantegiallomilano.com/cucina/menu/",
       "menu_excerpt": "Risotto mantecato alla milanese",
       "menu_reviewed": true,
-      "verified_address": "Via Giuseppe Ripamonti 606, Milano, Italia",
-      "official_address_source": "https://www.ristorantegiallomilano.com/",
+      "verified_address": "Via Giuseppe Ripamonti 606, 20141 Milano, Italia",
+      "official_address_source": "https://www.ristorantegiallomilano.com/contatti/",
       "location_reviewed": false,
-      "note": "Official address also references Opera; two directory coordinates differ substantially and registered office is number 608. Do not accept GPS or municipal boundary until resolved.",
+      "note": "Municipal planning document confirms address in Milano; official venue also references access from Opera. Coordinate conflict unresolved.",
       "secondary_evidence": [
         "https://www.tuttamilano.it/giallo-milano-31016",
         "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx"
-      ]
+      ],
+      "address_source": "https://www.comune.milano.it/documents/20118/5820898/Allegato%2BB_modifiche%2Bcartografiche.pdf/6566306d-9434-5955-1533-cd92187a9e94?t=1771271684559"
     },
     {
       "name": "Trattoria Burla Giò",
