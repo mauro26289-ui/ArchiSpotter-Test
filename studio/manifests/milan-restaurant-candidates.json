@@ -71,7 +71,15 @@
       "dishes": [
         "Cotoletta alla milanese"
       ],
-      "address_hint": "Via Disciplini 20, Milano"
+      "address_hint": "Via Disciplini 20, Milano",
+      "menu_reviewed": false,
+      "location_reviewed": false,
+      "status": "insufficient_official_evidence",
+      "secondary_evidence": [
+        "https://piatti.menu/restaurants/milano/olmetto/menu",
+        "https://restaurantguru.it/Olmetto-Milan"
+      ],
+      "note": "Third-party menus list cotoletta and Via Disciplini 20; current official menu and operating status not confirmed. Business lookup returned an unrelated apartment. Do not publish."
     },
     {
       "name": "Brasserie Milanese",
