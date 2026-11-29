@@ -145,35 +145,44 @@
       "location_corroboration": "https://directindex.org/r/trattoriadelnuovomacello.it"
     },
     {
-      "name": "Olmetto",
+      "name": "Ratanà",
       "dishes": [
-        "Cotoletta alla milanese"
+        "Risotto alla milanese"
       ],
-      "address_hint": "Via Disciplini 20, Milano",
-      "menu_reviewed": false,
-      "location_reviewed": false,
-      "status": "insufficient_official_evidence",
-      "secondary_evidence": [
-        "https://piatti.menu/restaurants/milano/olmetto/menu",
-        "https://restaurantguru.it/Olmetto-Milan"
-      ],
-      "note": "Third-party menus list cotoletta and Via Disciplini 20; current official menu and operating status not confirmed. Business lookup returned an unrelated apartment. Do not publish."
+      "official_menu_url": "https://www.ratana.it/wp-content/uploads/2026/10/26_10_15_menu_condivisione_ita.pdf",
+      "menu_excerpt": "Risotto alla vecchia Milano, gremolata e sugo d’arrosto",
+      "menu_reviewed": true,
+      "verified_address": "Via Gaetano de Castillia 28, 20124 Milano, Italia",
+      "address_source": "https://guide.michelin.com/gb/en/lombardia/milano/restaurant/ratana",
+      "latitude": 45.485315,
+      "longitude": 9.192935,
+      "location_source": "https://www.ratana.it/",
+      "location_corroboration": "https://mapstr.com/place/YhtSDU9AY2g/ristorante-ratana-milano-restaurant-ristorante-italien-milanese-",
+      "location_reviewed": true,
+      "note": "Official GPS matches Mapstr; Mapstr street number differs, official and Michelin agree on 28. Risotto traditional variant; October tasting menu evidence.",
+      "reviewed_on": "2026-11-29",
+      "replaces": "Olmetto"
     },
     {
-      "name": "Brasserie Milanese",
+      "name": "Osteria Brunello",
       "dishes": [
+        "Risotto alla milanese",
         "Cotoletta alla milanese"
       ],
-      "secondary_evidence": [
-        "https://www.thefork.com/restaurant/brasserie-milanese-r718342/menu"
-      ],
-      "menu_excerpt": "Cotoletta (alta e con osso)",
-      "address_hint": "Via Benedetto Marcello 34, Milano",
+      "official_menu_url": "https://www.osteriabrunello.it/la-cucina",
+      "menu_excerpt": "La vera cotoletta alla milanese; Risotto alla milanese",
       "menu_reviewed": false,
-      "location_reviewed": false,
-      "note": "Address agrees with independent business lookup; menu last updated January 2025; official menu and GPS pending.",
-      "verified_address": "Via Benedetto Marcello 34, 20124 Milano, Italia",
-      "address_source": "https://www.thefork.com/restaurant/brasserie-milanese-r718342/menu"
+      "commercial_menu_url": "https://www.thefork.it/ristorante/osteria-brunello-r48736/menu",
+      "verified_address": "Corso Garibaldi 117, 20121 Milano, Italia",
+      "address_source": "https://www.gamberorosso.it/luoghi/locali/osteria/osteria-brunello/",
+      "latitude": 45.47931,
+      "longitude": 9.18578,
+      "location_source": "https://www.oggimilano.it/milano/ristoranti/osteria-brunello-milano/",
+      "location_corroboration": "https://www.tuttamilano.it/osteria-brunello-milano-2373",
+      "location_reviewed": true,
+      "note": "Official cuisine page confirms both signature dishes; linked October menu PDF returned 403, so strict menu review remains pending. Coordinate sources agree within 2 m.",
+      "reviewed_on": "2026-11-29",
+      "replaces": "Brasserie Milanese"
     },
     {
       "name": "Valentino Legend",
@@ -215,6 +224,43 @@
       "location_source": "https://www.tuttamilano.it/bertarelli-milano-4113",
       "location_corroboration": "https://it.wikipedia.org/wiki/Palazzo_del_Touring_Club_Italiano",
       "location_note": "Venue listing matches building coordinates within 11 m; official site confirms restaurant is inside palace. Approximate venue point."
+    }
+  ],
+  "archived_candidates": [
+    {
+      "name": "Olmetto",
+      "dishes": [
+        "Cotoletta alla milanese"
+      ],
+      "address_hint": "Via Disciplini 20, Milano",
+      "menu_reviewed": false,
+      "location_reviewed": false,
+      "status": "insufficient_official_evidence",
+      "secondary_evidence": [
+        "https://piatti.menu/restaurants/milano/olmetto/menu",
+        "https://restaurantguru.it/Olmetto-Milan"
+      ],
+      "note": "Third-party menus list cotoletta and Via Disciplini 20; current official menu and operating status not confirmed. Business lookup returned an unrelated apartment. Do not publish.",
+      "replacement": "Ratanà",
+      "archive_reason": "Insufficient official menu evidence"
+    },
+    {
+      "name": "Brasserie Milanese",
+      "dishes": [
+        "Cotoletta alla milanese"
+      ],
+      "secondary_evidence": [
+        "https://www.thefork.com/restaurant/brasserie-milanese-r718342/menu"
+      ],
+      "menu_excerpt": "Cotoletta (alta e con osso)",
+      "address_hint": "Via Benedetto Marcello 34, Milano",
+      "menu_reviewed": false,
+      "location_reviewed": false,
+      "note": "Address agrees with independent business lookup; menu last updated January 2025; official menu and GPS pending.",
+      "verified_address": "Via Benedetto Marcello 34, 20124 Milano, Italia",
+      "address_source": "https://www.thefork.com/restaurant/brasserie-milanese-r718342/menu",
+      "replacement": "Osteria Brunello",
+      "archive_reason": "Insufficient official menu evidence"
     }
   ]
 }
