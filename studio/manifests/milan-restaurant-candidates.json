@@ -538,11 +538,11 @@
       "tripadvisor": 4.6,
       "tripadvisor_count": 223,
       "thefork_rating": 9.6,
-      "thefork_count": 400,
-      "thefork_source": "https://www.thefork.ch/restaurant/la-brioschina-r803282",
+      "thefork_count": 415,
+      "thefork_source": "https://www.thefork.it/ristorante/la-brioschina-r803282?=24751-923",
       "verified_address": "Piazza Francesco Carrara 21, 20141 Milano, Italia",
-      "commercial_menu_url": "https://www.thefork.ch/restaurant/la-brioschina-r803282/menu",
-      "menu_excerpt": "Risotto all’onda — Carnaroli allo zafferano",
+      "commercial_menu_url": "https://www.thefork.it/ristorante/la-brioschina-r803282/menu",
+      "menu_excerpt": "Risotto all’onda; L’antica di vitello",
       "status": "rating_target_met_pending_official_menu_gps_and_recent_review_audit",
       "dishes": [
         "Risotto alla milanese",
@@ -554,9 +554,18 @@
       "google_source": "https://fr.restaurantguru.com/La-Brioschina-Il-Fiore-del-Naviglio-Milan-3",
       "tripadvisor_count_note": "Business listing 223; aggregator snapshot 219",
       "mean": 4.6,
-      "official_address_source": "https://www.labrioschina.com/",
+      "official_address_source": "https://www.labrioschina.com/contatti.html",
       "menu_reviewed": false,
-      "recent_review_note": "One favorable Google review from about one month ago and positive TheFork review from three months ago; insufficient for full audit"
+      "recent_review_note": "TheFork aggregate food 9.6, service 9.7, atmosphere 9.4; individual dated review audit pending. AI summary not treated as primary review evidence.",
+      "commercial_menu_updated": "2026-01-02",
+      "menu_prices_eur": {
+        "saffron_risotto": 19,
+        "risotto_ossobuco": 35,
+        "traditional_veal_cutlet": 35,
+        "pork_elephant_ear": 30
+      },
+      "menu_note": "Traditional thick veal cutlet cooked in clarified butter; thin elephant-ear version uses pork and oil and is excluded from traditional veal recommendation.",
+      "thefork_recent_count": 12
     },
     {
       "name": "Bela Tusa Trattoria",
