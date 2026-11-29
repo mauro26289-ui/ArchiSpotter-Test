@@ -12,7 +12,7 @@ class Metadata(HTMLParser):
             k=a.get("property") or a.get("name")
             if k and a.get("content"): self.meta[k]=a["content"]
 def discover_pages(city,dish):
-    result,urls=search("Find photographs of the actual prepared dish "+json.dumps(dish["name"],ensure_ascii=False)+" associated with "+json.dumps(city,ensure_ascii=False)+". Search ordinary recipe, tourism and food photography websites. Prefer explicit reusable licenses. Return JSON object with pages array of source page URLs only, not invented image URLs. Include at most six pages.")
+    result,urls=search("Find photographs of the actual prepared dish "+json.dumps(dish["name"],ensure_ascii=False)+" associated with "+json.dumps(city,ensure_ascii=False)+". Search ordinary recipe, tourism and food photography websites. Prioritize individual Flickr photo pages explicitly marked Creative Commons Attribution or Attribution-ShareAlike, or CC0. Exclude albums, groups, tags, galleries and restaurant review pages. Return JSON object with pages array of source page URLs only, not invented image URLs. Include at most six pages.")
     from city_evidence import canonical
     allowed={canonical(u) for u in urls}
     return list(dict.fromkeys(u for u in result.get("pages",[]) if isinstance(u,str) and canonical(u) in allowed))[:6]
@@ -33,7 +33,12 @@ def main():
         row={"name":dish["name"],"candidates":[],"errors":[]};report["dishes"].append(row)
         try:
             for url in discover_pages(manifest["city"],dish):
-                try: row["candidates"].append(inspect_page(url))
+                try:
+                    candidate=inspect_page(url)
+                    from photo_license import inspect,photo_id
+                    if not photo_id(url) or not candidate.get("preview"): continue
+                    candidate["license_check"]=inspect(candidate)
+                    row["candidates"].append(candidate)
                 except Exception as exc: row["errors"].append({"source":url,"error":type(exc).__name__})
         except Exception as exc: row["errors"].append({"error":type(exc).__name__})
         out.write_text(json.dumps(report,ensure_ascii=False,indent=2))
