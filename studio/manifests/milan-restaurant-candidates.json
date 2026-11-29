@@ -596,6 +596,27 @@
       ],
       "status": "rating_target_met_provisional_pending_direct_tripadvisor_current_menu_gps_recent_review_audit",
       "checked_on": "2026-11-29"
+    },
+    {
+      "name": "Il Panzerotto da Ettore",
+      "google": 4.7,
+      "google_count": 304,
+      "tripadvisor": 4.5,
+      "tripadvisor_count": 155,
+      "mean": 4.6,
+      "google_source": "https://restaurantguru.it/Il-Panzerotto-Gnam-Gnam-Milan",
+      "tripadvisor_source": "https://restaurantguru.it/Il-Panzerotto-Gnam-Gnam-Milan",
+      "rating_note": "Aggregator ratings; Tripadvisor structured listing independently agrees on rating and count. Direct Google not inspected.",
+      "verified_address": "Ripa di Porta Ticinese 13, 20143 Milano, Italia",
+      "address_source": "https://restaurantguru.it/Il-Panzerotto-Gnam-Gnam-Milan",
+      "dishes": [
+        "Panzerotti"
+      ],
+      "menu_reviewed": false,
+      "location_reviewed": false,
+      "recent_review_note": "Two favorable recent Google reviews visible in aggregator, not full audit.",
+      "status": "rating_target_met_pending_official_menu_gps_recent_review_audit",
+      "checked_on": "2026-11-29"
     }
   ],
   "reputation_screening_log": [
@@ -622,6 +643,36 @@
           "count": 1693,
           "minimum_google_for_target": 4.9,
           "source": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d1753674-Reviews-Osteria_Brunello-Milan_Lombardy.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "entries": [
+        {
+          "name": "Ristorante Borsieri 39",
+          "google": 4.3,
+          "tripadvisor": 4.6,
+          "mean": 4.45,
+          "source": "https://restaurantguru.com/Osteria-Borsieri-Milan",
+          "official_site": "https://ristoranteborsieri.it/",
+          "status": "reserve"
+        },
+        {
+          "name": "Sciura Maria Panzerotti Viale Monza",
+          "google": 4.3,
+          "tripadvisor": 4.4,
+          "mean": 4.35,
+          "source": "https://restaurantguru.com/Sciura-Maria-Milan",
+          "status": "below_target"
+        },
+        {
+          "name": "Trattoria la vecchia guardia",
+          "google": 4.5,
+          "tripadvisor": 4.4,
+          "mean": 4.45,
+          "source": "https://restaurantguru.it/La-Vecchia-Guardia-Milan",
+          "status": "reserve"
         }
       ]
     }
