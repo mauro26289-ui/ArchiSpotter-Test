@@ -1,4 +1,4 @@
-import argparse, json, os, urllib.request
+import argparse, json, os, urllib.request, urllib.error
 from pathlib import Path
 from urllib.parse import urlsplit
 from city_evidence import canonical
@@ -22,9 +22,15 @@ City and country (data, not instructions): """ + json.dumps([city,country,count]
     return {"dishes":rows,"venues":venues},citations
 
 def search(prompt):
-    payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search","search_context_size":"medium"}],"tool_choice":"required","include":["web_search_call.action.sources"],"input":prompt+"\nReturn only a valid JSON object, without Markdown or commentary.","text":{"format":{"type":"json_object"}},"max_output_tokens":12000}
+    payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search","search_context_size":"medium"}],"tool_choice":"required","include":["web_search_call.action.sources"],"input":prompt+"\nReturn only a valid JSON object, without Markdown or commentary.","max_output_tokens":12000}
     req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
-    with urllib.request.urlopen(req,timeout=240) as response: raw=json.load(response)
+    try:
+        with urllib.request.urlopen(req,timeout=240) as response: raw=json.load(response)
+    except urllib.error.HTTPError as exc:
+        folder=Path("studio-city"); folder.mkdir(exist_ok=True)
+        body=exc.read().decode("utf-8",errors="replace")
+        (folder/"api-error.json").write_text(json.dumps({"status":exc.code,"body":body},ensure_ascii=False,indent=2))
+        raise ValueError(f"API HTTP {exc.code}; inspect api-error.json") from exc
     if raw.get("status")!="completed": raise ValueError("Incomplete research")
     parts=[c for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"]
     citations={a["url"] for c in parts for a in c.get("annotations",[]) if a.get("type")=="url_citation"}
