@@ -1,5 +1,16 @@
+import re, unicodedata, urllib.parse
 import hashlib, json, os, urllib.request, urllib.error, time
 from pathlib import Path
+
+def rank_candidate(row,dish):
+    def norm(s):
+        return re.sub(r"[^a-z0-9]+"," ",unicodedata.normalize("NFKD",urllib.parse.unquote(s).lower()).encode("ascii","ignore").decode()).strip()
+    label=norm(row.get("description","")+" "+row.get("source",""))
+    name=norm(dish["name"])
+    queries=[norm(q) for q in dish.get("queries",[])]
+    exact=bool(name and name in label)
+    matched=max((len(q.split()) for q in queries if q and q in label),default=0)
+    return (not exact,-matched,-min(row.get("width",0),row.get("height",0)))
 
 def main():
     path=Path("studio-output/candidates.json")
@@ -24,7 +35,7 @@ def main():
             continue
         rows=dish["candidates"]
         # Prioritize specific metadata, then provider diversity.
-        rows.sort(key=lambda x: (dish["name"].lower() not in x.get("description","").lower(), x["provider"]!="Wikimedia Commons"))
+        rows.sort(key=lambda x: rank_candidate(x,dish))
         dish_calls=0
         for row in rows:
             cache_key=hashlib.sha256(json.dumps(["v4-low",dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
