@@ -1,0 +1,24 @@
+name: Studio photo licenses
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  licenses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir -p studio-city
+          cp studio/barcelona-license-pilot.json studio-city/web-photo-review.json
+          python -m py_compile studio/photo_license.py
+          python studio/photo_license.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: photo-licenses
+          path: studio-city/
