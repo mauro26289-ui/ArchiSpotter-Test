@@ -47,7 +47,7 @@ def assess(row,dish):
         return "missing_attribution"
     label=urllib.parse.unquote((row.get("description") or "")+" "+urllib.parse.urlparse(row["source"]).path).lower()
     label=re.sub(r"[-_]"," ",label)
-    if re.search(r"\b(church|cathedral|skyline|concrete buildings?|city buildings|raw meat|fish and chips|macaroni|mashed potatoes|shop sign|menu board|food truck|painting|portrait|ritratto|madonna|certosa|compianto|building|hamburger|sandwich(?:es)?|teacup|cookies|fish cakes|burro e salvia)\b",label):
+    if not dish.get("visual_criteria") and re.search(r"\b(church|cathedral|skyline|concrete buildings?|city buildings|raw meat|fish and chips|macaroni|mashed potatoes|shop sign|menu board|food truck|painting|portrait|ritratto|madonna|certosa|compianto|building|hamburger|sandwich(?:es)?|teacup|cookies|fish cakes|burro e salvia)\b",label):
         return "unrelated_metadata"
     return None
 
@@ -86,7 +86,7 @@ def main():
         queries=list(dict.fromkeys(dish["queries"]))
         if not 3<=len(queries)<=4:
             raise ValueError("Expected 3-4 distinct queries: "+dish["name"])
-        result={"name":dish["name"],"queries":queries,"candidates":[],"rejected":[],"attempts":[]}
+        result={"name":dish["name"],"visual_criteria":dish.get("visual_criteria",""),"visual_confusers":dish.get("visual_confusers",[]),"queries":queries,"candidates":[],"rejected":[],"attempts":[]}
         if dish.get("editorial_selection"):
             result["editorial_selection"]=dish["editorial_selection"]
             report["dishes"].append(result)
