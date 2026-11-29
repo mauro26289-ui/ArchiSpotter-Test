@@ -532,17 +532,25 @@
       "tripadvisor": 4.6,
       "tripadvisor_count": 223,
       "thefork_rating": 9.6,
-      "thefork_count": 415,
-      "thefork_source": "https://www.thefork.it/ristorante/la-brioschina-r803282",
+      "thefork_count": 400,
+      "thefork_source": "https://www.thefork.ch/restaurant/la-brioschina-r803282",
       "verified_address": "Piazza Francesco Carrara 21, 20141 Milano, Italia",
-      "commercial_menu_url": "https://www.thefork.it/ristorante/la-brioschina-r803282",
-      "menu_excerpt": "Risotto all’onda allo zafferano",
-      "status": "pending_google_rating_official_menu_gps",
+      "commercial_menu_url": "https://www.thefork.ch/restaurant/la-brioschina-r803282/menu",
+      "menu_excerpt": "Risotto all’onda — Carnaroli allo zafferano",
+      "status": "rating_target_met_pending_official_menu_gps_and_recent_review_audit",
       "dishes": [
         "Risotto alla milanese",
         "Cotoletta alla milanese"
       ],
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-11-29",
+      "google": 4.6,
+      "google_count": 435,
+      "google_source": "https://fr.restaurantguru.com/La-Brioschina-Il-Fiore-del-Naviglio-Milan-3",
+      "tripadvisor_count_note": "Business listing 223; aggregator snapshot 219",
+      "mean": 4.6,
+      "official_address_source": "https://www.labrioschina.com/",
+      "menu_reviewed": false,
+      "recent_review_note": "One favorable Google review from about one month ago and positive TheFork review from three months ago; insufficient for full audit"
     }
   ]
 }
