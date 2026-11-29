@@ -1,0 +1,128 @@
+{
+  "city": "Milán",
+  "publication_allowed": false,
+  "status": "language_edited_pending_source_review",
+  "dishes": [
+    {
+      "name": "Panzerotto",
+      "fact_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "languages": {
+        "es": "Según la historia de la panadería Luini, Giuseppina llegó a Milán desde Apulia en 1949 y se hizo cargo de un establecimiento en Via Santa Radegonda, donde más tarde introdujo la receta familiar de los panzerotti. Su versión clásica consiste en una masa salada rellena de tomate y mozzarella que se fríe. En Luini los preparan frescos y también ofrecen versiones al horno y rellenos de temporada, como ricotta y espinacas.",
+        "en": "According to Luini's own history, Giuseppina moved from Puglia to Milan in 1949 and took over a bakery on Via Santa Radegonda, where she later introduced her family's panzerotti recipe. The classic fried version is a savoury dough pocket filled with tomato and mozzarella. Luini prepares them fresh and also offers baked versions and seasonal fillings such as ricotta and spinach.",
+        "it": "Secondo la storia della panetteria Luini, Giuseppina arrivò a Milano dalla Puglia nel 1949 e rilevò una panetteria in via Santa Radegonda, dove introdusse in seguito la ricetta di famiglia dei panzerotti. La versione classica è un involucro di pasta salata ripieno di pomodoro e mozzarella, poi fritto. Luini li prepara freschi e propone anche versioni al forno e ripieni stagionali, come ricotta e spinaci."
+      },
+      "facts": [
+        {
+          "id": "p1",
+          "kind": "documented",
+          "claim": "According to the Luini bakery's own history, Giuseppina moved from Puglia to Milan in 1949 and took over a bakery on Via Santa Radegonda; she later introduced her family's panzerotti recipe.",
+          "source": "https://www.luini.it/storia.html"
+        },
+        {
+          "id": "p2",
+          "kind": "recipe",
+          "claim": "Luini's classic fried panzerotto is a savory dough pocket filled with tomato and mozzarella.",
+          "source": "https://www.luini.it/prodotti/centro.htm"
+        },
+        {
+          "id": "p3",
+          "kind": "recipe",
+          "claim": "The bakery prepares them fresh and also offers baked versions and seasonal fillings such as ricotta and spinach.",
+          "source": "https://www.luini.it/prodotti/centro.htm"
+        }
+      ],
+      "word_counts": {
+        "es": 71,
+        "en": 61,
+        "it": 65
+      }
+    },
+    {
+      "name": "Risotto alla milanese",
+      "fact_ids": [
+        "r1",
+        "r3",
+        "r4"
+      ],
+      "languages": {
+        "es": "El azafrán aporta al risotto alla milanese su característico color dorado. La receta tradicional incluye caldo, mantequilla, cebolla, tuétano de ternera y parmesano. El arroz se cocina incorporando poco a poco el caldo caliente y se termina con mantequilla y queso rallado, hasta obtener una consistencia fluida sin que los granos pierdan su forma. Con el risotto sobrante se prepara el risotto al salto: una tortita de arroz dorada en mantequilla hasta quedar crujiente por ambos lados.",
+        "en": "Saffron gives risotto alla milanese its distinctive golden colour. The traditional recipe includes stock, butter, onion, veal marrow and Parmesan. Hot stock is added gradually, and butter and grated cheese are stirred in at the end, creating a flowing consistency while keeping the grains distinct. Leftover risotto can become risotto al salto: a flat rice cake fried in butter until crisp on both sides.",
+        "it": "Lo zafferano conferisce al risotto alla milanese il suo caratteristico colore dorato. La ricetta tradizionale prevede brodo, burro, cipolla, midollo di vitello e parmigiano. Il riso cuoce aggiungendo poco alla volta il brodo caldo e viene mantecato con burro e formaggio grattugiato, fino a ottenere una consistenza fluida con chicchi ben distinti. Con il risotto avanzato si prepara il risotto al salto, un disco di riso dorato nel burro fino a renderlo croccante su entrambi i lati."
+      },
+      "facts": [
+        {
+          "id": "r1",
+          "claim": "Saffron gives the Milanese rice dish its golden color; the published traditional recipe includes stock, butter, onion, veal marrow and Parmesan.",
+          "kind": "recipe",
+          "source": "https://www.yesmilano.it/en/articles/risotto-alla-milanese"
+        },
+        {
+          "id": "r3",
+          "kind": "recipe",
+          "claim": "The rice is cooked by gradually adding hot broth; butter and grated cheese are stirred in at the end. The finished risotto should flow gently while individual grains remain distinct.",
+          "source": "https://www.yesmilano.it/en/articles/risotto-alla-milanese"
+        },
+        {
+          "id": "r4",
+          "kind": "documented",
+          "claim": "Leftover risotto can be shaped into a flat cake and pan-fried in butter until crisp on both sides, a preparation called risotto al salto.",
+          "source": "https://www.yesmilano.it/en/articles/risotto-alla-milanese"
+        }
+      ],
+      "word_counts": {
+        "es": 77,
+        "en": 64,
+        "it": 77
+      }
+    },
+    {
+      "name": "Cotoletta alla milanese",
+      "fact_ids": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "languages": {
+        "es": "La cotoletta alla milanese tradicional se prepara con una chuleta de ternera con hueso, huevo, pan rallado y mantequilla clarificada. La carne conserva el grosor del hueso, se pasa por huevo batido y pan rallado y se cocina en sartén. El portal turístico YesMilano sugiere acompañarla con rodajas de limón. Su origen exacto es incierto: existen distintas versiones vinculadas a Milán y Austria. Una diferencia con el schnitzel vienés es el corte de carne utilizado.",
+        "en": "Traditional cotoletta alla milanese is made with a bone-in veal chop, eggs, breadcrumbs and clarified butter. The chop is kept as thick as its bone, dipped in beaten egg, coated in breadcrumbs and cooked in a pan. Milan's tourism portal, YesMilano, suggests serving it with lemon slices. Its exact origin is disputed, with competing traditions in Milan and Austria. One difference from Wiener Schnitzel is the cut of meat used.",
+        "it": "La cotoletta alla milanese tradizionale si prepara con una costoletta di vitello con osso, uova, pangrattato e burro chiarificato. La carne mantiene lo spessore dell'osso, viene passata nell'uovo sbattuto e nel pangrattato e cotta in padella. Il portale turistico YesMilano suggerisce di servirla con fette di limone. La sua origine esatta è controversa, con diverse versioni legate a Milano e all'Austria. Una differenza rispetto alla Wiener Schnitzel riguarda il taglio di carne utilizzato."
+      },
+      "facts": [
+        {
+          "id": "c1",
+          "claim": "Traditional Milanese cutlet uses bone-in veal, eggs, breadcrumbs and clarified butter.",
+          "kind": "recipe",
+          "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
+        },
+        {
+          "id": "c2",
+          "claim": "Milan and Austria have competing origin traditions; the precise origin is disputed.",
+          "kind": "uncertain",
+          "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
+        },
+        {
+          "id": "c3",
+          "kind": "recipe",
+          "claim": "The chop is kept as thick as its bone, dipped in beaten egg, coated in breadcrumbs and cooked in a pan. YesMilano suggests serving it with lemon slices.",
+          "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
+        },
+        {
+          "id": "c4",
+          "kind": "documented",
+          "claim": "YesMilano describes the Viennese schnitzel as using a different cut from the traditional Milanese loin chop.",
+          "source": "https://www.yesmilano.it/en/articles/cotoletta-alla-milanese"
+        }
+      ],
+      "word_counts": {
+        "es": 75,
+        "en": 70,
+        "it": 73
+      }
+    }
+  ]
+}
