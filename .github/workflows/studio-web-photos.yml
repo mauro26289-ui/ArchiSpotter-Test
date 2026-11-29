@@ -1,0 +1,28 @@
+name: Studio web photos pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Search and verify
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          mkdir -p studio-city
+          cp studio/barcelona-photo-pilot.json studio-city/photo-manifest.json
+          python -m py_compile studio/photo_web.py studio/photo_web_review.py
+          python studio/photo_web.py
+          python studio/photo_web_review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-photo-pilot
+          path: studio-city/
