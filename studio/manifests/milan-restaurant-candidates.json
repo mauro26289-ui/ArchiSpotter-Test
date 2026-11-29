@@ -9,7 +9,14 @@
         "Panzerotto"
       ],
       "menu_hint": "https://www.luini.it/prodotti/centro.htm",
-      "address_hint": "Via Santa Radegonda, Milano"
+      "address_hint": "Via Santa Radegonda, Milano",
+      "official_menu_url": "https://www.luini.it/eng/luini_fritto.html",
+      "menu_excerpt": "Classic mozzarella and tomato fried panzerotto",
+      "menu_reviewed": true,
+      "verified_address": "Via Santa Radegonda 16, 20121 Milano, Italia",
+      "address_source": "https://www.confcommerciomilano.it/it/associazioni/club_imprese_storiche/dettaglio.html?id=640093",
+      "location_reviewed": false,
+      "reviewed_on": "2026-11-29"
     },
     {
       "name": "Panzerotto Mio Baggio",
