@@ -1,13 +1,18 @@
 """Second-pass documentary and visual audit; never publishes."""
-import json, os, urllib.request
+import json, os, urllib.request, urllib.error
 from pathlib import Path
 from city_evidence import canonical
 from city_discovery import parse_object
 
 def call(payload):
-    payload["text"]={"format":{"type":"json_object"}}
     req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
-    with urllib.request.urlopen(req,timeout=180) as response: raw=json.load(response)
+    try:
+        with urllib.request.urlopen(req,timeout=180) as response: raw=json.load(response)
+    except urllib.error.HTTPError as exc:
+        folder=Path("studio-city"); folder.mkdir(exist_ok=True)
+        body=exc.read().decode("utf-8",errors="replace")
+        (folder/"api-error.json").write_text(json.dumps({"status":exc.code,"body":body},ensure_ascii=False,indent=2))
+        raise ValueError(f"API HTTP {exc.code}; inspect api-error.json") from exc
     if raw.get("status")!="completed": raise ValueError("Incomplete audit")
     parts=[c for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"]
     value="".join(c["text"] for c in parts).strip()
