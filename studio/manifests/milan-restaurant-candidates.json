@@ -124,7 +124,13 @@
       "replaces": "Ristorante Giallo Milano",
       "note": "Municipal register and official menu confirm address; map points agree within 7 m. Risotto al salto is distinct, excluded.",
       "reputation_review": {
-        "status": "pending"
+        "status": "pending_google_refresh_and_recent_review_audit",
+        "tripadvisor_rating": 4.4,
+        "tripadvisor_review_count": 1540,
+        "tripadvisor_source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d1052123-Reviews-Trattoria_Arlati_dal_1936-Milan_Lombardy.html",
+        "google_rating_previous_snapshot": 4.6,
+        "mean_provisional": 4.5,
+        "checked_on": "2026-11-29"
       }
     },
     {
@@ -590,6 +596,34 @@
       ],
       "status": "rating_target_met_provisional_pending_direct_tripadvisor_current_menu_gps_recent_review_audit",
       "checked_on": "2026-11-29"
+    }
+  ],
+  "reputation_screening_log": [
+    {
+      "date": "2026-11-29",
+      "entries": [
+        {
+          "name": "Antica Osteria Il Ronchettino",
+          "tripadvisor": 4.1,
+          "count": 1117,
+          "minimum_google_for_target": 4.9,
+          "source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d1656491-Reviews-Antica_Osteria_il_Ronchettino-Milan_Lombardy.html"
+        },
+        {
+          "name": "Trattoria Milanese dal 1997 Famiglia Mita",
+          "tripadvisor": 4,
+          "count": 36,
+          "minimum_google_for_target": 5,
+          "source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d27114641-Reviews-Trattoria_Milanese_dal_1997_Famiglia_Mita-Milan_Lombardy.html"
+        },
+        {
+          "name": "Osteria Brunello",
+          "tripadvisor": 4.1,
+          "count": 1693,
+          "minimum_google_for_target": 4.9,
+          "source": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d1753674-Reviews-Osteria_Brunello-Milan_Lombardy.html"
+        }
+      ]
     }
   ]
 }
