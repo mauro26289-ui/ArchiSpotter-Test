@@ -53,6 +53,9 @@ jobs:
         run: |
           python studio/photo_search.py studio-city/photo-manifest.json
           python studio/photo_review.py
+      - name: Audit evidence coverage
+        if: ${{ inputs.live && success() }}
+        run: python studio/city_audit.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
