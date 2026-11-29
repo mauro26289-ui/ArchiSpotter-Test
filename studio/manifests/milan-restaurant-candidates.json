@@ -429,7 +429,9 @@
       "location_reviewed": false,
       "location_note": "Both coordinate listings derive from OSM; independent pin required.",
       "recent_review_source": "https://restaurantguru.com/Panzer-Milan",
-      "recent_review_note": "Three favorable displayed Google reviews 3–5 months old; not representative full audit."
+      "recent_review_note": "Mapstr includes criticism of prices and portions alongside favorable feedback. Official website confirms takeaway/delivery and fried-to-order preparation; telephone differs from older OSM listings.",
+      "additional_address_source": "https://mapstr.com/place/mnV8FmUU2t",
+      "official_phone": "+39 344 023 2864"
     },
     {
       "name": "I Love Panzerotti",
@@ -506,8 +508,8 @@
       "google_source": "https://restaurantguru.it/Risoelatte-Milan",
       "tripadvisor_source": "https://www.tripadvisor.com/Restaurant_Review-g187849-d7323049-Reviews-Risoelatte_Duomo-Milan_Lombardy.html",
       "verified_address": "Via Manfredo Camperio 6, 20123 Milano, Italia",
-      "status": "rating_menu_address_met_pending_gps_recent_review_audit",
-      "recent_review_note": "Recent Google review 8 days before crawl: favorable food/service, price criticism. One review is not sufficient for full audit.",
+      "status": "rating_menu_address_coordinate_agreement_met_pending_source_independence_and_recent_review_audit",
+      "recent_review_note": "Qualitative feedback includes positive food and atmosphere, mixed price, seating and booking experience; dated representative sample still pending.",
       "dishes": [
         "Risotto alla milanese",
         "Cotoletta alla milanese"
@@ -517,7 +519,13 @@
       "menu_excerpt": "Cotoletta di vitello con l’osso",
       "menu_reviewed": true,
       "official_dish_corroboration": "https://www.risoelatte.com/ristorante-vicino-al-duomo-di-milano-risoelatte",
-      "address_source": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d7323049-Reviews-Risoelatte_Duomo-Milan_Lombardy.html"
+      "address_source": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d7323049-Reviews-Risoelatte_Duomo-Milan_Lombardy.html",
+      "latitude": 45.466428,
+      "longitude": 9.18334,
+      "location_source": "https://mapstr.com/place/pqO2VcUPLog/risoelatte-milano-ristorante-restaurant-milanese-italiano-pranzo",
+      "location_corroboration": "https://www.tuttamilano.it/risoelatte-milano-6514",
+      "location_reviewed": false,
+      "location_note": "Two published pins agree within 2.1 m; independence of TuttaMilano upstream provider unknown. Approximate venue pin."
     },
     {
       "name": "La Brioschina",
