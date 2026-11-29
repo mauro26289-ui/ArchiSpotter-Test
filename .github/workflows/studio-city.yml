@@ -14,6 +14,10 @@ on:
         description: Enable paid research and visual API calls
         type: boolean
         default: false
+      probe:
+        description: Test only one web research request (no photos or full research)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -30,22 +34,25 @@ jobs:
           CITY: ${{ inputs.city }}
           COUNTRY: ${{ inputs.country }}
           LIVE: ${{ inputs.live }}
+          PROBE: ${{ inputs.probe }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python -m py_compile studio/city_discovery.py studio/photo_search.py studio/photo_review.py
-          if [ "$LIVE" = "true" ]; then
+          if [ "$PROBE" = "true" ]; then
+            python studio/city_probe.py "$CITY" "$COUNTRY"
+          elif [ "$LIVE" = "true" ]; then
             python studio/city_discovery.py --city "$CITY" --country "$COUNTRY" --live
           else
             python studio/city_discovery.py --city "$CITY" --country "$COUNTRY"
           fi
       - uses: actions/cache@v4
-        if: ${{ inputs.live }}
+        if: ${{ inputs.live && !inputs.probe }}
         with:
           path: studio-cache/
           key: studio-city-v3-${{ github.run_id }}
           restore-keys: studio-city-v3-
       - name: Search and review photos
-        if: ${{ inputs.live }}
+        if: ${{ inputs.live && !inputs.probe }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
@@ -54,15 +61,15 @@ jobs:
           python studio/photo_search.py studio-city/photo-manifest.json
           python studio/photo_review.py
       - name: Audit evidence coverage
-        if: ${{ inputs.live && success() }}
+        if: ${{ inputs.live && !inputs.probe && success() }}
         run: python studio/city_audit.py
       - name: Independent second pass
-        if: ${{ inputs.live && success() }}
+        if: ${{ inputs.live && !inputs.probe && success() }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python studio/city_second_pass.py
       - name: Assemble review package
-        if: ${{ inputs.live && success() }}
+        if: ${{ inputs.live && !inputs.probe && success() }}
         run: python studio/city_delivery.py
       - uses: actions/upload-artifact@v4
         if: always()
