@@ -45,7 +45,7 @@
       "official_menu_url": "https://panzerotto-mio-baggio.it/",
       "menu_corroboration": "https://restaurantguru.it/Panzerotto-Mio-Baggio-Milan",
       "official_address_source": "https://panzerotto-mio-baggio.it/",
-      "location_note": "Directory venue coordinate is about 55 m from street reference coordinate; street reference is not a second venue pin. Keep location_reviewed false.",
+      "location_note": "Merchant page confirms CAP 20152; second independent venue coordinate unavailable. Street centroid excluded.",
       "location_corroboration_pending": "https://www.italiamappe.it/stradario/milano/via-valle-antrona/"
     },
     {
@@ -77,7 +77,13 @@
       "location_reviewed": false,
       "note": "Merchant platform menu confirms dish and address; official hosted site confirms street and phone but lists CAP 20129. Official menu provenance and GPS still pending.",
       "commercial_menu_url": "https://www.justeat.it/restaurants-ilpanzerottomilano",
-      "menu_source_type": "merchant_platform"
+      "menu_source_type": "merchant_platform",
+      "latitude": 45.4819444,
+      "longitude": 9.2133333,
+      "location_source": "https://www.tuttamilano.it/il-panzerotto-milano-5497",
+      "location_corroboration_pending": "https://mapstr.com/place/hLGkHByRJLg/il-panzerotto-milano-street_food-italien-ristorante-panzerotti-lunch",
+      "location_note": "Two points within about 9 m under Il Panzerotto alias; same civic number also hosts Spontini pizzeria. Venue identity at pin not conclusively established.",
+      "menu_corroboration": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d4288887-Reviews-Panzero_Panzerotti_Per_Passione-Milan_Lombardy.html"
     },
     {
       "name": "Ristorante Giallo Milano",
@@ -95,7 +101,9 @@
         "https://www.tuttamilano.it/giallo-milano-31016",
         "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx"
       ],
-      "address_source": "https://www.comune.milano.it/documents/20118/5820898/Allegato%2BB_modifiche%2Bcartografiche.pdf/6566306d-9434-5955-1533-cd92187a9e94?t=1771271684559"
+      "address_source": "https://www.comune.milano.it/documents/20118/5820898/Allegato%2BB_modifiche%2Bcartografiche.pdf/6566306d-9434-5955-1533-cd92187a9e94?t=1771271684559",
+      "location_note": "Official site confirms both access references; Impresa Italia coordinate refers to registered office at 608, not verified restaurant entrance.",
+      "registered_office_source": "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx"
     },
     {
       "name": "Trattoria Burla Giò",
