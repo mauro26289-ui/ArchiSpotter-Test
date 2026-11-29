@@ -1,0 +1,25 @@
+name: Studio offline editorial validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'studio/editorial_validate.py'
+      - 'studio/manifests/milan-reviewed-draft.json'
+      - 'studio/manifests/milan-editorial.json'
+      - '.github/workflows/studio-editorial-validate.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python studio/editorial_validate.py studio/manifests/milan-editorial.json studio/manifests/milan-reviewed-draft.json studio-assets/italia/milan/credits.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-editorial-validation
+          path: studio-validation/
