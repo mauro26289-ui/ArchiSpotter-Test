@@ -8,3 +8,8 @@ class JsonTests(unittest.TestCase):
     def test_invalid(self):
         for value in ("","Here are the dishes","[]","null"):
             with self.assertRaises(ValueError): parse_object(value)
+
+    def test_prose(self):
+        self.assertEqual(parse_object('Here is the result:\n{"dishes":[]}\nDone.'),{"dishes":[]})
+    def test_ambiguous(self):
+        with self.assertRaises(ValueError): parse_object('First {"a":1} second {"b":2}')
