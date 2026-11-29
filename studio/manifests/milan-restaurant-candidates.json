@@ -574,7 +574,13 @@
         "Cotoletta alla milanese"
       ],
       "status": "rating_target_met_pending_official_menu_gps_recent_review_audit",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-11-29",
+      "official_dish_corroboration": "https://belatusatrattoria.it/",
+      "commercial_menu_url": "https://www.thefork.it/ristorante/bela-tusa-trattoria-r842394/menu",
+      "address_source": "https://www.falstaff.com/it/ristoranti/bela-tusa-trattoria-milano",
+      "independent_food_source": "https://www.repubblica.it/il-gusto/2026/07/06/news/trattoria_bela_tusa_tradizione_milanese_alla_riscossa-425458100/amp/",
+      "menu_reviewed": false,
+      "note": "Official site confirms risotto and thin orecchia d’elefante variant; official full menu pending."
     },
     {
       "name": "Osteria la Semivuota",
@@ -584,18 +590,19 @@
       "mean": 4.5,
       "google_source": "https://restaurantguru.it/Osteria-la-Semivuota-Milan",
       "tripadvisor_source": "https://restaurantguru.it/Osteria-la-Semivuota-Milan",
-      "rating_note": "Conservative 4.5 Google figure from ratings table; headline differs. Direct Tripadvisor verification pending.",
+      "rating_note": "Structured business listing corroborates 4.5; direct Tripadvisor page pending",
       "official_menu_url": "https://www.osterialasemivuota.it/il-nostro-menu/",
       "commercial_menu_url": "https://restaurantguru.it/Osteria-la-Semivuota-Milan/menu",
-      "menu_excerpt": "Risotto allo zafferano; Cotoletta di vitello alla Milanese",
-      "menu_reviewed": false,
+      "menu_excerpt": "Risotto alla milanese e ossobuco di vitello; Cotoletta di vitello alla Milanese, con l’osso",
+      "menu_reviewed": true,
       "verified_address": "Via Emilio Cornalia 4, Milano, Italia",
       "dishes": [
         "Risotto alla milanese",
         "Cotoletta alla milanese"
       ],
-      "status": "rating_target_met_provisional_pending_direct_tripadvisor_current_menu_gps_recent_review_audit",
-      "checked_on": "2026-11-29"
+      "status": "official_menu_verified_pending_gps_and_recent_reviews",
+      "checked_on": "2026-11-29",
+      "tripadvisor_count": 252
     },
     {
       "name": "Il Panzerotto da Ettore",
@@ -608,7 +615,7 @@
       "tripadvisor_source": "https://restaurantguru.it/Il-Panzerotto-Gnam-Gnam-Milan",
       "rating_note": "Aggregator ratings; Tripadvisor structured listing independently agrees on rating and count. Direct Google not inspected.",
       "verified_address": "Ripa di Porta Ticinese 13, 20143 Milano, Italia",
-      "address_source": "https://restaurantguru.it/Il-Panzerotto-Gnam-Gnam-Milan",
+      "address_source": "https://yandex.com/maps/org/il_panzerotto_da_ettore/222085446461/",
       "dishes": [
         "Panzerotti"
       ],
@@ -616,7 +623,14 @@
       "location_reviewed": false,
       "recent_review_note": "Two favorable recent Google reviews visible in aggregator, not full audit.",
       "status": "rating_target_met_pending_official_menu_gps_recent_review_audit",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-11-29",
+      "latitude": 45.45192,
+      "longitude": 9.1763,
+      "location_source": "https://www.oggimilano.it/milano/street-food/il-panzerotto-da-ettore-milano/",
+      "location_corroboration": "https://www.tuttamilano.it/il-panzerotto-milano-5006",
+      "location_note": "Pins agree within 3 m; second upstream provider unknown.",
+      "commercial_menu_url": "https://restaurantguru.it/Il-Panzerotto-Gnam-Gnam-Milan/menu",
+      "menu_note": "Owner menu four years old; newer user uploads not equivalent to current official menu."
     }
   ],
   "reputation_screening_log": [
