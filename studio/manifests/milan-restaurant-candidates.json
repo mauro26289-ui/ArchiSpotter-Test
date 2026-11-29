@@ -501,18 +501,23 @@
       "google": 4.5,
       "google_count": 3504,
       "tripadvisor": 4.5,
-      "tripadvisor_count": 2930,
+      "tripadvisor_count": 2931,
       "mean": 4.5,
       "google_source": "https://restaurantguru.it/Risoelatte-Milan",
-      "tripadvisor_source": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d7323049-Reviews-Risoelatte_Duomo-Milan_Lombardy.html",
+      "tripadvisor_source": "https://www.tripadvisor.com/Restaurant_Review-g187849-d7323049-Reviews-Risoelatte_Duomo-Milan_Lombardy.html",
       "verified_address": "Via Manfredo Camperio 6, 20123 Milano, Italia",
-      "status": "rating_target_met_pending_official_menu_and_gps",
-      "recent_review_note": "Limited sample: favorable atmosphere, some price criticism; not full audit",
+      "status": "rating_menu_address_met_pending_gps_recent_review_audit",
+      "recent_review_note": "Recent Google review 8 days before crawl: favorable food/service, price criticism. One review is not sufficient for full audit.",
       "dishes": [
         "Risotto alla milanese",
         "Cotoletta alla milanese"
       ],
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-11-29",
+      "official_menu_url": "https://www.risoelatte.com/menu04448222",
+      "menu_excerpt": "Cotoletta di vitello con l’osso",
+      "menu_reviewed": true,
+      "official_dish_corroboration": "https://www.risoelatte.com/ristorante-vicino-al-duomo-di-milano-risoelatte",
+      "address_source": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d7323049-Reviews-Risoelatte_Duomo-Milan_Lombardy.html"
     },
     {
       "name": "La Brioschina",
