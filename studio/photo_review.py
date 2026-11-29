@@ -17,6 +17,7 @@ def main():
     errors=0
     halted=False
     usage={"prompt_tokens":0,"completion_tokens":0}
+    active=sum(not d.get("editorial_selection") for d in report["dishes"])
     for dish in report["dishes"]:
         if dish.get("editorial_selection"):
             dish["shortlist"]=[dish["editorial_selection"]["id"]]
@@ -26,7 +27,7 @@ def main():
         rows.sort(key=lambda x: (dish["name"].lower() not in x.get("description","").lower(), x["provider"]!="Wikimedia Commons"))
         dish_calls=0
         for row in rows:
-            cache_key=hashlib.sha256(json.dumps(["v3",dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
+            cache_key=hashlib.sha256(json.dumps(["v4-low",dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
             if cache_key in cache:
                 result=cache[cache_key]
                 cache_hits+=1
@@ -34,14 +35,14 @@ def main():
                 row["visual_review"]=result
                 row["review_status"]="visual_candidate" if result["match"]=="yes" and result["quality"]>=85 else "visual_rejected" if result["match"]=="no" else "visual_uncertain"
                 continue
-            if dish_calls>=8:
+            if dish_calls>=min(8,16//max(1,active)):
                 break
             if calls>=16 or errors>=3 or halted:
                 break
             calls+=1
             dish_calls+=1
-            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+(dish.get("visual_criteria") or criteria.get(dish["name"],dish["name"]))+". Confusable dishes: "+json.dumps(dish.get("visual_confusers",[]),ensure_ascii=False)+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes."
-            payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":row["preview"],"detail":"high"}}]}],"response_format":{"type":"json_object"},"max_tokens":180,"temperature":0}
+            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+(dish.get("visual_criteria") or criteria.get(dish["name"],dish["name"]))+". Confusable dishes: "+json.dumps(dish.get("visual_confusers",[]),ensure_ascii=False)+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes. Allow legitimate regional variants and optional garnishes; do not require every ingredient to be visible."
+            payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":row["preview"],"detail":"low"}}]}],"response_format":{"type":"json_object"},"max_tokens":180,"temperature":0}
             req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
             try:
                 with urllib.request.urlopen(req,timeout=60) as response:
