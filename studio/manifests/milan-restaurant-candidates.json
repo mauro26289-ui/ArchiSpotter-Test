@@ -394,47 +394,92 @@
   "reputation_replacement_shortlist": [
     {
       "name": "Panzer",
-      "google": 4.7,
-      "google_count": 289,
-      "tripadvisor": 4.9,
-      "mean": 4.8,
+      "google": null,
+      "google_count": null,
+      "tripadvisor": null,
+      "mean": null,
       "dish": "Panzerotti",
       "source": "https://restaurantguru.it/panzerottis-Milan-m9741",
-      "status": "discovery_pending_official_menu_address_gps_recent_reviews",
-      "checked_on": "2026-11-29"
+      "status": "rating_identity_or_count_conflict_pending",
+      "checked_on": "2026-11-29",
+      "previous_rating_snapshot": {
+        "google": 4.7,
+        "google_count": 289,
+        "tripadvisor": 4.9,
+        "mean": 4.8,
+        "source": "https://restaurantguru.it/panzerottis-Milan-m9741"
+      },
+      "official_menu_url": "https://www.eatpanzer.com/",
+      "menu_excerpt": "Panzer Original",
+      "official_address": "Via Rosolino Pilo 9, Milano",
+      "official_address_source": "https://www.eatpanzer.com/",
+      "provider_rating": 4.9,
+      "provider_count": 121
     },
     {
       "name": "I Love Panzerotti",
-      "google": 4.9,
-      "google_count": 425,
-      "tripadvisor": 4.3,
-      "mean": 4.6,
+      "google": null,
+      "google_count": null,
+      "tripadvisor": null,
+      "mean": null,
       "dish": "Panzerotti",
       "source": "https://restaurantguru.it/panzerottis-Milan-m9741",
-      "status": "discovery_pending_official_menu_address_gps_recent_reviews",
-      "checked_on": "2026-11-29"
+      "status": "rating_identity_or_count_conflict_pending",
+      "checked_on": "2026-11-29",
+      "previous_rating_snapshot": {
+        "google": 4.9,
+        "google_count": 425,
+        "tripadvisor": 4.3,
+        "mean": 4.6,
+        "source": "https://restaurantguru.it/panzerottis-Milan-m9741"
+      },
+      "official_menu_url": "https://ilovepanzerotti.com/?lang=en",
+      "menu_excerpt": "Panzerotti: pomodoro, mozzarella",
+      "official_address": "Via Jacopo Dal Verme 14, Milano",
+      "official_address_source": "https://ilovepanzerotti.com/locations",
+      "provider_rating": 4.3,
+      "provider_count": 18
     },
     {
       "name": "Officina Zero",
-      "google": 4.6,
-      "google_count": 1600,
-      "tripadvisor": 4.6,
-      "mean": 4.6,
+      "google": null,
+      "google_count": null,
+      "tripadvisor": null,
+      "mean": null,
       "dish": "Panzerotti",
       "source": "https://restaurantguru.it/panzerottis-Milan-m9741",
-      "status": "discovery_pending_official_menu_address_gps_recent_reviews",
-      "checked_on": "2026-11-29"
+      "status": "identity_unconfirmed",
+      "checked_on": "2026-11-29",
+      "previous_rating_snapshot": {
+        "google": 4.6,
+        "google_count": 1600,
+        "tripadvisor": 4.6,
+        "mean": 4.6,
+        "source": "https://restaurantguru.it/panzerottis-Milan-m9741"
+      }
     },
     {
       "name": "Osteria Conchetta",
       "google": 4.5,
-      "google_count": 2815,
-      "tripadvisor": 4.5,
-      "mean": 4.5,
+      "google_count": 2840,
+      "tripadvisor": 4.4,
+      "mean": 4.45,
       "dish": "Cotoletta / risotto",
       "source": "https://wanderlog.com/it/place/details/479908/osteria-conchetta",
-      "status": "discovery_pending_official_menu_address_gps_recent_reviews",
-      "checked_on": "2026-11-29"
+      "status": "below_target_reserve",
+      "checked_on": "2026-11-29",
+      "previous_rating_snapshot": {
+        "google": 4.5,
+        "google_count": 2815,
+        "tripadvisor": 4.5,
+        "mean": 4.5,
+        "source": "https://wanderlog.com/it/place/details/479908/osteria-conchetta"
+      },
+      "tripadvisor_count": 1870,
+      "google_source": "https://restaurantguru.it/Osteria-Conchetta-Milan",
+      "tripadvisor_source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d2015838-Reviews-Osteria_Conchetta-Milan_Lombardy.html",
+      "verified_address": "Via Conchetta 8, 20136 Milano, Italia",
+      "address_source": "https://www.zonzofox.com/it/milano/cosa-vedere/esplora/ristoranti/osteria-conchetta"
     }
   ]
 }
