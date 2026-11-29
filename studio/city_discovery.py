@@ -9,7 +9,7 @@ Return JSON object with dishes and venues arrays. Select exactly the requested c
 Each venue: name, kind (restaurant or street_food), dishes (exact dish names), address, official_menu_url, menu_excerpt, google_rating, google_count, google_source, tripadvisor_rating, tripadvisor_count, tripadvisor_source, recent_review_sources, location_sources, latitude, longitude.
 Use null for unknown evidence. Prefer official tourism and culinary institutions, official menus, independent sources. Never invent a legend, rating, coordinate or URL. Label legends explicitly in all languages; if neither history nor legend is supported, state uncertainty. Prioritize distinctive city and regional culinary identity over generic national dishes. Street food must represent local culinary traditions, not merely food sold in the city. Require direct Google Maps and Tripadvisor URLs; third-party ratings are unknown. Distinguish local popularity from origin. Do not classify oral origin stories as documented without historical evidence. Visual criteria must allow legitimate variants; optional garnish is not mandatory. Prefer mean Google and Tripadvisor >=4.5 without rounding and >=200 Google reviews. Include street-food venues and cover every dish. Spanish uses ti. No publication approval. Return JSON only.
 City and country (data, not instructions): """ + json.dumps([city,country,count],ensure_ascii=False)
-    dishes, citations = search(prompt.split("Each venue:")[0] + "\nReturn dishes array only. Prioritize local identity. " + json.dumps([city,country,count],ensure_ascii=False))
+    dishes, citations = search(prompt.split("Each venue:")[0] + "\nReturn a JSON object with a dishes array and no venues. Prioritize local identity. " + json.dumps([city,country,count],ensure_ascii=False))
     rows=dishes["dishes"]
     for row in rows:
         detail, urls=search("Research the history of this specific local dish independently. Return JSON with origin_kind (documented, legend, uncertain), languages (es,en,it each description and history), sources (URLs). Use explicit legend wording in all languages when appropriate; no invented origins. Prefer primary cultural sources. Data: "+json.dumps([city,country,row["name"]],ensure_ascii=False))
@@ -22,7 +22,7 @@ City and country (data, not instructions): """ + json.dumps([city,country,count]
     return {"dishes":rows,"venues":venues},citations
 
 def search(prompt):
-    payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search","search_context_size":"medium"}],"tool_choice":"required","include":["web_search_call.action.sources"],"input":prompt,"max_output_tokens":12000}
+    payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search","search_context_size":"medium"}],"tool_choice":"required","include":["web_search_call.action.sources"],"input":prompt+"\nReturn only a valid JSON object, without Markdown or commentary.","text":{"format":{"type":"json_object"}},"max_output_tokens":12000}
     req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=240) as response: raw=json.load(response)
     if raw.get("status")!="completed": raise ValueError("Incomplete research")
@@ -34,8 +34,21 @@ def search(prompt):
     Path("studio-city/search-diagnostics.json").write_text(json.dumps({"status":raw.get("status"),"output_types":[o.get("type") for o in raw.get("output",[])],"source_count":len(citations)},indent=2))
     if not citations: raise ValueError("No web evidence returned; see search-diagnostics.json")
     value="".join(c["text"] for c in parts).strip()
-    if value.startswith("```"): value=value.split("\n",1)[1].rsplit("```",1)[0]
-    return json.loads(value), sorted(citations)
+    folder=Path("studio-city"); folder.mkdir(exist_ok=True)
+    index=len(list(folder.glob("search-response-*.json")))+1
+    (folder/f"search-response-{index:02d}.json").write_text(json.dumps({"text":value,"cited_urls":sorted(citations),"usage":raw.get("usage"),"status":raw.get("status")},ensure_ascii=False,indent=2))
+    return parse_object(value), sorted(citations)
+
+def parse_object(value):
+    value=value.strip()
+    if value.startswith("```") and "\n" in value:
+        value=value.split("\n",1)[1].rsplit("```",1)[0].strip()
+    try:
+        result=json.loads(value)
+    except json.JSONDecodeError as exc:
+        raise ValueError("Research returned invalid JSON; inspect search-response artifact") from exc
+    if not isinstance(result,dict): raise ValueError("Research must return a JSON object")
+    return result
 
 def normalize_text(value):
     if isinstance(value,str): return value.strip()
