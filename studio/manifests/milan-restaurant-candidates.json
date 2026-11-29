@@ -42,18 +42,45 @@
       "dishes": [
         "Panzerotto"
       ],
-      "address_hint": "Via Padova 147, Milano"
+      "address_hint": "Via Padova 147, Milano",
+      "latitude": 45.49951,
+      "longitude": 9.23424,
+      "location_source": "https://oggimilano.it/milano/street-food/il-panzerotto-milano/",
+      "location_reviewed": false,
+      "note": "OSM listing at Via Padova 147; similarly named Spontini business is distinct. Official menu pending."
     },
     {
       "name": "Panzeró Panzerotti Per Passione",
       "dishes": [
         "Panzerotto"
-      ]
+      ],
+      "address_hint": "Via Gaspare Spontini 4, Milano",
+      "official_address_source": "https://panzero.eatbu.com/?lang=it",
+      "address_source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d4288887-Reviews-Panzero_Panzerotti_Per_Passione-Milan_Lombardy.html",
+      "verified_address": "Via Gaspare Spontini 4, Milano, Italia",
+      "menu_excerpt": "Panzerotto Classico — pomodoro e mozzarella",
+      "secondary_evidence": [
+        "https://www.justeat.it/restaurants-ilpanzerottomilano/menu"
+      ],
+      "menu_reviewed": false,
+      "location_reviewed": false,
+      "note": "Merchant ordering platform menu found; official hosted menu not inspected. Postal codes conflict. Dutch panzero.it belongs to different venue."
     },
     {
       "name": "Ristorante Giallo Milano",
       "dishes": [
         "Risotto alla milanese"
+      ],
+      "official_menu_url": "https://www.ristorantegiallomilano.com/cucina/menu/",
+      "menu_excerpt": "Risotto mantecato alla milanese",
+      "menu_reviewed": true,
+      "verified_address": "Via Giuseppe Ripamonti 606, Milano, Italia",
+      "official_address_source": "https://www.ristorantegiallomilano.com/",
+      "location_reviewed": false,
+      "note": "Official address also references Opera; two directory coordinates differ substantially and registered office is number 608. Do not accept GPS or municipal boundary until resolved.",
+      "secondary_evidence": [
+        "https://www.tuttamilano.it/giallo-milano-31016",
+        "https://www.impresaitalia.info/ik02606744/ristorante-giallo-milano/milano.aspx"
       ]
     },
     {
@@ -116,19 +143,32 @@
         "Cotoletta alla milanese"
       ],
       "secondary_evidence": [
-        "https://www.thefork.it/ristorante/brasserie-milanese-r718342/menu"
+        "https://www.thefork.com/restaurant/brasserie-milanese-r718342/menu"
       ],
       "menu_excerpt": "Cotoletta (alta e con osso)",
       "address_hint": "Via Benedetto Marcello 34, Milano",
       "menu_reviewed": false,
-      "location_reviewed": false
+      "location_reviewed": false,
+      "note": "TheFork states menu last updated January 2025; do not confuse with Braceria Milanese."
     },
     {
       "name": "Valentino Legend",
       "dishes": [
         "Cotoletta alla milanese"
       ],
-      "note": "Reported reinterpretation; verify traditional version before acceptance"
+      "note": "Map points differ by approximately 27 m; approximate venue point, not entrance. Standard veal cutlet listed separately from reinterpretations.",
+      "official_menu_url": "https://www.valentinolegend.it/menu/",
+      "menu_excerpt": "Costoletta di vitello alla Milanese",
+      "menu_reviewed": true,
+      "verified_address": "Via Agnello 8, 20121 Milano, Italia",
+      "address_source": "https://www.tuttamilano.it/valentino-legend-milano-7490",
+      "official_address_source": "https://www.valentinolegend.it/contatti/",
+      "latitude": 45.46557,
+      "longitude": 9.19266,
+      "location_source": "https://oggimilano.it/milano/ristoranti/valentino-legend-milano/",
+      "location_corroboration": "https://www.tuttamilano.it/valentino-legend-milano-7490",
+      "location_reviewed": true,
+      "reviewed_on": "2026-11-29"
     },
     {
       "name": "Bistrot Bertarelli 1894",
