@@ -1,0 +1,25 @@
+name: Studio city offline tests
+on:
+  push:
+    paths:
+      - 'studio/city_*.py'
+      - 'studio/test_city*.py'
+      - 'studio/photo_*.py'
+      - '.github/workflows/studio-city*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q studio
+      - run: python -m unittest discover -s studio -p 'test_city*.py' -v
+      - run: |
+          python studio/city_discovery.py --city Roma --country Italia
+          python studio/city_discovery.py --city Barcelona --country España
+          python studio/city_discovery.py --city Madrid --country España
