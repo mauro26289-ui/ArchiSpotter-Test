@@ -495,6 +495,41 @@
       "tripadvisor_source": "https://www.tripadvisor.it/Restaurant_Review-g187849-d2015838-Reviews-Osteria_Conchetta-Milan_Lombardy.html",
       "verified_address": "Via Conchetta 8, 20136 Milano, Italia",
       "address_source": "https://www.zonzofox.com/it/milano/cosa-vedere/esplora/ristoranti/osteria-conchetta"
+    },
+    {
+      "name": "Risoelatte Duomo",
+      "google": 4.5,
+      "google_count": 3504,
+      "tripadvisor": 4.5,
+      "tripadvisor_count": 2930,
+      "mean": 4.5,
+      "google_source": "https://restaurantguru.it/Risoelatte-Milan",
+      "tripadvisor_source": "https://it.tripadvisor.ch/Restaurant_Review-g187849-d7323049-Reviews-Risoelatte_Duomo-Milan_Lombardy.html",
+      "verified_address": "Via Manfredo Camperio 6, 20123 Milano, Italia",
+      "status": "rating_target_met_pending_official_menu_and_gps",
+      "recent_review_note": "Limited sample: favorable atmosphere, some price criticism; not full audit",
+      "dishes": [
+        "Risotto alla milanese",
+        "Cotoletta alla milanese"
+      ],
+      "checked_on": "2026-11-29"
+    },
+    {
+      "name": "La Brioschina",
+      "tripadvisor": 4.6,
+      "tripadvisor_count": 223,
+      "thefork_rating": 9.6,
+      "thefork_count": 415,
+      "thefork_source": "https://www.thefork.it/ristorante/la-brioschina-r803282",
+      "verified_address": "Piazza Francesco Carrara 21, 20141 Milano, Italia",
+      "commercial_menu_url": "https://www.thefork.it/ristorante/la-brioschina-r803282",
+      "menu_excerpt": "Risotto all’onda allo zafferano",
+      "status": "pending_google_rating_official_menu_gps",
+      "dishes": [
+        "Risotto alla milanese",
+        "Cotoletta alla milanese"
+      ],
+      "checked_on": "2026-11-29"
     }
   ]
 }
