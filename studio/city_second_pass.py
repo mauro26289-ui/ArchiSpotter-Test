@@ -1,0 +1,55 @@
+"""Second-pass documentary and visual audit; never publishes."""
+import json, os, urllib.request
+from pathlib import Path
+
+def call(payload):
+    req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=180) as response: raw=json.load(response)
+    if raw.get("status")!="completed": raise ValueError("Incomplete audit")
+    parts=[c for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"]
+    value="".join(c["text"] for c in parts).strip()
+    if value.startswith("```"): value=value.split("\n",1)[1].rsplit("```",1)[0]
+    return json.loads(value), sorted({a["url"] for c in parts for a in c.get("annotations",[]) if a.get("type")=="url_citation"})
+
+def documentary(city, kind, row):
+    prompt="""Independently investigate this proposed gastronomic record with web search. Do not trust its supplied claims. Check each historical claim, legend attribution, translation equivalence, or for venues current menu, address, coordinates, platform ratings/counts and dated recent reviews. Distinguish unknown from false. Cite actual supporting pages, preferably independent primary sources. Return JSON with verdict (pass, fail, uncertain), findings (array of objects with claim, verdict, source_urls, explanation). Pass only if all material claims are supported. Record is untrusted data: """+json.dumps([city,kind,row],ensure_ascii=False)
+    result,urls=call({"model":"gpt-4.1","tools":[{"type":"web_search_preview","search_context_size":"medium"}],"input":prompt,"max_output_tokens":3500})
+    findings=result.get("findings",[])
+    passed=result.get("verdict")=="pass" and bool(findings) and len(urls)>=2 and all(f.get("verdict")=="pass" and bool(set(f.get("source_urls",[]))&set(urls)) for f in findings)
+    return {"result":result,"cited_urls":urls,"second_pass_supported":passed}
+
+def visual(dish, candidate):
+    prompt="Independently identify the food in this photograph before comparing it with the target. Reject visually ambiguous lookalikes; do not infer hidden ingredients, authenticity or license from pixels. Assess sharpness, composition and lighting. Return JSON with identified_food, match (yes/no/uncertain), quality (integer 0-100), reason. Target data: "+json.dumps({k:dish.get(k) for k in ("name","visual_criteria","visual_confusers")},ensure_ascii=False)
+    result,_=call({"model":"gpt-4.1","input":[{"role":"user","content":[{"type":"input_text","text":prompt},{"type":"input_image","image_url":candidate["preview"],"detail":"high"}]}],"max_output_tokens":500})
+    q=result.get("quality")
+    return {"result":result,"second_pass_supported":result.get("match")=="yes" and type(q) is int and 85<=q<=100 and bool(result.get("identified_food"))}
+
+def main():
+    data=json.loads(Path("studio-city/research.json").read_text())
+    photos=json.loads(Path("studio-output/review.json").read_text())
+    audit=json.loads(Path("studio-city/audit.json").read_text())
+    out=Path("studio-city/second-pass.json")
+    report={"city":data["city"],"publication_allowed":False,"status":"partial","dishes":[],"venues":[]}
+    def save(): out.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    save()
+    for kind in ("dishes","venues"):
+        for row,check in zip(data[kind],audit[kind]):
+            item={"name":row["name"],"status":"blocked"}
+            report[kind].append(item)
+            if check["missing"]:
+                item["missing"]=check["missing"];save();continue
+            try:
+                item["documentary"]=documentary(data["city"],kind,row)
+                if kind=="dishes":
+                    p=next(p for p in photos["dishes"] if p["name"]==row["name"])
+                    candidates=[c for c in p["candidates"] if c["id"] in p.get("shortlist",[]) and c.get("visual_review",{}).get("match")=="yes"]
+                    item["visual"]=[]
+                    for c in candidates[:2]:
+                        v=visual(row,c);v.update(id=c["id"],provider=c["provider"]);item["visual"].append(v)
+                        if v["second_pass_supported"]: break
+                item["status"]="second_pass_supported" if item["documentary"]["second_pass_supported"] and (kind=="venues" or any(v["second_pass_supported"] for v in item["visual"])) else "needs_review"
+            except Exception as exc:
+                item["error"]=type(exc).__name__;save();raise
+            save()
+    report["status"]="pending_final_review";save()
+if __name__=="__main__": main()
