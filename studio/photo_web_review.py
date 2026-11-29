@@ -9,6 +9,7 @@ def main():
     for dish in report["dishes"]:
         seen=set()
         for row in dish["candidates"]:
+            if row.get("license_check",{}).get("status")!="license_candidate": continue
             url=row.get("preview")
             if not url or url in seen or len(seen)>=5 or calls>=16: continue
             seen.add(url);calls+=1
