@@ -1,0 +1,23 @@
+name: Studio restaurant integrity review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'studio/restaurant_validate.py'
+      - 'studio/manifests/milan-restaurant-candidates.json'
+      - '.github/workflows/studio-restaurant-validate.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python studio/restaurant_validate.py studio/manifests/milan-restaurant-candidates.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-restaurant-review
+          path: studio-restaurant-review/
