@@ -5,6 +5,10 @@ on:
       - 'studio/city_*.py'
       - 'studio/test_city*.py'
       - 'studio/photo_*.py'
+      - 'studio/openverse_*.py'
+      - 'studio/commons_license.py'
+      - 'studio/test_openverse*.py'
+      - 'studio/barcelona-photo-approved.json'
       - '.github/workflows/studio-city*.yml'
   workflow_dispatch:
 permissions:
@@ -18,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m compileall -q studio
-      - run: python -m unittest discover -s studio -p 'test_city*.py' -v
+      - run: python -m unittest discover -s studio -p 'test_*.py' -v
       - run: |
           python studio/city_discovery.py --city Roma --country Italia
           python studio/city_discovery.py --city Barcelona --country España
