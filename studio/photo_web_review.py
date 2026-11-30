@@ -6,11 +6,23 @@ def main():
     manifest=json.loads(Path("studio-city/photo-manifest.json").read_text())
     criteria={d["name"]:d for d in manifest["dishes"]}
     calls=0
+    registry_path=Path("studio/barcelona-photo-approved.json")
+    registry=json.loads(registry_path.read_text()) if registry_path.exists() and report.get("city")=="Barcelona" else {}
+    for dish in report["dishes"]:
+        for row in dish["candidates"]:
+            for excluded in registry.get("excluded",[]):
+                if excluded["dish"]==dish["name"] and excluded["title"].casefold() in (row.get("title") or "").casefold():
+                    row["visual_pass"]=False
+                    row["editorial_exclusion"]=excluded["reason"]
+        approved=[a for a in registry.get("approved",[]) if a["dish"]==dish["name"] and a.get("user_approved")]
+        if approved:
+            dish["editorial_selection"]=approved[0]
     for dish in report["dishes"]:
         seen=set()
+        if dish.get("editorial_selection"): continue
         if any(row.get("visual_pass") is True and row.get("license_check",{}).get("status")=="license_candidate" for row in dish["candidates"]): continue
         for row in dish["candidates"]:
-            if row.get("license_check",{}).get("status")!="license_candidate": continue
+            if row.get("editorial_exclusion") or row.get("license_check",{}).get("status")!="license_candidate": continue
             url=row.get("preview")
             if not url or url in seen or len(seen)>=5 or calls>=16: continue
             if row.get("visual_review"): continue
