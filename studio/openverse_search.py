@@ -46,13 +46,24 @@ def main():
     report={"city":manifest["city"],"publication_allowed":False,"dishes":[]}
     out=Path("studio-city/openverse-results.json")
     out.parent.mkdir(exist_ok=True)
+    registry_path=Path("studio/barcelona-photo-approved.json")
+    registry=json.loads(registry_path.read_text()) if manifest["city"]=="Barcelona" and registry_path.exists() else {}
+    approved={a["dish"] for a in registry.get("approved",[]) if a.get("user_approved")}
     for dish in manifest["dishes"]:
+        if dish["name"] in approved:
+            report["dishes"].append({"name":dish["name"],"candidates":[],"queries":[],"status":"retained_editorial_selection"})
+            out.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+            continue
         aliases={"Pa amb tomàquet":["pa amb tomaquet","pan con tomate","pan tumaca","Catalan tomato bread"],"Escudella i carn d'olla":["escudella","escudella catalana","sopa de galets","Catalan meat stew"]}
         queries=list(dict.fromkeys([dish["name"]]+aliases.get(dish["name"],[])+[q for q in dish.get("queries",[]) if isinstance(q,str)]))
         row={"name":dish["name"],"candidates":[],"queries":[]}
         seen=set()
         for query in queries[:5]:
-            candidates=search_images(query)
+            try:
+                candidates=search_images(query)
+            except Exception as exc:
+                row["queries"].append({"query":query,"error":type(exc).__name__})
+                break
             row["queries"].append({"query":query,"count":len(candidates)})
             for candidate in candidates:
                 key=candidate["id"] or candidate["source"]
