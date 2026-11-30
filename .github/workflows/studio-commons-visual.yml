@@ -1,0 +1,37 @@
+name: Studio Commons visual
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Commons verified run ID
+        required: true
+        type: string
+        default: '46521887688'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: commons-verified
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: studio-city
+      - run: |
+          python -m py_compile studio/photo_web_review.py
+          python studio/photo_web_review.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commons-visual
+          path: studio-city/
