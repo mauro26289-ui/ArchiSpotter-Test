@@ -2,10 +2,17 @@ import json,sys
 from pathlib import Path
 from photo_license import inspect,photo_id
 from openverse_filter import filter_rows
+from commons_license import inspect as inspect_commons
 def main():
     report=filter_rows(json.loads(Path(sys.argv[1]).read_text()))
     for dish in report["dishes"]:
         for row in dish["candidates"]:
+            if row.get("provider")=="wikimedia":
+                try:
+                    row["license_check"]=inspect_commons(row)
+                except Exception as exc:
+                    row["license_check"]={"status":"error","error":type(exc).__name__}
+                continue
             if not photo_id(row.get("source") or ""):
                 row["license_check"]={"status":"provider_verification_pending"}
                 continue
