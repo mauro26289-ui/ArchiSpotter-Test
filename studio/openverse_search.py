@@ -41,16 +41,17 @@ def search_images(query):
     return [{"id":x.get("id"),"title":x.get("title"),"source":x.get("foreign_landing_url"),"preview":x.get("url"),"author":x.get("creator"),"license":x.get("license"),"license_url":x.get("license_url"),"provider":x.get("provider"),"width":x.get("width"),"height":x.get("height"),"publication_allowed":False} for x in result.get("results",[])]
 def main():
     from pathlib import Path
-    manifest=json.loads(Path("studio/barcelona-photo-pilot.json").read_text())
+    import sys
+    manifest=json.loads(Path(sys.argv[1] if len(sys.argv)>1 else "studio/barcelona-photo-pilot.json").read_text())
     report={"city":manifest["city"],"publication_allowed":False,"dishes":[]}
     out=Path("studio-city/openverse-results.json")
     out.parent.mkdir(exist_ok=True)
     for dish in manifest["dishes"]:
         aliases={"Pa amb tomàquet":["pa amb tomaquet","pan con tomate","pan tumaca","Catalan tomato bread"],"Escudella i carn d'olla":["escudella","escudella catalana","sopa de galets","Catalan meat stew"]}
-        queries=list(dict.fromkeys([dish["name"]]+aliases.get(dish["name"],[])))
+        queries=list(dict.fromkeys([dish["name"]]+aliases.get(dish["name"],[])+[q for q in dish.get("queries",[]) if isinstance(q,str)]))
         row={"name":dish["name"],"candidates":[],"queries":[]}
         seen=set()
-        for query in queries:
+        for query in queries[:5]:
             candidates=search_images(query)
             row["queries"].append({"query":query,"count":len(candidates)})
             for candidate in candidates:
