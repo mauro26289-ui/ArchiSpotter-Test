@@ -64,6 +64,7 @@ def main():
     parser.add_argument("manifest")
     parser.add_argument("--output",default="studio-output/candidates.json")
     parser.add_argument("--dry-run",action="store_true")
+    parser.add_argument("--openverse",help="Independently verified Openverse report")
     args=parser.parse_args()
     manifest=json.loads(Path(args.manifest).read_text())
     providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY"),("Wikimedia Commons",commons,None)]
@@ -126,6 +127,15 @@ def main():
                         print(name, query, attempt["error"], attempt.get("http_status",""), flush=True)
                 result["attempts"].append(attempt)
         report["dishes"].append(result)
+    if args.openverse:
+        extra=json.loads(Path(args.openverse).read_text())
+        if extra["city"]!=manifest["city"]: raise ValueError("Openverse city mismatch")
+        by_name={d["name"]:d for d in extra["dishes"]}
+        for dish in report["dishes"]:
+            for row in by_name.get(dish["name"],{}).get("candidates",[]):
+                if row.get("license_check",{}).get("status")!="license_candidate": continue
+                if not all(row.get(k) for k in ("id","source","preview","author","license_url")): continue
+                dish["candidates"].append(dict(row,description=row.get("title") or "",review_status="pending"))
     report["visual_validation"]="not_performed"
     report["publication_allowed"]=False
     path=Path(args.output)
