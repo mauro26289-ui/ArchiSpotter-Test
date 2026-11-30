@@ -1,0 +1,30 @@
+import json,re,urllib.request,urllib.parse,html
+from pathlib import Path
+def inspect(row):
+    source=urllib.parse.urlsplit(row["source"])
+    ids=urllib.parse.parse_qs(source.query).get("curid",[])
+    if source.hostname!="commons.wikimedia.org" or len(ids)!=1 or not ids[0].isdigit():
+        return {"status":"invalid_source"}
+    params={"action":"query","pageids":ids[0],"prop":"imageinfo","iiprop":"url|extmetadata","format":"json"}
+    req=urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params),headers={"User-Agent":"ArchiSpotterStudio/1.0 (https://github.com/mauro26289-ui/ArchiSpotter-Test)","Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=30) as r: data=json.load(r)
+    info=data["query"]["pages"][ids[0]]["imageinfo"][0]
+    meta=info["extmetadata"]
+    def value(k):return meta.get(k,{}).get("value","")
+    def clean(s):return html.unescape(re.sub(r"<[^>]+>","",s)).strip()
+    license_url=value("LicenseUrl").replace("http://","https://").rstrip("/")
+    author=clean(value("Artist"))
+    same=urllib.parse.unquote(info["url"])==urllib.parse.unquote(row["preview"])
+    allowed=bool(re.fullmatch(r"https://creativecommons.org/(licenses/(by|by-sa)/(2\.0|2\.5|3\.0|4\.0)|publicdomain/zero/1\.0)",license_url))
+    ok=same and allowed and bool(author) and license_url==row["license_url"].rstrip("/") and not value("Restrictions")
+    return {"status":"license_candidate" if ok else "restricted_or_unknown","author":author,"license_url":license_url,"evidence":info.get("descriptionurl"),"image_matches":same}
+def main():
+    p=Path("studio-city/web-photos.json")
+    report=json.loads(p.read_text())
+    for dish in report["dishes"]:
+        for row in dish["candidates"]:
+            if row.get("provider")!="wikimedia":continue
+            try:row["license_check"]=inspect(row)
+            except Exception as exc:row["license_check"]={"status":"error","error":type(exc).__name__}
+    p.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+if __name__=="__main__":main()
