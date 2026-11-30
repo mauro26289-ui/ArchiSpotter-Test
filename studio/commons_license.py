@@ -14,10 +14,15 @@ def inspect(row):
     def clean(s):return html.unescape(re.sub(r"<[^>]+>","",s)).strip()
     license_url=value("LicenseUrl").replace("http://","https://").rstrip("/")
     author=clean(value("Artist"))
-    same=urllib.parse.unquote(info["url"])==urllib.parse.unquote(row["preview"])
+    def image_key(url):
+        p=urllib.parse.urlsplit(url)
+        if p.hostname!="upload.wikimedia.org" or p.scheme not in ("http","https"):return None
+        return urllib.parse.unquote(p.path)
+    original=image_key(info["url"])
+    same=bool(original and original==image_key(row["preview"]))
     allowed=bool(re.fullmatch(r"https://creativecommons.org/(licenses/(by|by-sa)/(2\.0|2\.5|3\.0|4\.0)|publicdomain/zero/1\.0)",license_url))
     ok=same and allowed and bool(author) and license_url==row["license_url"].rstrip("/") and not value("Restrictions")
-    return {"status":"license_candidate" if ok else "restricted_or_unknown","author":author,"license_url":license_url,"evidence":info.get("descriptionurl"),"image_matches":same}
+    return {"status":"license_candidate" if ok else "restricted_or_unknown","author":author,"license_url":license_url,"evidence":info.get("descriptionurl"),"image_matches":same,"official_image_url":info["url"],"restrictions":value("Restrictions")}
 def main():
     p=Path("studio-city/web-photos.json")
     report=json.loads(p.read_text())
