@@ -29,7 +29,7 @@ def token():
     _expiry=time.monotonic()+max(0,int(result.get("expires_in",3600))-60)
     return _token
 def search_images(query):
-    params=urllib.parse.urlencode({"q":query,"license":"by,by-sa,cc0","page_size":20,"category":"photograph"})
+    params=urllib.parse.urlencode({"q":query,"license":"by,by-sa,cc0","page_size":20})
     req=urllib.request.Request(BASE+"images/?"+params,headers={"Authorization":"Bearer "+token(),"User-Agent":"ArchiSpotterStudio/1.0","Accept":"application/json"})
     try:
         with urllib.request.urlopen(req,timeout=30) as r: result=json.load(r)
@@ -46,7 +46,20 @@ def main():
     out=Path("studio-city/openverse-results.json")
     out.parent.mkdir(exist_ok=True)
     for dish in manifest["dishes"]:
-        row={"name":dish["name"],"candidates":search_images(dish["name"])}
+        aliases={"Pa amb tomàquet":["pa amb tomaquet","pan con tomate","pan tumaca","Catalan tomato bread"],"Escudella i carn d'olla":["escudella","escudella catalana","sopa de galets","Catalan meat stew"]}
+        queries=list(dict.fromkeys([dish["name"]]+aliases.get(dish["name"],[])))
+        row={"name":dish["name"],"candidates":[],"queries":[]}
+        seen=set()
+        for query in queries:
+            candidates=search_images(query)
+            row["queries"].append({"query":query,"count":len(candidates)})
+            for candidate in candidates:
+                key=candidate["id"] or candidate["source"]
+                if key not in seen:
+                    seen.add(key)
+                    row["candidates"].append(candidate)
+            if len(seen)>=20:break
+            time.sleep(1)
         report["dishes"].append(row)
         out.write_text(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
