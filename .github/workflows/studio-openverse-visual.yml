@@ -1,0 +1,37 @@
+name: Studio Openverse visual
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Openverse verify run ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: openverse-verified
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: studio-city
+      - run: |
+          cp studio/barcelona-photo-pilot.json studio-city/photo-manifest.json
+          cp studio-city/openverse-verified.json studio-city/web-photos.json
+          python studio/photo_web_review.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openverse-visual
+          path: studio-city/
