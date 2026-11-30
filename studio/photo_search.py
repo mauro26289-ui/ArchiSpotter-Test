@@ -143,9 +143,13 @@ def main():
         by_name={d["name"]:d for d in extra["dishes"]}
         for dish in report["dishes"]:
             if dish.get("editorial_selection"): continue
+            seen_urls={r["preview"].split("?")[0] for r in dish["candidates"]}
             for row in by_name.get(dish["name"],{}).get("candidates",[]):
                 if row.get("license_check",{}).get("status")!="license_candidate": continue
                 if not all(row.get(k) for k in ("id","source","preview","author","license_url")): continue
+                key=row["preview"].split("?")[0]
+                if key in seen_urls: continue
+                seen_urls.add(key)
                 dish["candidates"].append(dict(row,description=row.get("title") or "",review_status="pending"))
     report["visual_validation"]="not_performed"
     report["publication_allowed"]=False
