@@ -57,8 +57,12 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
+          OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
         run: |
-          python studio/photo_search.py studio-city/photo-manifest.json
+          python studio/openverse_search.py studio-city/photo-manifest.json
+          python studio/openverse_verify.py studio-city/openverse-results.json studio-city/openverse-verified.json
+          python studio/photo_search.py studio-city/photo-manifest.json --openverse studio-city/openverse-verified.json
           python studio/photo_review.py
       - name: Audit evidence coverage
         if: ${{ inputs.live && !inputs.probe && success() }}
