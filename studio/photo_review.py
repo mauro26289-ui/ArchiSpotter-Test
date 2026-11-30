@@ -38,13 +38,15 @@ def main():
         rows.sort(key=lambda x: rank_candidate(x,dish))
         dish_calls=0
         for row in rows:
-            cache_key=hashlib.sha256(json.dumps(["v4-low",dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
+            cache_key=hashlib.sha256(json.dumps(["v5-exact-dish",dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
             if cache_key in cache:
                 result=cache[cache_key]
                 cache_hits+=1
                 cache[cache_key]=result
+                cache[cache_key]=result
                 row["visual_review"]=result
                 row["review_status"]="visual_candidate" if result["match"]=="yes" and result["quality"]>=85 else "visual_rejected" if result["match"]=="no" else "visual_uncertain"
+                if row["review_status"]=="visual_candidate": break
                 continue
             if dish_calls>=min(8,16//max(1,active)):
                 break
@@ -52,7 +54,7 @@ def main():
                 break
             calls+=1
             dish_calls+=1
-            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+(dish.get("visual_criteria") or criteria.get(dish["name"],dish["name"]))+". Confusable dishes: "+json.dumps(dish.get("visual_confusers",[]),ensure_ascii=False)+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes. Allow legitimate regional variants and optional garnishes; do not require every ingredient to be visible."
+            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+(dish.get("visual_criteria") or criteria.get(dish["name"],dish["name"]))+". Confusable dishes: "+json.dumps(dish.get("visual_confusers",[]),ensure_ascii=False)+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes. Allow optional garnishes and authentic variants of the same recipe, but reject distinct named recipes with different defining ingredients. Do not require invisible oil or salt or optional toppings. For escudella i carn d’olla, maize-based escudella is not sufficient."
             payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":row["preview"],"detail":"low"}}]}],"response_format":{"type":"json_object"},"max_tokens":180,"temperature":0}
             req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
             try:
@@ -71,6 +73,7 @@ def main():
                 print("Review error:",row["visual_review_error"],flush=True)
                 if isinstance(exc,urllib.error.HTTPError) and exc.code in (401,403,429):
                     halted=True
+            if row.get("review_status")=="visual_candidate": break
             time.sleep(1)
         dish["shortlist"]=[x["id"] for x in sorted((x for x in rows if x["review_status"]=="visual_candidate"),key=lambda x:-x["visual_review"]["quality"])[:3]]
         if not dish["shortlist"] and dish.get("fallback") and not errors and any(a.get("status")=="ok" for a in dish["attempts"]):
