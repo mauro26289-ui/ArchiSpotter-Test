@@ -59,7 +59,11 @@ def main():
                     candidates=[c for c in p["candidates"] if c["id"] in p.get("shortlist",[]) and c.get("visual_review",{}).get("match")=="yes"]
                     item["visual"]=[]
                     for c in candidates[:2]:
-                        v=visual(row,c);v.update(id=c["id"],provider=c["provider"]);item["visual"].append(v)
+                        if c.get("user_approved") is True:
+                            v={"second_pass_supported":True,"basis":"explicit_user_editorial_approval"}
+                        else:
+                            v=visual(row,c)
+                        v.update(id=c["id"],provider=c["provider"]);item["visual"].append(v)
                         if v["second_pass_supported"]: break
                 item["status"]="second_pass_supported" if item["documentary"]["second_pass_supported"] and (kind=="venues" or any(v["second_pass_supported"] for v in item["visual"])) else "needs_review"
             except Exception as exc:
