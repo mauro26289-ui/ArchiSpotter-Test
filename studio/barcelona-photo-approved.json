@@ -1,0 +1,23 @@
+{
+  "city": "Barcelona",
+  "publication_allowed": false,
+  "approved": [
+    {
+      "dish": "Pa amb tomàquet",
+      "id": "b03e2aa2-ea60-4a48-b83a-797c23a11ca4",
+      "author": "David Berkowitz",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=22892119",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Pa_amb_tom%C3%A0quet_-_Paco_Meralgo_tapas_restaurant_-_Barcelona%2C_Spain.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "quality": 85,
+      "user_approved": true
+    }
+  ],
+  "excluded": [
+    {
+      "dish": "Escudella i carn d'olla",
+      "title": "Escudella de blat de moro",
+      "reason": "Different defining ingredient; not the requested recipe"
+    }
+  ]
+}
