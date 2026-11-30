@@ -30,8 +30,14 @@ def token():
     return _token
 def search_images(query):
     params=urllib.parse.urlencode({"q":query,"license":"by,by-sa,cc0","page_size":20,"category":"photograph"})
-    req=urllib.request.Request(BASE+"images/?"+params,headers={"Authorization":"Bearer "+token()})
-    with urllib.request.urlopen(req,timeout=30) as r: result=json.load(r)
+    req=urllib.request.Request(BASE+"images/?"+params,headers={"Authorization":"Bearer "+token(),"User-Agent":"ArchiSpotterStudio/1.0","Accept":"application/json"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r: result=json.load(r)
+    except urllib.error.HTTPError as exc:
+        from pathlib import Path
+        report={"stage":"images","status":exc.code,"token_obtained":True,"content_type":exc.headers.get_content_type(),"edge_challenge":exc.headers.get("cf-mitigated")=="challenge"}
+        Path("studio-city/openverse-error.json").write_text(json.dumps(report,indent=2))
+        raise RuntimeError(str(report)) from None
     return [{"id":x.get("id"),"title":x.get("title"),"source":x.get("foreign_landing_url"),"preview":x.get("url"),"author":x.get("creator"),"license":x.get("license"),"license_url":x.get("license_url"),"provider":x.get("provider"),"width":x.get("width"),"height":x.get("height"),"publication_allowed":False} for x in result.get("results",[])]
 def main():
     from pathlib import Path
