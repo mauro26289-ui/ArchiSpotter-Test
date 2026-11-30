@@ -13,7 +13,8 @@ def filter_rows(report):
             elif not row.get("author"):reason="missing_author"
             elif row.get("license") not in ("by","by-sa","cc0"):reason="license"
             elif re.search(r"museu|museo|museum|ceramica|esmalt|segle|siglo|medieval|arqueologic|reflex daurat",title):reason="non_food"
-            elif not any(x in title for x in (("tomaquet","tomate","tomato","tumaca") if "tomàquet" in dish["name"] else ("escudella","galets"))):reason="title_mismatch"
+            elif dish["name"]=="Pa amb tomàquet" and not any(x in title for x in ("tomaquet","tomate","tomato","tumaca")):reason="title_mismatch"
+            elif dish["name"]=="Escudella i carn d\'olla" and not any(x in title for x in ("escudella","galets")):reason="title_mismatch"
             key=(norm(row.get("author") or "").replace(" ",""),title)
             if not reason and key in seen:reason="possible_duplicate"
             if reason:rejected.append(dict(row,filter_reason=reason))
