@@ -99,6 +99,9 @@ def main():
         result={"name":dish["name"],"visual_criteria":dish.get("visual_criteria",""),"visual_confusers":dish.get("visual_confusers",[]),"queries":queries,"candidates":[],"rejected":[],"attempts":[]}
         if dish.get("editorial_selection"):
             result["editorial_selection"]=dish["editorial_selection"]
+            a=dish["editorial_selection"]
+            if a.get("user_approved"):
+                result["candidates"].append(dict(a,provider="Wikimedia Commons",preview=a["image"],license_url=a["license"],visual_review={"match":"yes","quality":a["quality"]},review_status="visual_candidate"))
             report["dishes"].append(result)
             continue
         result["fallback"]=dish.get("fallback")
