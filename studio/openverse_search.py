@@ -1,5 +1,5 @@
 """Discover licensed candidates; provider metadata is not final license proof."""
-import json, os, urllib.request, urllib.parse, time
+import json, os, urllib.request, urllib.parse, urllib.error, time
 BASE="https://api.openverse.org/v1/"
 _token=None
 _expiry=0
@@ -7,8 +7,24 @@ def token():
     global _token,_expiry
     if _token and time.monotonic()<_expiry:return _token
     data=urllib.parse.urlencode({"grant_type":"client_credentials","client_id":os.environ["OPENVERSE_CLIENT_ID"],"client_secret":os.environ["OPENVERSE_CLIENT_SECRET"]}).encode()
-    req=urllib.request.Request(BASE+"auth_tokens/token/",data=data)
-    with urllib.request.urlopen(req,timeout=30) as r: result=json.load(r)
+    if not all(os.environ.get(k,"").strip() for k in ("OPENVERSE_CLIENT_ID","OPENVERSE_CLIENT_SECRET")):
+        raise RuntimeError("Openverse repository secrets missing or empty")
+    req=urllib.request.Request(BASE+"auth_tokens/token/",data=data,headers={"User-Agent":"ArchiSpotterStudio/1.0","Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r: result=json.load(r)
+    except urllib.error.HTTPError as exc:
+        from pathlib import Path
+        raw=exc.read(4096)
+        try:
+            parsed=json.loads(raw)
+            code=parsed.get("error") if isinstance(parsed,dict) else None
+        except ValueError:
+            code=None
+        allowed={"invalid_client","invalid_grant","unauthorized_client","invalid_request","unsupported_grant_type","access_denied"}
+        report={"stage":"token","status":exc.code,"oauth_error":code if isinstance(code,str) and code in allowed else None,"content_type":exc.headers.get_content_type(),"edge_challenge":exc.headers.get("cf-mitigated")=="challenge"}
+        Path("studio-city").mkdir(exist_ok=True)
+        Path("studio-city/openverse-error.json").write_text(json.dumps(report,indent=2))
+        raise RuntimeError("Openverse authentication failed: "+str(report)) from None
     _token=result["access_token"]
     _expiry=time.monotonic()+max(0,int(result.get("expires_in",3600))-60)
     return _token
