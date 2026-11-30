@@ -67,6 +67,13 @@ def main():
     parser.add_argument("--openverse",help="Independently verified Openverse report")
     args=parser.parse_args()
     manifest=json.loads(Path(args.manifest).read_text())
+    registry_path=Path("studio/barcelona-photo-approved.json")
+    if manifest["city"]=="Barcelona" and registry_path.exists():
+        registry=json.loads(registry_path.read_text())
+        for dish in manifest["dishes"]:
+            for a in registry.get("approved",[]):
+                if a.get("user_approved") and a["dish"]==dish["name"]:
+                    dish["editorial_selection"]=a
     providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY"),("Wikimedia Commons",commons,None)]
     report={"city":manifest["city"],"dry_run":args.dry_run,"providers":{},"dishes":[]}
     keys={}
@@ -132,6 +139,7 @@ def main():
         if extra["city"]!=manifest["city"]: raise ValueError("Openverse city mismatch")
         by_name={d["name"]:d for d in extra["dishes"]}
         for dish in report["dishes"]:
+            if dish.get("editorial_selection"): continue
             for row in by_name.get(dish["name"],{}).get("candidates",[]):
                 if row.get("license_check",{}).get("status")!="license_candidate": continue
                 if not all(row.get(k) for k in ("id","source","preview","author","license_url")): continue
