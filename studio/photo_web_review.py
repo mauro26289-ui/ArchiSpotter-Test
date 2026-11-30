@@ -12,9 +12,10 @@ def main():
             if row.get("license_check",{}).get("status")!="license_candidate": continue
             url=row.get("preview")
             if not url or url in seen or len(seen)>=5 or calls>=16: continue
+            if row.get("visual_review"): continue
             seen.add(url);calls+=1
             d=criteria[dish["name"]]
-            prompt="Identify whether the actual photo shows "+dish["name"]+". "+d["visual_criteria"]+". Confusers: "+str(d["visual_confusers"])+". Allow authentic variants. Judge photographic aesthetics separately. Return JSON with match yes/no/uncertain, quality integer 0-100, reason. Do not infer licensing."
+            prompt="Identify whether the actual photo shows "+dish["name"]+". "+d["visual_criteria"]+". Confusers: "+str(d["visual_confusers"])+". Allow authentic variants and optional toppings including ham when the underlying dish is recognizable. Never require visually invisible salt or oil. Assess identity from visible evidence, not assumed ingredients. Quality measures only lighting, sharpness, composition and appetizing presentation; do not deduct quality for identity uncertainty. Keep identity and quality independent. Return JSON with match yes/no/uncertain, quality integer 0-100, reason. Do not infer licensing."
             payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":url,"detail":"low"}}]}],"response_format":{"type":"json_object"},"max_tokens":200}
             try:
                 req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
