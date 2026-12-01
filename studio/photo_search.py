@@ -80,6 +80,7 @@ def main():
     parser.add_argument("--allow-commons",action="store_true",help="Explicitly enable Wikimedia fallback")
     parser.add_argument("--openverse",help="Independently verified Openverse report")
     parser.add_argument("--approved-registry",help="Previously approved photo registry for this city")
+    parser.add_argument("--resume-report",help="Previous photo candidate report")
     args=parser.parse_args()
     manifest=json.loads(Path(args.manifest).read_text())
     if args.approved_registry:
@@ -89,6 +90,13 @@ def main():
             for a in registry.get("approved",[]):
                 if a.get("user_approved") and a["dish"]==dish["name"]:
                     dish["editorial_selection"]=a
+    previous={}
+    if args.resume_report and not args.dry_run:
+        saved=json.loads(Path(args.resume_report).read_text())
+        if (saved.get("city"),saved.get("country"))!=(manifest["city"],manifest.get("country")):
+            raise ValueError("Previous photo report city/country mismatch")
+        if not saved.get("dry_run"):
+            previous={d["name"]:d for d in saved["dishes"]}
     providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY")]
     if args.allow_commons:
         providers.append(("Wikimedia Commons",commons,None))
@@ -123,10 +131,22 @@ def main():
             continue
         result["fallback"]=dish.get("fallback")
         seen=set()
+        prior=previous.get(dish["name"],{})
+        completed=set()
+        if all(prior.get(k)==result[k] for k in ("queries","visual_criteria","visual_confusers")):
+            completed={(a["provider"],a["query"]) for a in prior.get("attempts",[]) if a.get("status")=="ok" and a.get("count",0)>0}
+            for row in prior.get("candidates",[])+prior.get("rejected",[]):
+                k=(row["provider"],row["id"])
+                if k in seen or (row["provider"],row.get("matched_query")) not in completed or assess(row,dish): continue
+                seen.add(k)
+                result["candidates"].append(dict(row,review_status="pending"))
         for name,fn,env in providers:
             for query in queries:
                 attempt={"provider":name,"query":query}
-                if args.dry_run or name not in keys:
+                if (name,query) in completed:
+                    attempt.update(next(a for a in prior["attempts"] if a["provider"]==name and a["query"]==query and a.get("status")=="ok"))
+                    attempt["reused"]=True
+                elif args.dry_run or name not in keys:
                     attempt["status"]="planned" if args.dry_run else report["providers"][name]
                 else:
                     try:
