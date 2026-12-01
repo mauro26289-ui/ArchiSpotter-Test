@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from city_discovery import search as raw_search
 
 def search(prompt):
-    options={"schema":AUDIT_SCHEMA} if prompt.startswith("Independently research the following dish.") else ({"schema":DOCUMENT_SCHEMA} if prompt.startswith("Research facts only,") else {})
+    options={"schema":AUDIT_SCHEMA} if prompt.startswith(("Only research these requested checks: ", "Independently research the following dish.")) else ({"schema":DOCUMENT_SCHEMA} if prompt.startswith("Research facts only,") else {})
     try:
         return raw_search(prompt,**options)
     except ValueError as exc:
