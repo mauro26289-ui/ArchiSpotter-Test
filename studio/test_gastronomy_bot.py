@@ -306,3 +306,18 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(merge(base,update)["dishes"],[a,improved])
         with self.assertRaises(ValueError):
             merge(base,dict(update,city="Barcelona"))
+
+    def test_institutional_identity_and_unknown_origin(self):
+        from gastronomy_audit import audit_dish,CHECKS
+        url="https://www.comunidad.madrid/patrimonio-cultural/cocido"
+        checks={k:{"verdict":"pass","explanation":"Supported","source_urls":[url]} for k in CHECKS}
+        row={"name":"Cocido","origin_kind":"uncertain"}
+        def research(prompt):return {"checks":checks},[url]
+        self.assertTrue(audit_dish("Madrid","España",row,research)["supported"])
+        self.assertIn("local_identity",audit_dish("Barcelona","España",row,research)["failed_checks"])
+        checks["origin"]["verdict"]="uncertain"
+        self.assertIn("origin",audit_dish("Madrid","España",row,research)["failed_checks"])
+        checks["origin"]["verdict"]="pass"
+        self.assertIn("origin",audit_dish("Madrid","España",dict(row,origin_kind="legend"),research)["failed_checks"])
+        checks["translations"].pop("source_urls")
+        self.assertIn("translations",audit_dish("Madrid","España",row,research)["failed_checks"])
