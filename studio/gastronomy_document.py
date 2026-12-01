@@ -1,19 +1,36 @@
-import json,os,urllib.request
+import json,os,urllib.request,re
 from city_evidence import canonical
 from city_discovery import search
 from gastronomy_audit import publisher
 
-def document(city,country,row,research=search):
-    data,urls=research("Research facts only, no translations. Start with official city and regional tourism and culinary institutions using the local dish name. Supplement with independent reputable local publications. No particular provider is mandatory. Do not attempt automated extraction from restricted sites. Prioritize cultural tradition, family customs, celebrations and culinary heritage over invention dates or exact birthplace. Do not search repeatedly for an unknown origin. A century or approximate period still requires evidence. If origins are unclear, classify as uncertain and document cultural tradition instead. Prioritize official tourism, culinary institutions and independent reputable publications; avoid mirrors. Never use Wikipedia, Wikimedia, Wiktionary or encyclopedia mirrors as evidence. Search using the local language and exclude those domains. Seek at least two independent publishers. Return category (restaurant or street_food), classify by typical serving context, not portability. Return origin_kind (documented, legend, uncertain), facts array of objects with text and sources (exact URLs actually retrieved), covering ingredients, local tradition and origin only when supported. Do not invent dates or legends. A documented tradition does not establish a documented origin; use uncertain when origin is unknown. Data: "+json.dumps([city,country,row],ensure_ascii=False))
+DOCUMENT_SCHEMA={"type":"object","properties":{"category":{"type":"string","enum":["restaurant","street_food"]},"origin_kind":{"type":"string","enum":["documented","legend","uncertain"]},"facts":{"type":"array","items":{"type":"object","properties":{"text":{"type":"string"},"sources":{"type":"array","items":{"type":"string"}}},"required":["text","sources"],"additionalProperties":False}}},"required":["category","origin_kind","facts"],"additionalProperties":False}
+
+def document_search(prompt):
+    return search(prompt,schema=DOCUMENT_SCHEMA)
+
+def normalize_document(data,urls,row):
     allowed={canonical(u) for u in urls if canonical(u)}
     facts=[]
     for f in data.get("facts",[]):
-        if not isinstance(f,dict) or not isinstance(f.get("text"),str) or not f["text"].strip():continue
-        sources=sorted({canonical(u) for u in (f.get("sources") or []) if canonical(u)} & allowed)
+        if not isinstance(f,dict) or not isinstance(f.get("text"),str):continue
+        raw=f.get("sources") or f.get("source") or []
+        if isinstance(raw,str):raw=[raw]
+        if not isinstance(raw,list):continue
+        candidates=[]
+        for u in raw:
+            if not isinstance(u,str):continue
+            links=re.findall(r"\]\((https://[^\s)]+)\)",u)
+            candidates.extend(links or [u])
+        sources=sorted({canonical(u) for u in candidates if canonical(u)} & allowed)
         sources=[u for u in sources if publisher(u)]
-        if sources and not any(x["text"].strip().casefold()==f["text"].strip().casefold() for x in facts):facts.append({"text":f["text"],"sources":sources})
+        text=re.sub(r"\s*\(?\[[^\]]+\]\(https://[^\s)]+\)\)?","",f["text"]).strip()
+        if text and sources and not any(x["text"].strip().casefold()==text.casefold() for x in facts):facts.append({"text":text,"sources":sources})
     kind=data.get("origin_kind")
     return {"category":data.get("category") if data.get("category") in ("restaurant","street_food") else row.get("category"),"facts":facts,"origin_kind":kind if kind in ("documented","legend","uncertain") else "uncertain","cited_urls":urls}
+
+def document(city,country,row,research=document_search):
+    data,urls=research("Research facts only, no translations. Start with official city and regional tourism and culinary institutions using the local dish name. Supplement with independent reputable local publications. No particular provider is mandatory. Do not attempt automated extraction from restricted sites. Prioritize cultural tradition, family customs, celebrations and culinary heritage over invention dates or exact birthplace. Do not search repeatedly for an unknown origin. A century or approximate period still requires evidence. If origins are unclear, classify as uncertain and document cultural tradition instead. Prioritize official tourism, culinary institutions and independent reputable publications; avoid mirrors. Never use Wikipedia, Wikimedia, Wiktionary or encyclopedia mirrors as evidence. Search using the local language and exclude those domains. Seek at least two independent publishers. Return category (restaurant or street_food), classify by typical serving context, not portability. Return origin_kind (documented, legend, uncertain), facts array of objects with text and sources (exact URLs actually retrieved), covering ingredients, local tradition and origin only when supported. Do not invent dates or legends. A documented tradition does not establish a documented origin; use uncertain when origin is unknown. Data: "+json.dumps([city,country,row],ensure_ascii=False))
+    return normalize_document(data,urls,row)
 
 def editorial(prompt):
     payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_schema","name":"gastronomy_editorial","strict":True,"schema":{"type":"object","properties":{"languages":{"type":"object","properties":{lang:{"type":"object","properties":{"description":{"type":"string"},"history":{"type":"string"}},"required":["description","history"],"additionalProperties":False} for lang in ("es","en","it")},"required":["es","en","it"],"additionalProperties":False}},"required":["languages"],"additionalProperties":False}}},"max_output_tokens":3000}
