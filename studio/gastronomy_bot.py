@@ -70,6 +70,16 @@ def accumulate_identity(item,audit,history):
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True,review=None):
     from gastronomy_audit import preserve_checks,editorial_review,apply_editorial_review,targeted_audit,cached_editorial_review
     history=list(item.get("audit_history",[]))
+    # In reuse-only mode, omit optional unverified history rather than repeatedly
+    # drafting origin claims that cannot be independently checked offline.
+    if not allow_research and review is not None:
+        from gastronomy_audit import cached_documentary_checks
+        cached=cached_documentary_checks(item,history)
+        langs=item.get("languages") or {}
+        if item.get("origin_kind")=="uncertain" and "origin" not in cached and all(isinstance(langs.get(l,{}).get("history"),str) for l in ("es","en","it")):
+            item=copy.deepcopy(item)
+            for lang in ("es","en","it"):
+                item["languages"][lang]["history"]=""
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
@@ -252,6 +262,7 @@ def main():
     p.add_argument("--count",type=int,default=5);p.add_argument("--live",action="store_true")
     a=p.parse_args()
     if not 1<=a.count<=12 or not a.city.strip() or not a.country.strip():p.error("Invalid input")
+    if not a.resume_report and not a.reuse_selection and a.count>5:p.error("New batches are limited to five dishes")
     selection=None
     if a.reuse_selection:
         previous=json.loads(a.reuse_selection.read_text())
