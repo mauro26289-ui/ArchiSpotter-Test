@@ -19,6 +19,14 @@ on:
         description: 'Optional one-dish smoke test (exact name)'
         required: false
         type: string
+      replacement_name:
+        description: "Explicit replacement dish (optional)"
+        required: false
+        type: string
+      replacement_url:
+        description: "Source lead for replacement (optional)"
+        required: false
+        type: string
       editorial_only:
         description: 'Skip independent web audit, for cheaper editorial smoke testing'
         type: boolean
@@ -60,6 +68,8 @@ jobs:
           COUNT: ${{ inputs.count || '6' }}
           REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
           ONLY_DISH: ${{ inputs.only_dish }}
+          REPLACEMENT_NAME: ${{ inputs.replacement_name }}
+          REPLACEMENT_URL: ${{ inputs.replacement_url }}
           EDITORIAL_ONLY: ${{ inputs.editorial_only }}
           LIVE: ${{ inputs.live }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -70,6 +80,12 @@ jobs:
           fi
           if [ -n "$ONLY_DISH" ]; then
             args+=(--only-dish "$ONLY_DISH")
+          fi
+          if [ -n "$REPLACEMENT_NAME" ]; then
+            args+=(--replacement-name "$REPLACEMENT_NAME")
+          fi
+          if [ -n "$REPLACEMENT_URL" ]; then
+            args+=(--replacement-url "$REPLACEMENT_URL")
           fi
           if [ "$EDITORIAL_ONLY" = "true" ]; then
             args+=(--editorial-only)
