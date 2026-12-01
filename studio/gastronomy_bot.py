@@ -45,14 +45,14 @@ def correct_and_audit(city,country,item,research=search,write=editorial):
             item=draft({"name":item["name"],"category":item.get("category")},doc,write)
     return dict(item,status="needs_review",audit_history=history)
 
-def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial):
+def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save(): (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     save()
     if not live:return report
     Path("studio-city").mkdir(exist_ok=True)
-    selected,urls=research("Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
+    selected,urls=selection if selection is not None else research("Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
     rows=selected["dishes"]
     if len(rows)!=count or any(not isinstance(r.get("name"),str) or not r["name"].strip() for r in rows) or len({r["name"].strip().casefold() for r in rows})!=count: raise ValueError("Invalid dish selection")
     report["selection_sources"]=urls
@@ -75,8 +75,14 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--city",required=True);p.add_argument("--country",required=True)
+    p.add_argument("--reuse-selection",type=Path)
     p.add_argument("--count",type=int,default=6);p.add_argument("--live",action="store_true")
     a=p.parse_args()
     if not 1<=a.count<=12 or not a.city.strip() or not a.country.strip():p.error("Invalid input")
-    run(a.city,a.country,a.count,a.live)
+    selection=None
+    if a.reuse_selection:
+        previous=json.loads(a.reuse_selection.read_text())
+        if previous["city"]!=a.city or previous["country"]!=a.country: p.error("Previous city/country mismatch")
+        selection=({"dishes":[{"name":d["name"],"category":d["category"]} for d in previous["dishes"]]},previous["selection_sources"])
+    run(a.city,a.country,a.count,a.live,selection=selection)
 if __name__=="__main__":main()
