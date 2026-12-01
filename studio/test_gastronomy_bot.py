@@ -409,3 +409,17 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(changed["dishes"][0]["audit_history"],[])
         with self.assertRaises(ValueError):
             import_registry(dict(fresh,city="Barcelona"),registry)
+
+    def test_history_revision_policy_without_api(self):
+        from gastronomy_document import draft
+        row={"name":"Example","category":"restaurant","revision_context":{"failed_checks":["origin"]}}
+        doc={"origin_kind":"documented","facts":[{"text":"Traditional local dish","sources":["https://www.comunidad.madrid/example"]}],"cited_urls":["https://www.comunidad.madrid/example"]}
+        def writer(prompt):
+            self.assertIn("Omit all origin theories",prompt)
+            self.assertIn("Do not change the description unless separately flagged",prompt)
+            return {"languages":{l:{"description":"Example "+l,"history":""} for l in ("es","en","it")}}
+        result=draft(row,doc,write=writer)
+        self.assertEqual(result["origin_kind"],"uncertain")
+        self.assertTrue(all(not v["history"] for v in result["languages"].values()))
+        self.assertEqual(result["documentation"],doc)
+        self.assertNotIn("revision_context",result)
