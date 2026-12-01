@@ -165,6 +165,9 @@ jobs:
           else
             python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" "${args[@]}"
           fi
+      - name: Export verified documentary registry (offline)
+        if: success()
+        run: python studio/gastronomy_audit.py studio-gastronomy/gastronomy.json studio-gastronomy/verified-registry.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
