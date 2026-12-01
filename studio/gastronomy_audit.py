@@ -101,14 +101,18 @@ def preserve_checks(item,audit,history):
 
 def editorial_review(row):
     """Independent text-only review; no web tool or new historical research."""
-    import os,urllib.request
     schema={"type":"object","properties":{"translations":AUDIT_CHECK_SCHEMA},"required":["translations"],"additionalProperties":False}
     prompt="Review all six texts in ES EN IT for grammar, natural wording, semantic equivalence, ingredients, dates and degree of certainty. Compare against supplied documentary facts for unsupported additions. Empty history in all three languages is allowed; do not invent missing history. Reject meaningless phrases. Do not invent facts or judge whether an unknown origin can be discovered. Return pass when all supplied texts are sound, including when all histories are empty. Return fail only for a concrete defect, quoting the affected phrase and specifying the correction. Before returning, ensure verdict and explanation agree; never return fail with an explanation that says the texts are correct or that the verdict should be pass. source_urls must be empty. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
-    payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_schema","name":"editorial_review","strict":True,"schema":schema}},"max_output_tokens":1000}
+    return text_response(prompt,schema,"editorial_review",1000)["translations"]
+
+
+def text_response(prompt,schema,name,max_tokens):
+    import os,urllib.request
+    payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_schema","name":name,"strict":True,"schema":schema}},"max_output_tokens":max_tokens}
     req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=120) as response:raw=json.load(response)
-    if raw.get("status")!="completed":raise ValueError("Incomplete editorial review")
-    return json.loads("".join(c["text"] for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"))["translations"]
+    if raw.get("status")!="completed":raise ValueError("Incomplete editorial response")
+    return json.loads("".join(c["text"] for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"))
 
 def cached_editorial_review(row,history):
     """Reuse only a completed text-only pass for identical texts and facts."""
