@@ -68,6 +68,31 @@ class RestaurantTests(unittest.TestCase):
         messages=[dict(text=json.dumps({"findings":{"menu_review":entry}}))]
         self.assertEqual(extract_findings(messages,["https://example.com"],["menu_review"]),{})
 
+    def test_partial_audit_resume(self):
+        import tempfile, os, sys, hashlib
+        from pathlib import Path
+        from unittest.mock import patch
+        import restaurant_audit
+        task={"name":"Example","address":"Street","dishes":["A"],"pending_checks":["menu_review","location_review"]}
+        key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        finding={"verdict":"pass","source_urls":["https://example.com/menu"],"evidence":"Menu"}
+        old=os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                Path("plan.json").write_text(json.dumps({"city":"Example","country":"Example","tasks":[task]}))
+                folder=Path("studio-restaurant-review")
+                folder.mkdir()
+                (folder/"audit-results.json").write_text(json.dumps({"city":"Example","country":"Example","publication_allowed":False,"results":{key:{"status":"pending_evidence_review","findings":{"menu_review":finding}}}}))
+                with patch.object(sys,"argv",["audit","plan.json"]), patch.object(restaurant_audit,"research",return_value={"status":"pending_evidence_review","findings":{"location_review":finding}}) as mock:
+                    restaurant_audit.main()
+                    self.assertEqual(mock.call_args.args[0]["pending_checks"],["location_review"])
+                result=json.loads((folder/"audit-evidence.json").read_text())
+                self.assertEqual(set(result["candidates"][0]["findings"]),{"menu_review","location_review"})
+                self.assertFalse(result["publication_allowed"])
+            finally:
+                os.chdir(old)
+
     def test_credentials(self):
         self.candidate["official_menu_url"]="https://user:password@example.com/menu"
         self.assertIn("official_menu_url",review(self.candidate,self.bounds)["missing"])
