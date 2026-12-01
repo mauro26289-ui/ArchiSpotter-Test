@@ -227,3 +227,27 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(accumulate_identity(row,second,[{"record":{"name":"Other"},"audit":first}]),second)
         first["cited_urls"]=[]
         self.assertEqual(accumulate_identity(row,second,[{"record":row,"audit":first}]),second)
+
+    def test_audit_schema_required_fields_and_retry(self):
+        from gastronomy_bot import search
+        from gastronomy_audit import AUDIT_SCHEMA,CHECKS
+        prompt="Independently research the following dish. Test"
+        with patch("gastronomy_bot.raw_search",side_effect=[ValueError("invalid or ambiguous JSON"),({},[])]) as call:
+            search(prompt)
+            self.assertEqual(call.call_count,2)
+            for args in call.call_args_list:
+                schema=args.kwargs["schema"]
+                self.assertEqual(schema,AUDIT_SCHEMA)
+                self.assertEqual(schema["properties"]["checks"]["required"],list(CHECKS))
+                for k in CHECKS:
+                    self.assertIn("source_urls",schema["properties"]["checks"]["properties"][k]["required"])
+
+    def test_audit_missing_source_array_is_not_evidence(self):
+        from gastronomy_audit import audit_dish,CHECKS
+        urls=["https://example.org/a","https://example.net/b"]
+        checks={k:{"verdict":"pass","explanation":"Claim "+ " ".join(urls)} for k in CHECKS}
+        result=audit_dish("Barcelona","España",{"origin_kind":"uncertain"},lambda p:({"checks":checks},urls))
+        self.assertFalse(result["supported"])
+        self.assertEqual(result["format_errors"],list(CHECKS))
+        self.assertIn("local_identity",result["failed_checks"])
+        self.assertEqual(result["checks"]["local_identity"]["accepted_source_urls"],[])
