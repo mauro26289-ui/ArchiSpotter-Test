@@ -7,7 +7,6 @@ on:
         required: false
       country:
         required: false
-        default: España
       reuse_run_id:
         description: 'Previous run ID, or two IDs separated by comma (base,target update)'
         required: false
@@ -49,22 +48,12 @@ jobs:
         env:
           IDS: ${{ inputs.reuse_run_id }}
           MODE: ${{ inputs.city != '' && 'new' || 'resume' }}
-          GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-          BRANCH: ${{ github.ref_name }}
         run: |
           if [[ "$MODE" == new && -n "$IDS" ]]; then
             echo "Choose a new city or a saved run, not both"; exit 1
           fi
-          if [[ "$EVENT" == workflow_dispatch && "$MODE" == resume && -z "$IDS" ]]; then
-            IDS=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/studio-gastronomy.yml/runs" -f branch="$BRANCH" -f event=workflow_dispatch -f status=success -F per_page=50 --jq '.workflow_runs[].id' | while read -r id; do
-              tmp=$(mktemp -d)
-              if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name gastronomy-research --dir "$tmp" >&2; then
-                python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); d=json.loads((p/"gastronomy.json").read_text()); r=json.loads((p/"verified-registry.json").read_text()); assert d.get("status")!="planned" and len(d["dishes"])==d["requested_dishes"] and d["dishes"]; print(json.dumps([d["city"],d["country"],sorted(x["name"] for x in d["dishes"]),sum(len(x["verified_checks"]) for x in r["dishes"]),int(sys.argv[2])]))' "$tmp/studio-gastronomy" "$id" || true
-              fi
-              rm -rf "$tmp"
-            done | python -c 'import json,sys; rows=[json.loads(x) for x in sys.stdin]; latest=rows[0] if rows else None; print(max((x for x in rows if x[:3]==latest[:3]),key=lambda x:(x[3],x[4]))[4] if latest else "")')
-            test -n "$IDS" || { echo "No resumable report found"; exit 1; }
+          if [[ "$MODE" == resume && -z "$IDS" ]]; then
+            echo "A saved run ID is required to resume the correct city"; exit 1
           fi
           if [[ "$IDS" =~ ^[0-9]+(,[0-9]+)?$ ]]; then
             echo "base=${IDS%%,*}" >> "$GITHUB_OUTPUT"
@@ -96,8 +85,8 @@ jobs:
       - name: Research
         if: github.event_name == 'workflow_dispatch'
         env:
-          CITY: ${{ inputs.city || 'Barcelona' }}
-          COUNTRY: ${{ inputs.country || 'España' }}
+          CITY: ${{ inputs.city }}
+          COUNTRY: ${{ inputs.country }}
           COUNT: '5'
           REUSE_RUN_ID: ${{ steps.resume_ids.outputs.base }}
           MODE: ${{ inputs.city != '' && 'new' || 'resume' }}
@@ -116,7 +105,7 @@ jobs:
             COUNTRY="${metadata[1]}"
             COUNT="${metadata[2]}"
           elif [ "$MODE" = new ]; then
-            test -n "$NEW_CITY" || { echo "City required for new research"; exit 1; }
+            test -n "$NEW_CITY" && test -n "$COUNTRY" || { echo "City and country required for new research"; exit 1; }
             if [ "$REUSE_ONLY" = "true" ] && [ "$LIVE" = "true" ]; then
               echo "New cities require research mode"; exit 1
             fi
