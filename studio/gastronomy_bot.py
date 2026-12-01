@@ -12,7 +12,7 @@ def search(prompt):
         if not any(s in str(exc) for s in ("invalid or ambiguous JSON","No web evidence returned")): raise
         return raw_search(prompt+"\nPerform a targeted web search and include retrieved source URLs. Return exactly one compact JSON object. Escape quotes inside strings. Do not include Markdown, inline citations or additional objects; put source URLs only in the requested source arrays.",**options)
 from city_evidence import canonical
-from gastronomy_audit import audit_dish,publisher,AUDIT_SCHEMA
+from gastronomy_audit import audit_dish,publisher,AUDIT_SCHEMA,editorial_review
 from gastronomy_document import document,draft,editorial,DOCUMENT_SCHEMA
 
 def validate_dish(row, urls):
@@ -167,7 +167,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         report["dishes"].append(item);save()
         if audit_enabled:
             try:
-                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=not reuse_only,review=__import__('gastronomy_audit').editorial_review if research is search else None)
+                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=not reuse_only,review=editorial_review if research is search else None)
             except Exception as exc:
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
@@ -199,7 +199,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 if saved:
                     replacement=copy.deepcopy(saved)
                     replacement["languages"]["es"]["description"]=replacement["languages"]["es"]["description"].replace("dessalado","desalado")
-                    replacement=correct_and_audit(city,country,replacement,research,write)
+                    replacement=correct_and_audit(city,country,replacement,research,write,review=editorial_review if research is search else None)
                     if replacement.get("status")=="audited_candidate":
                         report["discarded_dishes"].append(dict(item,replacement=name,discard_reason="Explicit replacement"))
                         report["dishes"][i]=replacement
@@ -208,7 +208,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 doc=document(city,country,candidate,targeted_research)
                 if not doc.get("facts") or evidence_count(doc)<2:
                     report["replacement_attempts"].append(dict(candidate,status="needs_review",errors=["independent_source_hosts"],documentation=doc));save();continue
-                replacement=correct_and_audit(city,country,draft(dict(candidate,category=doc.get("category",candidate["category"])),doc,write),research,write)
+                replacement=correct_and_audit(city,country,draft(dict(candidate,category=doc.get("category",candidate["category"])),doc,write),research,write,review=editorial_review if research is search else None)
                 if replacement.get("status")=="audited_candidate":
                     report["discarded_dishes"].append(dict(item,replacement=name,discard_reason="Repeated incomplete documentary or audit package"))
                     report["dishes"][i]=replacement
