@@ -8,8 +8,8 @@ def search(prompt):
     try:
         return raw_search(prompt)
     except ValueError as exc:
-        if "invalid or ambiguous JSON" not in str(exc): raise
-        return raw_search(prompt+"\nReturn exactly one compact JSON object. Escape quotes inside strings. Do not include Markdown, inline citations or additional objects; put source URLs only in the requested source arrays.")
+        if not any(s in str(exc) for s in ("invalid or ambiguous JSON","No web evidence returned")): raise
+        return raw_search(prompt+"\nPerform a targeted web search and include retrieved source URLs. Return exactly one compact JSON object. Escape quotes inside strings. Do not include Markdown, inline citations or additional objects; put source URLs only in the requested source arrays.")
 from city_evidence import canonical
 from gastronomy_audit import audit_dish,publisher
 from gastronomy_document import document,draft,editorial
