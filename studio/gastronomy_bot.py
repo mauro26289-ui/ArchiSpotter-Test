@@ -84,7 +84,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     previous={d["name"].casefold():d for d in resume.get("dishes",[])} if resume else {}
     for row in rows:
         prior=previous.get(row["name"].casefold())
-        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0]:
+        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==2 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0]:
             report["dishes"].append(prior);save()
             continue
         stored_doc=prior.get("documentation") if prior else None
