@@ -450,3 +450,19 @@ class GastronomyTests(unittest.TestCase):
             result=run("Madrid","España",6,True,research=research,out=Path(tmp),resume=previous)
         self.assertEqual(len(calls),5)
         self.assertEqual(result["dishes"][5],rows[5])
+
+    def test_editorial_cache_exact_scope(self):
+        from gastronomy_audit import cached_editorial_review
+        import copy
+        row={"languages":{"es":{"description":"Texto","history":""}},"documentation":{"facts":[{"text":"Fact"}]}}
+        check={"verdict":"pass","explanation":"OK","source_urls":[],"review_mode":"text_only"}
+        history=[{"record":copy.deepcopy(row),"audit":{"checks":{"translations":check},"failed_checks":[]}}]
+        self.assertTrue(cached_editorial_review(row,history)["reused_editorial_check"])
+        changed=copy.deepcopy(row)
+        changed["languages"]["es"]["description"]="Otro"
+        self.assertIsNone(cached_editorial_review(changed,history))
+        changed=copy.deepcopy(row)
+        changed["documentation"]["facts"]=[]
+        self.assertIsNone(cached_editorial_review(changed,history))
+        history.append({"record":row,"audit":{"checks":{"translations":dict(check,verdict="fail")},"failed_checks":["translations"]}})
+        self.assertIsNone(cached_editorial_review(row,history))
