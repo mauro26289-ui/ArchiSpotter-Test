@@ -161,3 +161,19 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(result["status"],"processing_error")
         self.assertEqual(result["documentation"]["facts"][0]["text"],"New fact")
         self.assertEqual(len(result["audit_history"]),2)
+
+    def test_correction_preserves_independent_documentation(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
+        doc={"facts":[{"text":"Original","sources":urls}],"cited_urls":urls,"origin_kind":"uncertain"}
+        row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":languages,"sources":urls,"cited_urls":urls,"documentation":doc}
+        with patch("gastronomy_bot.audit_dish",return_value={"supported":False,"failed_checks":["origin"]}),patch("gastronomy_bot.document",return_value={"facts":[{"text":"Weaker","sources":urls[:1]}],"cited_urls":urls[:1]}):
+            result=correct_and_audit("Test","Test",row,write=lambda p:self.fail("Must not redraft weaker evidence"))
+        self.assertEqual(result["documentation"],doc)
+        self.assertEqual(result["status"],"needs_review")
+        self.assertIn("revision_rejected",result["audit_history"][-1])
+
+    def test_document_filters_wikipedia_before_draft(self):
+        urls=["https://en.wikipedia.org/wiki/Dish","https://example.org/a"]
+        result=document("Test","Test",{"name":"Dish"},lambda p:({"facts":[{"text":"Excluded","sources":urls[:1]},{"text":"Retained","sources":urls[1:]}]},urls))
+        self.assertEqual([f["text"] for f in result["facts"]],["Retained"])
