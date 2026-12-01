@@ -12,6 +12,12 @@ def rank_candidate(row,dish):
     matched=max((len(q.split()) for q in queries if q and q in label),default=0)
     return (not exact,-matched,-min(row.get("width",0),row.get("height",0)))
 
+def apply_review(row,result):
+    if result.get("match") not in ("yes","no","uncertain") or type(result.get("quality")) is not int or not 0<=result["quality"]<=100 or not isinstance(result.get("reason"),str):
+        raise ValueError("Invalid review")
+    row["visual_review"]=result
+    row["review_status"]="visual_candidate" if result["match"]=="yes" and result["quality"]>=85 else "visual_rejected" if result["match"]=="no" else "visual_uncertain"
+
 def main():
     path=Path("studio-output/candidates.json")
     report=json.loads(path.read_text())
@@ -33,18 +39,21 @@ def main():
             dish["shortlist"]=[dish["editorial_selection"]["id"]]
             continue
         rows=dish["candidates"]
-        # Prioritize specific metadata, then provider diversity.
+        # Prioritize specific metadata and resolution.
         rows.sort(key=lambda x: rank_candidate(x,dish))
         dish_calls=0
         for row in rows:
             cache_key=hashlib.sha256(json.dumps(["v6-generic-dish",report.get("city"),report.get("country"),dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"],row.get("source"),row.get("license_url")],ensure_ascii=False).encode()).hexdigest()
             if cache_key in cache:
                 result=cache[cache_key]
-                cache_hits+=1
-                row["visual_review"]=result
-                row["review_status"]="visual_candidate" if result["match"]=="yes" and result["quality"]>=85 else "visual_rejected" if result["match"]=="no" else "visual_uncertain"
-                if row["review_status"]=="visual_candidate": break
-                continue
+                try:
+                    apply_review(row,result)
+                except (ValueError,AttributeError):
+                    cache.pop(cache_key,None)
+                else:
+                    cache_hits+=1
+                    if row["review_status"]=="visual_candidate": break
+                    continue
             if dish_calls>=min(8,16//max(1,active)):
                 break
             if calls>=16 or errors>=3 or halted:
@@ -60,13 +69,10 @@ def main():
                 for field in usage:
                     usage[field]+=data.get("usage",{}).get(field,0)
                 result=json.loads(data["choices"][0]["message"]["content"])
-                if result.get("match") not in ("yes","no","uncertain") or type(result.get("quality")) is not int or not 0<=result["quality"]<=100 or not isinstance(result.get("reason"),str):
-                    raise ValueError("Invalid review")
+                apply_review(row,result)
                 cache[cache_key]=result
                 cache_path.parent.mkdir(parents=True,exist_ok=True)
                 cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2))
-                row["visual_review"]=result
-                row["review_status"]="visual_candidate" if result["match"]=="yes" and result["quality"]>=85 else "visual_rejected" if result["match"]=="no" else "visual_uncertain"
             except Exception as exc:
                 errors+=1
                 row["visual_review_error"]=str(exc.code) if isinstance(exc,urllib.error.HTTPError) else type(exc).__name__
