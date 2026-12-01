@@ -37,7 +37,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
         audit=audit_dish(city,country,item,research) if not errors else {"supported":False,"failed_checks":errors}
-        history.append({"record":dict(item),"audit":audit})
+        history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":audit})
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
@@ -49,7 +49,8 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                     break
             else:
                 doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
-            item=draft({"name":item["name"],"category":item.get("category")},doc,write)
+            category=doc.get("category",item.get("category"))
+            item=draft({"name":item["name"],"category":category,"revision_context":{"previous_languages":item.get("languages"),"failed_checks":audit["failed_checks"],"audit":audit.get("checks",{})}},doc,write)
     return dict(item,status="needs_review",audit_history=history)
 
 def reuse_rows(previous):
@@ -87,7 +88,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         usable_doc=bool(isinstance(stored_doc,dict) and stored_doc.get("facts") and stored_doc.get("cited_urls"))
         try:
             doc=stored_doc if usable_doc else document(city,country,row,research)
-            item=draft(row,doc,write)
+            item=dict(prior) if usable_doc and audit_enabled and prior.get("languages") else draft(row,doc,write)
             citations=doc["cited_urls"]
         except Exception as exc:
             report["dishes"].append({**row,"status":"processing_error","error":str(exc),"documentation":stored_doc if usable_doc else None})
@@ -98,7 +99,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         report["dishes"].append(item);save()
         if audit_enabled:
             try:
-                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=not usable_doc)
+                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=True)
             except Exception as exc:
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
