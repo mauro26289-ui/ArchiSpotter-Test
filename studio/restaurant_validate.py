@@ -50,6 +50,11 @@ def main():
     report={"city":data["city"],"country":data.get("country"),"publication_allowed":False,"candidates":rows}
     out=Path("studio-restaurant-review");out.mkdir(exist_ok=True)
     (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    tasks=[]
+    for candidate,result in zip(data["candidates"],rows):
+        if not result["missing"]: continue
+        tasks.append({"name":candidate["name"],"address":candidate.get("verified_address"),"dishes":candidate["dishes"],"menu_evidence":candidate.get("menu_evidence"),"official_menu_url":candidate.get("official_menu_url"),"location_source":candidate.get("location_source"),"pending_checks":result["missing"]})
+    (out/"audit-plan.json").write_text(json.dumps({"city":data["city"],"country":data.get("country"),"publication_allowed":False,"tasks":tasks},ensure_ascii=False,indent=2))
     print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__": main()
