@@ -20,7 +20,6 @@ def main():
     key=os.environ.get("OPENAI_API_KEY","").strip()
     if not key:
         raise SystemExit("Missing OPENAI_API_KEY")
-    criteria={"Panzerotto":"small fried folded dough pocket, not open pizza or potato croquette","Risotto alla milanese":"creamy yellow saffron risotto, visible rice grains, not soup or mash","Cotoletta alla milanese":"breaded fried veal cutlet, traditionally bone-in, not raw meat or fish"}
     cache_path=Path("studio-cache/reviews.json")
     cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
     cache_hits=0
@@ -42,8 +41,6 @@ def main():
             if cache_key in cache:
                 result=cache[cache_key]
                 cache_hits+=1
-                cache[cache_key]=result
-                cache[cache_key]=result
                 row["visual_review"]=result
                 row["review_status"]="visual_candidate" if result["match"]=="yes" and result["quality"]>=85 else "visual_rejected" if result["match"]=="no" else "visual_uncertain"
                 if row["review_status"]=="visual_candidate": break
@@ -54,7 +51,7 @@ def main():
                 break
             calls+=1
             dish_calls+=1
-            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+(dish.get("visual_criteria") or criteria.get(dish["name"],dish["name"]))+". Confusable dishes: "+json.dumps(dish.get("visual_confusers",[]),ensure_ascii=False)+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes. Allow optional garnishes and authentic variants of the same recipe, but reject distinct named recipes with different defining ingredients. Do not require invisible oil or salt or optional toppings. For escudella i carn d’olla, maize-based escudella is not sufficient."
+            prompt="Assess the actual image for "+dish["name"]+". Criteria: "+(dish.get("visual_criteria") or dish["name"])+". Confusable dishes: "+json.dumps(dish.get("visual_confusers",[]),ensure_ascii=False)+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes. Allow optional garnishes and authentic variants of the same recipe, but reject distinct named recipes with different defining ingredients. Do not require invisible oil or salt or optional toppings."
             payload={"model":"gpt-4o-mini","messages":[{"role":"user","content":[{"type":"text","text":prompt},{"type":"image_url","image_url":{"url":row["preview"],"detail":"low"}}]}],"response_format":{"type":"json_object"},"max_tokens":180,"temperature":0}
             req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
             try:
@@ -65,6 +62,9 @@ def main():
                 result=json.loads(data["choices"][0]["message"]["content"])
                 if result.get("match") not in ("yes","no","uncertain") or type(result.get("quality")) is not int or not 0<=result["quality"]<=100 or not isinstance(result.get("reason"),str):
                     raise ValueError("Invalid review")
+                cache[cache_key]=result
+                cache_path.parent.mkdir(parents=True,exist_ok=True)
+                cache_path.write_text(json.dumps(cache,ensure_ascii=False,indent=2))
                 row["visual_review"]=result
                 row["review_status"]="visual_candidate" if result["match"]=="yes" and result["quality"]>=85 else "visual_rejected" if result["match"]=="no" else "visual_uncertain"
             except Exception as exc:
