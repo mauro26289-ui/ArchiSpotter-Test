@@ -43,3 +43,16 @@ class GastronomyTests(unittest.TestCase):
         result=document("Test","Test",{"name":"Dish"},lambda p:({"facts":[{"text":"Valid","sources":urls},{"text":"Invalid","sources":["https://example.net/b"]}]},urls))
         self.assertEqual(len(result["facts"]),1)
         self.assertEqual(result["origin_kind"],"uncertain")
+
+    def test_reuse_selection_skips_discovery(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        calls=[]
+        def research(prompt):
+            calls.append(prompt)
+            return {"origin_kind":"uncertain","facts":[{"text":"Test fact","sources":urls}]},urls
+        languages={"es":{"description":"Plato","history":"Origen incierto"},"en":{"description":"Dish","history":"Unknown origin"},"it":{"description":"Piatto","history":"Origine incerta"}}
+        with tempfile.TemporaryDirectory() as folder:
+            result=run("Test","Test",1,True,research,Path(folder),audit_enabled=False,write=lambda p:{"languages":languages},selection=({"dishes":[{"name":"Dish","category":"restaurant"}]},urls))
+            self.assertEqual(len(calls),1)
+            self.assertEqual(result["status"],"pending_independent_review")
+            self.assertFalse(result["publication_allowed"])
