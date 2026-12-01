@@ -103,7 +103,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
             item=copy.deepcopy(item)
             for lang in ("es","en","it"):
                 item["languages"][lang]["history"]=""
-    omit_history=not allow_research and item.get("origin_kind")=="uncertain" and all((item.get("languages") or {}).get(l,{}).get("history")=="" for l in ("es","en","it"))
+    omit_history=item.get("origin_kind")=="uncertain" and all((item.get("languages") or {}).get(l,{}).get("history")=="" for l in ("es","en","it"))
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
