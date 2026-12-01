@@ -24,14 +24,14 @@ AUDIT_SCHEMA={"type":"object","properties":{"checks":{"type":"object","propertie
 def audit_search(prompt):
     return search(prompt,schema=AUDIT_SCHEMA)
 
-def audit_dish(city,country,row,research=audit_search):
-    result,urls=research("Independently research the following dish. Verify local identity, category, factual description, historical origin or explicitly labeled legend, and semantic equivalence of ES EN IT translations. Do not assume supplied claims are true. Start with official local tourism and cultural institutions using the local dish name, then independently retrieve and read corroborating sources. No specific provider is required. The following previously discovered URLs are leads only, not verified evidence: "+json.dumps([u for u in row.get("sources",[]) if publisher(u)],ensure_ascii=False)+". Search for official regional tourism, public cultural institutions, culinary associations and reputable local publications, using local-language dish names. Wikipedia, Wikimedia, Wiktionary, encyclopedia mirrors and viki.cat are prohibited as evidence, even if returned by search. If these dominate results, perform another targeted search excluding them before answering. For each factual check select exact retrieved URLs from eligible publishers; do not substitute a Wikipedia citation for an eligible source. If evidence is insufficient return uncertain, not pass. One competent official institution explicitly identifying the dish as local is sufficient for local identity; otherwise require two independent publishers. Require two independent publishers for documented origin and legends; do not count mirrors or translations of the same publisher. Check whether the category reflects typical serving context. Verify each factual claim, distinguish first written mention from invention, and reject repeated history or semantic differences. For unknown origin, assess whether the text avoids unsupported claims; accept documented cultural tradition without an invention date, birthplace or inventor. Do not fail a dish merely because its precise origin is unknown. Approximate centuries still require evidence. for legends verify attribution. Translation equivalence is a textual check and does not require external sources. Compare ALL six description and history fields sentence by sentence, not the dish name. Reject grammatical errors, awkward or meaningless wording, and changes from hypothesis to certainty. An unknown origin is not an uncertain audit verdict: pass only when every actual claim is supported; fail or uncertain if a specific claim lacks evidence. Explain any differences in ingredients, dates, certainty and serving context. For category, a tapa or cold dish is not automatically street food. For uncertain origin, pass if the wording accurately communicates uncertainty and all remaining cultural or historical claims are supported; no evidence proving an exact origin is required. Cite exact URLs retrieved in this audit search; previously discovered leads count only if independently retrieved and checked. Never mark a factual check pass without eligible supporting URLs. Do not confuse agreement between translations with factual verification. If an optional historical detail is unsupported, identify it explicitly so it can be removed rather than demanding a new origin story. Return JSON with checks object keyed local_identity, category, description, origin, translations. Each check must contain verdict (pass, fail, uncertain), explanation, source_urls. Distinguish unknown origin from invented origin. Data: "+json.dumps([city,country,{k:row.get(k) for k in ("name","category","origin_kind","languages")}],ensure_ascii=False))
+def audit_dish(city,country,row,research=audit_search,targets=CHECKS):
+    result,urls=research("Independently research the following dish. Verify local identity, category, factual description, historical origin or explicitly labeled legend, and semantic equivalence of ES EN IT translations. Do not assume supplied claims are true. Start with official local tourism and cultural institutions using the local dish name, then independently retrieve and read corroborating sources. No specific provider is required. The following previously discovered URLs are leads only, not verified evidence: "+json.dumps([u for u in row.get("sources",[]) if publisher(u)],ensure_ascii=False)+". Search for official regional tourism, public cultural institutions, culinary associations and reputable local publications, using local-language dish names. Wikipedia, Wikimedia, Wiktionary, encyclopedia mirrors and viki.cat are prohibited as evidence, even if returned by search. If these dominate results, perform another targeted search excluding them before answering. For each factual check select exact retrieved URLs from eligible publishers; do not substitute a Wikipedia citation for an eligible source. If evidence is insufficient return uncertain, not pass. One competent official institution explicitly identifying the dish as local is sufficient for local identity; otherwise require two independent publishers. Require two independent publishers for documented origin and legends; do not count mirrors or translations of the same publisher. Check whether the category reflects typical serving context. Verify each factual claim, distinguish first written mention from invention, and reject repeated history or semantic differences. For unknown origin, assess whether the text avoids unsupported claims; accept documented cultural tradition without an invention date, birthplace or inventor. Do not fail a dish merely because its precise origin is unknown. Approximate centuries still require evidence. for legends verify attribution. Translation equivalence is a textual check and does not require external sources. Compare ALL six description and history fields sentence by sentence, not the dish name. Reject grammatical errors, awkward or meaningless wording, and changes from hypothesis to certainty. An unknown origin is not an uncertain audit verdict: pass only when every actual claim is supported; fail or uncertain if a specific claim lacks evidence. Explain any differences in ingredients, dates, certainty and serving context. For category, a tapa or cold dish is not automatically street food. For uncertain origin, pass if the wording accurately communicates uncertainty and all remaining cultural or historical claims are supported; no evidence proving an exact origin is required. Cite exact URLs retrieved in this audit search; previously discovered leads count only if independently retrieved and checked. Never mark a factual check pass without eligible supporting URLs. Do not confuse agreement between translations with factual verification. If an optional historical detail is unsupported, identify it explicitly so it can be removed rather than demanding a new origin story. Return JSON with checks object keyed local_identity, category, description, origin, translations. Each check must contain verdict (pass, fail, uncertain), explanation, source_urls. Distinguish unknown origin from invented origin. Only research these requested checks: "+json.dumps(list(targets))+". For other schema keys return uncertain with empty source_urls and explanation not requested. For origin assess the historical statements actually written, not the undiscovered invention. Data: "+json.dumps([city,country,{k:row.get(k) for k in ("name","category","origin_kind","languages")}],ensure_ascii=False))
     cited={canonical(s) for s in urls if canonical(s)}
     checks=result.get("checks") or {}
     if not isinstance(checks,dict): checks={}
     format_errors=[]
     failures=[]
-    for key in CHECKS:
+    for key in targets:
         check=checks.get(key) or {}
         if not isinstance(check,dict): check={}
         if not isinstance(check.get("source_urls"),list) or not all(isinstance(u,str) for u in check.get("source_urls",[])):
@@ -99,4 +99,30 @@ def apply_editorial_review(audit,check):
     if check.get("verdict")!="pass" or not check.get("explanation") or check.get("source_urls")!=[]:
         result["failed_checks"].append("translations")
     result["supported"]=not result["failed_checks"]
+    return result
+
+
+def cached_documentary_checks(row,history):
+    """Latest matching v3 decision wins; only verified passes can be reused."""
+    checks={}
+    for key in CHECKS[:-1]:
+        for entry in reversed(history):
+            old=entry.get("audit",{})
+            if old.get("audit_version")!=3 or check_scope(entry.get("record",{}),key)!=check_scope(row,key):continue
+            check=old.get("checks",{}).get(key,{})
+            if check.get("verdict")!="pass" or key in old.get("failed_checks",[]) or key in old.get("format_errors",[]):break
+            cited={canonical(u) for u in old.get("cited_urls",[]) if canonical(u)}
+            evidence=[u for u in check.get("accepted_source_urls",[]) if u in cited and publisher(u)]
+            if evidence:checks[key]=dict(check,accepted_source_urls=evidence,reused_verified_check=True)
+            break
+    return checks
+
+def targeted_audit(city,country,row,history,research):
+    cached=cached_documentary_checks(row,history)
+    targets=tuple(k for k in CHECKS[:-1] if k not in cached)
+    result=audit_dish(city,country,row,research,targets) if targets else {"audit_version":3,"checks":{},"cited_urls":[],"failed_checks":[],"format_errors":[],"supported":True}
+    result["checks"]={k:v for k,v in result["checks"].items() if k in targets}
+    result["checks"].update(cached)
+    result["cited_urls"]=sorted(set(result["cited_urls"])|{u for v in cached.values() for u in v["accepted_source_urls"]})
+    result["researched_checks"]=list(targets)
     return result
