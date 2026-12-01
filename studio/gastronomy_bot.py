@@ -5,13 +5,14 @@ from urllib.parse import urlsplit
 from city_discovery import search as raw_search
 
 def search(prompt):
+    options={"schema":AUDIT_SCHEMA} if prompt.startswith("Independently research the following dish.") else {}
     try:
-        return raw_search(prompt)
+        return raw_search(prompt,**options)
     except ValueError as exc:
         if not any(s in str(exc) for s in ("invalid or ambiguous JSON","No web evidence returned")): raise
-        return raw_search(prompt+"\nPerform a targeted web search and include retrieved source URLs. Return exactly one compact JSON object. Escape quotes inside strings. Do not include Markdown, inline citations or additional objects; put source URLs only in the requested source arrays.")
+        return raw_search(prompt+"\nPerform a targeted web search and include retrieved source URLs. Return exactly one compact JSON object. Escape quotes inside strings. Do not include Markdown, inline citations or additional objects; put source URLs only in the requested source arrays.",**options)
 from city_evidence import canonical
-from gastronomy_audit import audit_dish,publisher
+from gastronomy_audit import audit_dish,publisher,AUDIT_SCHEMA
 from gastronomy_document import document,draft,editorial
 
 def validate_dish(row, urls):
