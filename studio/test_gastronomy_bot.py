@@ -178,3 +178,23 @@ class GastronomyTests(unittest.TestCase):
         urls=["https://en.wikipedia.org/wiki/Dish","https://example.org/a"]
         result=document("Test","Test",{"name":"Dish"},lambda p:({"facts":[{"text":"Excluded","sources":urls[:1]},{"text":"Retained","sources":urls[1:]}]},urls))
         self.assertEqual([f["text"] for f in result["facts"]],["Retained"])
+
+    def test_replacement_requires_successful_audit(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        doc={"facts":[{"text":"Fact","sources":urls}],"origin_kind":"uncertain","cited_urls":urls}
+        languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
+        previous={"city":"Test","country":"Test","dishes":[{"name":"Old","category":"restaurant","status":"needs_review"}]}
+        for approved in (True,False):
+            with tempfile.TemporaryDirectory() as folder, patch("gastronomy_bot.document",side_effect=[{"facts":[]},doc]),patch("gastronomy_bot.correct_and_audit",side_effect=lambda c,k,item,*a,**kw:dict(item,status="audited_candidate" if approved else "needs_review")):
+                result=run("Test","Test",1,True,lambda p:({"dishes":[{"name":"New","category":"restaurant"}]},urls),Path(folder),write=lambda p:{"languages":languages},resume=previous)
+                self.assertEqual(result["dishes"][0]["name"],"New" if approved else "Old")
+                self.assertEqual(len(result["discarded_dishes"]),int(approved))
+                self.assertFalse(result["publication_allowed"])
+
+    def test_replacement_rejects_duplicate(self):
+        previous={"city":"Test","country":"Test","dishes":[{"name":"Old","category":"restaurant","status":"needs_review"}]}
+        with tempfile.TemporaryDirectory() as folder,patch("gastronomy_bot.document",return_value={"facts":[]}) as doc:
+            result=run("Test","Test",1,True,lambda p:({"dishes":[{"name":" old ","category":"restaurant"}]},[]),Path(folder),resume=previous)
+            self.assertEqual(result["dishes"][0]["name"],"Old")
+            self.assertEqual(doc.call_count,1)
+            self.assertEqual(result["discarded_dishes"],[])
