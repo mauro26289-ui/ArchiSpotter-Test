@@ -162,7 +162,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             except Exception as exc:
                 report.setdefault("replacement_errors",[]).append({"name":item["name"],"error":str(exc)})
             save()
-    report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d["status"] in ("audited_candidate","pending_independent_review") for d in report["dishes"]) else "needs_review"
+    report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d.get("status") in ("audited_candidate","pending_independent_review") for d in report["dishes"]) else "needs_review"
     save()
     return report
 
