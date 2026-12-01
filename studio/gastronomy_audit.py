@@ -72,6 +72,10 @@ def check_scope(row,key):
     field={"description":"description","origin":"history"}.get(key)
     return (row.get("name"),row.get("origin_kind") if key=="origin" else None, {k:v.get(field) if field else v for k,v in langs.items()})
 
+def verified_evidence(audit,check):
+    cited={canonical(u) for u in audit.get("cited_urls",[]) if canonical(u)}
+    return [u for u in check.get("accepted_source_urls",[]) if u in cited and publisher(u)]
+
 def preserve_checks(item,audit,history):
     """Reuse passed checks only for identical content, never override a substantive rejection."""
     import copy
@@ -86,8 +90,7 @@ def preserve_checks(item,audit,history):
             if check_scope(entry.get("record",{}),key)!=check_scope(item,key):continue
             check=old.get("checks",{}).get(key,{})
             if check.get("verdict")!="pass":continue
-            cited={canonical(u) for u in old.get("cited_urls",[]) if canonical(u)}
-            evidence=[u for u in check.get("accepted_source_urls",[]) if u in cited and publisher(u)]
+            evidence=verified_evidence(old,check)
             if key!="translations" and not evidence:continue
             result["checks"][key]=dict(check,reused_verified_check=True)
             result["cited_urls"]=sorted(set(result.get("cited_urls",[]))|set(evidence))
@@ -142,8 +145,7 @@ def cached_documentary_checks(row,history):
             check=old.get("checks",{}).get(key,{})
             if check.get("verdict")=="fail":break
             if check.get("verdict")!="pass" or key in old.get("failed_checks",[]) or key in old.get("format_errors",[]):continue
-            cited={canonical(u) for u in old.get("cited_urls",[]) if canonical(u)}
-            evidence=[u for u in check.get("accepted_source_urls",[]) if u in cited and publisher(u)]
+            evidence=verified_evidence(old,check)
             if evidence:
                 checks[key]=dict(check,accepted_source_urls=evidence,reused_verified_check=True)
                 break
