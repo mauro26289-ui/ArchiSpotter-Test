@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 from city_discovery import search
 from city_evidence import canonical
 from gastronomy_audit import audit_dish
+from gastronomy_document import document,draft,editorial
 
 def validate_dish(row, urls):
     errors=[]
@@ -14,6 +15,11 @@ def validate_dish(row, urls):
     for lang in ("es","en","it"):
         t=languages.get(lang)
         if not isinstance(t,dict) or not all(isinstance(t.get(k),str) and t[k].strip() for k in ("description","history")): errors.append("text_"+lang)
+    for lang in ("es","en","it"):
+        t=languages.get(lang)
+        if isinstance(t,dict) and isinstance(t.get("description"),str) and isinstance(t.get("history"),str):
+            if t["description"].strip().casefold()==t["history"].strip().casefold():errors.append("repeated_text_"+lang)
+            if any("http" in t[k] for k in ("description","history")):errors.append("inline_url_"+lang)
     if not errors and len({languages[l]["description"].strip().casefold() for l in ("es","en","it")})<3: errors.append("duplicate_translations")
     cited={canonical(s) for s in urls if canonical(s)}
     evidence=sorted({canonical(s) for s in (row.get("sources") or []) if canonical(s)} & cited)
@@ -25,7 +31,7 @@ def validate_dish(row, urls):
             if not any(w in str(t.get("history","")).casefold() for w in words):errors.append("legend_label_"+lang)
     return errors,evidence
 
-def correct_and_audit(city,country,item,research=search):
+def correct_and_audit(city,country,item,research=search,write=editorial):
     history=[]
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
@@ -35,11 +41,11 @@ def correct_and_audit(city,country,item,research=search):
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
-            revised,urls=research("Correct only the unsupported claims in this record using web research. Keep the dish name unchanged. Return category, origin_kind, languages (es,en,it each description and history), sources. Do not invent facts; explicitly label legends or uncertainty. Data: "+json.dumps([city,country,item,audit],ensure_ascii=False))
-            item={**item,**{k:revised.get(k) for k in ("category","origin_kind","languages","sources")},"cited_urls":urls}
+            doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
+            item=draft({"name":item["name"],"category":item.get("category")},doc,write)
     return dict(item,status="needs_review",audit_history=history)
 
-def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True):
+def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save(): (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
@@ -53,13 +59,15 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     report["status"]="researching"
     save()
     for row in rows:
-        detail, citations=research("Investigate this dish's local identity and origin using reliable sources. Return origin_kind (documented, legend, uncertain), languages (es,en,it each description and history strings), sources (URLs). Short natural descriptions, equivalent facts in each language, no invented origin. Explicitly label legends in every language; if unsupported state uncertainty. Spanish uses ti. Data: "+json.dumps([city,country,row],ensure_ascii=False))
-        item={**row,**{k:detail.get(k) for k in ("origin_kind","languages","sources")},"cited_urls":citations}
+        if row.get("category") not in ("restaurant","street_food"):raise ValueError("Invalid selected category")
+        doc=document(city,country,row,research)
+        item=draft(row,doc,write)
+        citations=doc["cited_urls"]
         errors,evidence=validate_dish(item,citations)
         item.update(errors=errors,verified_source_overlap=evidence,status="needs_review" if errors else "pending_independent_review")
         report["dishes"].append(item);save()
         if audit_enabled:
-            report["dishes"][-1]=correct_and_audit(city,country,item,research);save()
+            report["dishes"][-1]=correct_and_audit(city,country,item,research,write);save()
     report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d["status"] in ("audited_candidate","pending_independent_review") for d in report["dishes"]) else "needs_review"
     save()
     return report
