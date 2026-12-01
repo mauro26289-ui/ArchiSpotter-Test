@@ -130,6 +130,9 @@ def cached_documentary_checks(row,history):
             if evidence:
                 checks[key]=dict(check,accepted_source_urls=evidence,reused_verified_check=True)
                 break
+    langs=row.get("languages") or {}
+    if row.get("origin_kind")=="uncertain" and all(isinstance(langs.get(l,{}).get("history"),str) and not langs[l]["history"].strip() for l in ("es","en","it")):
+        checks["origin"]={"verdict":"pass","explanation":"No historical claims supplied; optional history omitted.","source_urls":[],"accepted_source_urls":[],"not_applicable":True}
     return checks
 
 def targeted_audit(city,country,row,history,research,offline=False):
