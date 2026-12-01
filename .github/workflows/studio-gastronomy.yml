@@ -135,11 +135,6 @@ jobs:
             python studio/gastronomy_recover.py previous-gastronomy/studio-gastronomy/gastronomy.json previous-gastronomy/studio-city
             python studio/gastronomy_audit.py previous-gastronomy/studio-gastronomy/gastronomy.json previous-gastronomy/studio-gastronomy/recovered-registry.json
             args+=(--reuse-only)
-            if [ "$LIVE" != "true" ]; then
-              mkdir -p studio-gastronomy
-              cp previous-gastronomy/studio-gastronomy/gastronomy.json studio-gastronomy/gastronomy.json
-              exit 0
-            fi
           fi
           if [ -n "$ONLY_DISH" ]; then
             args+=(--only-dish "$ONLY_DISH")
@@ -174,6 +169,8 @@ jobs:
               assert old["verified_checks"].keys() <= new["verified_checks"].keys(), f"Lost verification: {old['name']}"
           PY
       - name: Discover restaurants for approved dishes
+        id: restaurants
+        continue-on-error: true
         if: success() && github.event_name == 'workflow_dispatch' && inputs.execution == 'research' && inputs.only_dish == ''
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -186,12 +183,16 @@ jobs:
             python studio/restaurant_discovery.py studio-gastronomy/restaurant-manifest.json
           fi
       - name: Validate restaurant candidate structure
+        id: restaurant_validation
+        continue-on-error: true
         if: success() && github.event_name == 'workflow_dispatch' && inputs.execution == 'research' && inputs.only_dish == ''
         run: |
           if [ -f studio-restaurants/restaurant-candidates.json ]; then
             python studio/restaurant_validate.py studio-restaurants/restaurant-candidates.json
           fi
       - name: Audit unresolved restaurant evidence
+        id: restaurant_audit
+        continue-on-error: true
         if: success() && github.event_name == 'workflow_dispatch' && inputs.execution == 'research' && inputs.only_dish == ''
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -229,6 +230,16 @@ jobs:
             fi
             python studio/photo_search.py studio-gastronomy/photo-manifest.json "${args[@]}"
             python studio/photo_review.py
+          fi
+      - name: Report incomplete restaurant stages
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          DISCOVERY: ${{ steps.restaurants.outcome }}
+          VALIDATION: ${{ steps.restaurant_validation.outcome }}
+          AUDIT: ${{ steps.restaurant_audit.outcome }}
+        run: |
+          if [[ "$DISCOVERY" == failure || "$VALIDATION" == failure || "$AUDIT" == failure ]]; then
+            echo "Restaurant pipeline incomplete; inspect saved artifacts"; exit 1
           fi
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch'
