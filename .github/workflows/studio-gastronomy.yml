@@ -182,6 +182,12 @@ jobs:
           if python -c 'import json; from pathlib import Path; p=Path("studio-gastronomy/restaurant-manifest.json"); exit(0 if p.exists() and json.loads(p.read_text())["dishes"] else 1)'; then
             python studio/restaurant_discovery.py studio-gastronomy/restaurant-manifest.json
           fi
+      - name: Validate restaurant candidate structure
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.execution == 'research' && inputs.only_dish == ''
+        run: |
+          if [ -f studio-restaurants/restaurant-candidates.json ]; then
+            python studio/restaurant_validate.py studio-restaurants/restaurant-candidates.json
+          fi
       - name: Plan photo searches for approved dishes
         if: success() && github.event_name == 'workflow_dispatch'
         run: |
@@ -218,5 +224,6 @@ jobs:
             studio-gastronomy/
             studio-city/
             studio-restaurants/
+            studio-restaurant-review/
             studio-output/
             studio-cache/
