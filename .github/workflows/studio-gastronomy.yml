@@ -2,11 +2,16 @@ name: Bot 1 - Gastronomy research
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Resume latest successful live research or start a new city'
+        type: choice
+        options: [resume, new]
+        default: resume
       city:
-        required: true
-        default: Barcelona
+        description: 'Only for new research'
+        required: false
       country:
-        required: true
+        required: false
         default: España
       count:
         required: true
@@ -30,7 +35,7 @@ on:
       reuse_only:
         description: 'Recover saved facts; no new documentary search or replacement'
         type: boolean
-        default: false
+        default: true
       editorial_only:
         description: 'Skip independent web audit, for cheaper editorial smoke testing'
         type: boolean
@@ -64,7 +69,17 @@ jobs:
       - id: resume_ids
         env:
           IDS: ${{ inputs.reuse_run_id }}
+          MODE: ${{ inputs.mode }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
         run: |
+          if [[ "$EVENT" == workflow_dispatch && "$MODE" == resume && -z "$IDS" ]]; then
+            IDS=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/studio-gastronomy.yml/runs" -f branch="$BRANCH" -f event=workflow_dispatch -f status=success -F per_page=50 --jq '.workflow_runs[].id' | while read -r id; do
+              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="gastronomy-research" and .expired==false) | .id' | grep -q .; then echo "$id"; break; fi
+            done)
+            test -n "$IDS" || { echo "No resumable report found"; exit 1; }
+          fi
           if [[ "$IDS" =~ ^[0-9]+(,[0-9]+)?$ ]]; then
             echo "base=${IDS%%,*}" >> "$GITHUB_OUTPUT"
             if [[ "$IDS" == *,* ]]; then echo "update=${IDS#*,}" >> "$GITHUB_OUTPUT"; fi
@@ -91,7 +106,9 @@ jobs:
           CITY: ${{ inputs.city || 'Barcelona' }}
           COUNTRY: ${{ inputs.country || 'España' }}
           COUNT: ${{ inputs.count || '6' }}
-          REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
+          REUSE_RUN_ID: ${{ steps.resume_ids.outputs.base }}
+          MODE: ${{ inputs.mode }}
+          NEW_CITY: ${{ inputs.city }}
           REUSE_ONLY: ${{ inputs.reuse_only }}
           ONLY_DISH: ${{ inputs.only_dish }}
           REPLACEMENT_NAME: ${{ inputs.replacement_name }}
@@ -101,6 +118,16 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           args=()
+          if [ -n "$REUSE_RUN_ID" ]; then
+            mapfile -t metadata < <(python -c 'import json; d=json.load(open("previous-gastronomy/studio-gastronomy/gastronomy.json")); print(d["city"]); print(d["country"]); print(d["requested_dishes"])')
+            test "${#metadata[@]}" -eq 3 || exit 1
+            CITY="${metadata[0]}"
+            COUNTRY="${metadata[1]}"
+            COUNT="${metadata[2]}"
+          elif [ "$MODE" = new ]; then
+            test -n "$NEW_CITY" || { echo "City required for new research"; exit 1; }
+            REUSE_ONLY=false
+          fi
           if [ -n "$REUSE_RUN_ID" ]; then
             args+=(--resume-report previous-gastronomy/studio-gastronomy/gastronomy.json)
           fi
