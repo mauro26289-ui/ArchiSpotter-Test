@@ -261,10 +261,9 @@ def main():
     if a.reuse_only and not resume:p.error('--reuse-only requires --resume-report')
     run(a.city,a.country,a.count,a.live,selection=selection,resume=resume,only_dish=a.only_dish,audit_enabled=not a.editorial_only,replacement_name=a.replacement_name,replacement_url=a.replacement_url,reuse_only=a.reuse_only)
 def lock_verified_fields(previous,revised,audit):
-    """Preserve approved text fields unless editorial review itself rejected them."""
+    """Preserve approved documentary text fields; translation failures require explicit targeted review."""
     result=copy.deepcopy(revised)
     failed=set(audit.get("failed_checks",[]))
-    if "translations" in failed:return result
     for check,field in (("description","description"),("origin","history")):
         if check in failed or audit.get("checks",{}).get(check,{}).get("verdict")!="pass":continue
         for lang,values in (previous.get("languages") or {}).items():
