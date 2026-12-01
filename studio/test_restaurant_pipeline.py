@@ -150,6 +150,30 @@ class RestaurantTests(unittest.TestCase):
         _,result=certify_draft(draft,{},findings,[url],None)
         self.assertIn("city_bounds",result["missing"])
 
+    def test_shared_city_bounds(self):
+        import tempfile, os, sys
+        from pathlib import Path
+        from unittest.mock import patch
+        import restaurant_audit
+        url="https://example.com/bounds"
+        response={"status":"pending_evidence_review","findings":{"city_bounds":{"verdict":"pass","source_urls":[url],"evidence":"City boundary","value":self.bounds}},"cited_urls":[url]}
+        tasks=[{"name":name,"address":"Street","dishes":["A"],"pending_checks":["city_bounds"]} for name in ("One","Two")]
+        old=os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                Path("plan.json").write_text(json.dumps({"city":"Example","country":"Example","tasks":tasks}))
+                with patch.object(sys,"argv",["audit","plan.json"]), patch.object(restaurant_audit,"research",return_value=response) as mock:
+                    restaurant_audit.main()
+                    restaurant_audit.main()
+                    self.assertEqual(mock.call_count,1)
+                result=json.loads(Path("studio-restaurant-review/consolidated-evidence.json").read_text())
+                self.assertEqual(result["bounds"],self.bounds)
+                self.assertEqual(len(result["candidates"]),2)
+                self.assertFalse(result["publication_allowed"])
+            finally:
+                os.chdir(old)
+
     def test_credentials(self):
         self.candidate["official_menu_url"]="https://user:password@example.com/menu"
         self.assertIn("official_menu_url",review(self.candidate,self.bounds)["missing"])
