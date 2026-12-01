@@ -128,6 +128,7 @@ jobs:
           if [ "$REUSE_ONLY" = "true" ]; then
             test -n "$REUSE_RUN_ID" || exit 1
             python studio/gastronomy_recover.py previous-gastronomy/studio-gastronomy/gastronomy.json previous-gastronomy/studio-city
+            python studio/gastronomy_audit.py previous-gastronomy/studio-gastronomy/gastronomy.json previous-gastronomy/studio-gastronomy/recovered-registry.json
             args+=(--reuse-only)
             if [ "$LIVE" != "true" ]; then
               mkdir -p studio-gastronomy
@@ -151,7 +152,13 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          base = json.loads(Path("previous-gastronomy/studio-gastronomy/verified-registry.json").read_text())
+          folder = Path("previous-gastronomy/studio-gastronomy")
+          original = json.loads((folder / "verified-registry.json").read_text())
+          recovered = folder / "recovered-registry.json"
+          base = json.loads(recovered.read_text()) if recovered.exists() else original
+          original_rows = {d["name"]: d for d in original["dishes"]}
+          for d in base["dishes"]:
+              assert original_rows[d["name"]]["verified_checks"].keys() <= d["verified_checks"].keys(), f"Recovery lost verification: {d['name']}"
           result = json.loads(Path("studio-gastronomy/verified-registry.json").read_text())
           rows = {d["name"]: d for d in result["dishes"]}
           for old in base["dishes"]:
