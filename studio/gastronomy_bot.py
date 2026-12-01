@@ -1,4 +1,4 @@
-"""Bot 1: local dishes and editorial research only."""
+"""Research, audit and export local gastronomy manifests."""
 import argparse,json,copy
 from pathlib import Path
 from city_discovery import search as raw_search
@@ -89,7 +89,7 @@ def recover_verified_description(item,history):
     return item
 
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True,review=None):
-    from gastronomy_audit import preserve_checks,editorial_review,apply_editorial_review,targeted_audit,cached_editorial_review
+    from gastronomy_audit import preserve_checks,apply_editorial_review,targeted_audit,cached_editorial_review
     history=list(item.get("audit_history",[]))
     if review is not None:
         item=recover_verified_description(item,history)
@@ -248,7 +248,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             except Exception as exc:
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
-    # Bounded replacement, only for full resumed audited runs; never replace API errors.
+    # Explicit targeted replacement; never replace API errors.
     if resume:
         report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
         report["replacement_attempts"]=list(resume.get("replacement_attempts",[]))
@@ -285,7 +285,8 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             except Exception as exc:
                 report.setdefault("replacement_errors",[]).append({"name":item["name"],"error":str(exc)})
             save()
-    report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d.get("status") in (("audited_candidate",) if audit_enabled else ("audited_candidate","pending_independent_review")) for d in report["dishes"]) else "needs_review"
+    complete=all(is_closed(d,require_editorial=research is search) for d in report["dishes"]) if audit_enabled else all(d.get("status") in ("audited_candidate","pending_independent_review") for d in report["dishes"])
+    report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if complete else "needs_review"
     save()
     return report
 
