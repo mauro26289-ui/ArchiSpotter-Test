@@ -26,7 +26,7 @@ def audit_search(prompt):
 
 def audit_dish(city,country,row,research=audit_search,targets=CHECKS):
     result,urls=research(
-        "Independently verify only the requested checks: "+json.dumps(list(targets))+
+        "Only research these requested checks: "+json.dumps(list(targets))+
         ". Retrieve existing source leads first: "+json.dumps([u for u in row.get("sources",[]) if publisher(u)],ensure_ascii=False)+
         ". If insufficient, search official local tourism, cultural institutions, culinary associations and reputable local publications using local dish names. "
         "Exclude Wikipedia, Wikimedia, Wiktionary, encyclopedia mirrors and viki.cat; retry targeted search if they dominate. "
