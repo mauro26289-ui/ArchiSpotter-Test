@@ -14,7 +14,7 @@ def publisher(url):
 def institutional_identity(url,city,country):
     host=(urlsplit(url).hostname or "").lower().removeprefix("www.")
     # Explicit jurisdiction mapping; never infer authority from a domain suffix.
-    return country.strip().casefold()=="españa" and city.strip().casefold()=="madrid" and host in {"comunidad.madrid","esmadrid.com","madrid.es"}
+    return country.strip().casefold()=="españa" and city.strip().casefold()=="madrid" and host in {"comunidad.madrid","esmadrid.com","madrid.es","visitmadrid.es","gestionesytramites.madrid.org"}
 
 CHECKS=("local_identity","category","description","origin","translations")
 
@@ -46,3 +46,35 @@ def audit_dish(city,country,row,research=audit_search):
         elif ((key=="local_identity" and not any(institutional_identity(s,city,country) for s in evidence)) or (key=="origin" and row.get("origin_kind")!="uncertain")) and len({publisher(s) for s in evidence})<2:
             failures.append(key)
     return {"audit_version":3,"checks":checks,"cited_urls":urls,"failed_checks":failures,"supported":not failures,"format_errors":format_errors}
+
+
+def check_scope(row,key):
+    langs=row.get("languages") or {}
+    if key=="local_identity":return (row.get("name"),)
+    if key=="category":return (row.get("name"),row.get("category"))
+    field={"description":"description","origin":"history"}.get(key)
+    return (row.get("name"),row.get("origin_kind") if key=="origin" else None, {k:v.get(field) if field else v for k,v in langs.items()})
+
+def preserve_checks(item,audit,history):
+    """Reuse passed checks only for identical content, never override a substantive rejection."""
+    import copy
+    result=copy.deepcopy(audit)
+    if result.get("audit_version")!=3:return result
+    for key in list(result.get("failed_checks",[])):
+        current=result.get("checks",{}).get(key,{})
+        if key in result.get("format_errors",[]) or current.get("verdict")!="pass":continue
+        for entry in reversed(history):
+            old=entry.get("audit",{})
+            if old.get("audit_version")!=3 or key in old.get("failed_checks",[]) or key in old.get("format_errors",[]):continue
+            if check_scope(entry.get("record",{}),key)!=check_scope(item,key):continue
+            check=old.get("checks",{}).get(key,{})
+            if check.get("verdict")!="pass":continue
+            cited={canonical(u) for u in old.get("cited_urls",[]) if canonical(u)}
+            evidence=[u for u in check.get("accepted_source_urls",[]) if u in cited and publisher(u)]
+            if key!="translations" and not evidence:continue
+            result["checks"][key]=dict(check,reused_verified_check=True)
+            result["cited_urls"]=sorted(set(result.get("cited_urls",[]))|set(evidence))
+            result["failed_checks"].remove(key)
+            break
+    result["supported"]=not result["failed_checks"]
+    return result
