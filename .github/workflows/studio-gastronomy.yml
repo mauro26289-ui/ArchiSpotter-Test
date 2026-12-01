@@ -204,6 +204,9 @@ jobs:
               args+=(--approved-registry previous-gastronomy/studio-gastronomy/approved-photos.json)
               cp previous-gastronomy/studio-gastronomy/approved-photos.json studio-gastronomy/approved-photos.json
             fi
+            if [ -f previous-gastronomy/studio-output/candidates.json ]; then
+              args+=(--resume-report previous-gastronomy/studio-output/candidates.json)
+            fi
             python studio/photo_search.py studio-gastronomy/photo-manifest.json "${args[@]}"
             python studio/photo_review.py
           fi
