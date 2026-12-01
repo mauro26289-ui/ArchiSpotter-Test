@@ -118,12 +118,14 @@ def cached_documentary_checks(row,history):
                 break
     return checks
 
-def targeted_audit(city,country,row,history,research):
+def targeted_audit(city,country,row,history,research,offline=False):
     cached=cached_documentary_checks(row,history)
     langs=row.get("languages") or {}
     if row.get("origin_kind")=="uncertain" and all(isinstance(langs.get(l,{}).get("history"),str) and not langs[l]["history"].strip() for l in ("es","en","it")):
         cached["origin"]={"verdict":"pass","explanation":"No historical claims supplied; optional history omitted.","source_urls":[],"accepted_source_urls":[],"not_applicable":True}
     targets=tuple(k for k in CHECKS[:-1] if k not in cached)
+    if offline:
+        return {"audit_version":3,"checks":cached,"cited_urls":sorted({u for v in cached.values() for u in v["accepted_source_urls"]}),"failed_checks":list(targets),"format_errors":[],"supported":not targets,"researched_checks":[]}
     result=audit_dish(city,country,row,research,targets) if targets else {"audit_version":3,"checks":{},"cited_urls":[],"failed_checks":[],"format_errors":[],"supported":True}
     result["checks"]={k:v for k,v in result["checks"].items() if k in targets}
     result["checks"].update(cached)
