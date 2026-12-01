@@ -321,3 +321,17 @@ class GastronomyTests(unittest.TestCase):
         self.assertIn("origin",audit_dish("Madrid","España",dict(row,origin_kind="legend"),research)["failed_checks"])
         checks["translations"].pop("source_urls")
         self.assertIn("translations",audit_dish("Madrid","España",row,research)["failed_checks"])
+
+    def test_preserve_verified_unchanged_checks(self):
+        from gastronomy_audit import preserve_checks
+        url="https://www.comunidad.madrid/example"
+        row={"name":"Cocido","languages":{"es":{"description":"Guiso","history":"Tradición"}}}
+        check={"verdict":"pass","accepted_source_urls":[url]}
+        old={"audit_version":3,"checks":{"description":check},"failed_checks":[],"cited_urls":[url]}
+        new={"audit_version":3,"checks":{"description":{"verdict":"pass"}},"failed_checks":["description"],"cited_urls":[]}
+        history=[{"record":row,"audit":old}]
+        self.assertTrue(preserve_checks(row,new,history)["supported"])
+        changed=dict(row,languages={"es":{"description":"Otro","history":"Tradición"}})
+        self.assertFalse(preserve_checks(changed,new,history)["supported"])
+        new["checks"]["description"]["verdict"]="fail"
+        self.assertFalse(preserve_checks(row,new,history)["supported"])
