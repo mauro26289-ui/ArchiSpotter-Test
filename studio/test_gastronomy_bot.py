@@ -343,7 +343,13 @@ class GastronomyTests(unittest.TestCase):
         update["dishes"][0]["documentation"]["facts"]=["additional fact"]
         result=merge(base,update)
         self.assertEqual(result["dishes"],base["dishes"])
+        self.assertEqual(result["status"],"needs_review")
+        approved=copy.deepcopy(base)
+        approved["dishes"][0]["audit_history"][-1]["audit"]["checks"]={"translations":{"verdict":"pass"}}
+        result=merge(base,approved)
+        self.assertEqual(result["dishes"],approved["dishes"])
         self.assertEqual(result["status"],"audited_candidates")
+        self.assertEqual(merge(approved,update)["dishes"],approved["dishes"])
 
     def test_merge_preserves_editorial_records(self):
         from gastronomy_merge import merge
