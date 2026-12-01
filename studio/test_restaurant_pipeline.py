@@ -1,6 +1,6 @@
 import unittest
 import json
-from restaurant_audit import extract_findings, valid_proposal, apply_proposals
+from restaurant_audit import extract_findings, valid_proposal, apply_proposals, certify_draft
 from restaurant_validate import review
 from restaurant_discovery import is_directory
 
@@ -133,6 +133,22 @@ class RestaurantTests(unittest.TestCase):
         self.assertFalse(draft["publication_allowed"])
         draft["proposed_bounds"]["north"]=0
         self.assertEqual(self.bounds["north"],41)
+
+    def test_candidate_certification(self):
+        draft=dict(self.candidate,address=self.candidate["verified_address"],existing_ratings=self.candidate["ratings"],menu_reviewed=False,location_reviewed=False)
+        url="https://example.com/menu"
+        entry=dict(verdict="pass",source_urls=[url],evidence="Independent evidence")
+        findings={"menu_review":entry,"location_review":entry}
+        candidate,result=certify_draft(draft,{},findings,[url],self.bounds)
+        self.assertEqual(result["status"],"ready_for_final_review")
+        self.assertFalse(result["publication_allowed"])
+        self.assertFalse(draft["menu_reviewed"])
+        _,result=certify_draft(draft,{},findings,[],self.bounds)
+        self.assertIn("menu_review",result["missing"])
+        _,result=certify_draft(draft,{"menu_excerpt":{"value":"Changed"}},findings,[url],self.bounds)
+        self.assertIn("menu_review",result["missing"])
+        _,result=certify_draft(draft,{},findings,[url],None)
+        self.assertIn("city_bounds",result["missing"])
 
     def test_credentials(self):
         self.candidate["official_menu_url"]="https://user:password@example.com/menu"
