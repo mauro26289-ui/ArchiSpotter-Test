@@ -15,7 +15,7 @@ on:
         default: España
       count:
         required: true
-        default: '6'
+        default: '5'
       reuse_run_id:
         description: 'Previous run ID, or two IDs separated by comma (base,target update)'
         required: false
@@ -117,7 +117,7 @@ jobs:
         env:
           CITY: ${{ inputs.city || 'Barcelona' }}
           COUNTRY: ${{ inputs.country || 'España' }}
-          COUNT: ${{ inputs.count || '6' }}
+          COUNT: ${{ inputs.count || '5' }}
           REUSE_RUN_ID: ${{ steps.resume_ids.outputs.base }}
           MODE: ${{ inputs.mode }}
           NEW_CITY: ${{ inputs.city }}
