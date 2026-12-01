@@ -15,6 +15,14 @@ def review(candidate, bounds=None):
     elif not isinstance(bounds,dict) or not all(type(bounds.get(k)) in (int,float) for k in ("south","north","west","east")): missing.append("city_bounds")
     elif not (-90<=bounds["south"]<=bounds["north"]<=90 and -180<=bounds["west"]<=bounds["east"]<=180): missing.append("city_bounds")
     elif not (bounds["south"]<=lat<=bounds["north"] and bounds["west"]<=lon<=bounds["east"]): missing.append("city_coordinates")
+    evidence=candidate.get("menu_evidence")
+    if evidence is not None:
+        for dish in candidate["dishes"]:
+            entry=evidence.get(dish,{}) if isinstance(evidence,dict) else {}
+            url=entry.get("url","")
+            excerpt=entry.get("excerpt","")
+            if not isinstance(url,str) or urlsplit(url).scheme!="https" or is_directory(url) or not isinstance(excerpt,str) or not excerpt.strip():
+                missing.append("menu_evidence:"+dish)
     if candidate.get("menu_reviewed") is not True: missing.append("menu_review")
     if candidate.get("location_reviewed") is not True: missing.append("location_review")
     return {"name":candidate["name"],"dishes":candidate["dishes"],"missing":missing,"status":"pending_review" if missing else "ready_for_final_review","publication_allowed":False}
