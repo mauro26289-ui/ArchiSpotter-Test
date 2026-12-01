@@ -1,6 +1,7 @@
 import unittest,tempfile
 from pathlib import Path
 from gastronomy_bot import run,validate_dish,correct_and_audit
+from gastronomy_document import document
 
 class GastronomyTests(unittest.TestCase):
     def test_dry_run(self):
@@ -10,9 +11,9 @@ class GastronomyTests(unittest.TestCase):
             self.assertEqual(r["status"],"planned")
     def test_mock_research(self):
         urls=["https://example.org/a","https://example.net/b"]
-        responses=iter([({"dishes":[{"name":"Test dish","category":"restaurant"}]},urls),({"origin_kind":"uncertain","languages":{"es":{"description":"Plato","history":"Origen incierto"},"en":{"description":"Dish","history":"Unknown origin"},"it":{"description":"Piatto","history":"Origine incerta"}},"sources":urls},urls)])
+        responses=iter([({"dishes":[{"name":"Test dish","category":"restaurant"}]},urls),({"origin_kind":"uncertain","languages":{"es":{"description":"Plato","history":"Origen incierto"},"en":{"description":"Dish","history":"Unknown origin"},"it":{"description":"Piatto","history":"Origine incerta"}},"sources":urls,"facts":[{"text":"Test fact","sources":urls}]},urls)])
         with tempfile.TemporaryDirectory() as folder:
-            r=run("Test","Test",1,True,lambda p:next(responses),Path(folder),audit_enabled=False)
+            r=run("Test","Test",1,True,lambda p:next(responses),Path(folder),audit_enabled=False,write=lambda p: {"languages":{"es":{"description":"Plato","history":"Origen incierto"},"en":{"description":"Dish","history":"Unknown origin"},"it":{"description":"Piatto","history":"Origine incerta"}}})
             self.assertEqual(r["status"],"pending_independent_review")
             self.assertFalse(r["publication_allowed"])
             self.assertNotIn("venues",r)
@@ -27,12 +28,18 @@ class GastronomyTests(unittest.TestCase):
         keys=("local_identity","category","description","origin","translations")
         good={"checks":{k:{"verdict":"pass","explanation":"Supported","source_urls":urls} for k in keys}}
         bad={"checks":{**good["checks"],"origin":{"verdict":"fail","explanation":"Unsupported","source_urls":urls}}}
-        replies=iter([(bad,urls),(row,urls),(good,urls)])
-        result=correct_and_audit("Test","Test",row,lambda p:next(replies))
+        replies=iter([(bad,urls),({"origin_kind":"uncertain","facts":[{"text":"Test fact","sources":urls}]},urls),(good,urls)])
+        result=correct_and_audit("Test","Test",row,lambda p:next(replies),write=lambda p:{"languages":row["languages"]})
         self.assertEqual(result["status"],"audited_candidate")
         self.assertEqual(len(result["audit_history"]),2)
     def test_failed_correction_blocks(self):
         row={"name":"Dish","cited_urls":[]}
-        result=correct_and_audit("Test","Test",row,lambda p:({},[]))
+        result=correct_and_audit("Test","Test",row,lambda p:({},[]),write=lambda p:{})
         self.assertEqual(result["status"],"needs_review")
         self.assertEqual(len(result["audit_history"]),2)
+
+    def test_document_rejects_unretrieved_urls(self):
+        urls=["https://example.org/a"]
+        result=document("Test","Test",{"name":"Dish"},lambda p:({"facts":[{"text":"Valid","sources":urls},{"text":"Invalid","sources":["https://example.net/b"]}]},urls))
+        self.assertEqual(len(result["facts"]),1)
+        self.assertEqual(result["origin_kind"],"uncertain")
