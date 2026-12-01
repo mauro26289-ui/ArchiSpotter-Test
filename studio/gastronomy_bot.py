@@ -96,7 +96,10 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 break
             category=doc.get("category",item.get("category"))
             try:
+                previous_item=item
                 item=draft({"name":item["name"],"category":category,"revision_context":{"previous_languages":item.get("languages"),"failed_checks":audit["failed_checks"],"audit":audit.get("checks",{})}},doc,write)
+                if review is not None:
+                    item=lock_verified_fields(previous_item,item,audit)
             except Exception as exc:
                 return dict(item,status="processing_error",error=str(exc),pending_documentation=doc,audit_history=history)
     return dict(item,status="needs_review",audit_history=history)
@@ -243,4 +246,21 @@ def main():
     if a.only_dish and not resume:p.error("--only-dish requires --resume-report")
     if a.reuse_only and not resume:p.error('--reuse-only requires --resume-report')
     run(a.city,a.country,a.count,a.live,selection=selection,resume=resume,only_dish=a.only_dish,audit_enabled=not a.editorial_only,replacement_name=a.replacement_name,replacement_url=a.replacement_url,reuse_only=a.reuse_only)
+def lock_verified_fields(previous,revised,audit):
+    """Preserve approved text fields unless editorial review itself rejected them."""
+    result=copy.deepcopy(revised)
+    failed=set(audit.get("failed_checks",[]))
+    if "translations" in failed:return result
+    for check,field in (("description","description"),("origin","history")):
+        if check in failed or audit.get("checks",{}).get(check,{}).get("verdict")!="pass":continue
+        for lang,values in (previous.get("languages") or {}).items():
+            if lang in (result.get("languages") or {}) and field in values:
+                result["languages"][lang][field]=values[field]
+    if "category" not in failed and audit.get("checks",{}).get("category",{}).get("verdict")=="pass":
+        result["category"]=previous["category"]
+    if "origin" not in failed and audit.get("checks",{}).get("origin",{}).get("verdict")=="pass":
+        result["origin_kind"]=previous["origin_kind"]
+    return result
+
 if __name__=="__main__":main()
+
