@@ -14,12 +14,12 @@ def document(city,country,row,research=search):
     return {"facts":facts,"origin_kind":kind if kind in ("documented","legend","uncertain") else "uncertain","cited_urls":urls}
 
 def editorial(prompt):
-    payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_object"}},"max_output_tokens":3000}
+    payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_schema","name":"gastronomy_editorial","strict":True,"schema":{"type":"object","properties":{"languages":{"type":"object","properties":{lang:{"type":"object","properties":{"description":{"type":"string"},"history":{"type":"string"}},"required":["description","history"],"additionalProperties":False} for lang in ("es","en","it")},"required":["es","en","it"],"additionalProperties":False}},"required":["languages"],"additionalProperties":False}}},"max_output_tokens":3000}
     req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=120) as response:raw=json.load(response)
     if raw.get("status")!="completed":raise ValueError("Incomplete editorial response")
     return json.loads("".join(c["text"] for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"))
 
 def draft(row,doc,write=editorial):
-    result=write("Return JSON with languages es,en,it each description and history strings. Use only supplied facts. Description: ingredients and presentation, 25-55 words. History: distinct brief origin or tradition, no repetition. If unknown say so; label legends explicitly. Natural native language, no URLs, citations or Markdown in text. Data: "+json.dumps([row,doc],ensure_ascii=False))
+    result=write("Return JSON with exactly this structure: {\"languages\":{\"es\":{\"description\":\"\",\"history\":\"\"},\"en\":{\"description\":\"\",\"history\":\"\"},\"it\":{\"description\":\"\",\"history\":\"\"}}}. Use only supplied facts. Description: ingredients and presentation, 25-55 words. History: distinct brief origin or tradition, no repetition. If unknown say so; label legends explicitly. Natural native language, no URLs, citations or Markdown in text. Data: "+json.dumps([row,doc],ensure_ascii=False))
     return {**row,"origin_kind":doc["origin_kind"],"languages":result.get("languages"),"sources":sorted({u for f in doc["facts"] for u in f["sources"]}),"cited_urls":doc["cited_urls"],"documentation":doc}
