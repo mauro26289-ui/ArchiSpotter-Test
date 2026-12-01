@@ -1,7 +1,7 @@
 """Merge only improvements from a targeted run, preserving complete records."""
 import json,sys
 from pathlib import Path
-from gastronomy_audit import cached_documentary_checks
+from gastronomy_audit import cached_documentary_checks,check_scope
 from gastronomy_bot import is_closed
 
 def merge(base,update):
@@ -21,6 +21,9 @@ def merge(base,update):
         before=cached_documentary_checks(old,old.get("audit_history",[]))
         after=cached_documentary_checks(new,new.get("audit_history",[]))
         if not before.keys() <= after.keys():return old
+        for key,check in before.items():
+            if check_scope(old,key)!=check_scope(new,key):return old
+            if not set(check.get("accepted_source_urls",[])) <= set(after[key].get("accepted_source_urls",[])):return old
         return new if rank(new)>rank(old) else old
     result=dict(base,dishes=[choose(d,new[d["name"]]) for d in base["dishes"]],publication_allowed=False,status="needs_review")
     if all(is_closed(d) for d in result["dishes"]):result["status"]="audited_candidates"
