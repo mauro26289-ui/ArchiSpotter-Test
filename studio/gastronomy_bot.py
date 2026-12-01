@@ -173,6 +173,13 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
         manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d) and d["audit_history"][-1]["audit"].get("checks",{}).get("translations",{}).get("verdict")=="pass"]}
         (out/"restaurant-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+        photos=[]
+        for d in manifest["dishes"]:
+            name=d["name"]
+            queries=list(dict.fromkeys([name,name+" traditional food",name+" "+city,name+" dish"]))
+            photos.append({"name":name,"queries":queries,"visual_criteria":"","visual_confusers":[]})
+        photo_manifest=dict(manifest,dishes=photos)
+        (out/"photo-manifest.json").write_text(json.dumps(photo_manifest,ensure_ascii=False,indent=2))
     save()
     if not live:return report
     Path("studio-city").mkdir(exist_ok=True)
