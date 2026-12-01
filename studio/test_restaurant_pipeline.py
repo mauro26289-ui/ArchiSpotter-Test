@@ -5,7 +5,7 @@ from restaurant_discovery import is_directory
 class RestaurantTests(unittest.TestCase):
     def setUp(self):
         self.bounds=dict(south=40,north=41,west=1,east=2)
-        self.candidate=dict(name="Example",dishes=["A","B"],official_menu_url="https://example.com/menu",menu_excerpt="A",verified_address="Example street",location_source="https://example.com/contact",latitude=40.5,longitude=1.5,menu_reviewed=True,location_reviewed=True,menu_evidence={d:dict(url="https://example.com/menu",excerpt=d) for d in ("A","B")})
+        self.candidate=dict(name="Example",dishes=["A","B"],official_menu_url="https://example.com/menu",menu_excerpt="A",verified_address="Example street",location_source="https://example.com/contact",latitude=40.5,longitude=1.5,menu_reviewed=True,location_reviewed=True,ratings=[dict(score=4.7,source_url="https://example.com/reviews",platform="Example",verified=True)],menu_evidence={d:dict(url="https://example.com/menu",excerpt=d) for d in ("A","B")})
 
     def test_complete(self):
         result=review(self.candidate,self.bounds)
