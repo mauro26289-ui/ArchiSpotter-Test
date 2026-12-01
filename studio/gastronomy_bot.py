@@ -98,7 +98,10 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
             if not allow_research:
-                if not any(e.startswith(("text_","repeated_text_","legend_label_","inline_url_","duplicate_translations")) for e in errors) and not set(audit["failed_checks"]) & {"origin","description","translations"}:
+                if not errors and "translations" not in audit["failed_checks"]:
+                    # Missing documentary evidence cannot be resolved by rewriting offline.
+                    break
+                if not any(e.startswith(("text_","repeated_text_","legend_label_","inline_url_","duplicate_translations")) for e in errors) and "translations" not in audit["failed_checks"]:
                     break
                 doc=item.get("documentation") or {}
                 if not doc.get("facts"):
@@ -207,7 +210,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     if resume:
         report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
         report["replacement_attempts"]=list(resume.get("replacement_attempts",[]))
-    if resume and audit_enabled and not reuse_only and only_dish:
+    if resume and audit_enabled and not reuse_only and only_dish and replacement_name:
         excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]+report["replacement_attempts"] if d.get("name")}
         for i,item in enumerate(list(report["dishes"])):
             if only_dish and item["name"].casefold()!=only_dish.strip().casefold():continue
@@ -231,7 +234,6 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 saved=next((d for d in reversed(report["replacement_attempts"]) if d.get("name")==name and d.get("languages") and d.get("documentation")),None) if replacement_name else None
                 if saved:
                     replacement=copy.deepcopy(saved)
-                    replacement["languages"]["es"]["description"]=replacement["languages"]["es"]["description"].replace("dessalado","desalado")
                     replacement=correct_and_audit(city,country,replacement,research,write,review=editorial_review if research is search else None)
                     if replacement.get("status")=="audited_candidate":
                         report["discarded_dishes"].append(dict(item,replacement=name,discard_reason="Explicit replacement"))
