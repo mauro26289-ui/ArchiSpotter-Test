@@ -70,6 +70,12 @@ def assess(row,dish):
         return "unrelated_metadata"
     return None
 
+def exclusion_reason(row,dish):
+    exclusions={"Wikimedia Commons":"excluded_ids","Unsplash":"excluded_unsplash_ids"}
+    if row.get("id") in dish.get(exclusions.get(row.get("provider"),""),[]):
+        return "editorial_exclusion"
+    return assess(row,dish)
+
 def normalize_key(raw):
     key = raw.strip().strip('"').strip("'").strip()
     if not key or not key.isascii() or any(ch.isspace() or ord(ch)<33 or ord(ch)==127 for ch in key):
@@ -132,7 +138,7 @@ def main():
             a=dish["editorial_selection"]
             if a.get("user_approved"):
                 row=dict(a,provider=a.get("provider","Wikimedia Commons"),preview=a.get("image"),license_url=a.get("license"),visual_review={"match":"yes","quality":a["quality"]},review_status="visual_candidate")
-                reason=assess(row,dish)
+                reason=exclusion_reason(row,dish)
                 if not reason:
                     result["candidates"].append(row)
                     report["dishes"].append(result)
@@ -147,7 +153,7 @@ def main():
             completed={(a["provider"],a["query"]) for a in prior.get("attempts",[]) if a.get("status")=="ok" and a.get("count",0)>0}
             for row in prior.get("candidates",[]):
                 k=(row["provider"],row["id"])
-                if k in seen or row["provider"] not in allowed_providers or (row["provider"],row.get("matched_query")) not in completed or assess(row,dish) or (row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[])) or (row["provider"]=="Unsplash" and row["id"] in dish.get("excluded_unsplash_ids",[])): continue
+                if k in seen or row["provider"] not in allowed_providers or (row["provider"],row.get("matched_query")) not in completed or exclusion_reason(row,dish): continue
                 seen.add(k)
                 result["candidates"].append(dict(row,review_status="pending"))
         completed &= {(row["provider"],row.get("matched_query")) for row in result["candidates"]}
@@ -168,7 +174,7 @@ def main():
                             if k not in seen:
                                 seen.add(k)
                                 row.update(review_status="pending",matched_query=query)
-                                reason="editorial_exclusion" if ((row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[])) or (row["provider"]=="Unsplash" and row["id"] in dish.get("excluded_unsplash_ids",[]))) else assess(row,dish)
+                                reason=exclusion_reason(row,dish)
                                 if reason:
                                     row.update(review_status="rejected_metadata",reason=reason)
                                     result["rejected"].append(row)
@@ -196,7 +202,7 @@ def main():
                 if row.get("license_check",{}).get("status")!="license_candidate": continue
                 if not all(row.get(k) for k in ("id","source","preview","author","license_url")): continue
                 key=row["preview"].split("?")[0]
-                if key in seen_urls or assess(row,dish): continue
+                if key in seen_urls or exclusion_reason(row,dish): continue
                 seen_urls.add(key)
                 dish["candidates"].append(dict(row,description=row.get("title") or "",review_status="pending"))
     report["visual_validation"]="not_performed"
