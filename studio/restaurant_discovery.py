@@ -26,6 +26,9 @@ def main():
         if prior and prior.get("status")=="pending_menu_and_location_review" and prior.get("candidates") and prior.get("eligible_source_urls") and prior.get("queries")==dish["queries"]:
             report["dishes"].append(prior)
             continue
+        if prior and prior.get("status")=="pending_menu_and_location_review" and prior.get("eligible_source_urls") and prior.get("queries")==dish["queries"]:
+            report["dishes"].append(dict(prior,needs_structuring=True))
+            continue
         row={"name":dish["name"],"queries":dish["queries"],"status":"pending_menu_and_location_review"}
         prompt=("Find up to three restaurants in "+manifest["city"]+", "+str(manifest.get("country") or "")+" currently offering "+dish["name"]+". Search official restaurant menus and websites. Give name, street address, official menu URL, short menu evidence, and official contact page. Do not return map search links, directories or delivery aggregators as menu evidence. Prefer traditional versions over reinterpretations. Return a JSON object with a candidates array. Each candidate must contain name, verified_address, official_menu_url, menu_excerpt and location_source (official contact URL). Do not use Markdown fences. Do not invent coordinates, prices or ratings. If evidence is missing omit the restaurant. Search variants: "+json.dumps(dish["queries"],ensure_ascii=False))
         payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search_preview","search_context_size":"medium"}],"tool_choice":{"type":"web_search_preview"},"input":prompt,"max_output_tokens":2000}
