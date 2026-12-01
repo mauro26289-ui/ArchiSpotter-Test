@@ -84,7 +84,7 @@ def editorial_review(row):
     """Independent text-only review; no web tool or new historical research."""
     import os,urllib.request
     schema={"type":"object","properties":{"translations":AUDIT_CHECK_SCHEMA},"required":["translations"],"additionalProperties":False}
-    prompt="Review all six texts in ES EN IT for grammar, natural wording, semantic equivalence, ingredients, dates and degree of certainty. Compare against supplied documentary facts for unsupported additions. Do not invent facts or judge whether an unknown origin can be discovered. Return pass only if all six texts are sound; explain exact corrections otherwise. source_urls must be empty. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
+    prompt="Review all six texts in ES EN IT for grammar, natural wording, semantic equivalence, ingredients, dates and degree of certainty. Compare against supplied documentary facts for unsupported additions. Empty history in all three languages is allowed; do not invent missing history. Explicitly reject meaningless phrases such as llamadas del guiso con callos. Do not invent facts or judge whether an unknown origin can be discovered. Return pass only if all six texts are sound; explain exact corrections otherwise. source_urls must be empty. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
     payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_schema","name":"editorial_review","strict":True,"schema":schema}},"max_output_tokens":1000}
     req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=120) as response:raw=json.load(response)
@@ -119,6 +119,9 @@ def cached_documentary_checks(row,history):
 
 def targeted_audit(city,country,row,history,research):
     cached=cached_documentary_checks(row,history)
+    langs=row.get("languages") or {}
+    if row.get("origin_kind")=="uncertain" and all(isinstance(langs.get(l,{}).get("history"),str) and not langs[l]["history"].strip() for l in ("es","en","it")):
+        cached["origin"]={"verdict":"pass","explanation":"No historical claims supplied; optional history omitted.","source_urls":[],"accepted_source_urls":[],"not_applicable":True}
     targets=tuple(k for k in CHECKS[:-1] if k not in cached)
     result=audit_dish(city,country,row,research,targets) if targets else {"audit_version":3,"checks":{},"cited_urls":[],"failed_checks":[],"format_errors":[],"supported":True}
     result["checks"]={k:v for k,v in result["checks"].items() if k in targets}
