@@ -1,6 +1,11 @@
 name: Studio restaurant discovery
 on:
   workflow_dispatch:
+    inputs:
+      manifest:
+        description: 'Restaurant manifest path in repository'
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -14,12 +19,13 @@ jobs:
           python-version: '3.12'
       - name: Discover restaurants
         env:
+          MANIFEST: ${{ inputs.manifest }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python -m py_compile studio/restaurant_discovery.py
-          python studio/restaurant_discovery.py studio/manifests/milan-restaurants.json
+          python studio/restaurant_discovery.py "$MANIFEST" restaurants.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: studio-milan-restaurants
+          name: studio-restaurants
           path: studio-restaurants/
