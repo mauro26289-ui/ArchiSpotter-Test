@@ -64,13 +64,15 @@ def accumulate_identity(item,audit,history):
     return result
 
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True):
-    from gastronomy_audit import preserve_checks
+    from gastronomy_audit import preserve_checks,editorial_review,apply_editorial_review
     history=list(item.get("audit_history",[]))
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
         try:
             audit=audit_dish(city,country,item,research) if not errors else {"supported":False,"failed_checks":errors}
+            if not errors and research is search:
+                audit=apply_editorial_review(audit,editorial_review(item))
         except Exception as exc:
             history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
             return dict(item,status="processing_error",error=str(exc),audit_history=history)
