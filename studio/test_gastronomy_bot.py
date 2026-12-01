@@ -265,3 +265,20 @@ class GastronomyTests(unittest.TestCase):
         with patch("gastronomy_bot.raw_search",return_value=({},[])) as call:
             search("Research facts only, test")
             self.assertEqual(call.call_args.kwargs["schema"],DOCUMENT_SCHEMA)
+
+    def test_recovery_matches_exact_citations(self):
+        from gastronomy_recover import recover
+        urls=["https://example.org/a"]
+        row={"name":"Dish","category":"restaurant","pending_documentation":{"cited_urls":urls}}
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)
+            (p/"search-response-01.json").write_text(json.dumps({"cited_urls":urls,"text":json.dumps({"facts":[{"text":"Fact","source":urls[0]}]})}))
+            result=recover({"dishes":[row]},p)
+            self.assertEqual(result["dishes"][0]["documentation"]["facts"][0]["text"],"Fact")
+
+    def test_reuse_only_skips_missing_evidence(self):
+        previous={"city":"Madrid","country":"España","dishes":[{"name":"Dish","category":"restaurant","status":"needs_review"}]}
+        def forbidden(*args,**kwargs):self.fail("Unexpected paid call")
+        with tempfile.TemporaryDirectory() as folder:
+            result=run("Madrid","España",1,True,forbidden,Path(folder),write=forbidden,resume=previous,reuse_only=True)
+            self.assertEqual(result["dishes"],previous["dishes"])
