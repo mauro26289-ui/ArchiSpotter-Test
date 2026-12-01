@@ -27,6 +27,7 @@ on:
       - 'studio/test_city_photos.py'
       - 'studio/restaurant_discovery.py'
       - 'studio/restaurant_validate.py'
+      - 'studio/restaurant_audit.py'
       - 'studio/test_restaurant_pipeline.py'
       - 'studio/gastronomy_merge.py'
       - 'studio/gastronomy_recover.py'
@@ -49,7 +50,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m py_compile studio/restaurant_discovery.py studio/restaurant_validate.py
+      - run: python -m py_compile studio/restaurant_discovery.py studio/restaurant_validate.py studio/restaurant_audit.py
       - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
       - run: python -m unittest discover -s studio -p 'test_city_photos.py' -v
       - run: python -m unittest discover -s studio -p 'test_restaurant_pipeline.py' -v
@@ -189,6 +190,17 @@ jobs:
         run: |
           if [ -f studio-restaurants/restaurant-candidates.json ]; then
             python studio/restaurant_validate.py studio-restaurants/restaurant-candidates.json
+          fi
+      - name: Audit unresolved restaurant evidence
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.execution == 'research' && inputs.only_dish == ''
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -f studio-restaurant-review/audit-plan.json ]; then
+            if [ -f previous-gastronomy/studio-restaurant-review/audit-results.json ]; then
+              cp previous-gastronomy/studio-restaurant-review/audit-results.json studio-restaurant-review/audit-results.json
+            fi
+            python studio/restaurant_audit.py studio-restaurant-review/audit-plan.json
           fi
       - name: Plan photo searches for approved dishes
         if: success() && github.event_name == 'workflow_dispatch'
