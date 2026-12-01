@@ -2,6 +2,14 @@ name: Studio photo search
 on:
   workflow_dispatch:
     inputs:
+      manifest:
+        description: 'Photo manifest path in repository'
+        required: true
+        type: string
+      approved_registry:
+        description: 'Optional approved photo registry path'
+        required: false
+        type: string
       dry_run:
         description: Plan only (no API calls)
         type: boolean
@@ -20,14 +28,15 @@ jobs:
         env:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          MANIFEST: ${{ inputs.manifest }}
+          APPROVED_REGISTRY: ${{ inputs.approved_registry }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           python -m py_compile studio/photo_search.py
-          if [ "$DRY_RUN" = "true" ]; then
-            python studio/photo_search.py studio/manifests/milan.json --dry-run
-          else
-            python studio/photo_search.py studio/manifests/milan.json
-          fi
+          args=()
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$APPROVED_REGISTRY" ]; then args+=(--approved-registry "$APPROVED_REGISTRY"); fi
+          python studio/photo_search.py "$MANIFEST" "${args[@]}"
       - uses: actions/cache@v4
         if: ${{ !inputs.dry_run }}
         with:
