@@ -1,4 +1,5 @@
-import json,re,urllib.request
+import json,re,urllib.request,os
+from urllib.parse import quote
 from pathlib import Path
 from urllib.parse import urlsplit
 from html.parser import HTMLParser
@@ -21,7 +22,32 @@ def photo_id(url):
     p=urlsplit(url)
     m=re.fullmatch(r"/photos/[^/]+/(\d+)/?",p.path)
     return m.group(1) if p.hostname in ("flickr.com","www.flickr.com") and m else None
+def inspect_provider(row):
+    provider=row["provider"]
+    pid=str(row.get("id",""))
+    if not re.fullmatch(r"[A-Za-z0-9_-]+",pid):return {"status":"exact_photo_required"}
+    if provider=="Pexels":
+        if not pid.isdigit():return {"status":"exact_photo_required"}
+        url="https://api.pexels.com/v1/photos/"+pid
+        key=os.getenv("PEXELS_API_KEY","").strip()
+        headers={"Authorization":key}
+    else:
+        url="https://api.unsplash.com/photos/"+quote(pid,safe="")
+        key=os.getenv("UNSPLASH_ACCESS_KEY","").strip()
+        headers={"Authorization":"Client-ID "+key}
+    if not key:return {"status":"missing_key"}
+    with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=20) as response:
+        data=json.load(response)
+    if provider=="Pexels":
+        source,author,images,license=data["url"],data["photographer"],data["src"],"https://www.pexels.com/license/"
+    else:
+        source,author,images,license=data["links"]["html"],data["user"]["name"],data["urls"],"https://unsplash.com/license"
+    if str(data["id"])!=pid or source!=row.get("source") or row.get("preview") not in images.values() or not author or author!=row.get("author"):
+        return {"status":"exact_photo_mismatch"}
+    return {"status":"license_candidate","license_url":license,"author":author,"evidence":source,"provider_api":url}
+
 def inspect(row):
+    if row.get("provider") in ("Unsplash","Pexels"):return inspect_provider(row)
     pid=photo_id(row["source"])
     if not pid or not re.search(r"/"+pid+r"_",row.get("preview","")):return {"status":"exact_photo_required"}
     req=urllib.request.Request(row["source"],headers={"User-Agent":"Mozilla/5.0"})
