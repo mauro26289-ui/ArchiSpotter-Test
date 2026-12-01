@@ -1,7 +1,6 @@
 """Bot 1: local dishes and editorial research only."""
 import argparse,json,copy
 from pathlib import Path
-from urllib.parse import urlsplit
 from city_discovery import search as raw_search
 
 def search(prompt):
@@ -109,6 +108,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         item.update(errors=errors,verified_source_overlap=evidence)
         try:
             audit=(targeted_audit(city,country,item,history,research,offline=not allow_research) if review is not None else audit_dish(city,country,item,research)) if not errors else {"supported":False,"failed_checks":errors}
+            audit=accumulate_identity(item,preserve_checks(item,audit,history),history)
             if not errors and review is not None:
                 # Do not pay for editorial review while documentary checks are unresolved.
                 # Keep any exact-scope editorial approval already obtained.
@@ -120,12 +120,12 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         except Exception as exc:
             history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
             return dict(item,status="processing_error",error=str(exc),audit_history=history)
-        audit=preserve_checks(item,audit,history)
-        audit=accumulate_identity(item,audit,history)
         history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":audit})
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
+            if review is not None and set(audit["failed_checks"])=={"local_identity"}:
+                break
             if review is not None and set(audit["failed_checks"])=={"translations"}:
                 # An editorial rejection must not invalidate verified documentary text.
                 break
