@@ -15,8 +15,13 @@ def validate_dish(row, urls):
         if not isinstance(t,dict) or not all(isinstance(t.get(k),str) and t[k].strip() for k in ("description","history")): errors.append("text_"+lang)
     if not errors and len({languages[l]["description"].strip().casefold() for l in ("es","en","it")})<3: errors.append("duplicate_translations")
     cited={canonical(s) for s in urls if canonical(s)}
-    evidence=sorted({canonical(s) for s in row.get("sources",[]) if canonical(s)} & cited)
+    evidence=sorted({canonical(s) for s in (row.get("sources") or []) if canonical(s)} & cited)
     if len({urlsplit(s).hostname.removeprefix("www.") for s in evidence})<2: errors.append("independent_source_hosts")
+    if row.get("origin_kind")=="legend":
+        markers={"es":("leyenda","tradición oral"),"en":("legend","oral tradition"),"it":("leggenda","tradizione orale")}
+        for lang,words in markers.items():
+            t=languages.get(lang) or {}
+            if not any(w in str(t.get("history","")).casefold() for w in words):errors.append("legend_label_"+lang)
     return errors,evidence
 
 def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy")):
