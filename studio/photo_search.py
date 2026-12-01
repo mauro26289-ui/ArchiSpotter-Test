@@ -65,11 +65,12 @@ def main():
     parser.add_argument("--output",default="studio-output/candidates.json")
     parser.add_argument("--dry-run",action="store_true")
     parser.add_argument("--openverse",help="Independently verified Openverse report")
+    parser.add_argument("--approved-registry",help="Previously approved photo registry for this city")
     args=parser.parse_args()
     manifest=json.loads(Path(args.manifest).read_text())
-    registry_path=Path("studio/barcelona-photo-approved.json")
-    if manifest["city"]=="Barcelona" and registry_path.exists():
-        registry=json.loads(registry_path.read_text())
+    if args.approved_registry:
+        registry=json.loads(Path(args.approved_registry).read_text())
+        if registry.get("city")!=manifest["city"]: raise ValueError("Approved photo registry city mismatch")
         for dish in manifest["dishes"]:
             for a in registry.get("approved",[]):
                 if a.get("user_approved") and a["dish"]==dish["name"]:
@@ -101,7 +102,7 @@ def main():
             result["editorial_selection"]=dish["editorial_selection"]
             a=dish["editorial_selection"]
             if a.get("user_approved"):
-                result["candidates"].append(dict(a,provider="Wikimedia Commons",preview=a["image"],license_url=a["license"],visual_review={"match":"yes","quality":a["quality"]},review_status="visual_candidate"))
+                result["candidates"].append(dict(a,provider=a.get("provider","Wikimedia Commons"),preview=a["image"],license_url=a["license"],visual_review={"match":"yes","quality":a["quality"]},review_status="visual_candidate"))
             report["dishes"].append(result)
             continue
         result["fallback"]=dish.get("fallback")
