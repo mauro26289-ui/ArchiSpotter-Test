@@ -87,7 +87,13 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         try:
             audit=(targeted_audit(city,country,item,history,research,offline=not allow_research) if review is not None else audit_dish(city,country,item,research)) if not errors else {"supported":False,"failed_checks":errors}
             if not errors and review is not None:
-                audit=apply_editorial_review(audit,cached_editorial_review(item,history) or review(item))
+                # Do not pay for editorial review while documentary checks are unresolved.
+                # Keep any exact-scope editorial approval already obtained.
+                editorial=cached_editorial_review(item,history)
+                if editorial is not None:
+                    audit=apply_editorial_review(audit,editorial)
+                elif not audit["failed_checks"]:
+                    audit=apply_editorial_review(audit,review(item))
         except Exception as exc:
             history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
             return dict(item,status="processing_error",error=str(exc),audit_history=history)
@@ -106,6 +112,9 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 doc=item.get("documentation") or {}
                 if not doc.get("facts"):
                     break
+            elif review is not None and set(audit["failed_checks"])=={"translations"}:
+                # Editorial corrections use existing facts, not a new research call.
+                doc=item.get("documentation") or {}
             else:
                 doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
             old_doc=item.get("documentation") or {}
