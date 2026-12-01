@@ -16,7 +16,13 @@ def merge(base,update):
     if old.keys()!=new.keys():raise ValueError("Dish selection mismatch")
     def rank(d):
         return (is_closed(d),len(cached_documentary_checks(d,d.get("audit_history",[]))),d.get("status")=="audited_candidate",bool(d.get("languages")),len((d.get("documentation") or {}).get("facts",[])))
-    result=dict(base,dishes=[new[d["name"]] if not is_closed(d) and rank(new[d["name"]])>rank(d) else d for d in base["dishes"]],publication_allowed=False,status="needs_review")
+    def choose(old,new):
+        if is_closed(old):return old
+        before=cached_documentary_checks(old,old.get("audit_history",[]))
+        after=cached_documentary_checks(new,new.get("audit_history",[]))
+        if not before.keys() <= after.keys():return old
+        return new if rank(new)>rank(old) else old
+    result=dict(base,dishes=[choose(d,new[d["name"]]) for d in base["dishes"]],publication_allowed=False,status="needs_review")
     if all(is_closed(d) for d in result["dishes"]):result["status"]="audited_candidates"
     return result
 
