@@ -7,14 +7,10 @@ import json
 def publisher(url):
     host=(urlsplit(url).hostname or "").lower().removeprefix("www.")
     if any(x in url.lower() for x in ("wikipedia","wikimedia","wiktionary","wikisort","viki.cat")): return None
-    if host.endswith(("visitbarcelona.com","barcelonaturisme.cat","barcelonaturisme.com")): return "barcelona-tourism"
-    if host.endswith(("cocina-mallorquina.com","cocina-mallorquina.es")): return "cocina-mallorquina"
-    return host or None
-
-def institutional_identity(url,city,country):
-    host=(urlsplit(url).hostname or "").lower().removeprefix("www.")
-    # Explicit jurisdiction mapping; never infer authority from a domain suffix.
-    return country.strip().casefold()=="españa" and city.strip().casefold()=="madrid" and host in {"comunidad.madrid","esmadrid.com","madrid.es","visitmadrid.es","gestionesytramites.madrid.org"}
+    # Group subdomains conservatively; common country-code suffixes retain the registrant.
+    labels=host.split(".")
+    size=3 if len(labels)>2 and len(labels[-1])==2 and labels[-2] in {"co","com","org","net","gov","ac"} else 2
+    return ".".join(labels[-size:]) or None
 
 CHECKS=("local_identity","category","description","origin","translations")
 
@@ -33,7 +29,7 @@ def audit_dish(city,country,row,research=audit_search,targets=CHECKS):
         ". If insufficient, search official local tourism, cultural institutions, culinary associations and reputable local publications using local dish names. "
         "Exclude Wikipedia, Wikimedia, Wiktionary, encyclopedia mirrors and viki.cat; retry targeted search if they dominate. "
         "Cite exact independently retrieved eligible URLs for each factual pass. Return uncertain if evidence is insufficient. "
-        "Local identity requires two independent publishers or one competent official institution explicitly identifying the dish as local. "
+        "Local identity requires two independent publishers explicitly identifying the dish as local. "
         "Documented origins and legends require two independent publishers; mirrors and translations do not count separately. "
         "Check typical serving context; tapas and cold dishes are not automatically street food. Verify every factual claim. "
         "The origin key means historical accuracy of supplied text, not discovery of invention. Distinguish first mention from invention; "
@@ -62,7 +58,7 @@ def audit_dish(city,country,row,research=audit_search,targets=CHECKS):
         check["accepted_source_urls"]=sorted(evidence)
         if key in format_errors or check.get("verdict")!="pass" or not check.get("explanation") or (key!="translations" and not evidence):
             failures.append(key)
-        elif ((key=="local_identity" and not any(institutional_identity(s,city,country) for s in evidence)) or (key=="origin" and row.get("origin_kind")!="uncertain")) and len({publisher(s) for s in evidence})<2:
+        elif (key=="local_identity" or (key=="origin" and row.get("origin_kind")!="uncertain")) and len({publisher(s) for s in evidence})<2:
             failures.append(key)
     return {"audit_version":3,"checks":checks,"cited_urls":urls,"failed_checks":failures,"supported":not failures,"format_errors":format_errors}
 
@@ -106,7 +102,7 @@ def editorial_review(row):
     """Independent text-only review; no web tool or new historical research."""
     import os,urllib.request
     schema={"type":"object","properties":{"translations":AUDIT_CHECK_SCHEMA},"required":["translations"],"additionalProperties":False}
-    prompt="Review all six texts in ES EN IT for grammar, natural wording, semantic equivalence, ingredients, dates and degree of certainty. Compare against supplied documentary facts for unsupported additions. Empty history in all three languages is allowed; do not invent missing history. Explicitly reject meaningless phrases such as llamadas del guiso con callos. Do not invent facts or judge whether an unknown origin can be discovered. Return pass when all supplied texts are sound, including when all histories are empty. Return fail only for a concrete defect, quoting the affected phrase and specifying the correction. Before returning, ensure verdict and explanation agree; never return fail with an explanation that says the texts are correct or that the verdict should be pass. source_urls must be empty. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
+    prompt="Review all six texts in ES EN IT for grammar, natural wording, semantic equivalence, ingredients, dates and degree of certainty. Compare against supplied documentary facts for unsupported additions. Empty history in all three languages is allowed; do not invent missing history. Reject meaningless phrases. Do not invent facts or judge whether an unknown origin can be discovered. Return pass when all supplied texts are sound, including when all histories are empty. Return fail only for a concrete defect, quoting the affected phrase and specifying the correction. Before returning, ensure verdict and explanation agree; never return fail with an explanation that says the texts are correct or that the verdict should be pass. source_urls must be empty. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
     payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_schema","name":"editorial_review","strict":True,"schema":schema}},"max_output_tokens":1000}
     req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=120) as response:raw=json.load(response)
