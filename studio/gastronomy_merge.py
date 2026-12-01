@@ -1,0 +1,23 @@
+"""Merge only improvements from a targeted run, preserving complete records."""
+import json,sys
+from pathlib import Path
+
+def merge(base,update):
+    for key in ("city","country","requested_dishes"):
+        if base[key]!=update[key]:raise ValueError("Report mismatch: "+key)
+    def index(report):
+        rows=report["dishes"]
+        result={d["name"]:d for d in rows}
+        if len(result)!=len(rows):raise ValueError("Duplicate dish")
+        return result
+    old,new=index(base),index(update)
+    if old.keys()!=new.keys():raise ValueError("Dish selection mismatch")
+    def rank(d):
+        return (d.get("status")=="audited_candidate",bool(d.get("languages")),len(d.get("documentation",{}).get("facts",[])))
+    result=dict(base,dishes=[new[d["name"]] if rank(new[d["name"]])>rank(d) else d for d in base["dishes"]],publication_allowed=False,status="needs_review")
+    return result
+
+if __name__=="__main__":
+    a,b=map(Path,sys.argv[1:])
+    result=merge(json.loads(a.read_text()),json.loads(b.read_text()))
+    a.write_text(json.dumps(result,ensure_ascii=False,indent=2))
