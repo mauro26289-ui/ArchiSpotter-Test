@@ -18,6 +18,8 @@ def review(candidate, bounds=None):
     elif not (-90<=bounds["south"]<=bounds["north"]<=90 and -180<=bounds["west"]<=bounds["east"]<=180): missing.append("city_bounds")
     elif not (bounds["south"]<=lat<=bounds["north"] and bounds["west"]<=lon<=bounds["east"]): missing.append("city_coordinates")
     evidence=candidate.get("menu_evidence")
+    if evidence is None and len(candidate["dishes"])>1:
+        missing.append("menu_evidence")
     if evidence is not None:
         for dish in candidate["dishes"]:
             entry=evidence.get(dish,{}) if isinstance(evidence,dict) else {}
