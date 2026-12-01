@@ -59,13 +59,11 @@ jobs:
           if [[ "$EVENT" == workflow_dispatch && "$MODE" == resume && -z "$IDS" ]]; then
             IDS=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/studio-gastronomy.yml/runs" -f branch="$BRANCH" -f event=workflow_dispatch -f status=success -F per_page=50 --jq '.workflow_runs[].id' | while read -r id; do
               tmp=$(mktemp -d)
-              if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name gastronomy-research --dir "$tmp" >&2 && python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d.get("status")!="planned" and len(d.get("dishes",[]))==d.get("requested_dishes") and len(d["dishes"])>0' "$tmp/studio-gastronomy/gastronomy.json" >&2; then
-                rm -rf "$tmp"
-                echo "$id"
-                break
+              if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name gastronomy-research --dir "$tmp" >&2; then
+                python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); d=json.loads((p/"gastronomy.json").read_text()); r=json.loads((p/"verified-registry.json").read_text()); assert d.get("status")!="planned" and len(d["dishes"])==d["requested_dishes"] and d["dishes"]; print(json.dumps([d["city"],d["country"],sorted(x["name"] for x in d["dishes"]),sum(len(x["verified_checks"]) for x in r["dishes"]),int(sys.argv[2])]))' "$tmp/studio-gastronomy" "$id" || true
               fi
               rm -rf "$tmp"
-            done)
+            done | python -c 'import json,sys; rows=[json.loads(x) for x in sys.stdin]; latest=rows[0] if rows else None; print(max((x for x in rows if x[:3]==latest[:3]),key=lambda x:(x[3],x[4]))[4] if latest else "")')
             test -n "$IDS" || { echo "No resumable report found"; exit 1; }
           fi
           if [[ "$IDS" =~ ^[0-9]+(,[0-9]+)?$ ]]; then
@@ -145,6 +143,24 @@ jobs:
       - name: Export verified documentary registry (offline)
         if: success() && github.event_name == 'workflow_dispatch'
         run: python studio/gastronomy_audit.py studio-gastronomy/gastronomy.json studio-gastronomy/verified-registry.json
+      - name: Prevent regression outside selected dish
+        if: success() && github.event_name == 'workflow_dispatch' && steps.resume_ids.outputs.base != '' && inputs.only_dish != ''
+        env:
+          ONLY_DISH: ${{ inputs.only_dish }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          base = json.loads(Path("previous-gastronomy/studio-gastronomy/verified-registry.json").read_text())
+          result = json.loads(Path("studio-gastronomy/verified-registry.json").read_text())
+          rows = {d["name"]: d for d in result["dishes"]}
+          for old in base["dishes"]:
+              if old["name"].casefold() == os.environ["ONLY_DISH"].strip().casefold():
+                  continue
+              new = rows[old["name"]]
+              assert old["languages"] == new["languages"], f"Unexpected text change: {old['name']}"
+              assert old["verified_checks"].keys() <= new["verified_checks"].keys(), f"Lost verification: {old['name']}"
+          PY
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch'
         with:
