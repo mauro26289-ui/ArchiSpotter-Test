@@ -1,6 +1,6 @@
 import unittest
 import json
-from restaurant_audit import extract_findings, valid_proposal
+from restaurant_audit import extract_findings, valid_proposal, apply_proposals
 from restaurant_validate import review
 from restaurant_discovery import is_directory
 
@@ -117,6 +117,22 @@ class RestaurantTests(unittest.TestCase):
         self.assertFalse(valid_proposal("official_menu_url",dict(entry,verdict="unknown")))
         self.assertTrue(valid_proposal("menu_evidence:A",dict(entry,value=dict(url=url,excerpt="A"))))
         self.assertFalse(valid_proposal("menu_evidence:A",dict(entry,value=dict(url=url,excerpt=""))))
+
+    def test_apply_proposals_preserves_original(self):
+        from copy import deepcopy
+        task={"name":"Example","address":"Old address","dishes":["A"],"menu_evidence":{"A":{"url":"https://example.com/menu","excerpt":"A"}},"existing_ratings":[]}
+        original=deepcopy(task)
+        proposals={"verified_address":{"value":"New address"},"coordinates":{"value":{"latitude":40.5,"longitude":1.5}},"menu_evidence:A":{"value":{"url":"https://example.com/new-menu","excerpt":"New A"}},"menu_evidence:B":{"value":{"url":"https://example.com/menu","excerpt":"B"}},"verified_ratings":{"value":[{"score":4.7,"verified":True}]},"city_bounds":{"value":self.bounds}}
+        draft=apply_proposals(task,proposals)
+        self.assertEqual(task,original)
+        self.assertEqual(draft["address"],"New address")
+        self.assertEqual(draft["latitude"],40.5)
+        self.assertEqual(draft["menu_evidence"]["A"]["excerpt"],"New A")
+        self.assertNotIn("B",draft["menu_evidence"])
+        self.assertFalse(draft["proposed_ratings"][0]["verified"])
+        self.assertFalse(draft["publication_allowed"])
+        draft["proposed_bounds"]["north"]=0
+        self.assertEqual(self.bounds["north"],41)
 
     def test_credentials(self):
         self.candidate["official_menu_url"]="https://user:password@example.com/menu"
