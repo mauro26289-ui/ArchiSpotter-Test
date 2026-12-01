@@ -278,6 +278,12 @@ def lock_verified_fields(previous,revised,audit):
     failed=set(audit.get("failed_checks",[]))
     for check,field in (("description","description"),("origin","history")):
         if check in failed or audit.get("checks",{}).get(check,{}).get("verdict")!="pass":continue
+        # A failed editorial check may require a linguistic change to a verified
+        # field. Only unlock it when the reviewer explicitly identifies that field.
+        # Changed text will require a fresh exact-scope documentary check.
+        editorial_note=str(audit.get("checks",{}).get("translations",{}).get("explanation","")).casefold()
+        if "translations" in failed and field in editorial_note:
+            continue
         for lang,values in (previous.get("languages") or {}).items():
             if lang in (result.get("languages") or {}) and field in values:
                 result["languages"][lang][field]=values[field]
