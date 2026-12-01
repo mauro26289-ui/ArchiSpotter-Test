@@ -27,6 +27,7 @@ on:
       - 'studio/test_city_photos.py'
       - 'studio/restaurant_discovery.py'
       - 'studio/restaurant_validate.py'
+      - 'studio/test_restaurant_pipeline.py'
       - 'studio/gastronomy_merge.py'
       - 'studio/gastronomy_recover.py'
       - 'studio/city_discovery.py'
@@ -51,6 +52,7 @@ jobs:
       - run: python -m py_compile studio/restaurant_discovery.py studio/restaurant_validate.py
       - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
       - run: python -m unittest discover -s studio -p 'test_city_photos.py' -v
+      - run: python -m unittest discover -s studio -p 'test_restaurant_pipeline.py' -v
       - id: resume_ids
         if: github.event_name == 'workflow_dispatch'
         env:
