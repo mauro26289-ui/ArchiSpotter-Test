@@ -45,6 +45,10 @@ def correct_and_audit(city,country,item,research=search,write=editorial):
             item=draft({"name":item["name"],"category":item.get("category")},doc,write)
     return dict(item,status="needs_review",audit_history=history)
 
+def reuse_rows(previous):
+    aliases={"dessert":"restaurant","sopa tradicional catalana":"restaurant"}
+    return [{"name":d["name"],"category":aliases.get(d["category"],d["category"])} for d in previous["dishes"]]
+
 def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
@@ -55,11 +59,11 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     selected,urls=selection if selection is not None else research("Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
     rows=selected["dishes"]
     if len(rows)!=count or any(not isinstance(r.get("name"),str) or not r["name"].strip() for r in rows) or len({r["name"].strip().casefold() for r in rows})!=count: raise ValueError("Invalid dish selection")
+    if any(r.get("category") not in ("restaurant","street_food") for r in rows):raise ValueError("Invalid selected category before research")
     report["selection_sources"]=urls
     report["status"]="researching"
     save()
     for row in rows:
-        if row.get("category") not in ("restaurant","street_food"):raise ValueError("Invalid selected category")
         doc=document(city,country,row,research)
         item=draft(row,doc,write)
         citations=doc["cited_urls"]
@@ -83,6 +87,6 @@ def main():
     if a.reuse_selection:
         previous=json.loads(a.reuse_selection.read_text())
         if previous["city"]!=a.city or previous["country"]!=a.country: p.error("Previous city/country mismatch")
-        selection=({"dishes":[{"name":d["name"],"category":d["category"]} for d in previous["dishes"]]},previous["selection_sources"])
+        selection=({"dishes":reuse_rows(previous)},previous["selection_sources"])
     run(a.city,a.country,a.count,a.live,selection=selection)
 if __name__=="__main__":main()
