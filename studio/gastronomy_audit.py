@@ -134,6 +134,21 @@ def targeted_audit(city,country,row,history,research,offline=False):
     result["researched_checks"]=list(targets)
     return result
 
+def import_registry(report,registry):
+    """Restore exact-scope documentary evidence from a matching saved registry."""
+    if any(report.get(k)!=registry.get(k) for k in ("city","country")):
+        raise ValueError("Registry city/country mismatch")
+    saved={r["name"]:r for r in registry["dishes"]}
+    for row in report["dishes"]:
+        old=saved.get(row["name"],{})
+        checks={k:v for k,v in old.get("verified_checks",{}).items() if k in CHECKS[:-1] and check_scope(old,k)==check_scope(row,k) and v.get("verdict")=="pass" and v.get("accepted_source_urls") and all(publisher(u) for u in v["accepted_source_urls"])}
+        if checks:
+            entry={"record":{k:old.get(k) for k in ("name","category","origin_kind","languages")},"audit":{"audit_version":3,"checks":checks,"failed_checks":[k for k in CHECKS[:-1] if k not in checks],"cited_urls":sorted({u for v in checks.values() for u in v["accepted_source_urls"]})}}
+            history=row.setdefault("audit_history",[])
+            if entry not in history:history.insert(0,entry)
+    return report
+
+
 def consolidate_report(report):
     """Export exact-scope verified documentary checks without network or model calls."""
     rows=[]
@@ -146,4 +161,8 @@ if __name__=="__main__":
     import sys
     from pathlib import Path
     report=json.loads(Path(sys.argv[1]).read_text())
+    if len(sys.argv)==4 and sys.argv[3]=="--import":
+        registry=json.loads(Path(sys.argv[2]).read_text())
+        Path(sys.argv[1]).write_text(json.dumps(import_registry(report,registry),ensure_ascii=False,indent=2))
+        sys.exit(0)
     Path(sys.argv[2]).write_text(json.dumps(consolidate_report(report),ensure_ascii=False,indent=2))
