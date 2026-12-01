@@ -72,7 +72,7 @@ def check_scope(row,key):
 
 def verified_evidence(audit,check):
     cited={canonical(u) for u in audit.get("cited_urls",[]) if canonical(u)}
-    return [u for u in check.get("accepted_source_urls",[]) if u in cited and publisher(u)]
+    return sorted({u for u in check.get("accepted_source_urls",[])+check.get("accumulated_source_urls",[]) if u in cited and publisher(u)})
 
 def preserve_checks(item,audit,history):
     """Reuse passed checks only for identical content, never override a substantive rejection."""
@@ -84,9 +84,10 @@ def preserve_checks(item,audit,history):
         if key in result.get("format_errors",[]) or current.get("verdict")!="pass":continue
         for entry in reversed(history):
             old=entry.get("audit",{})
-            if old.get("audit_version")!=3 or key in old.get("failed_checks",[]) or key in old.get("format_errors",[]):continue
-            if check_scope(entry.get("record",{}),key)!=check_scope(item,key):continue
+            if old.get("audit_version")!=3 or check_scope(entry.get("record",{}),key)!=check_scope(item,key):continue
             check=old.get("checks",{}).get(key,{})
+            if check.get("verdict")=="fail":break
+            if key in old.get("failed_checks",[]) or key in old.get("format_errors",[]):continue
             if check.get("verdict")!="pass":continue
             evidence=verified_evidence(old,check)
             if key!="translations" and not evidence:continue
