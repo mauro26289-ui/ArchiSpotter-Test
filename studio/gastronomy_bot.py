@@ -101,7 +101,7 @@ def reuse_rows(previous):
     aliases={"dessert":"restaurant","sopa tradicional catalana":"restaurant"}
     return [{"name":d["name"],"category":aliases.get(d["category"],d["category"])} for d in previous["dishes"]]
 
-def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None,resume=None,only_dish=None,replacement_name=None,replacement_url=None):
+def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None,resume=None,only_dish=None,replacement_name=None,replacement_url=None,reuse_only=False):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save(): (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
@@ -137,6 +137,8 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             continue
         stored_doc=prior.get("documentation") if prior else None
         usable_doc=bool(isinstance(stored_doc,dict) and stored_doc.get("facts") and stored_doc.get("cited_urls"))
+        if reuse_only and (not usable_doc or evidence_count(stored_doc)<2):
+            report['dishes'].append(prior or dict(row,status='needs_review'));save();continue
         doc=stored_doc if usable_doc else None
         try:
             doc=stored_doc if usable_doc else document(city,country,row,research)
@@ -156,12 +158,12 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         report["dishes"].append(item);save()
         if audit_enabled:
             try:
-                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=True)
+                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=not reuse_only)
             except Exception as exc:
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
     # Bounded replacement, only for full resumed audited runs; never replace API errors.
-    if resume and audit_enabled:
+    if resume and audit_enabled and not reuse_only:
         report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
         report["replacement_attempts"]=list(resume.get("replacement_attempts",[]))
         excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]+report["replacement_attempts"] if d.get("name")}
@@ -218,6 +220,7 @@ def main():
     p.add_argument("--only-dish")
     p.add_argument("--replacement-name")
     p.add_argument("--replacement-url")
+    p.add_argument("--reuse-only",action="store_true")
     p.add_argument("--editorial-only",action="store_true")
     p.add_argument("--count",type=int,default=6);p.add_argument("--live",action="store_true")
     a=p.parse_args()
@@ -229,5 +232,6 @@ def main():
         selection=({"dishes":reuse_rows(previous)},previous["selection_sources"])
     resume=json.loads(a.resume_report.read_text()) if a.resume_report else None
     if a.only_dish and not resume:p.error("--only-dish requires --resume-report")
-    run(a.city,a.country,a.count,a.live,selection=selection,resume=resume,only_dish=a.only_dish,audit_enabled=not a.editorial_only,replacement_name=a.replacement_name,replacement_url=a.replacement_url)
+    if a.reuse_only and not resume:p.error('--reuse-only requires --resume-report')
+    run(a.city,a.country,a.count,a.live,selection=selection,resume=resume,only_dish=a.only_dish,audit_enabled=not a.editorial_only,replacement_name=a.replacement_name,replacement_url=a.replacement_url,reuse_only=a.reuse_only)
 if __name__=="__main__":main()
