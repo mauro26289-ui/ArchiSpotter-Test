@@ -38,6 +38,10 @@ def validate_dish(row, urls):
             if not any(w in str(t.get("history","")).casefold() for w in words):errors.append("legend_label_"+lang)
     return errors,evidence
 
+def evidence_count(doc):
+    cited={canonical(u) for u in doc.get('cited_urls',[]) if canonical(u)}
+    return len({publisher(canonical(u)) for f in doc.get('facts',[]) for u in f.get('sources',[]) if canonical(u) in cited and publisher(canonical(u))})
+
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True):
     history=[]
     for attempt in range(2):
@@ -60,8 +64,15 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                     break
             else:
                 doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
+            old_doc=item.get("documentation") or {}
+            if evidence_count(old_doc)>=2 and evidence_count(doc)<2:
+                history[-1]["revision_rejected"]="insufficient independent publishers in replacement documentation"
+                break
             category=doc.get("category",item.get("category"))
-            item=draft({"name":item["name"],"category":category,"revision_context":{"previous_languages":item.get("languages"),"failed_checks":audit["failed_checks"],"audit":audit.get("checks",{})}},doc,write)
+            try:
+                item=draft({"name":item["name"],"category":category,"revision_context":{"previous_languages":item.get("languages"),"failed_checks":audit["failed_checks"],"audit":audit.get("checks",{})}},doc,write)
+            except Exception as exc:
+                return dict(item,status="processing_error",error=str(exc),pending_documentation=doc,audit_history=history)
     return dict(item,status="needs_review",audit_history=history)
 
 def reuse_rows(previous):
