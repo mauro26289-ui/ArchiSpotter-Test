@@ -141,7 +141,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         if only_dish and row["name"].casefold()!=only_dish.strip().casefold():
             report["dishes"].append(prior);save()
             continue
-        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==3 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0] and "llamadas del guiso con callos" not in prior.get("languages",{}).get("es",{}).get("description","").casefold():
+        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==3 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0] and "llamadas del guiso con callos" not in json.dumps(prior.get("languages",{}),ensure_ascii=False).casefold():
             report["dishes"].append(prior);save()
             continue
         if replacement_name:
