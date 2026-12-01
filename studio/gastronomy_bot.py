@@ -109,7 +109,8 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     if not live:return report
     Path("studio-city").mkdir(exist_ok=True)
     if resume is not None:
-        if resume.get("city")!=city or resume.get("country")!=country: raise ValueError("Previous city/country mismatch")
+        if any(str(resume.get(k,"")).strip().casefold()!=v.strip().casefold() for k,v in (("city",city),("country",country))): raise ValueError("Previous city/country mismatch")
+        city,country=resume["city"],resume["country"]
         selected={"dishes":reuse_rows(resume)}
         if only_dish:
             if sum(d["name"].casefold()==only_dish.strip().casefold() for d in selected["dishes"])!=1: raise ValueError("Dish not present in previous report")
