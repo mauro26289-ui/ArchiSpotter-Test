@@ -107,6 +107,30 @@ def apply_proposals(task, proposals):
     candidate["publication_allowed"]=False
     return candidate
 
+def certify_draft(draft, proposals, findings, citations, bounds):
+    from copy import deepcopy
+    from restaurant_validate import review
+    candidate=deepcopy(draft)
+    candidate["verified_address"]=candidate.get("address")
+    candidate["ratings"]=candidate.get("existing_ratings",[])
+    # A cited model verdict is a candidate-level audit, not publication approval.
+    def supported(check):
+        entry=findings.get(check,{})
+        return entry.get("verdict")=="pass" and bool(entry.get("evidence")) and bool(entry.get("source_urls")) and all(u in citations for u in entry["source_urls"])
+    if "verified_ratings" in proposals:
+        candidate["ratings"]=[dict(r,verified=True) for r in candidate["proposed_ratings"]]
+    if supported("menu_review") and not any(k in proposals for k in ("official_menu_url","official_menu_source","menu_excerpt")) and not any(k.startswith("menu_evidence:") for k in proposals):
+        candidate["menu_reviewed"]=True
+    if supported("location_review") and not any(k in proposals for k in ("verified_address","location_source","coordinates","city_coordinates")):
+        candidate["location_reviewed"]=True
+    # Changed claims require another independent review.
+    if any(k in proposals for k in ("official_menu_url","official_menu_source","menu_excerpt")) or any(k.startswith("menu_evidence:") for k in proposals):
+        candidate["menu_reviewed"]=False
+    if any(k in proposals for k in ("verified_address","location_source","coordinates","city_coordinates")):
+        candidate["location_reviewed"]=False
+    validation=review(candidate,bounds)
+    return candidate,validation
+
 def consolidate(plan, report):
     candidates=[]
     for task in plan["tasks"]:
@@ -117,10 +141,9 @@ def consolidate(plan, report):
                    for check,entry in findings.items()
                    if check in task["pending_checks"] and valid_proposal(check,entry) and all(url in citations for url in entry["source_urls"])}
         draft=apply_proposals(task,proposals)
-        from restaurant_validate import review
-        validation=review(dict(draft,verified_address=draft.get("address"),ratings=draft.get("existing_ratings",[])),plan.get("bounds"))
+        draft,validation=certify_draft(draft,proposals,findings,citations,plan.get("bounds"))
         candidates.append({"original":task,"proposed_updates":proposals,"draft":draft,"validation":validation,
-                           "findings":findings,"status":"pending_final_review","publication_allowed":False})
+                           "findings":findings,"status":validation["status"],"publication_allowed":False})
     return {"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":candidates}
 
 def main():
