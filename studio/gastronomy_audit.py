@@ -25,6 +25,8 @@ def audit_search(prompt):
     return search(prompt,schema=AUDIT_SCHEMA)
 
 def audit_dish(city,country,row,research=audit_search,targets=CHECKS):
+    if research is search:
+        research = audit_search
     result,urls=research(
         "Only research these requested checks: "+json.dumps(list(targets))+
         ". Retrieve existing source leads first: "+json.dumps([u for u in row.get("sources",[]) if publisher(u)],ensure_ascii=False)+
