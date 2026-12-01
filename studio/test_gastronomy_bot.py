@@ -335,3 +335,22 @@ class GastronomyTests(unittest.TestCase):
         self.assertFalse(preserve_checks(changed,new,history)["supported"])
         new["checks"]["description"]["verdict"]="fail"
         self.assertFalse(preserve_checks(row,new,history)["supported"])
+
+    def test_targeted_audit_skips_verified_documentary_checks(self):
+        from gastronomy_audit import targeted_audit,CHECKS
+        url="https://www.comunidad.madrid/example"
+        row={"name":"Cocido","category":"restaurant","origin_kind":"uncertain","languages":{"es":{"description":"Guiso","history":"Tradición"}}}
+        checks={k:{"verdict":"pass","explanation":"Supported","source_urls":[url],"accepted_source_urls":[url]} for k in CHECKS}
+        old={"audit_version":3,"checks":checks,"failed_checks":[],"format_errors":[],"cited_urls":[url]}
+        history=[{"record":row,"audit":old}]
+        def forbidden(prompt):raise AssertionError("Unexpected web search")
+        result=targeted_audit("Madrid","España",row,history,forbidden)
+        self.assertEqual(result["researched_checks"],[])
+        self.assertTrue(result["supported"])
+        changed=dict(row,languages={"es":{"description":"Guiso","history":"Otra tradición"}})
+        def research(prompt):
+            self.assertIn('Only research these requested checks: ["origin"]',prompt)
+            return {"checks":checks},[url]
+        result=targeted_audit("Madrid","España",changed,history,research)
+        self.assertEqual(result["researched_checks"],["origin"])
+        self.assertTrue(result["supported"])
