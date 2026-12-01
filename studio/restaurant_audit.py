@@ -51,13 +51,20 @@ def main():
         key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         if report["results"].get(key,{}).get("status")=="pending_evidence_review":
             saved=report["results"][key]
-            findings=extract_findings(saved.get("response",[]),saved.get("cited_urls",[]),task["pending_checks"])
-            if findings:
+            findings=saved.get("findings",{})
+            if set(findings)==set(task["pending_checks"]):
                 continue
+            remaining=[check for check in task["pending_checks"] if check not in findings]
+        else:
+            findings={}
+            remaining=task["pending_checks"]
         try:
-            result=research(task,plan["city"],plan["country"])
+            result=research(dict(task,pending_checks=remaining),plan["city"],plan["country"])
+            if findings:
+                result["prior_findings"]=findings
+                result["findings"]={**findings,**result["findings"]}
         except Exception as exc:
-            report["results"][key]={"task":task,"status":"blocked","error":type(exc).__name__}
+            report["results"][key]={"task":task,"status":"pending_evidence_review" if findings else "blocked","findings":findings,"error":type(exc).__name__}
             destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
             raise
         report["results"][key]=dict(result,task=task)
@@ -67,7 +74,7 @@ def main():
     for task in plan["tasks"]:
         key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         result=report["results"].get(key,{})
-        findings=extract_findings(result.get("response",[]),result.get("cited_urls",[]),task["pending_checks"])
+        findings=result.get("findings",{})
         active.append({"name":task["name"],"address":task.get("address"),"dishes":task["dishes"],"findings":findings,"unresolved":[check for check in task["pending_checks"] if findings.get(check,{}).get("verdict")!="pass"],"publication_allowed":False})
     (destination.parent/"audit-evidence.json").write_text(json.dumps({"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":active},ensure_ascii=False,indent=2))
 
