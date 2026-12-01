@@ -106,7 +106,10 @@ def consolidate(plan, report):
         proposals={check:{"value":entry["value"],"source_urls":entry["source_urls"],"evidence":entry["evidence"]}
                    for check,entry in findings.items()
                    if check in task["pending_checks"] and valid_proposal(check,entry)}
-        candidates.append({"original":task,"proposed_updates":proposals,"draft":apply_proposals(task,proposals),
+        draft=apply_proposals(task,proposals)
+        from restaurant_validate import review
+        validation=review(dict(draft,verified_address=draft.get("address"),ratings=draft.get("existing_ratings",[])),plan.get("bounds"))
+        candidates.append({"original":task,"proposed_updates":proposals,"draft":draft,"validation":validation,
                            "findings":findings,"status":"pending_final_review","publication_allowed":False})
     return {"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":candidates}
 
