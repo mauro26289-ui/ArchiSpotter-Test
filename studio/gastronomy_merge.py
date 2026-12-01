@@ -1,6 +1,8 @@
 """Merge only improvements from a targeted run, preserving complete records."""
 import json,sys
 from pathlib import Path
+from gastronomy_audit import cached_documentary_checks
+from gastronomy_bot import is_closed
 
 def merge(base,update):
     for key in ("city","country","requested_dishes"):
@@ -13,8 +15,9 @@ def merge(base,update):
     old,new=index(base),index(update)
     if old.keys()!=new.keys():raise ValueError("Dish selection mismatch")
     def rank(d):
-        return (d.get("status")=="audited_candidate",bool(d.get("languages")),len(d.get("documentation",{}).get("facts",[])))
-    result=dict(base,dishes=[new[d["name"]] if rank(new[d["name"]])>rank(d) else d for d in base["dishes"]],publication_allowed=False,status="needs_review")
+        return (is_closed(d),len(cached_documentary_checks(d,d.get("audit_history",[]))),d.get("status")=="audited_candidate",bool(d.get("languages")),len((d.get("documentation") or {}).get("facts",[])))
+    result=dict(base,dishes=[new[d["name"]] if not is_closed(d) and rank(new[d["name"]])>rank(d) else d for d in base["dishes"]],publication_allowed=False,status="needs_review")
+    if all(is_closed(d) for d in result["dishes"]):result["status"]="audited_candidates"
     return result
 
 if __name__=="__main__":
