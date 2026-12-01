@@ -1,11 +1,30 @@
 import json, os, sys, hashlib, urllib.request
 from pathlib import Path
 
+def extract_findings(messages, urls, pending):
+    try:
+        data=json.loads("".join(c["text"] for c in messages))
+    except (ValueError,KeyError,TypeError):
+        return {}
+    if not isinstance(data,dict) or not isinstance(data.get("findings"),dict):
+        return {}
+    findings={}
+    for check in pending:
+        entry=data["findings"].get(check)
+        if not isinstance(entry,dict): continue
+        sources=entry.get("source_urls")
+        evidence=entry.get("evidence")
+        if entry.get("verdict") not in ("pass","fail","unknown"): continue
+        if not isinstance(sources,list) or not sources or not all(isinstance(u,str) and u in urls for u in sources): continue
+        if not isinstance(evidence,str) or not evidence.strip(): continue
+        findings[check]=entry
+    return findings
+
 def research(task, city, country):
     prompt=("Independently verify only the pending checks in this restaurant record. "
             "Use official menus for dishes, reliable location sources for coordinates and actual review platforms for ratings. "
             "Do not invent evidence or treat the supplied claims as verified. "
-            "Return JSON with findings for each requested check, verdict pass/fail/unknown, source URLs and evidence. "
+            "Return JSON with a findings object keyed by exact requested check. Each entry contains verdict (pass/fail/unknown), source_urls (array), evidence (string), and value (verified data if available). "
             "Include rating scale and review count where available. Do not use markdown fences. "
             +json.dumps({"city":city,"country":country,"task":task},ensure_ascii=False))
     payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search_preview","search_context_size":"medium"}],"tool_choice":{"type":"web_search_preview"},"input":prompt,"max_output_tokens":3000}
@@ -16,7 +35,7 @@ def research(task, city, country):
     urls=sorted({a["url"] for c in messages for a in c.get("annotations",[]) if a.get("type")=="url_citation" and a.get("url","").startswith("https://")})
     if data.get("status")!="completed" or not urls or not any(o.get("type")=="web_search_call" for o in data.get("output",[])):
         raise ValueError("Incomplete independent evidence")
-    return {"status":"pending_evidence_review","response":messages,"cited_urls":urls,"usage":data.get("usage",{})}
+    return {"status":"pending_evidence_review","response":messages,"cited_urls":urls,"findings":extract_findings(messages,urls,task["pending_checks"]),"usage":data.get("usage",{})}
 
 def main():
     plan=json.loads(Path(sys.argv[1]).read_text())
