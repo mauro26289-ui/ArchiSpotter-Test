@@ -423,3 +423,30 @@ class GastronomyTests(unittest.TestCase):
         self.assertTrue(all(not v["history"] for v in result["languages"].values()))
         self.assertEqual(result["documentation"],doc)
         self.assertNotIn("revision_context",result)
+
+    def test_closed_dish_never_calls_api_even_editorial_only(self):
+        from gastronomy_bot import run
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        row={"name":"Closed","category":"restaurant","status":"audited_candidate","errors":[],"audit_history":[{"audit":{"supported":True,"audit_version":2}}]}
+        previous={"city":"Madrid","country":"España","dishes":[row]}
+        def forbidden(*args,**kwargs):self.fail("Closed dish called API")
+        with TemporaryDirectory() as tmp:
+            for audit in (True,False):
+                result=run("Madrid","España",1,True,research=forbidden,write=forbidden,out=Path(tmp),resume=previous,audit_enabled=audit)
+                self.assertEqual(result["dishes"],[row])
+
+    def test_resume_batch_preserves_sixth_pending_dish(self):
+        from gastronomy_bot import run
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        rows=[{"name":"Dish "+str(i),"category":"restaurant","status":"needs_review"} for i in range(6)]
+        previous={"city":"Madrid","country":"España","dishes":rows}
+        calls=[]
+        def research(prompt):
+            calls.append(prompt)
+            raise RuntimeError("Simulated failure")
+        with TemporaryDirectory() as tmp:
+            result=run("Madrid","España",6,True,research=research,out=Path(tmp),resume=previous)
+        self.assertEqual(len(calls),5)
+        self.assertEqual(result["dishes"][5],rows[5])
