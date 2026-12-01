@@ -127,9 +127,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
             if not allow_research:
-                if not errors and "translations" not in audit["failed_checks"]:
-                    # Missing documentary evidence cannot be resolved by rewriting offline.
-                    break
+                # Only editorial defects can be corrected without documentary research.
                 if not any(e.startswith(("text_","repeated_text_","legend_label_","inline_url_","duplicate_translations")) for e in errors) and "translations" not in audit["failed_checks"]:
                     break
                 doc=item.get("documentation") or {}
