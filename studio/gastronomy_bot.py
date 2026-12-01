@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from city_discovery import search
 from city_evidence import canonical
-from gastronomy_audit import audit_dish
+from gastronomy_audit import audit_dish,publisher
 from gastronomy_document import document,draft,editorial
 
 def validate_dish(row, urls):
@@ -23,7 +23,7 @@ def validate_dish(row, urls):
     if not errors and len({languages[l]["description"].strip().casefold() for l in ("es","en","it")})<3: errors.append("duplicate_translations")
     cited={canonical(s) for s in urls if canonical(s)}
     evidence=sorted({canonical(s) for s in (row.get("sources") or []) if canonical(s)} & cited)
-    if len({urlsplit(s).hostname.removeprefix("www.") for s in evidence})<2: errors.append("independent_source_hosts")
+    if len({publisher(s) for s in evidence if publisher(s)})<2: errors.append("independent_source_hosts")
     if row.get("origin_kind")=="legend":
         markers={"es":("leyenda","tradición oral"),"en":("legend","oral tradition"),"it":("leggenda","tradizione orale")}
         for lang,words in markers.items():
@@ -36,7 +36,11 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
-        audit=audit_dish(city,country,item,research) if not errors else {"supported":False,"failed_checks":errors}
+        try:
+            audit=audit_dish(city,country,item,research) if not errors else {"supported":False,"failed_checks":errors}
+        except Exception as exc:
+            history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
+            return dict(item,status="processing_error",error=str(exc),audit_history=history)
         history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":audit})
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
@@ -89,15 +93,17 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             continue
         stored_doc=prior.get("documentation") if prior else None
         usable_doc=bool(isinstance(stored_doc,dict) and stored_doc.get("facts") and stored_doc.get("cited_urls"))
+        doc=stored_doc if usable_doc else None
         try:
             doc=stored_doc if usable_doc else document(city,country,row,research)
             item=dict(prior) if usable_doc and audit_enabled and prior.get("languages") else draft(row,doc,write)
             citations=doc["cited_urls"]
         except Exception as exc:
-            report["dishes"].append({**row,"status":"processing_error","error":str(exc),"documentation":stored_doc if usable_doc else None})
+            report["dishes"].append({**row,"status":"processing_error","error":str(exc),"documentation":doc})
             save()
             continue
         errors,evidence=validate_dish(item,citations)
+        item.pop("error",None)
         item.update(errors=errors,verified_source_overlap=evidence,status="needs_review" if errors else "pending_independent_review")
         report["dishes"].append(item);save()
         if audit_enabled:
