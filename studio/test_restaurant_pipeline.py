@@ -1,4 +1,6 @@
 import unittest
+import json
+from restaurant_audit import extract_findings
 from restaurant_validate import review
 from restaurant_discovery import is_directory
 
@@ -51,6 +53,20 @@ class RestaurantTests(unittest.TestCase):
         result=review(self.candidate,self.bounds)
         self.assertEqual(result["rating_platforms"],1)
         self.assertEqual(result["rating_average"],4.7)
+
+    def test_audit_findings(self):
+        url="https://example.com/menu"
+        entry=dict(verdict="pass",source_urls=[url],evidence="Menu excerpt")
+        messages=[dict(text=json.dumps({"findings":{"menu_review":entry,"unexpected":entry}}))]
+        self.assertEqual(extract_findings(messages,[url],["menu_review"]),{"menu_review":entry})
+        self.assertEqual(extract_findings(messages,[],["menu_review"]),{})
+        self.assertEqual(extract_findings(messages,[url],["location_review"]),{})
+
+    def test_audit_invalid_response(self):
+        self.assertEqual(extract_findings([dict(text="not JSON")],[],["menu_review"]),{})
+        entry=dict(verdict="pass",source_urls=["https://example.com"],evidence="")
+        messages=[dict(text=json.dumps({"findings":{"menu_review":entry}}))]
+        self.assertEqual(extract_findings(messages,["https://example.com"],["menu_review"]),{})
 
     def test_credentials(self):
         self.candidate["official_menu_url"]="https://user:password@example.com/menu"
