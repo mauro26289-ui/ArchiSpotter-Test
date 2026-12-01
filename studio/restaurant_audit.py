@@ -147,9 +147,11 @@ def main():
             result=research(dict(task,pending_checks=remaining),plan["city"],plan["country"])
             if findings:
                 result["prior_findings"]=findings
+                result["response"]=saved.get("response",[])+result.get("response",[])
+                result["cited_urls"]=sorted(set(saved.get("cited_urls",[])+result.get("cited_urls",[])))
                 result["findings"]={**findings,**result["findings"]}
         except Exception as exc:
-            report["results"][key]={"task":task,"status":"pending_evidence_review" if findings else "blocked","findings":findings,"error":type(exc).__name__}
+            report["results"][key]={**report["results"].get(key,{}),"task":task,"status":"pending_evidence_review" if findings else "blocked","findings":findings,"error":type(exc).__name__}
             destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
             raise
         report["results"][key]=dict(result,task=task)
