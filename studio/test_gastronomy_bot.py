@@ -1,7 +1,8 @@
-import unittest,tempfile
+import unittest,tempfile,json,os
+from unittest.mock import patch,MagicMock
 from pathlib import Path
 from gastronomy_bot import run,validate_dish,correct_and_audit,reuse_rows
-from gastronomy_document import document
+from gastronomy_document import document,editorial
 
 class GastronomyTests(unittest.TestCase):
     def test_dry_run(self):
@@ -66,3 +67,31 @@ class GastronomyTests(unittest.TestCase):
             def forbidden(prompt):self.fail("Unexpected paid call")
             with self.assertRaisesRegex(ValueError,"Invalid selected category"):
                 run("Test","Test",2,True,forbidden,Path(folder),selection=({"dishes":[{"name":"A","category":"restaurant"},{"name":"B","category":"invalid"}]},[]))
+
+    def test_resume_uses_existing_documentation_without_web(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        def forbidden(prompt): self.fail("Resume must not repeat documentary web research")
+        languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
+        previous={"city":"Barcelona","country":"España","selection_sources":urls,"dishes":[
+            {"name":name,"category":"restaurant","documentation":{"facts":[{"text":"A previously checked fact","sources":urls}],"origin_kind":"uncertain","cited_urls":urls}}
+            for name in ("Pa amb tomàquet","Crema catalana")
+        ]}
+        with tempfile.TemporaryDirectory() as folder:
+            result=run("Barcelona","España",6,True,forbidden,Path(folder),audit_enabled=False,
+                       write=lambda p:{"languages":languages},resume=previous,only_dish="Pa amb tomàquet")
+            self.assertEqual(result["requested_dishes"],1)
+            self.assertEqual(result["status"],"pending_independent_review")
+            self.assertEqual(result["dishes"][0]["documentation"],previous["dishes"][0]["documentation"])
+            self.assertFalse(result["publication_allowed"])
+
+    def test_editorial_api_strict_schema_parses_languages(self):
+        languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
+        fake=MagicMock()
+        fake.__enter__.return_value=fake
+        fake.__exit__.return_value=False
+        fake.read.return_value=json.dumps({"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":json.dumps({"languages":languages})}]}]}).encode()
+        with patch.dict(os.environ,{"OPENAI_API_KEY":"test-only"}),patch("gastronomy_document.urllib.request.urlopen",return_value=fake) as request:
+            self.assertEqual(editorial("test")["languages"],languages)
+            payload=json.loads(request.call_args.args[0].data.decode())
+            self.assertEqual(payload["text"]["format"]["type"],"json_schema")
+            self.assertEqual(payload["text"]["format"]["schema"]["properties"]["languages"]["required"],["es","en","it"])
