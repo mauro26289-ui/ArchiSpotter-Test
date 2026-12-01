@@ -167,22 +167,33 @@ def reuse_rows(previous):
     aliases={"dessert":"restaurant"}
     return [{"name":d["name"],"category":aliases.get(d["category"],"restaurant" if d["category"].startswith("sopa tradicional ") else d["category"])} for d in previous["dishes"]]
 
+def export_manifests(report,out):
+    city,country=report["city"],report["country"]
+    out.mkdir(parents=True,exist_ok=True)
+    manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d,require_editorial=True)]}
+    (out/"restaurant-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+    photos=[]
+    for d in manifest["dishes"]:
+        name=d["name"]
+        queries=list(dict.fromkeys([name,name+" traditional food",name+" "+city,name+" dish"]))
+        photos.append({"name":name,"queries":queries,"visual_criteria":"","visual_confusers":[]})
+    photo_manifest=dict(manifest,dishes=photos)
+    (out/"photo-manifest.json").write_text(json.dumps(photo_manifest,ensure_ascii=False,indent=2))
+
 def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None,resume=None,only_dish=None,replacement_name=None,replacement_url=None,reuse_only=False):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save():
         (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-        manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d,require_editorial=True)]}
-        (out/"restaurant-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
-        photos=[]
-        for d in manifest["dishes"]:
-            name=d["name"]
-            queries=list(dict.fromkeys([name,name+" traditional food",name+" "+city,name+" dish"]))
-            photos.append({"name":name,"queries":queries,"visual_criteria":"","visual_confusers":[]})
-        photo_manifest=dict(manifest,dishes=photos)
-        (out/"photo-manifest.json").write_text(json.dumps(photo_manifest,ensure_ascii=False,indent=2))
+        export_manifests(report,out)
     save()
-    if not live:return report
+    if not live:
+        if resume is not None:
+            if (resume["city"],resume["country"])!=(city,country):raise ValueError("Previous city/country mismatch")
+            report=copy.deepcopy(resume)
+            report["publication_allowed"]=False
+            save()
+        return report
     Path("studio-city").mkdir(exist_ok=True)
     if resume is not None:
         if any(str(resume.get(k,"")).strip().casefold()!=v.strip().casefold() for k,v in (("city",city),("country",country))): raise ValueError("Previous city/country mismatch")
