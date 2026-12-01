@@ -1,6 +1,6 @@
 import unittest,tempfile
 from pathlib import Path
-from gastronomy_bot import run,validate_dish,correct_and_audit
+from gastronomy_bot import run,validate_dish,correct_and_audit,reuse_rows
 from gastronomy_document import document
 
 class GastronomyTests(unittest.TestCase):
@@ -56,3 +56,13 @@ class GastronomyTests(unittest.TestCase):
             self.assertEqual(len(calls),1)
             self.assertEqual(result["status"],"pending_independent_review")
             self.assertFalse(result["publication_allowed"])
+
+    def test_legacy_categories(self):
+        previous={"dishes":[{"name":"Crema catalana","category":"dessert"},{"name":"Escudella","category":"sopa tradicional catalana"}]}
+        self.assertEqual([r["category"] for r in reuse_rows(previous)],["restaurant","restaurant"])
+
+    def test_invalid_selection_before_paid_calls(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def forbidden(prompt):self.fail("Unexpected paid call")
+            with self.assertRaisesRegex(ValueError,"Invalid selected category"):
+                run("Test","Test",2,True,forbidden,Path(folder),selection=({"dishes":[{"name":"A","category":"restaurant"},{"name":"B","category":"invalid"}]},[]))
