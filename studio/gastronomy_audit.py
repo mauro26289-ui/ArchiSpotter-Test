@@ -157,13 +157,11 @@ def cached_documentary_checks(row,history):
 def targeted_audit(city,country,row,history,research,offline=False):
     cached=cached_documentary_checks(row,history)
     targets=tuple(k for k in CHECKS[:-1] if k not in cached)
-    if offline:
-        return {"audit_version":3,"checks":cached,"cited_urls":sorted({u for v in cached.values() for u in v["accepted_source_urls"]}),"failed_checks":list(targets),"format_errors":[],"supported":not targets,"researched_checks":[]}
-    result=audit_dish(city,country,row,research,targets) if targets else {"audit_version":3,"checks":{},"cited_urls":[],"failed_checks":[],"format_errors":[],"supported":True}
+    result=audit_dish(city,country,row,research,targets) if targets and not offline else {"audit_version":3,"checks":{},"cited_urls":[],"failed_checks":list(targets),"format_errors":[],"supported":not targets}
     result["checks"]={k:v for k,v in result["checks"].items() if k in targets}
     result["checks"].update(cached)
     result["cited_urls"]=sorted(set(result["cited_urls"])|{u for v in cached.values() for u in v["accepted_source_urls"]})
-    result["researched_checks"]=list(targets)
+    result["researched_checks"]=[] if offline else list(targets)
     return result
 
 def import_registry(report,registry):
