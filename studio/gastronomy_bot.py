@@ -1,5 +1,5 @@
 """Bot 1: local dishes and editorial research only."""
-import argparse,json
+import argparse,json,copy
 from pathlib import Path
 from urllib.parse import urlsplit
 from city_discovery import search as raw_search
@@ -42,8 +42,28 @@ def evidence_count(doc):
     cited={canonical(u) for u in doc.get('cited_urls',[]) if canonical(u)}
     return len({publisher(canonical(u)) for f in doc.get('facts',[]) for u in f.get('sources',[]) if canonical(u) in cited and publisher(canonical(u))})
 
+def accumulate_identity(item,audit,history):
+    # Identity is scoped to the same dish and city (history belongs to this run/report).
+    # Never pool description, origin or translation evidence across changed texts.
+    check=audit.get("checks",{}).get("local_identity",{})
+    if check.get("verdict")!="pass" or not check.get("explanation"):return audit
+    evidence=set()
+    for entry in history+[{"record":item,"audit":audit}]:
+        if entry.get("record",{}).get("name")!=item.get("name"):continue
+        a=entry.get("audit",{})
+        k=a.get("checks",{}).get("local_identity",{})
+        if k.get("verdict")!="pass" or not k.get("explanation"):continue
+        cited={canonical(u) for u in a.get("cited_urls",[]) if canonical(u)}
+        evidence.update(u for u in k.get("accepted_source_urls",[]) if u in cited and publisher(u))
+    if len({publisher(u) for u in evidence})<2:return audit
+    result=copy.deepcopy(audit)
+    result["checks"]["local_identity"]["accumulated_source_urls"]=sorted(evidence)
+    result["failed_checks"]=[k for k in audit["failed_checks"] if k!="local_identity"]
+    result["supported"]=not result["failed_checks"]
+    return result
+
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True):
-    history=[]
+    history=list(item.get("audit_history",[]))
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
@@ -52,6 +72,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         except Exception as exc:
             history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
             return dict(item,status="processing_error",error=str(exc),audit_history=history)
+        audit=accumulate_identity(item,audit,history)
         history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":audit})
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
@@ -157,11 +178,21 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 if len(candidates)!=1:continue
                 candidate=candidates[0]
                 name=candidate.get("name","").strip()
-                if not name or name.casefold() in excluded or candidate.get("category") not in ("restaurant","street_food"):continue
+                if not name or (name.casefold() in excluded and not replacement_name) or any(d["name"].casefold()==name.casefold() for d in report["dishes"]) or candidate.get("category") not in ("restaurant","street_food"):continue
                 excluded.add(name.casefold())
                 candidate["name"]=name
                 def targeted_research(prompt):
                     return research(prompt+("\nRetrieve and verify this source lead independently: "+replacement_url if replacement_name and replacement_url else ""))
+                saved=next((d for d in reversed(report["replacement_attempts"]) if d.get("name")==name and d.get("languages") and d.get("documentation")),None) if replacement_name else None
+                if saved:
+                    replacement=copy.deepcopy(saved)
+                    replacement["languages"]["es"]["description"]=replacement["languages"]["es"]["description"].replace("dessalado","desalado")
+                    replacement=correct_and_audit(city,country,replacement,research,write)
+                    if replacement.get("status")=="audited_candidate":
+                        report["discarded_dishes"].append(dict(item,replacement=name,discard_reason="Explicit replacement"))
+                        report["dishes"][i]=replacement
+                    else:report["replacement_attempts"].append(replacement)
+                    save();continue
                 doc=document(city,country,candidate,targeted_research)
                 if not doc.get("facts") or evidence_count(doc)<2:
                     report["replacement_attempts"].append(dict(candidate,status="needs_review",errors=["independent_source_hosts"],documentation=doc));save();continue
