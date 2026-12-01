@@ -50,7 +50,10 @@ def main():
     for task in plan["tasks"]:
         key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         if report["results"].get(key,{}).get("status")=="pending_evidence_review":
-            continue
+            saved=report["results"][key]
+            findings=extract_findings(saved.get("response",[]),saved.get("cited_urls",[]),task["pending_checks"])
+            if findings:
+                continue
         try:
             result=research(task,plan["city"],plan["country"])
         except Exception as exc:
