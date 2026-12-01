@@ -125,8 +125,8 @@ def main():
     print("Provider configuration:", report["providers"], flush=True)
     for dish in manifest["dishes"]:
         queries=list(dict.fromkeys(dish["queries"]))
-        if not 3<=len(queries)<=4:
-            raise ValueError("Expected 3-4 distinct queries: "+dish["name"])
+        if not 1<=len(queries)<=4:
+            raise ValueError("Expected 1-4 distinct queries: "+dish["name"])
         result={"name":dish["name"],"visual_criteria":dish.get("visual_criteria",""),"visual_confusers":dish.get("visual_confusers",[]),"queries":queries,"candidates":[],"rejected":[],"attempts":[]}
         if dish.get("editorial_selection"):
             result["editorial_selection"]=dish["editorial_selection"]
@@ -151,6 +151,7 @@ def main():
                 if k in seen or row["provider"] not in {p[0] for p in providers} or (row["provider"],row.get("matched_query")) not in completed or assess(row,dish) or (row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[])) or (row["provider"]=="Unsplash" and row["id"] in dish.get("excluded_unsplash_ids",[])): continue
                 seen.add(k)
                 result["candidates"].append(dict(row,review_status="pending"))
+        completed &= {(row["provider"],row.get("matched_query")) for row in result["candidates"]}
         for name,fn,env in providers:
             for query in queries:
                 attempt={"provider":name,"query":query}
