@@ -96,7 +96,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             report["requested_dishes"]=1
         urls=resume.get("selection_sources",[])
     else:
-        selected,urls=selection if selection is not None else research("Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
+        selected,urls=selection if selection is not None else research("Start discovery with TasteAtlas (site:tasteatlas.com) for the city and its region, then cross-check with official local tourism and culinary institutions. If TasteAtlas lacks coverage, use local sources. Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
     rows=selected["dishes"]
     if len(rows)!=count or any(not isinstance(r.get("name"),str) or not r["name"].strip() for r in rows) or len({r["name"].strip().casefold() for r in rows})!=count: raise ValueError("Invalid dish selection")
     if any(r.get("category") not in ("restaurant","street_food") for r in rows):raise ValueError("Invalid selected category before research")
