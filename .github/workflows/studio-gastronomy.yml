@@ -76,7 +76,13 @@ jobs:
         run: |
           if [[ "$EVENT" == workflow_dispatch && "$MODE" == resume && -z "$IDS" ]]; then
             IDS=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/studio-gastronomy.yml/runs" -f branch="$BRANCH" -f event=workflow_dispatch -f status=success -F per_page=50 --jq '.workflow_runs[].id' | while read -r id; do
-              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="gastronomy-research" and .expired==false) | .id' | grep -q .; then echo "$id"; break; fi
+              tmp=$(mktemp -d)
+              if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name gastronomy-research --dir "$tmp" >&2 && python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d.get("status")!="planned" and len(d.get("dishes",[]))==d.get("requested_dishes") and len(d["dishes"])>0' "$tmp/studio-gastronomy/gastronomy.json" >&2; then
+                rm -rf "$tmp"
+                echo "$id"
+                break
+              fi
+              rm -rf "$tmp"
             done)
             test -n "$IDS" || { echo "No resumable report found"; exit 1; }
           fi
@@ -119,6 +125,7 @@ jobs:
         run: |
           args=()
           if [ -n "$REUSE_RUN_ID" ]; then
+            python -c 'import json; d=json.load(open("previous-gastronomy/studio-gastronomy/gastronomy.json")); assert d.get("status")!="planned" and len(d.get("dishes",[]))==d.get("requested_dishes") and len(d["dishes"])>0, "Invalid resume report"'
             mapfile -t metadata < <(python -c 'import json; d=json.load(open("previous-gastronomy/studio-gastronomy/gastronomy.json")); print(d["city"]); print(d["country"]); print(d["requested_dishes"])')
             test "${#metadata[@]}" -eq 3 || exit 1
             CITY="${metadata[0]}"
