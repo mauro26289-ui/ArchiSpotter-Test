@@ -92,7 +92,7 @@ class GastronomyTests(unittest.TestCase):
         fake.__enter__.return_value=fake
         fake.__exit__.return_value=False
         fake.read.return_value=json.dumps({"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":json.dumps({"languages":languages})}]}]}).encode()
-        with patch.dict(os.environ,{"OPENAI_API_KEY":"test-only"}),patch("gastronomy_document.urllib.request.urlopen",return_value=fake) as request:
+        with patch.dict(os.environ,{"OPENAI_API_KEY":"test-only"}),patch("urllib.request.urlopen",return_value=fake) as request:
             self.assertEqual(editorial("test")["languages"],languages)
             payload=json.loads(request.call_args.args[0].data.decode())
             self.assertEqual(payload["text"]["format"]["type"],"json_schema")
