@@ -16,10 +16,6 @@ on:
         description: 'Optional one-dish smoke test (exact name)'
         required: false
         type: string
-      replacement_name:
-        description: "Explicit replacement dish (optional)"
-        required: false
-        type: string
       reuse_only:
         description: 'Recover saved facts; no new documentary search or replacement'
         type: boolean
@@ -51,6 +47,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
       - id: resume_ids
+        if: github.event_name == 'workflow_dispatch'
         env:
           IDS: ${{ inputs.reuse_run_id }}
           MODE: ${{ inputs.city != '' && 'new' || 'resume' }}
@@ -101,6 +98,7 @@ jobs:
             python studio/gastronomy_audit.py previous-gastronomy/studio-gastronomy/gastronomy.json previous-gastronomy/studio-gastronomy/verified-registry.json --import
           fi
       - name: Research
+        if: github.event_name == 'workflow_dispatch'
         env:
           CITY: ${{ inputs.city || 'Barcelona' }}
           COUNTRY: ${{ inputs.country || 'España' }}
@@ -110,7 +108,6 @@ jobs:
           NEW_CITY: ${{ inputs.city }}
           REUSE_ONLY: ${{ inputs.reuse_only }}
           ONLY_DISH: ${{ inputs.only_dish }}
-          REPLACEMENT_NAME: ${{ inputs.replacement_name }}
           LIVE: ${{ inputs.live }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -142,16 +139,13 @@ jobs:
           if [ -n "$ONLY_DISH" ]; then
             args+=(--only-dish "$ONLY_DISH")
           fi
-          if [ -n "$REPLACEMENT_NAME" ]; then
-            args+=(--replacement-name "$REPLACEMENT_NAME")
-          fi
           if [ "$LIVE" = "true" ]; then args+=(--live); fi
           python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" "${args[@]}"
       - name: Export verified documentary registry (offline)
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         run: python studio/gastronomy_audit.py studio-gastronomy/gastronomy.json studio-gastronomy/verified-registry.json
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         with:
           name: gastronomy-research
           path: |
