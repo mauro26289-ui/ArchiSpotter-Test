@@ -67,9 +67,32 @@ def accumulate_identity(item,audit,history):
     result["supported"]=not result["failed_checks"]
     return result
 
+def recover_verified_description(item,history):
+    """Restore exact previously verified descriptions, never transfer approval to new text."""
+    from gastronomy_audit import cached_documentary_checks
+    if "description" in cached_documentary_checks(item,history):
+        return item
+    for entry in reversed(history):
+        old=entry.get("record",{})
+        if old.get("name")!=item.get("name") or old.get("documentation")!=item.get("documentation"):
+            continue
+        langs=old.get("languages") or {}
+        if not all(isinstance(langs.get(l,{}).get("description"),str) and langs[l]["description"].strip() for l in ("es","en","it")):
+            continue
+        candidate=copy.deepcopy(item)
+        if not all(isinstance(candidate.get("languages",{}).get(l),dict) for l in ("es","en","it")):
+            return item
+        for lang in ("es","en","it"):
+            candidate["languages"][lang]["description"]=langs[lang]["description"]
+        if "description" in cached_documentary_checks(candidate,history):
+            return candidate
+    return item
+
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True,review=None):
     from gastronomy_audit import preserve_checks,editorial_review,apply_editorial_review,targeted_audit,cached_editorial_review
     history=list(item.get("audit_history",[]))
+    if review is not None:
+        item=recover_verified_description(item,history)
     # In reuse-only mode, omit optional unverified history rather than repeatedly
     # drafting origin claims that cannot be independently checked offline.
     if not allow_research and review is not None:
