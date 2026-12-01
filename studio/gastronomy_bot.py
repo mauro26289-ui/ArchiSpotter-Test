@@ -189,9 +189,10 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
     # Bounded replacement, only for full resumed audited runs; never replace API errors.
-    if resume and audit_enabled and not reuse_only and only_dish:
+    if resume:
         report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
         report["replacement_attempts"]=list(resume.get("replacement_attempts",[]))
+    if resume and audit_enabled and not reuse_only and only_dish:
         excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]+report["replacement_attempts"] if d.get("name")}
         for i,item in enumerate(list(report["dishes"])):
             if only_dish and item["name"].casefold()!=only_dish.strip().casefold():continue
