@@ -1,0 +1,21 @@
+"""Independent evidence review, without photos or venues."""
+from city_discovery import search
+from city_evidence import canonical
+from urllib.parse import urlsplit
+import json
+
+CHECKS=("local_identity","category","description","origin","translations")
+
+def audit_dish(city,country,row,research=search):
+    result,urls=research("Independently research the following dish. Verify local identity, category, factual description, historical origin or explicitly labeled legend, and semantic equivalence of ES EN IT translations. Do not assume supplied claims are true. Return JSON with checks object keyed local_identity, category, description, origin, translations. Each check must contain verdict (pass, fail, uncertain), explanation, source_urls. Distinguish unknown origin from invented origin. Data: "+json.dumps([city,country,row],ensure_ascii=False))
+    cited={canonical(s) for s in urls if canonical(s)}
+    checks=result.get("checks") or {}
+    failures=[]
+    for key in CHECKS:
+        check=checks.get(key) or {}
+        evidence={canonical(s) for s in (check.get("source_urls") or []) if canonical(s)} & cited
+        if check.get("verdict")!="pass" or not check.get("explanation") or not evidence:
+            failures.append(key)
+        elif key in ("local_identity","origin") and len({urlsplit(s).hostname.removeprefix("www.") for s in evidence})<2:
+            failures.append(key)
+    return {"checks":checks,"cited_urls":urls,"failed_checks":failures,"supported":not failures}
