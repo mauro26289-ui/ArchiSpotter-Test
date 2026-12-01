@@ -1,6 +1,7 @@
 import json, sys
 from pathlib import Path
 from urllib.parse import urlsplit
+from restaurant_discovery import is_directory
 
 def review(candidate, bounds=None):
     missing=[]
@@ -8,9 +9,11 @@ def review(candidate, bounds=None):
         if not isinstance(candidate.get(key),str) or not candidate[key].strip(): missing.append(key)
     for key in ("official_menu_url","location_source"):
         if key not in missing and urlsplit(candidate[key]).scheme!="https": missing.append(key)
+    if "official_menu_url" not in missing and is_directory(candidate["official_menu_url"]): missing.append("official_menu_source")
     lat,lon=candidate.get("latitude"),candidate.get("longitude")
     if type(lat) not in (float,int) or type(lon) not in (float,int) or not (-90<=lat<=90 and -180<=lon<=180): missing.append("coordinates")
-    elif bounds is None: missing.append("city_bounds")
+    elif not isinstance(bounds,dict) or not all(type(bounds.get(k)) in (int,float) for k in ("south","north","west","east")): missing.append("city_bounds")
+    elif not (-90<=bounds["south"]<=bounds["north"]<=90 and -180<=bounds["west"]<=bounds["east"]<=180): missing.append("city_bounds")
     elif not (bounds["south"]<=lat<=bounds["north"] and bounds["west"]<=lon<=bounds["east"]): missing.append("city_coordinates")
     if candidate.get("menu_reviewed") is not True: missing.append("menu_review")
     if candidate.get("location_reviewed") is not True: missing.append("location_review")
