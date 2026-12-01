@@ -3,10 +3,14 @@ import argparse,json
 from pathlib import Path
 from city_discovery import parse_object
 from gastronomy_document import normalize_document
+from gastronomy_bot import recover_verified_description
 
 def recover(report,folder):
-    for row in report["dishes"]:
-        if row.get("documentation",{}).get("facts"):continue
+    for i,row in enumerate(report["dishes"]):
+        if row.get("status") != "audited_candidate":
+            row = recover_verified_description(row, row.get("audit_history", []))
+            report["dishes"][i] = row
+        if (row.get("documentation") or {}).get("facts"):continue
         pending=row.get("pending_documentation") or {}
         urls=pending.get("cited_urls",[])
         if not urls:continue
