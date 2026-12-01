@@ -1,4 +1,4 @@
-import json,re,urllib.request,os
+import json,re,urllib.request,os,argparse
 from urllib.parse import quote
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -68,13 +68,20 @@ def inspect(row):
             return {"status":"license_candidate" if reusable else "restricted_or_unknown","license_url":license,"author":obj.get("creator") or obj.get("author"),"evidence":row["source"]}
     return {"status":"no_exact_license_metadata"}
 def main():
-    path=Path("studio-city/web-photo-review.json")
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--input",default="studio-city/web-photo-review.json")
+    parser.add_argument("--output",default="studio-city/web-photo-licenses.json")
+    args=parser.parse_args()
+    path=Path(args.input)
     report=json.loads(path.read_text())
     for dish in report["dishes"]:
         for row in dish["candidates"]:
-            if not row.get("visual_pass"):continue
+            if not (row.get("visual_pass") or row.get("review_status")=="visual_candidate"):continue
             try:row["license_check"]=inspect(row)
             except Exception as e:row["license_check"]={"status":"error","error":type(e).__name__}
             row["publication_allowed"]=False
-    Path("studio-city/web-photo-licenses.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    report["publication_allowed"]=False
+    output=Path(args.output)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
