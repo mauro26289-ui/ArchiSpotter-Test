@@ -74,6 +74,30 @@ def valid_proposal(check, entry):
         return isinstance(value,dict) and isinstance(value.get("url"),str) and value["url"] in sources and not is_directory(value["url"]) and isinstance(value.get("excerpt"),str) and bool(value["excerpt"].strip())
     return False
 
+def apply_proposals(task, proposals):
+    from copy import deepcopy
+    candidate=deepcopy(task)
+    for check, entry in proposals.items():
+        value=deepcopy(entry["value"])
+        if check in ("official_menu_url","location_source","verified_address","menu_excerpt"):
+            candidate["address" if check=="verified_address" else check]=value
+        elif check=="official_menu_source":
+            candidate["official_menu_url"]=value
+        elif check in ("coordinates","city_coordinates"):
+            candidate.update(latitude=value["latitude"],longitude=value["longitude"])
+        elif check.startswith("menu_evidence:"):
+            dish=check.split(":",1)[1]
+            if dish in candidate["dishes"]:
+                if not isinstance(candidate.get("menu_evidence"),dict):
+                    candidate["menu_evidence"]={}
+                candidate["menu_evidence"][dish]=value
+        elif check=="verified_ratings":
+            candidate["proposed_ratings"]=[dict(rating,verified=False) for rating in value]
+        elif check=="city_bounds":
+            candidate["proposed_bounds"]=value
+    candidate["publication_allowed"]=False
+    return candidate
+
 def consolidate(plan, report):
     candidates=[]
     for task in plan["tasks"]:
@@ -82,7 +106,7 @@ def consolidate(plan, report):
         proposals={check:{"value":entry["value"],"source_urls":entry["source_urls"],"evidence":entry["evidence"]}
                    for check,entry in findings.items()
                    if check in task["pending_checks"] and valid_proposal(check,entry)}
-        candidates.append({"original":task,"proposed_updates":proposals,
+        candidates.append({"original":task,"proposed_updates":proposals,"draft":apply_proposals(task,proposals),
                            "findings":findings,"status":"pending_final_review","publication_allowed":False})
     return {"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":candidates}
 
