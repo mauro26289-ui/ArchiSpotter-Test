@@ -11,7 +11,7 @@ def search(prompt):
         if not any(s in str(exc) for s in ("invalid or ambiguous JSON","No web evidence returned")): raise
         return raw_search(prompt+"\nPerform a targeted web search and include retrieved source URLs. Return exactly one compact JSON object. Escape quotes inside strings. Do not include Markdown, inline citations or additional objects; put source URLs only in the requested source arrays.",**options)
 from city_evidence import canonical
-from gastronomy_audit import audit_dish,publisher,AUDIT_SCHEMA,editorial_review
+from gastronomy_audit import audit_dish,publisher,AUDIT_SCHEMA,editorial_review,verified_evidence
 from gastronomy_document import document,draft,editorial,DOCUMENT_SCHEMA
 
 def validate_dish(row, urls):
@@ -52,16 +52,17 @@ def accumulate_identity(item,audit,history):
     check=audit.get("checks",{}).get("local_identity",{})
     if check.get("verdict")!="pass" or not check.get("explanation"):return audit
     evidence=set()
-    for entry in history+[{"record":item,"audit":audit}]:
+    for entry in reversed(history+[{"record":item,"audit":audit}]):
         if entry.get("record",{}).get("name")!=item.get("name"):continue
         a=entry.get("audit",{})
         k=a.get("checks",{}).get("local_identity",{})
-        if k.get("verdict")!="pass" or not k.get("explanation"):continue
-        cited={canonical(u) for u in a.get("cited_urls",[]) if canonical(u)}
-        evidence.update(u for u in k.get("accepted_source_urls",[]) if u in cited and publisher(u))
+        if k.get("verdict")=="fail":break
+        if k.get("verdict")!="pass" or not k.get("explanation") or "local_identity" in a.get("format_errors",[]):continue
+        evidence.update(verified_evidence(a,k))
     if len({publisher(u) for u in evidence})<2:return audit
     result=copy.deepcopy(audit)
     result["checks"]["local_identity"]["accumulated_source_urls"]=sorted(evidence)
+    result["cited_urls"]=sorted(set(result.get("cited_urls",[]))|evidence)
     result["failed_checks"]=[k for k in audit["failed_checks"] if k!="local_identity" or k in audit.get("format_errors",[])]
     result["supported"]=not result["failed_checks"]
     return result
