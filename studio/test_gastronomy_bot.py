@@ -116,3 +116,19 @@ class GastronomyTests(unittest.TestCase):
         result=document("Test","Test",{"name":"Dish","category":"street_food"},lambda p:({"category":"restaurant","facts":[fact,fact],"origin_kind":"uncertain"},urls))
         self.assertEqual(len(result["facts"]),1)
         self.assertEqual(result["category"],"restaurant")
+
+    def test_publisher_independence(self):
+        from gastronomy_audit import publisher
+        self.assertEqual(publisher("https://fr.visitbarcelona.com/a"),publisher("https://www.barcelonaturisme.cat/b"))
+        self.assertIsNone(publisher("https://mirror.example/content/wikipedia_en_all/a"))
+        self.assertNotEqual(publisher("https://example.org/a"),publisher("https://example.net/b"))
+
+    def test_audit_rejects_unretrieved_sources(self):
+        from gastronomy_audit import audit_dish, CHECKS
+        urls=["https://example.org/a","https://example.net/b"]
+        checks={k:{"verdict":"pass","explanation":"Claim","source_urls":["https://unretrieved.example/a"]} for k in CHECKS}
+        result=audit_dish("Test","Test",{"origin_kind":"documented"},lambda p:({"checks":checks},urls))
+        self.assertFalse(result["supported"])
+        self.assertIn("local_identity",result["failed_checks"])
+        self.assertIn("origin",result["failed_checks"])
+        self.assertEqual(result["audit_version"],2)
