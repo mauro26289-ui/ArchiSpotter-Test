@@ -295,3 +295,14 @@ class GastronomyTests(unittest.TestCase):
             self.assertEqual(result["dishes"][1]["documentation"],fresh)
             docs.assert_called_once()
             drafts.assert_called_once()
+
+    def test_merge_preserves_editorial_records(self):
+        from gastronomy_merge import merge
+        a={"name":"A","languages":{"es":{}},"documentation":{"facts":[1,2]}}
+        b={"name":"B"}
+        improved={"name":"B","languages":{"es":{}},"documentation":{"facts":[1]}}
+        base={"city":"Madrid","country":"España","requested_dishes":2,"dishes":[a,b]}
+        update=dict(base,dishes=[{"name":"A"},improved])
+        self.assertEqual(merge(base,update)["dishes"],[a,improved])
+        with self.assertRaises(ValueError):
+            merge(base,dict(update,city="Barcelona"))
