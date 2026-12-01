@@ -24,8 +24,6 @@ def main():
     if report["dry_run"]:
         return
     key=os.environ.get("OPENAI_API_KEY","").strip()
-    if not key:
-        raise SystemExit("Missing OPENAI_API_KEY")
     cache_path=Path("studio-cache/reviews.json")
     cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
     cache_hits=0
@@ -57,6 +55,11 @@ def main():
                     if row["review_status"]=="visual_candidate": break
                     continue
             if dish_calls>=min(8,16//max(1,active)) or calls>=16 or errors>=3 or halted:
+                continue
+            if not key:
+                row["visual_review_error"]="missing_api_key"
+                errors+=1
+                halted=True
                 continue
             calls+=1
             dish_calls+=1
