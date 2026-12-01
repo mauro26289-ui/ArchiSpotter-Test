@@ -251,3 +251,17 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(result["format_errors"],list(CHECKS))
         self.assertIn("local_identity",result["failed_checks"])
         self.assertEqual(result["checks"]["local_identity"]["accepted_source_urls"],[])
+
+    def test_legacy_document_source_markdown(self):
+        from gastronomy_document import normalize_document
+        url="https://example.org/a"
+        data={"facts":[{"text":"Fact ([site]("+url+"))","source":"([site]("+url+"))"},{"text":"Rejected","source":"https://other.org/b"}]}
+        result=normalize_document(data,[url+"?utm_source=openai"],{"category":"restaurant"})
+        self.assertEqual(result["facts"],[{"text":"Fact","sources":[url]}])
+
+    def test_document_schema_live_wrapper(self):
+        from gastronomy_bot import search
+        from gastronomy_document import DOCUMENT_SCHEMA
+        with patch("gastronomy_bot.raw_search",return_value=({},[])) as call:
+            search("Research facts only, test")
+            self.assertEqual(call.call_args.kwargs["schema"],DOCUMENT_SCHEMA)
