@@ -84,7 +84,7 @@ def main():
     manifest=json.loads(Path(args.manifest).read_text())
     if args.approved_registry:
         registry=json.loads(Path(args.approved_registry).read_text())
-        if registry.get("city")!=manifest["city"]: raise ValueError("Approved photo registry city mismatch")
+        if registry.get("city")!=manifest["city"] or (registry.get("country") and registry["country"]!=manifest.get("country")): raise ValueError("Approved photo registry city/country mismatch")
         for dish in manifest["dishes"]:
             for a in registry.get("approved",[]):
                 if a.get("user_approved") and a["dish"]==dish["name"]:
@@ -92,7 +92,7 @@ def main():
     providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY")]
     if args.allow_commons:
         providers.append(("Wikimedia Commons",commons,None))
-    report={"city":manifest["city"],"dry_run":args.dry_run,"providers":{},"dishes":[]}
+    report={"city":manifest["city"],"country":manifest.get("country"),"dry_run":args.dry_run,"providers":{},"dishes":[]}
     keys={}
     for name,fn,env in providers:
         if env is None:
@@ -156,7 +156,7 @@ def main():
         report["dishes"].append(result)
     if args.openverse:
         extra=json.loads(Path(args.openverse).read_text())
-        if extra["city"]!=manifest["city"]: raise ValueError("Openverse city mismatch")
+        if extra["city"]!=manifest["city"] or (extra.get("country") and extra["country"]!=manifest.get("country")): raise ValueError("Openverse city/country mismatch")
         by_name={d["name"]:d for d in extra["dishes"]}
         for dish in report["dishes"]:
             if dish.get("editorial_selection"): continue
