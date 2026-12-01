@@ -192,6 +192,14 @@ class GastronomyTests(unittest.TestCase):
                 self.assertEqual(len(result["discarded_dishes"]),int(approved))
                 self.assertFalse(result["publication_allowed"])
 
+    def test_pending_documentary_checks_do_not_trigger_editorial_calls(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":{"es":{"description":"Plato","history":""},"en":{"description":"Dish","history":""},"it":{"description":"Piatto","history":""}},"sources":urls,"cited_urls":urls}
+        with patch("gastronomy_bot.validate_dish",return_value=([],urls)),patch("gastronomy_audit.targeted_audit",return_value={"audit_version":3,"checks":{},"failed_checks":["description"],"supported":False,"cited_urls":[]}),patch("gastronomy_audit.cached_editorial_review",return_value=None):
+            result=correct_and_audit("Test","Test",row,research=lambda p:self.fail("No research"),write=lambda p:self.fail("No rewrite"),allow_research=False,review=lambda r:self.fail("No editorial call"))
+        self.assertEqual(result["status"],"needs_review")
+        self.assertEqual(result["audit_history"][-1]["audit"]["failed_checks"],["description"])
+
     def test_no_implicit_replacement_even_when_research_offers_candidate(self):
         previous={"city":"Test","country":"Test","dishes":[{"name":"Old","category":"restaurant","status":"needs_review"}]}
         with tempfile.TemporaryDirectory() as folder, patch("gastronomy_bot.document",return_value={"facts":[]}) as docs:
