@@ -334,6 +334,17 @@ class GastronomyTests(unittest.TestCase):
             docs.assert_called_once()
             drafts.assert_called_once()
 
+    def test_merge_never_replaces_closed_record(self):
+        import copy
+        from gastronomy_merge import merge
+        row={"name":"Dish","status":"audited_candidate","errors":[],"audit_history":[{"audit":{"supported":True}}],"documentation":{"facts":[]}}
+        base={"city":"Madrid","country":"España","requested_dishes":1,"dishes":[row]}
+        update=copy.deepcopy(base)
+        update["dishes"][0]["documentation"]["facts"]=["additional fact"]
+        result=merge(base,update)
+        self.assertEqual(result["dishes"],base["dishes"])
+        self.assertEqual(result["status"],"audited_candidates")
+
     def test_merge_preserves_editorial_records(self):
         from gastronomy_merge import merge
         a={"name":"A","languages":{"es":{}},"documentation":{"facts":[1,2]}}
