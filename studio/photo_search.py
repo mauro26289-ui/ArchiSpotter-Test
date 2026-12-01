@@ -77,6 +77,7 @@ def main():
     parser.add_argument("manifest")
     parser.add_argument("--output",default="studio-output/candidates.json")
     parser.add_argument("--dry-run",action="store_true")
+    parser.add_argument("--allow-commons",action="store_true",help="Explicitly enable Wikimedia fallback")
     parser.add_argument("--openverse",help="Independently verified Openverse report")
     parser.add_argument("--approved-registry",help="Previously approved photo registry for this city")
     args=parser.parse_args()
@@ -88,7 +89,9 @@ def main():
             for a in registry.get("approved",[]):
                 if a.get("user_approved") and a["dish"]==dish["name"]:
                     dish["editorial_selection"]=a
-    providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY"),("Wikimedia Commons",commons,None)]
+    providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY")]
+    if args.allow_commons:
+        providers.append(("Wikimedia Commons",commons,None))
     report={"city":manifest["city"],"dry_run":args.dry_run,"providers":{},"dishes":[]}
     keys={}
     for name,fn,env in providers:
