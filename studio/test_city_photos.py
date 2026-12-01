@@ -1,4 +1,8 @@
 import unittest
+import io, json
+from unittest.mock import patch
+from photo_license import inspect
+from photo_review import apply_review
 from photo_search import assess
 from photo_review import rank_candidate
 class PhotoTests(unittest.TestCase):
@@ -16,3 +20,30 @@ class PhotoTests(unittest.TestCase):
         for changes in ({"license_url":"https://example.com/license"},{"provider":"unknown"},{"source":"https://example.com/photo"},{"license_url":"http://www.pexels.com/license/"}):
             with self.subTest(changes=changes):
                 self.assertEqual(assess(dict(row,**changes),{}),"unverified_license")
+
+    def test_provider_license_identity(self):
+        fixtures=[
+            ("Pexels","123","PEXELS_API_KEY",{"id":123,"url":"https://www.pexels.com/photo/example-123/","photographer":"A","src":{"medium":"https://images.pexels.com/photos/123/example.jpg"}}),
+            ("Unsplash","abc","UNSPLASH_ACCESS_KEY",{"id":"abc","links":{"html":"https://unsplash.com/photos/abc"},"user":{"name":"A"},"urls":{"small":"https://images.unsplash.com/photo-example"}})
+        ]
+        for provider,pid,key,data in fixtures:
+            source=data["url"] if provider=="Pexels" else data["links"]["html"]
+            preview=next(iter((data.get("src") or data["urls"]).values()))
+            row={"provider":provider,"id":pid,"source":source,"preview":preview,"author":"A"}
+            with self.subTest(provider=provider), patch.dict("os.environ",{key:"test-key"}), patch("photo_license.urllib.request.urlopen",side_effect=lambda *a,**k:io.BytesIO(json.dumps(data).encode())):
+                self.assertEqual(inspect(row)["status"],"license_candidate")
+                for change in ({"author":"B"},{"preview":"https://example.com/wrong.jpg"},{"source":"https://example.com/wrong"},{"id":"999"}):
+                    self.assertEqual(inspect(dict(row,**change))["status"],"exact_photo_mismatch")
+
+    def test_missing_license_credentials(self):
+        with patch.dict("os.environ",{"PEXELS_API_KEY":""}), patch("photo_license.urllib.request.urlopen") as request:
+            self.assertEqual(inspect({"provider":"Pexels","id":"123"})["status"],"missing_key")
+            request.assert_not_called()
+
+    def test_cached_visual_review_validation(self):
+        row={}
+        apply_review(row,{"match":"yes","quality":85,"reason":"correct dish"})
+        self.assertEqual(row["review_status"],"visual_candidate")
+        for result in ({"match":"yes","quality":101,"reason":"bad"},{"match":"yes","quality":True,"reason":"bad"},{"match":"unknown","quality":90,"reason":"bad"}):
+            with self.assertRaises(ValueError):
+                apply_review({},result)
