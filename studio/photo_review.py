@@ -37,7 +37,7 @@ def main():
         rows.sort(key=lambda x: rank_candidate(x,dish))
         dish_calls=0
         for row in rows:
-            cache_key=hashlib.sha256(json.dumps(["v5-exact-dish",dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"].split("?")[0]],ensure_ascii=False).encode()).hexdigest()
+            cache_key=hashlib.sha256(json.dumps(["v6-generic-dish",report.get("city"),report.get("country"),dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"],row.get("source"),row.get("license_url")],ensure_ascii=False).encode()).hexdigest()
             if cache_key in cache:
                 result=cache[cache_key]
                 cache_hits+=1
