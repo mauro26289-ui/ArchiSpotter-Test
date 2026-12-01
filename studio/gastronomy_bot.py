@@ -31,7 +31,7 @@ def validate_dish(row, urls):
             if not any(w in str(t.get("history","")).casefold() for w in words):errors.append("legend_label_"+lang)
     return errors,evidence
 
-def correct_and_audit(city,country,item,research=search,write=editorial):
+def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True):
     history=[]
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
@@ -41,7 +41,14 @@ def correct_and_audit(city,country,item,research=search,write=editorial):
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
-            doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
+            if not allow_research:
+                if not any(e.startswith(("text_","repeated_text_","legend_label_","inline_url_","duplicate_translations")) for e in errors):
+                    break
+                doc=item.get("documentation") or {}
+                if not doc.get("facts"):
+                    break
+            else:
+                doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
             item=draft({"name":item["name"],"category":item.get("category")},doc,write)
     return dict(item,status="needs_review",audit_history=history)
 
@@ -49,29 +56,52 @@ def reuse_rows(previous):
     aliases={"dessert":"restaurant","sopa tradicional catalana":"restaurant"}
     return [{"name":d["name"],"category":aliases.get(d["category"],d["category"])} for d in previous["dishes"]]
 
-def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None):
+def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None,resume=None,only_dish=None):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save(): (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     save()
     if not live:return report
     Path("studio-city").mkdir(exist_ok=True)
-    selected,urls=selection if selection is not None else research("Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
+    if resume is not None:
+        if resume.get("city")!=city or resume.get("country")!=country: raise ValueError("Previous city/country mismatch")
+        selected={"dishes":reuse_rows(resume)}
+        if only_dish:
+            selected["dishes"]=[d for d in selected["dishes"] if d["name"].casefold()==only_dish.strip().casefold()]
+            if len(selected["dishes"])!=1: raise ValueError("Dish not present in previous report")
+            count=1
+            report["requested_dishes"]=1
+        urls=resume.get("selection_sources",[])
+    else:
+        selected,urls=selection if selection is not None else research("Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
     rows=selected["dishes"]
     if len(rows)!=count or any(not isinstance(r.get("name"),str) or not r["name"].strip() for r in rows) or len({r["name"].strip().casefold() for r in rows})!=count: raise ValueError("Invalid dish selection")
     if any(r.get("category") not in ("restaurant","street_food") for r in rows):raise ValueError("Invalid selected category before research")
     report["selection_sources"]=urls
     report["status"]="researching"
     save()
+    previous={d["name"].casefold():d for d in resume.get("dishes",[])} if resume else {}
     for row in rows:
-        doc=document(city,country,row,research)
-        item=draft(row,doc,write)
-        citations=doc["cited_urls"]
+        prior=previous.get(row["name"].casefold())
+        stored_doc=prior.get("documentation") if prior else None
+        usable_doc=bool(isinstance(stored_doc,dict) and stored_doc.get("facts") and stored_doc.get("cited_urls"))
+        try:
+            doc=stored_doc if usable_doc else document(city,country,row,research)
+            item=draft(row,doc,write)
+            citations=doc["cited_urls"]
+        except Exception as exc:
+            report["dishes"].append({**row,"status":"processing_error","error":str(exc),"documentation":stored_doc if usable_doc else None})
+            save()
+            continue
         errors,evidence=validate_dish(item,citations)
         item.update(errors=errors,verified_source_overlap=evidence,status="needs_review" if errors else "pending_independent_review")
         report["dishes"].append(item);save()
         if audit_enabled:
-            report["dishes"][-1]=correct_and_audit(city,country,item,research,write);save()
+            try:
+                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=not usable_doc)
+            except Exception as exc:
+                report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
+            save()
     report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d["status"] in ("audited_candidate","pending_independent_review") for d in report["dishes"]) else "needs_review"
     save()
     return report
@@ -80,6 +110,9 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--city",required=True);p.add_argument("--country",required=True)
     p.add_argument("--reuse-selection",type=Path)
+    p.add_argument("--resume-report",type=Path)
+    p.add_argument("--only-dish")
+    p.add_argument("--editorial-only",action="store_true")
     p.add_argument("--count",type=int,default=6);p.add_argument("--live",action="store_true")
     a=p.parse_args()
     if not 1<=a.count<=12 or not a.city.strip() or not a.country.strip():p.error("Invalid input")
@@ -88,5 +121,7 @@ def main():
         previous=json.loads(a.reuse_selection.read_text())
         if previous["city"]!=a.city or previous["country"]!=a.country: p.error("Previous city/country mismatch")
         selection=({"dishes":reuse_rows(previous)},previous["selection_sources"])
-    run(a.city,a.country,a.count,a.live,selection=selection)
+    resume=json.loads(a.resume_report.read_text()) if a.resume_report else None
+    if a.only_dish and not resume:p.error("--only-dish requires --resume-report")
+    run(a.city,a.country,a.count,a.live,selection=selection,resume=resume,only_dish=a.only_dish,audit_enabled=not a.editorial_only)
 if __name__=="__main__":main()
