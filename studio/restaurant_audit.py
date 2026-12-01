@@ -37,6 +37,18 @@ def research(task, city, country):
         raise ValueError("Incomplete independent evidence")
     return {"status":"pending_evidence_review","response":messages,"cited_urls":urls,"findings":extract_findings(messages,urls,task["pending_checks"]),"usage":data.get("usage",{})}
 
+def consolidate(plan, report):
+    candidates=[]
+    for task in plan["tasks"]:
+        key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        findings=report["results"].get(key,{}).get("findings",{})
+        proposals={check:{"value":entry["value"],"source_urls":entry["source_urls"],"evidence":entry["evidence"]}
+                   for check,entry in findings.items()
+                   if check in task["pending_checks"] and entry.get("verdict")=="pass" and entry.get("value") is not None}
+        candidates.append({"original":task,"proposed_updates":proposals,
+                           "findings":findings,"status":"pending_final_review","publication_allowed":False})
+    return {"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":candidates}
+
 def main():
     plan=json.loads(Path(sys.argv[1]).read_text())
     destination=Path("studio-restaurant-review/audit-results.json")
@@ -77,6 +89,8 @@ def main():
         findings=result.get("findings",{})
         active.append({"name":task["name"],"address":task.get("address"),"dishes":task["dishes"],"findings":findings,"unresolved":[check for check in task["pending_checks"] if findings.get(check,{}).get("verdict")!="pass"],"publication_allowed":False})
     (destination.parent/"audit-evidence.json").write_text(json.dumps({"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":active},ensure_ascii=False,indent=2))
+
+    (destination.parent/"consolidated-evidence.json").write_text(json.dumps(consolidate(plan,report),ensure_ascii=False,indent=2))
 
 if __name__=="__main__":
     main()
