@@ -60,6 +60,13 @@ def main():
         report["results"][key]=dict(result,task=task)
         destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
     destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    active=[]
+    for task in plan["tasks"]:
+        key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        result=report["results"].get(key,{})
+        findings=extract_findings(result.get("response",[]),result.get("cited_urls",[]),task["pending_checks"])
+        active.append({"name":task["name"],"address":task.get("address"),"dishes":task["dishes"],"findings":findings,"unresolved":[check for check in task["pending_checks"] if findings.get(check,{}).get("verdict")!="pass"],"publication_allowed":False})
+    (destination.parent/"audit-evidence.json").write_text(json.dumps({"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":active},ensure_ascii=False,indent=2))
 
 if __name__=="__main__":
     main()
