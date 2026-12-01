@@ -12,7 +12,7 @@ on:
         required: true
         default: '6'
       reuse_run_id:
-        description: 'Previous gastronomy run ID (optional)'
+        description: 'Previous run ID, or two IDs separated by comma (base,target update)'
         required: false
         type: string
       only_dish:
@@ -40,6 +40,7 @@ on:
         default: false
   push:
     paths:
+      - 'studio/gastronomy_merge.py'
       - 'studio/gastronomy_recover.py'
       - 'studio/city_discovery.py'
       - 'studio/gastronomy_document.py'
@@ -60,13 +61,31 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
+      - id: resume_ids
+        env:
+          IDS: ${{ inputs.reuse_run_id }}
+        run: |
+          if [[ "$IDS" =~ ^[0-9]+(,[0-9]+)?$ ]]; then
+            echo "base=${IDS%%,*}" >> "$GITHUB_OUTPUT"
+            if [[ "$IDS" == *,* ]]; then echo "update=${IDS#*,}" >> "$GITHUB_OUTPUT"; fi
+          elif [[ -n "$IDS" ]]; then exit 1; fi
       - uses: actions/download-artifact@v4
-        if: ${{ inputs.reuse_run_id != '' }}
+        if: ${{ steps.resume_ids.outputs.base != '' }}
         with:
           name: gastronomy-research
-          run-id: ${{ inputs.reuse_run_id }}
+          run-id: ${{ steps.resume_ids.outputs.base }}
           github-token: ${{ github.token }}
           path: previous-gastronomy
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.resume_ids.outputs.update != '' }}
+        with:
+          name: gastronomy-research
+          run-id: ${{ steps.resume_ids.outputs.update }}
+          github-token: ${{ github.token }}
+          path: update-gastronomy
+      - name: Merge targeted update
+        if: ${{ steps.resume_ids.outputs.update != '' }}
+        run: python studio/gastronomy_merge.py previous-gastronomy/studio-gastronomy/gastronomy.json update-gastronomy/studio-gastronomy/gastronomy.json
       - name: Research
         env:
           CITY: ${{ inputs.city || 'Barcelona' }}
