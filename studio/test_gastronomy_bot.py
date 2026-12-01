@@ -368,3 +368,16 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(revised["languages"]["es"]["description"],"Changed es")
         audit["failed_checks"].append("translations")
         self.assertEqual(lock_verified_fields(previous,revised,audit),revised)
+
+    def test_offline_recovers_earlier_pass_without_search(self):
+        from gastronomy_audit import targeted_audit
+        url="https://www.comunidad.madrid/example"
+        row={"name":"Cocido","category":"restaurant","origin_kind":"uncertain","languages":{l:{"description":"Text "+l,"history":"History "+l} for l in ("es","en","it")}}
+        good={"audit_version":3,"checks":{"description":{"verdict":"pass","accepted_source_urls":[url]}},"failed_checks":[],"cited_urls":[url]}
+        bad={"audit_version":3,"checks":{"description":{"verdict":"pass","accepted_source_urls":[]}},"failed_checks":["description"],"cited_urls":[]}
+        def forbidden(*args,**kwargs):self.fail("Unexpected web search")
+        result=targeted_audit("Madrid","España",row,[{"record":row,"audit":good},{"record":row,"audit":bad}],forbidden,offline=True)
+        self.assertNotIn("description",result["failed_checks"])
+        self.assertIn("origin",result["failed_checks"])
+        self.assertEqual(result["researched_checks"],[])
+        self.assertFalse(result["supported"])
