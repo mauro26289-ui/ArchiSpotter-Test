@@ -4,6 +4,13 @@ from city_evidence import canonical
 from urllib.parse import urlsplit
 import json
 
+def publisher(url):
+    host=(urlsplit(url).hostname or "").lower().removeprefix("www.")
+    if any(x in url.lower() for x in ("wikipedia","wikimedia","wiktionary","wikisort","viki.cat")): return None
+    if host.endswith(("visitbarcelona.com","barcelonaturisme.cat","barcelonaturisme.com")): return "barcelona-tourism"
+    if host.endswith(("cocina-mallorquina.com","cocina-mallorquina.es")): return "cocina-mallorquina"
+    return host or None
+
 CHECKS=("local_identity","category","description","origin","translations")
 
 def audit_dish(city,country,row,research=search):
@@ -14,8 +21,9 @@ def audit_dish(city,country,row,research=search):
     for key in CHECKS:
         check=checks.get(key) or {}
         evidence={canonical(s) for s in (check.get("source_urls") or []) if canonical(s)} & cited
+        evidence={s for s in evidence if publisher(s)}
         if check.get("verdict")!="pass" or not check.get("explanation") or (key!="translations" and not evidence):
             failures.append(key)
-        elif (key=="local_identity" or (key=="origin" and row.get("origin_kind")!="uncertain")) and len({urlsplit(s).hostname.removeprefix("www.") for s in evidence})<2:
+        elif (key=="local_identity" or (key=="origin" and row.get("origin_kind")!="uncertain")) and len({publisher(s) for s in evidence})<2:
             failures.append(key)
     return {"checks":checks,"cited_urls":urls,"failed_checks":failures,"supported":not failures}
