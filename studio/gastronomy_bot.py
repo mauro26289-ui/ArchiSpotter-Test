@@ -223,11 +223,11 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             report['dishes'].append(prior or dict(row,status='needs_review'));save();continue
         doc=stored_doc if usable_doc else None
         try:
-            if usable_doc and evidence_count(stored_doc)<2 and not reuse_only:
+            if not usable_doc:
+                doc=document(city,country,row,research)
+            elif not reuse_only and evidence_count(doc)<2:
                 fresh=document(city,country,row,research)
-                doc=fresh if evidence_count(fresh)>evidence_count(stored_doc) else stored_doc
-            else:
-                doc=stored_doc if usable_doc else document(city,country,row,research)
+                if evidence_count(fresh)>evidence_count(doc):doc=fresh
             if not doc.get("facts"):
                 report["dishes"].append(dict(prior or row,status="needs_review",errors=["missing_documented_facts"],pending_documentation=doc))
                 save()
