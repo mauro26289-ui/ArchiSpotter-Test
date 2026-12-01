@@ -114,7 +114,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             if sum(d["name"].casefold()==only_dish.strip().casefold() for d in selected["dishes"])!=1: raise ValueError("Dish not present in previous report")
         urls=resume.get("selection_sources",[])
     else:
-        selected,urls=selection if selection is not None else research("Start discovery with TasteAtlas (site:tasteatlas.com) for the city and its region, then cross-check with official local tourism and culinary institutions. If TasteAtlas lacks coverage, use local sources. Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
+        selected,urls=selection if selection is not None else research("Start discovery with official city and regional tourism, public cultural institutions and culinary associations. Use reputable local publications as supplementary sources. No single provider is required. Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
     rows=selected["dishes"]
     if len(rows)!=count or any(not isinstance(r.get("name"),str) or not r["name"].strip() for r in rows) or len({r["name"].strip().casefold() for r in rows})!=count: raise ValueError("Invalid dish selection")
     if any(r.get("category") not in ("restaurant","street_food") for r in rows):raise ValueError("Invalid selected category before research")
@@ -173,7 +173,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 if replacement_name:
                     alternatives={"dishes":[{"name":replacement_name,"category":"restaurant","source_hint":replacement_url}]}
                 else:
-                    alternatives,links=research("Find one different representative traditional dish for this city or region. Start with TasteAtlas and corroborate with local sources. Prefer well documented dishes. Exclude all listed names and their aliases. Return dishes array with exactly one name and category restaurant or street_food. Data: "+json.dumps([city,country,sorted(excluded)],ensure_ascii=False))
+                    alternatives,links=research("Find one different representative traditional dish for this city or region. Start with official local tourism and culinary institutions; corroborate with independent local publications. Prefer well documented dishes. Exclude all listed names and their aliases. Return dishes array with exactly one name and category restaurant or street_food. Data: "+json.dumps([city,country,sorted(excluded)],ensure_ascii=False))
                 candidates=alternatives.get("dishes",[])
                 if len(candidates)!=1:continue
                 candidate=candidates[0]
@@ -205,7 +205,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             except Exception as exc:
                 report.setdefault("replacement_errors",[]).append({"name":item["name"],"error":str(exc)})
             save()
-    report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d.get("status") in ("audited_candidate","pending_independent_review") for d in report["dishes"]) else "needs_review"
+    report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d.get("status") in (("audited_candidate",) if audit_enabled else ("audited_candidate","pending_independent_review")) for d in report["dishes"]) else "needs_review"
     save()
     return report
 
