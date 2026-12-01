@@ -171,7 +171,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save():
         (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-        manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d)]}
+        manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d) and d["audit_history"][-1]["audit"].get("checks",{}).get("translations",{}).get("verdict")=="pass"]}
         (out/"restaurant-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     save()
     if not live:return report
