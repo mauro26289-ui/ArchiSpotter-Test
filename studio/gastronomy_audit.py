@@ -133,3 +133,17 @@ def targeted_audit(city,country,row,history,research,offline=False):
     result["cited_urls"]=sorted(set(result["cited_urls"])|{u for v in cached.values() for u in v["accepted_source_urls"]})
     result["researched_checks"]=list(targets)
     return result
+
+def consolidate_report(report):
+    """Export exact-scope verified documentary checks without network or model calls."""
+    rows=[]
+    for row in report["dishes"]:
+        checks=cached_documentary_checks(row,row.get("audit_history",[]))
+        rows.append({"name":row["name"],"category":row["category"],"origin_kind":row.get("origin_kind"),"languages":row.get("languages"),"verified_checks":checks,"pending_checks":[k for k in CHECKS[:-1] if k not in checks]})
+    return {"city":report["city"],"country":report["country"],"publication_allowed":False,"dishes":rows}
+
+if __name__=="__main__":
+    import sys
+    from pathlib import Path
+    report=json.loads(Path(sys.argv[1]).read_text())
+    Path(sys.argv[2]).write_text(json.dumps(consolidate_report(report),ensure_ascii=False,indent=2))
