@@ -45,6 +45,21 @@ def assess(row,dish):
         return "low_resolution"
     if not all(row.get(k) for k in ("author","source","preview","license_url")):
         return "missing_attribution"
+    provider=row.get("provider")
+    source=urllib.parse.urlsplit(row["source"])
+    license=urllib.parse.urlsplit(row["license_url"])
+    if source.scheme!="https" or license.scheme!="https":
+        return "unverified_license"
+    allowed={"Unsplash":({"unsplash.com","www.unsplash.com"},"unsplash.com","/license"),"Pexels":({"pexels.com","www.pexels.com"},"www.pexels.com","/license")}
+    if provider in allowed:
+        hosts,license_host,license_path=allowed[provider]
+        if source.hostname not in hosts or license.hostname!=license_host or license.path.rstrip("/")!=license_path:
+            return "unverified_license"
+    elif provider=="Wikimedia Commons":
+        if source.hostname!="commons.wikimedia.org" or license.hostname!="creativecommons.org" or not re.fullmatch(r"/(?:licenses/(?:by|by-sa)/(?:2\.0|2\.5|3\.0|4\.0)|publicdomain/(?:zero|mark)/1\.0)/?",license.path):
+            return "unverified_license"
+    else:
+        return "unverified_license"
     label=urllib.parse.unquote((row.get("description") or "")+" "+urllib.parse.urlparse(row["source"]).path).lower()
     label=re.sub(r"[-_]"," ",label)
     if re.search(r"\b(illustration|vector|painting|portrait|skyline|cathedral|church|menu board|shop sign)\b",label):
