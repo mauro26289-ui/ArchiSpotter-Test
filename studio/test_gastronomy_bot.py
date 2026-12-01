@@ -213,3 +213,17 @@ class GastronomyTests(unittest.TestCase):
             self.assertEqual(docs.call_count,2)
             self.assertEqual(drafts.call_count,1)
             self.assertEqual(audits.call_count,1)
+
+    def test_accumulated_identity_requires_independent_retrieved_sources(self):
+        from gastronomy_bot import accumulate_identity
+        row={"name":"Dish"}
+        def audit(url):
+            return {"checks":{"local_identity":{"verdict":"pass","explanation":"Local dish","accepted_source_urls":[url]}},"cited_urls":[url],"failed_checks":["local_identity","origin"],"supported":False}
+        first=audit("https://example.org/a")
+        second=audit("https://example.net/b")
+        result=accumulate_identity(row,second,[{"record":row,"audit":first}])
+        self.assertEqual(result["failed_checks"],["origin"])
+        self.assertFalse(result["supported"])
+        self.assertEqual(accumulate_identity(row,second,[{"record":{"name":"Other"},"audit":first}]),second)
+        first["cited_urls"]=[]
+        self.assertEqual(accumulate_identity(row,second,[{"record":row,"audit":first}]),second)
