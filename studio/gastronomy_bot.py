@@ -79,7 +79,7 @@ def reuse_rows(previous):
     aliases={"dessert":"restaurant","sopa tradicional catalana":"restaurant"}
     return [{"name":d["name"],"category":aliases.get(d["category"],d["category"])} for d in previous["dishes"]]
 
-def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None,resume=None,only_dish=None):
+def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None,resume=None,only_dish=None,replacement_name=None,replacement_url=None):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save(): (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
@@ -101,12 +101,16 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     report["status"]="researching"
     save()
     previous={d["name"].casefold():d for d in resume.get("dishes",[])} if resume else {}
+    if replacement_name and (not resume or not only_dish or not audit_enabled):raise ValueError("Explicit replacement requires resumed targeted audit")
     for row in rows:
         prior=previous.get(row["name"].casefold())
         if only_dish and row["name"].casefold()!=only_dish.strip().casefold():
             report["dishes"].append(prior);save()
             continue
         if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==2 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0]:
+            report["dishes"].append(prior);save()
+            continue
+        if replacement_name:
             report["dishes"].append(prior);save()
             continue
         stored_doc=prior.get("documentation") if prior else None
@@ -137,22 +141,30 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     # Bounded replacement, only for full resumed audited runs; never replace API errors.
     if resume and audit_enabled:
         report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
-        excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]}
+        report["replacement_attempts"]=list(resume.get("replacement_attempts",[]))
+        excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]+report["replacement_attempts"] if d.get("name")}
         for i,item in enumerate(list(report["dishes"])):
             if only_dish and item["name"].casefold()!=only_dish.strip().casefold():continue
             if item.get("status")!="needs_review":continue
             prior=previous.get(item["name"].casefold(),{})
             if prior.get("status")!="needs_review":continue
             try:
-                alternatives,links=research("Find one different representative traditional dish for this city or region. Start with TasteAtlas and corroborate with local sources. Prefer well documented dishes. Exclude all listed names and their aliases. Return dishes array with exactly one name and category restaurant or street_food. Data: "+json.dumps([city,country,sorted(excluded)],ensure_ascii=False))
+                if replacement_name:
+                    alternatives={"dishes":[{"name":replacement_name,"category":"restaurant","source_hint":replacement_url}]}
+                else:
+                    alternatives,links=research("Find one different representative traditional dish for this city or region. Start with TasteAtlas and corroborate with local sources. Prefer well documented dishes. Exclude all listed names and their aliases. Return dishes array with exactly one name and category restaurant or street_food. Data: "+json.dumps([city,country,sorted(excluded)],ensure_ascii=False))
                 candidates=alternatives.get("dishes",[])
                 if len(candidates)!=1:continue
                 candidate=candidates[0]
                 name=candidate.get("name","").strip()
                 if not name or name.casefold() in excluded or candidate.get("category") not in ("restaurant","street_food"):continue
                 excluded.add(name.casefold())
-                doc=document(city,country,candidate,research)
-                if not doc.get("facts") or evidence_count(doc)<2:continue
+                candidate["name"]=name
+                def targeted_research(prompt):
+                    return research(prompt+("\nRetrieve and verify this source lead independently: "+replacement_url if replacement_name and replacement_url else ""))
+                doc=document(city,country,candidate,targeted_research)
+                if not doc.get("facts") or evidence_count(doc)<2:
+                    report["replacement_attempts"].append(dict(candidate,status="needs_review",errors=["independent_source_hosts"],documentation=doc));save();continue
                 replacement=correct_and_audit(city,country,draft(dict(candidate,category=doc.get("category",candidate["category"])),doc,write),research,write)
                 if replacement.get("status")=="audited_candidate":
                     report["discarded_dishes"].append(dict(item,replacement=name,discard_reason="Repeated incomplete documentary or audit package"))
@@ -172,6 +184,8 @@ def main():
     p.add_argument("--reuse-selection",type=Path)
     p.add_argument("--resume-report",type=Path)
     p.add_argument("--only-dish")
+    p.add_argument("--replacement-name")
+    p.add_argument("--replacement-url")
     p.add_argument("--editorial-only",action="store_true")
     p.add_argument("--count",type=int,default=6);p.add_argument("--live",action="store_true")
     a=p.parse_args()
@@ -183,5 +197,5 @@ def main():
         selection=({"dishes":reuse_rows(previous)},previous["selection_sources"])
     resume=json.loads(a.resume_report.read_text()) if a.resume_report else None
     if a.only_dish and not resume:p.error("--only-dish requires --resume-report")
-    run(a.city,a.country,a.count,a.live,selection=selection,resume=resume,only_dish=a.only_dish,audit_enabled=not a.editorial_only)
+    run(a.city,a.country,a.count,a.live,selection=selection,resume=resume,only_dish=a.only_dish,audit_enabled=not a.editorial_only,replacement_name=a.replacement_name,replacement_url=a.replacement_url)
 if __name__=="__main__":main()
