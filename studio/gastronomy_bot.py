@@ -126,6 +126,9 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
+            if review is not None and set(audit["failed_checks"])=={"translations"}:
+                # An editorial rejection must not invalidate verified documentary text.
+                break
             if not allow_research:
                 # Only editorial defects can be corrected without documentary research.
                 if not any(e.startswith(("text_","repeated_text_","legend_label_","inline_url_","duplicate_translations")) for e in errors) and "translations" not in audit["failed_checks"]:
@@ -133,9 +136,6 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 doc=item.get("documentation") or {}
                 if not doc.get("facts"):
                     break
-            elif review is not None and set(audit["failed_checks"])=={"translations"}:
-                # Editorial corrections use existing facts, not a new research call.
-                doc=item.get("documentation") or {}
             else:
                 doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
             old_doc=item.get("documentation") or {}
