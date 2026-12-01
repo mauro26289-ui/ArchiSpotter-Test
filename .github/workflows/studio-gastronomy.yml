@@ -90,6 +90,30 @@ jobs:
           run-id: ${{ steps.resume_ids.outputs.update }}
           github-token: ${{ github.token }}
           path: update-gastronomy
+      - name: Preserve saved research artifacts
+        if: ${{ steps.resume_ids.outputs.base != '' }}
+        env:
+          EXECUTION: ${{ inputs.execution }}
+          ONLY_DISH: ${{ inputs.only_dish }}
+        run: |
+          for folder in studio-city studio-cache; do
+            if [ -d "previous-gastronomy/$folder" ]; then
+              mkdir -p "$folder"
+              cp -an "previous-gastronomy/$folder/." "$folder/"
+            fi
+          done
+          if [ "$EXECUTION" != research ] || [ -n "$ONLY_DISH" ]; then
+            for folder in studio-restaurants studio-restaurant-review studio-output; do
+              if [ -d "previous-gastronomy/$folder" ]; then
+                mkdir -p "$folder"
+                cp -an "previous-gastronomy/$folder/." "$folder/"
+              fi
+            done
+          fi
+          if [ -f previous-gastronomy/studio-gastronomy/approved-photos.json ]; then
+            mkdir -p studio-gastronomy
+            cp previous-gastronomy/studio-gastronomy/approved-photos.json studio-gastronomy/
+          fi
       - name: Merge targeted update
         if: ${{ steps.resume_ids.outputs.update != '' }}
         run: python studio/gastronomy_merge.py previous-gastronomy/studio-gastronomy/gastronomy.json update-gastronomy/studio-gastronomy/gastronomy.json
@@ -217,9 +241,6 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          if [ -d previous-gastronomy/studio-cache ]; then
-            cp -a previous-gastronomy/studio-cache studio-cache
-          fi
           if python -c 'import json; from pathlib import Path; p=Path("studio-gastronomy/photo-manifest.json"); exit(0 if p.exists() and json.loads(p.read_text())["dishes"] else 1)'; then
             args=()
             if [ -f previous-gastronomy/studio-gastronomy/approved-photos.json ]; then
