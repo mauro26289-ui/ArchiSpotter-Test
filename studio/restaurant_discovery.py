@@ -12,7 +12,7 @@ def main():
     manifest=json.loads(Path(sys.argv[1]).read_text())
     out=Path("studio-restaurants");out.mkdir(exist_ok=True)
     report={"city":manifest["city"],"country":manifest.get("country"),"publication_allowed":False,"dishes":[]}
-    destination=out/(sys.argv[2] if len(sys.argv)>2 else "milan-restaurants.json")
+    destination=out/(sys.argv[2] if len(sys.argv)>2 else "restaurants.json")
     for dish in manifest["dishes"]:
         row={"name":dish["name"],"status":"pending_menu_and_location_review"}
         prompt=("Find up to three restaurants in "+manifest["city"]+", "+str(manifest.get("country") or "")+" currently offering "+dish["name"]+". Search official restaurant menus and websites. Give name, street address, official menu URL, short menu evidence, and official contact page. Do not return map search links, directories or delivery aggregators as menu evidence. Prefer traditional versions over reinterpretations. Return plain text with one explicit official menu URL per candidate. Do not invent coordinates, prices or ratings. If evidence is missing omit the restaurant. Search variants: "+json.dumps(dish["queries"],ensure_ascii=False))
