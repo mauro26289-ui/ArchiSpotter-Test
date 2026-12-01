@@ -354,3 +354,17 @@ class GastronomyTests(unittest.TestCase):
         result=targeted_audit("Madrid","España",changed,history,research)
         self.assertEqual(result["researched_checks"],["origin"])
         self.assertTrue(result["supported"])
+
+    def test_lock_verified_description_during_history_revision(self):
+        from gastronomy_bot import lock_verified_fields
+        previous={"category":"restaurant","origin_kind":"uncertain","languages":{k:{"description":"Original "+k,"history":"Old "+k} for k in ("es","en","it")}}
+        revised={"category":"street_food","origin_kind":"uncertain","languages":{k:{"description":"Changed "+k,"history":"New "+k} for k in ("es","en","it")}}
+        audit={"failed_checks":["origin"],"checks":{"description":{"verdict":"pass"},"category":{"verdict":"pass"}}}
+        result=lock_verified_fields(previous,revised,audit)
+        self.assertEqual(result["category"],"restaurant")
+        for k in ("es","en","it"):
+            self.assertEqual(result["languages"][k]["description"],"Original "+k)
+            self.assertEqual(result["languages"][k]["history"],"New "+k)
+        self.assertEqual(revised["languages"]["es"]["description"],"Changed es")
+        audit["failed_checks"].append("translations")
+        self.assertEqual(lock_verified_fields(previous,revised,audit),revised)
