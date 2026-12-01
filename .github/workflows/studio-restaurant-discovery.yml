@@ -6,8 +6,13 @@ on:
         description: 'Restaurant manifest path in repository'
         required: true
         type: string
+      reuse_run_id:
+        description: 'Optional previous restaurant discovery run ID'
+        required: false
+        type: string
 permissions:
   contents: read
+  actions: read
 jobs:
   discover:
     runs-on: ubuntu-latest
@@ -17,6 +22,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: inputs.reuse_run_id != ''
+        with:
+          name: studio-restaurants
+          run-id: ${{ inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
+          path: studio-restaurants
       - name: Discover restaurants
         env:
           MANIFEST: ${{ inputs.manifest }}
