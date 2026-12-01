@@ -91,6 +91,19 @@ def editorial_review(row):
     if raw.get("status")!="completed":raise ValueError("Incomplete editorial review")
     return json.loads("".join(c["text"] for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"))["translations"]
 
+def cached_editorial_review(row,history):
+    """Reuse only a completed text-only pass for identical texts and facts."""
+    for entry in reversed(history):
+        old=entry.get("record",{})
+        if old.get("languages")!=row.get("languages") or old.get("documentation",{}).get("facts")!=row.get("documentation",{}).get("facts"):continue
+        audit=entry.get("audit",{})
+        check=audit.get("checks",{}).get("translations",{})
+        if check.get("review_mode")!="text_only":continue
+        if check.get("verdict")=="pass" and "translations" not in audit.get("failed_checks",[]) and check.get("source_urls")==[] and check.get("explanation"):
+            return dict(check,reused_editorial_check=True)
+        return None
+    return None
+
 def apply_editorial_review(audit,check):
     import copy
     result=copy.deepcopy(audit)
