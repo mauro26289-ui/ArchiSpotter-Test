@@ -381,3 +381,31 @@ class GastronomyTests(unittest.TestCase):
         self.assertIn("origin",result["failed_checks"])
         self.assertEqual(result["researched_checks"],[])
         self.assertFalse(result["supported"])
+
+    def test_registry_roundtrip_without_search(self):
+        from gastronomy_audit import consolidate_report,import_registry,targeted_audit
+        import copy
+        url="https://www.comunidad.madrid/example"
+        row={"name":"Cocido","category":"restaurant","origin_kind":"uncertain","languages":{l:{"description":"Text "+l,"history":"History "+l} for l in ("es","en","it")}}
+        check={"verdict":"pass","accepted_source_urls":[url]}
+        row["audit_history"]=[{"record":copy.deepcopy(row),"audit":{"audit_version":3,"checks":{"description":check},"failed_checks":[],"cited_urls":[url]}}]
+        report={"city":"Madrid","country":"España","dishes":[row]}
+        registry=consolidate_report(report)
+        fresh=copy.deepcopy(report)
+        fresh["dishes"][0]["audit_history"]=[]
+        import_registry(fresh,registry)
+        import_registry(fresh,registry)
+        item=fresh["dishes"][0]
+        self.assertEqual(len(item["audit_history"]),1)
+        def forbidden(*args,**kwargs):self.fail("Unexpected web search")
+        result=targeted_audit("Madrid","España",item,item["audit_history"],forbidden,offline=True)
+        self.assertNotIn("description",result["failed_checks"])
+        self.assertIn("origin",result["failed_checks"])
+        self.assertEqual(result["researched_checks"],[])
+        changed=copy.deepcopy(fresh)
+        changed["dishes"][0]["languages"]["es"]["description"]="Changed"
+        changed["dishes"][0]["audit_history"]=[]
+        import_registry(changed,registry)
+        self.assertEqual(changed["dishes"][0]["audit_history"],[])
+        with self.assertRaises(ValueError):
+            import_registry(dict(fresh,city="Barcelona"),registry)
