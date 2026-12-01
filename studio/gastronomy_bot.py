@@ -134,6 +134,33 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             except Exception as exc:
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
+    # Bounded replacement, only for full resumed audited runs; never replace API errors.
+    if resume and audit_enabled and not only_dish:
+        report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
+        excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]}
+        for i,item in enumerate(list(report["dishes"])):
+            if item.get("status")!="needs_review":continue
+            prior=previous.get(item["name"].casefold(),{})
+            if prior.get("status")!="needs_review":continue
+            try:
+                alternatives,links=research("Find one different representative traditional dish for this city or region. Start with TasteAtlas and corroborate with local sources. Prefer well documented dishes. Exclude all listed names and their aliases. Return dishes array with exactly one name and category restaurant or street_food. Data: "+json.dumps([city,country,sorted(excluded)],ensure_ascii=False))
+                candidates=alternatives.get("dishes",[])
+                if len(candidates)!=1:continue
+                candidate=candidates[0]
+                name=candidate.get("name","").strip()
+                if not name or name.casefold() in excluded or candidate.get("category") not in ("restaurant","street_food"):continue
+                excluded.add(name.casefold())
+                doc=document(city,country,candidate,research)
+                if not doc.get("facts") or evidence_count(doc)<2:continue
+                replacement=correct_and_audit(city,country,draft(dict(candidate,category=doc.get("category",candidate["category"])),doc,write),research,write)
+                if replacement.get("status")=="audited_candidate":
+                    report["discarded_dishes"].append(dict(item,replacement=name,discard_reason="Repeated incomplete documentary or audit package"))
+                    report["dishes"][i]=replacement
+                else:
+                    report.setdefault("replacement_attempts",[]).append(replacement)
+            except Exception as exc:
+                report.setdefault("replacement_errors",[]).append({"name":item["name"],"error":str(exc)})
+            save()
     report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d["status"] in ("audited_candidate","pending_independent_review") for d in report["dishes"]) else "needs_review"
     save()
     return report
