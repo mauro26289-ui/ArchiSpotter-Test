@@ -11,16 +11,23 @@ on:
       count:
         required: true
         default: '6'
+      reuse_run_id:
+        description: 'Previous gastronomy run ID (optional)'
+        required: false
+        type: string
       live:
         type: boolean
         default: false
   push:
     paths:
+      - 'studio/gastronomy_document.py'
+      - 'studio/gastronomy_audit.py'
       - 'studio/gastronomy_bot.py'
       - 'studio/test_gastronomy_bot.py'
       - '.github/workflows/studio-gastronomy.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   research:
     runs-on: ubuntu-latest
@@ -31,18 +38,30 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.reuse_run_id != '' }}
+        with:
+          name: gastronomy-research
+          run-id: ${{ inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
+          path: previous-gastronomy
       - name: Research
         env:
           CITY: ${{ inputs.city || 'Barcelona' }}
           COUNTRY: ${{ inputs.country || 'España' }}
           COUNT: ${{ inputs.count || '6' }}
+          REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
           LIVE: ${{ inputs.live }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
+          args=()
+          if [ -n "$REUSE_RUN_ID" ]; then
+            args+=(--reuse-selection previous-gastronomy/studio-gastronomy/gastronomy.json)
+          fi
           if [ "$LIVE" = "true" ]; then
-            python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" --live
+            python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" --live "${args[@]}"
           else
-            python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT"
+            python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" "${args[@]}"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
