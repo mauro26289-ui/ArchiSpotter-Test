@@ -178,6 +178,12 @@ jobs:
           if python -c 'import json; from pathlib import Path; p=Path("studio-gastronomy/restaurant-manifest.json"); exit(0 if p.exists() and json.loads(p.read_text())["dishes"] else 1)'; then
             python studio/restaurant_discovery.py studio-gastronomy/restaurant-manifest.json
           fi
+      - name: Plan photo searches for approved dishes
+        if: success() && github.event_name == 'workflow_dispatch'
+        run: |
+          if [ -f studio-gastronomy/photo-manifest.json ]; then
+            python studio/photo_search.py studio-gastronomy/photo-manifest.json --dry-run --output studio-gastronomy/photo-plan.json
+          fi
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch'
         with:
