@@ -22,6 +22,8 @@ on:
         default: preview
   push:
     paths:
+      - 'studio/restaurant_discovery.py'
+      - 'studio/restaurant_validate.py'
       - 'studio/gastronomy_merge.py'
       - 'studio/gastronomy_recover.py'
       - 'studio/city_discovery.py'
@@ -43,6 +45,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m py_compile studio/restaurant_discovery.py studio/restaurant_validate.py
       - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
       - id: resume_ids
         if: github.event_name == 'workflow_dispatch'
@@ -163,6 +166,18 @@ jobs:
               assert old["languages"] == new["languages"], f"Unexpected text change: {old['name']}"
               assert old["verified_checks"].keys() <= new["verified_checks"].keys(), f"Lost verification: {old['name']}"
           PY
+      - name: Discover restaurants for approved dishes
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.execution == 'research' && inputs.only_dish == ''
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -f previous-gastronomy/studio-restaurants/restaurants.json ]; then
+            mkdir -p studio-restaurants
+            cp previous-gastronomy/studio-restaurants/restaurants.json studio-restaurants/restaurants.json
+          fi
+          if python -c 'import json; from pathlib import Path; p=Path("studio-gastronomy/restaurant-manifest.json"); exit(0 if p.exists() and json.loads(p.read_text())["dishes"] else 1)'; then
+            python studio/restaurant_discovery.py studio-gastronomy/restaurant-manifest.json
+          fi
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch'
         with:
@@ -170,3 +185,4 @@ jobs:
           path: |
             studio-gastronomy/
             studio-city/
+            studio-restaurants/
