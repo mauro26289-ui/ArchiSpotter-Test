@@ -40,10 +40,12 @@ def main():
             continue
         rows=dish["candidates"]
         # Prioritize specific metadata and resolution.
-        rows.sort(key=lambda x: rank_candidate(x,dish))
+        def review_key(row):
+            return hashlib.sha256(json.dumps(["v6-generic-dish",report.get("city"),report.get("country"),dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"],row.get("source"),row.get("license_url")],ensure_ascii=False).encode()).hexdigest()
+        rows.sort(key=lambda x: (review_key(x) not in cache,rank_candidate(x,dish)))
         dish_calls=0
         for row in rows:
-            cache_key=hashlib.sha256(json.dumps(["v6-generic-dish",report.get("city"),report.get("country"),dish["name"],dish.get("visual_criteria"),dish.get("visual_confusers"),row["provider"],row["id"],row["preview"],row.get("source"),row.get("license_url")],ensure_ascii=False).encode()).hexdigest()
+            cache_key=review_key(row)
             if cache_key in cache:
                 result=cache[cache_key]
                 try:
