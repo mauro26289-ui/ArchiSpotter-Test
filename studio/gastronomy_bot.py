@@ -59,7 +59,7 @@ def accumulate_identity(item,audit,history):
     if len({publisher(u) for u in evidence})<2:return audit
     result=copy.deepcopy(audit)
     result["checks"]["local_identity"]["accumulated_source_urls"]=sorted(evidence)
-    result["failed_checks"]=[k for k in audit["failed_checks"] if k!="local_identity"]
+    result["failed_checks"]=[k for k in audit["failed_checks"] if k!="local_identity" or k in audit.get("format_errors",[])]
     result["supported"]=not result["failed_checks"]
     return result
 
@@ -79,7 +79,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
             if not allow_research:
-                if not any(e.startswith(("text_","repeated_text_","legend_label_","inline_url_","duplicate_translations")) for e in errors):
+                if not any(e.startswith(("text_","repeated_text_","legend_label_","inline_url_","duplicate_translations")) for e in errors) and not set(audit["failed_checks"]) & {"origin","description","translations"}:
                     break
                 doc=item.get("documentation") or {}
                 if not doc.get("facts"):
