@@ -24,6 +24,7 @@ on:
     paths:
       - 'studio/photo_search.py'
       - 'studio/photo_review.py'
+      - 'studio/photo_license.py'
       - 'studio/test_city_photos.py'
       - 'studio/restaurant_discovery.py'
       - 'studio/restaurant_validate.py'
@@ -50,7 +51,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m py_compile studio/restaurant_discovery.py studio/restaurant_validate.py studio/restaurant_audit.py
+      - run: python -m py_compile studio/restaurant_discovery.py studio/restaurant_validate.py studio/restaurant_audit.py studio/photo_license.py
       - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
       - run: python -m unittest discover -s studio -p 'test_city_photos.py' -v
       - run: python -m unittest discover -s studio -p 'test_restaurant_pipeline.py' -v
@@ -230,6 +231,15 @@ jobs:
             fi
             python studio/photo_search.py studio-gastronomy/photo-manifest.json "${args[@]}"
             python studio/photo_review.py
+          fi
+      - name: Verify exact photo license evidence
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.execution == 'research' && inputs.only_dish == ''
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          if [ -f studio-output/review.json ]; then
+            python studio/photo_license.py --input studio-output/review.json --output studio-output/licenses.json
           fi
       - name: Report incomplete restaurant stages
         if: always() && github.event_name == 'workflow_dispatch'
