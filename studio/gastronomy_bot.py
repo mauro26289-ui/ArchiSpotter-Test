@@ -195,7 +195,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         if only_dish and row["name"].casefold()!=only_dish.strip().casefold():
             report["dishes"].append(prior);save()
             continue
-        if is_closed(prior):
+        if is_closed(prior) and (research is not search or prior["audit_history"][-1]["audit"].get("checks",{}).get("translations",{}).get("verdict")=="pass"):
             report["dishes"].append(prior);save()
             continue
         if resume and processed>=5:
