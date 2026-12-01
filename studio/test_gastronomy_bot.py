@@ -367,7 +367,7 @@ class GastronomyTests(unittest.TestCase):
             self.assertEqual(result["languages"][k]["history"],"New "+k)
         self.assertEqual(revised["languages"]["es"]["description"],"Changed es")
         audit["failed_checks"].append("translations")
-        self.assertEqual(lock_verified_fields(previous,revised,audit),revised)
+        self.assertEqual(lock_verified_fields(previous,revised,audit),result)
 
     def test_offline_recovers_earlier_pass_without_search(self):
         from gastronomy_audit import targeted_audit
