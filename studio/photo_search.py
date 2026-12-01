@@ -47,9 +47,7 @@ def assess(row,dish):
         return "missing_attribution"
     label=urllib.parse.unquote((row.get("description") or "")+" "+urllib.parse.urlparse(row["source"]).path).lower()
     label=re.sub(r"[-_]"," ",label)
-    if dish.get("visual_criteria") and re.search(r"\b(illustration|vector|painting|portrait|skyline|cathedral|church|building|menu board|shop sign)\b",label):
-        return "unrelated_metadata"
-    if not dish.get("visual_criteria") and re.search(r"\b(church|cathedral|skyline|concrete buildings?|city buildings|raw meat|fish and chips|macaroni|mashed potatoes|shop sign|menu board|food truck|painting|portrait|ritratto|madonna|certosa|compianto|building|hamburger|sandwich(?:es)?|teacup|cookies|fish cakes|burro e salvia)\b",label):
+    if re.search(r"\b(illustration|vector|painting|portrait|skyline|cathedral|church|menu board|shop sign)\b",label):
         return "unrelated_metadata"
     return None
 
