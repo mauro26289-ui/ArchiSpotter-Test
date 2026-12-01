@@ -36,6 +36,22 @@ class RestaurantTests(unittest.TestCase):
         self.assertIn("city_coordinates",review(self.candidate,self.bounds)["missing"])
         self.assertIn("city_bounds",review(self.candidate,{})["missing"])
 
+    def test_rating_threshold(self):
+        self.candidate["ratings"][0]["score"]=4.4
+        self.assertIn("minimum_rating",review(self.candidate,self.bounds)["missing"])
+        self.candidate["ratings"][0]["score"]=4.5
+        self.assertNotIn("minimum_rating",review(self.candidate,self.bounds)["missing"])
+
+    def test_unverified_rating(self):
+        self.candidate["ratings"][0]["verified"]=False
+        self.assertIn("verified_ratings",review(self.candidate,self.bounds)["missing"])
+
+    def test_duplicate_platform(self):
+        self.candidate["ratings"].append(dict(self.candidate["ratings"][0],platform=" example "))
+        result=review(self.candidate,self.bounds)
+        self.assertEqual(result["rating_platforms"],1)
+        self.assertEqual(result["rating_average"],4.7)
+
     def test_credentials(self):
         self.candidate["official_menu_url"]="https://user:password@example.com/menu"
         self.assertIn("official_menu_url",review(self.candidate,self.bounds)["missing"])
