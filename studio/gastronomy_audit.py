@@ -26,4 +26,4 @@ def audit_dish(city,country,row,research=search):
             failures.append(key)
         elif (key=="local_identity" or (key=="origin" and row.get("origin_kind")!="uncertain")) and len({publisher(s) for s in evidence})<2:
             failures.append(key)
-    return {"checks":checks,"cited_urls":urls,"failed_checks":failures,"supported":not failures}
+    return {"audit_version":2,"checks":checks,"cited_urls":urls,"failed_checks":failures,"supported":not failures}
