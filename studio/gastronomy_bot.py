@@ -169,7 +169,10 @@ def reuse_rows(previous):
 def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None,resume=None,only_dish=None,replacement_name=None,replacement_url=None,reuse_only=False):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
-    def save(): (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    def save():
+        (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+        manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d)]}
+        (out/"restaurant-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     save()
     if not live:return report
     Path("studio-city").mkdir(exist_ok=True)
@@ -224,7 +227,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             item=dict(prior) if usable_doc and audit_enabled and prior.get("languages") else draft(row,doc,write)
             citations=doc["cited_urls"]
         except Exception as exc:
-            report["dishes"].append({**row,"status":"processing_error","error":str(exc),"documentation":doc})
+            report["dishes"].append(dict(prior or row,status="processing_error",error=str(exc),pending_documentation=doc))
             save()
             continue
         errors,evidence=validate_dish(item,citations)
