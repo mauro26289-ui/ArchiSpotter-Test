@@ -35,9 +35,10 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(len(result["audit_history"]),2)
     def test_failed_correction_blocks(self):
         row={"name":"Dish","cited_urls":[]}
-        result=correct_and_audit("Test","Test",row,lambda p:({},[]),write=lambda p:{})
+        result=correct_and_audit("Test","Test",row,lambda p:({},[]),write=lambda p:self.fail("No editorial call without documented facts"))
         self.assertEqual(result["status"],"needs_review")
-        self.assertEqual(len(result["audit_history"]),2)
+        self.assertEqual(len(result["audit_history"]),1)
+        self.assertIn("revision_rejected",result["audit_history"][0])
 
     def test_document_rejects_unretrieved_urls(self):
         urls=["https://example.org/a"]
