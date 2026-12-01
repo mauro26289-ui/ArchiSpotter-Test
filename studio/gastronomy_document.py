@@ -1,7 +1,7 @@
-import json,os,urllib.request,re
+import json,re
 from city_evidence import canonical
 from city_discovery import search
-from gastronomy_audit import publisher
+from gastronomy_audit import publisher,text_response
 
 DOCUMENT_SCHEMA={"type":"object","properties":{"category":{"type":"string","enum":["restaurant","street_food"]},"origin_kind":{"type":"string","enum":["documented","legend","uncertain"]},"facts":{"type":"array","items":{"type":"object","properties":{"text":{"type":"string"},"sources":{"type":"array","items":{"type":"string"}}},"required":["text","sources"],"additionalProperties":False}}},"required":["category","origin_kind","facts"],"additionalProperties":False}
 
@@ -33,11 +33,8 @@ def document(city,country,row,research=document_search):
     return normalize_document(data,urls,row)
 
 def editorial(prompt):
-    payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_schema","name":"gastronomy_editorial","strict":True,"schema":{"type":"object","properties":{"languages":{"type":"object","properties":{lang:{"type":"object","properties":{"description":{"type":"string"},"history":{"type":"string"}},"required":["description","history"],"additionalProperties":False} for lang in ("es","en","it")},"required":["es","en","it"],"additionalProperties":False}},"required":["languages"],"additionalProperties":False}}},"max_output_tokens":3000}
-    req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
-    with urllib.request.urlopen(req,timeout=120) as response:raw=json.load(response)
-    if raw.get("status")!="completed":raise ValueError("Incomplete editorial response")
-    return json.loads("".join(c["text"] for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"))
+    schema={"type":"object","properties":{"languages":{"type":"object","properties":{lang:{"type":"object","properties":{"description":{"type":"string"},"history":{"type":"string"}},"required":["description","history"],"additionalProperties":False} for lang in ("es","en","it")},"required":["es","en","it"],"additionalProperties":False}},"required":["languages"],"additionalProperties":False}
+    return text_response(prompt,schema,"gastronomy_editorial",3000)
 
 def draft(row,doc,write=editorial):
     failed=(row.get("revision_context") or {}).get("failed_checks",[])
