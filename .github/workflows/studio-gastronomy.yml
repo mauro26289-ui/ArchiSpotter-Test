@@ -106,7 +106,7 @@ jobs:
           NEW_CITY: ${{ inputs.city }}
           REUSE_ONLY: ${{ inputs.execution != 'research' }}
           ONLY_DISH: ${{ inputs.only_dish }}
-          LIVE: ${{ inputs.execution != 'preview' }}
+          LIVE: ${{ inputs.execution == 'reuse' || inputs.execution == 'research' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           args=()
