@@ -132,3 +132,32 @@ class GastronomyTests(unittest.TestCase):
         self.assertIn("local_identity",result["failed_checks"])
         self.assertIn("origin",result["failed_checks"])
         self.assertEqual(result["audit_version"],2)
+
+    def test_invalid_json_retry_is_bounded(self):
+        from gastronomy_bot import search
+        err=ValueError("Research returned invalid or ambiguous JSON")
+        with patch("gastronomy_bot.raw_search",side_effect=[err,({"checks":{}},["https://example.org/a"])]) as call:
+            self.assertEqual(search("test")[0],{"checks":{}})
+            self.assertEqual(call.call_count,2)
+        with patch("gastronomy_bot.raw_search",side_effect=err) as call:
+            with self.assertRaises(ValueError): search("test")
+            self.assertEqual(call.call_count,2)
+        with patch("gastronomy_bot.raw_search",side_effect=ValueError("API HTTP 429")) as call:
+            with self.assertRaises(ValueError): search("test")
+            self.assertEqual(call.call_count,1)
+
+    def test_structural_check_rejects_same_publisher(self):
+        from gastronomy_bot import validate_dish
+        urls=["https://fr.visitbarcelona.com/a","https://www.barcelonaturisme.cat/b"]
+        errors,_=validate_dish({"sources":urls},urls)
+        self.assertIn("independent_source_hosts",errors)
+
+    def test_second_audit_failure_preserves_revision(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
+        row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":languages,"sources":urls,"cited_urls":urls}
+        with patch("gastronomy_bot.audit_dish",side_effect=[{"supported":False,"failed_checks":["origin"]},ValueError("invalid JSON")]),patch("gastronomy_bot.document",return_value={"category":"restaurant","origin_kind":"uncertain","facts":[{"text":"New fact","sources":urls}],"cited_urls":urls}):
+            result=correct_and_audit("Test","Test",row,write=lambda p:{"languages":languages})
+        self.assertEqual(result["status"],"processing_error")
+        self.assertEqual(result["documentation"]["facts"][0]["text"],"New fact")
+        self.assertEqual(len(result["audit_history"]),2)
