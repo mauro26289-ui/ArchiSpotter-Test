@@ -42,8 +42,17 @@ def valid_proposal(check, entry):
     from restaurant_discovery import is_directory
     value=entry.get("value")
     sources=entry.get("source_urls",[])
-    if entry.get("verdict")!="pass" or not sources or not entry.get("evidence"):
+    if entry.get("verdict")!="pass" or not isinstance(sources,list) or not sources or not isinstance(entry.get("evidence"),str) or not entry["evidence"].strip():
         return False
+    for source in sources:
+        if not isinstance(source,str):
+            return False
+        try:
+            parsed=urlsplit(source)
+            if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password:
+                return False
+        except ValueError:
+            return False
     if check in ("official_menu_url","official_menu_source","location_source"):
         if not isinstance(value,str) or value not in sources:
             return False
