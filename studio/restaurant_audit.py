@@ -51,6 +51,23 @@ def valid_proposal(check, entry):
         return url.scheme=="https" and bool(url.hostname) and not url.username and not url.password and (check=="location_source" or not is_directory(value))
     if check in ("coordinates","city_coordinates"):
         return isinstance(value,dict) and type(value.get("latitude")) in (int,float) and type(value.get("longitude")) in (int,float) and -90<=value["latitude"]<=90 and -180<=value["longitude"]<=180
+    if check=="city_bounds":
+        return isinstance(value,dict) and all(type(value.get(k)) in (int,float) for k in ("south","north","west","east")) and -90<=value["south"]<value["north"]<=90 and -180<=value["west"]<value["east"]<=180
+    if check=="verified_ratings":
+        if not isinstance(value,list) or not value:
+            return False
+        platforms=set()
+        for rating in value:
+            if not isinstance(rating,dict):
+                return False
+            score,platform,source=rating.get("score"),rating.get("platform"),rating.get("source_url")
+            if type(score) not in (int,float) or not 0<score<=5 or not isinstance(platform,str) or not platform.strip() or not isinstance(source,str) or source not in sources:
+                return False
+            url=urlsplit(source)
+            if url.scheme!="https" or not url.hostname or url.username or url.password or platform.strip().casefold() in platforms:
+                return False
+            platforms.add(platform.strip().casefold())
+        return True
     if check in ("verified_address","menu_excerpt"):
         return isinstance(value,str) and bool(value.strip())
     if check.startswith("menu_evidence:"):
