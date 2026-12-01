@@ -27,6 +27,10 @@ on:
         description: "Source lead for replacement (optional)"
         required: false
         type: string
+      reuse_only:
+        description: 'Recover saved facts; no new documentary search or replacement'
+        type: boolean
+        default: false
       editorial_only:
         description: 'Skip independent web audit, for cheaper editorial smoke testing'
         type: boolean
@@ -36,6 +40,8 @@ on:
         default: false
   push:
     paths:
+      - 'studio/gastronomy_recover.py'
+      - 'studio/city_discovery.py'
       - 'studio/gastronomy_document.py'
       - 'studio/gastronomy_audit.py'
       - 'studio/gastronomy_bot.py'
@@ -67,6 +73,7 @@ jobs:
           COUNTRY: ${{ inputs.country || 'España' }}
           COUNT: ${{ inputs.count || '6' }}
           REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
+          REUSE_ONLY: ${{ inputs.reuse_only }}
           ONLY_DISH: ${{ inputs.only_dish }}
           REPLACEMENT_NAME: ${{ inputs.replacement_name }}
           REPLACEMENT_URL: ${{ inputs.replacement_url }}
@@ -77,6 +84,16 @@ jobs:
           args=()
           if [ -n "$REUSE_RUN_ID" ]; then
             args+=(--resume-report previous-gastronomy/studio-gastronomy/gastronomy.json)
+          fi
+          if [ "$REUSE_ONLY" = "true" ]; then
+            test -n "$REUSE_RUN_ID" || exit 1
+            python studio/gastronomy_recover.py previous-gastronomy/studio-gastronomy/gastronomy.json previous-gastronomy/studio-city
+            args+=(--reuse-only)
+            if [ "$LIVE" != "true" ]; then
+              mkdir -p studio-gastronomy
+              cp previous-gastronomy/studio-gastronomy/gastronomy.json studio-gastronomy/gastronomy.json
+              exit 0
+            fi
           fi
           if [ -n "$ONLY_DISH" ]; then
             args+=(--only-dish "$ONLY_DISH")
