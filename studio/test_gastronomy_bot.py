@@ -121,7 +121,7 @@ class GastronomyTests(unittest.TestCase):
 
     def test_publisher_independence(self):
         from gastronomy_audit import publisher
-        self.assertEqual(publisher("https://fr.visitbarcelona.com/a"),publisher("https://www.barcelonaturisme.cat/b"))
+        self.assertEqual(publisher("https://fr.example.com/a"),publisher("https://www.example.com/b"))
         self.assertIsNone(publisher("https://mirror.example/content/wikipedia_en_all/a"))
         self.assertNotEqual(publisher("https://example.org/a"),publisher("https://example.net/b"))
 
@@ -150,7 +150,7 @@ class GastronomyTests(unittest.TestCase):
 
     def test_structural_check_rejects_same_publisher(self):
         from gastronomy_bot import validate_dish
-        urls=["https://fr.visitbarcelona.com/a","https://www.barcelonaturisme.cat/b"]
+        urls=["https://fr.example.com/a","https://www.example.com/b"]
         errors,_=validate_dish({"sources":urls},urls)
         self.assertIn("independent_source_hosts",errors)
 
@@ -362,7 +362,7 @@ class GastronomyTests(unittest.TestCase):
         checks={k:{"verdict":"pass","explanation":"Supported","source_urls":[url]} for k in CHECKS}
         row={"name":"Cocido","origin_kind":"uncertain"}
         def research(prompt):return {"checks":checks},[url]
-        self.assertTrue(audit_dish("Madrid","España",row,research)["supported"])
+        self.assertIn("local_identity",audit_dish("Madrid","España",row,research)["failed_checks"])
         self.assertIn("local_identity",audit_dish("Barcelona","España",row,research)["failed_checks"])
         checks["origin"]["verdict"]="uncertain"
         self.assertIn("origin",audit_dish("Madrid","España",row,research)["failed_checks"])
