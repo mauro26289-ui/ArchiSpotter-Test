@@ -54,10 +54,8 @@ def main():
                     cache_hits+=1
                     if row["review_status"]=="visual_candidate": break
                     continue
-            if dish_calls>=min(8,16//max(1,active)):
-                break
-            if calls>=16 or errors>=3 or halted:
-                break
+            if dish_calls>=min(8,16//max(1,active)) or calls>=16 or errors>=3 or halted:
+                continue
             calls+=1
             dish_calls+=1
             prompt="Assess the actual image for "+dish["name"]+". Criteria: "+(dish.get("visual_criteria") or dish["name"])+". Confusable dishes: "+json.dumps(dish.get("visual_confusers",[]),ensure_ascii=False)+". Require the dish to dominate the frame, natural attractive lighting, sharp focus, clean styling, appetizing colors, no fast-food branding, no clutter. Judge match separately from quality; a correctly identified dish may have low photographic quality and vice versa. Quality measures aesthetics only. Return JSON only with match (yes/no/uncertain), quality (integer 0-100), reason (short). Do not infer authenticity or license from pixels. Reject unrelated dishes. Allow optional garnishes and authentic variants of the same recipe, but reject distinct named recipes with different defining ingredients. Do not require invisible oil or salt or optional toppings."
