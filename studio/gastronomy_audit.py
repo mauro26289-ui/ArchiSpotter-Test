@@ -103,18 +103,19 @@ def apply_editorial_review(audit,check):
 
 
 def cached_documentary_checks(row,history):
-    """Latest matching v3 decision wins; only verified passes can be reused."""
+    """Recover verified exact-scope passes; later missing evidence does not erase them."""
     checks={}
     for key in CHECKS[:-1]:
         for entry in reversed(history):
             old=entry.get("audit",{})
             if old.get("audit_version")!=3 or check_scope(entry.get("record",{}),key)!=check_scope(row,key):continue
             check=old.get("checks",{}).get(key,{})
-            if check.get("verdict")!="pass" or key in old.get("failed_checks",[]) or key in old.get("format_errors",[]):break
+            if check.get("verdict")!="pass" or key in old.get("failed_checks",[]) or key in old.get("format_errors",[]):continue
             cited={canonical(u) for u in old.get("cited_urls",[]) if canonical(u)}
             evidence=[u for u in check.get("accepted_source_urls",[]) if u in cited and publisher(u)]
-            if evidence:checks[key]=dict(check,accepted_source_urls=evidence,reused_verified_check=True)
-            break
+            if evidence:
+                checks[key]=dict(check,accepted_source_urls=evidence,reused_verified_check=True)
+                break
     return checks
 
 def targeted_audit(city,country,row,history,research):
