@@ -22,7 +22,11 @@ def validate_dish(row, urls):
     languages=row.get("languages") or {}
     for lang in ("es","en","it"):
         t=languages.get(lang)
-        if not isinstance(t,dict) or not all(isinstance(t.get(k),str) and t[k].strip() for k in ("description","history")): errors.append("text_"+lang)
+        if not isinstance(t,dict) or not all(isinstance(t.get(k),str) for k in ("description","history")): errors.append("text_"+lang)
+    if not errors:
+        if any(not languages[l]["description"].strip() for l in ("es","en","it")):errors.append("missing_description")
+        present=[bool(languages[l]["history"].strip()) for l in ("es","en","it")]
+        if any(present) and not all(present):errors.append("inconsistent_history")
     for lang in ("es","en","it"):
         t=languages.get(lang)
         if isinstance(t,dict) and isinstance(t.get("description"),str) and isinstance(t.get("history"),str):
@@ -137,7 +141,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         if only_dish and row["name"].casefold()!=only_dish.strip().casefold():
             report["dishes"].append(prior);save()
             continue
-        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==3 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0]:
+        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==3 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0] and "llamadas del guiso con callos" not in prior.get("languages",{}).get("es",{}).get("description","").casefold():
             report["dishes"].append(prior);save()
             continue
         if replacement_name:
