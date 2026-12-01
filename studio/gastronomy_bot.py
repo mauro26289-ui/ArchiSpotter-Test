@@ -170,13 +170,14 @@ def reuse_rows(previous):
 def export_manifests(report,out):
     city,country=report["city"],report["country"]
     out.mkdir(parents=True,exist_ok=True)
-    manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d,require_editorial=True)]}
+    approved=[d for d in report["dishes"] if is_closed(d,require_editorial=True)]
+    manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in approved]}
     (out/"restaurant-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     photos=[]
-    for d in manifest["dishes"]:
+    for d in approved:
         name=d["name"]
-        queries=list(dict.fromkeys([name,name+" traditional food",name+" "+city,name+" dish"]))
-        photos.append({"name":name,"queries":queries,"visual_criteria":"","visual_confusers":[]})
+        queries=[name,name+" "+city]
+        photos.append({"name":name,"queries":queries,"visual_criteria":d.get("languages",{}).get("en",{}).get("description",""),"visual_confusers":[]})
     photo_manifest=dict(manifest,dishes=photos)
     (out/"photo-manifest.json").write_text(json.dumps(photo_manifest,ensure_ascii=False,indent=2))
 
