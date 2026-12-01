@@ -282,3 +282,16 @@ class GastronomyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             result=run("Madrid","España",1,True,forbidden,Path(folder),write=forbidden,resume=previous,reuse_only=True)
             self.assertEqual(result["dishes"],previous["dishes"])
+
+    def test_targeted_refresh_of_insufficient_documentation(self):
+        old={"facts":[{"text":"Fact","sources":["https://example.org/a"]}],"cited_urls":["https://example.org/a"]}
+        fresh={"facts":[{"text":"Fact","sources":["https://example.org/a","https://example.net/b"]}],"cited_urls":["https://example.org/a","https://example.net/b"]}
+        other={"name":"Other","category":"restaurant","status":"pending_independent_review"}
+        target={"name":"Dish","category":"street_food","status":"needs_review","documentation":old}
+        previous={"city":"Madrid","country":"España","dishes":[other,target]}
+        with tempfile.TemporaryDirectory() as folder, patch("gastronomy_bot.document",return_value=fresh) as docs, patch("gastronomy_bot.draft",return_value=dict(target,documentation=fresh)) as drafts, patch("gastronomy_bot.validate_dish",return_value=([],[])):
+            result=run("Madrid","España",2,True,out=Path(folder),resume=previous,only_dish="Dish",audit_enabled=False)
+            self.assertEqual(result["dishes"][0],other)
+            self.assertEqual(result["dishes"][1]["documentation"],fresh)
+            docs.assert_called_once()
+            drafts.assert_called_once()
