@@ -157,10 +157,11 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 return dict(item,status="processing_error",error=str(exc),pending_documentation=doc,audit_history=history)
     return dict(item,status="needs_review",audit_history=history)
 
-def is_closed(row):
+def is_closed(row, require_editorial=False):
     if not row or row.get("status")!="audited_candidate" or row.get("errors"):return False
     history=row.get("audit_history") or []
-    return bool(history and history[-1].get("audit",{}).get("supported") is True)
+    audit=history[-1].get("audit",{}) if history else {}
+    return audit.get("supported") is True and (not require_editorial or audit.get("checks",{}).get("translations",{}).get("verdict")=="pass")
 
 def reuse_rows(previous):
     aliases={"dessert":"restaurant"}
@@ -171,7 +172,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save():
         (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-        manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d) and d["audit_history"][-1]["audit"].get("checks",{}).get("translations",{}).get("verdict")=="pass"]}
+        manifest={"city":city,"country":country,"publication_allowed":False,"dishes":[{"name":d["name"],"category":d["category"],"queries":[d["name"]]} for d in report["dishes"] if is_closed(d,require_editorial=True)]}
         (out/"restaurant-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
         photos=[]
         for d in manifest["dishes"]:
@@ -206,7 +207,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         if only_dish and row["name"].casefold()!=only_dish.strip().casefold():
             report["dishes"].append(prior);save()
             continue
-        if is_closed(prior) and (research is not search or prior["audit_history"][-1]["audit"].get("checks",{}).get("translations",{}).get("verdict")=="pass"):
+        if is_closed(prior,require_editorial=research is search):
             report["dishes"].append(prior);save()
             continue
         if resume and processed>=5:
