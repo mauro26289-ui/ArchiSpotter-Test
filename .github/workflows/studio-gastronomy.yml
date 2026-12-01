@@ -15,6 +15,14 @@ on:
         description: 'Previous gastronomy run ID (optional)'
         required: false
         type: string
+      only_dish:
+        description: 'Optional one-dish smoke test (exact name)'
+        required: false
+        type: string
+      editorial_only:
+        description: 'Skip independent web audit, for cheaper editorial smoke testing'
+        type: boolean
+        default: false
       live:
         type: boolean
         default: false
@@ -51,12 +59,20 @@ jobs:
           COUNTRY: ${{ inputs.country || 'España' }}
           COUNT: ${{ inputs.count || '6' }}
           REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
+          ONLY_DISH: ${{ inputs.only_dish }}
+          EDITORIAL_ONLY: ${{ inputs.editorial_only }}
           LIVE: ${{ inputs.live }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           args=()
           if [ -n "$REUSE_RUN_ID" ]; then
-            args+=(--reuse-selection previous-gastronomy/studio-gastronomy/gastronomy.json)
+            args+=(--resume-report previous-gastronomy/studio-gastronomy/gastronomy.json)
+          fi
+          if [ -n "$ONLY_DISH" ]; then
+            args+=(--only-dish "$ONLY_DISH")
+          fi
+          if [ "$EDITORIAL_ONLY" = "true" ]; then
+            args+=(--editorial-only)
           fi
           if [ "$LIVE" = "true" ]; then
             python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" --live "${args[@]}"
