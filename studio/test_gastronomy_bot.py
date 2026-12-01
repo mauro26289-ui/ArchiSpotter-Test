@@ -78,10 +78,11 @@ class GastronomyTests(unittest.TestCase):
             for name in ("Pa amb tomàquet","Crema catalana")
         ]}
         with tempfile.TemporaryDirectory() as folder:
-            result=run("Barcelona","España",6,True,forbidden,Path(folder),audit_enabled=False,
+            result=run("Barcelona","España",2,True,forbidden,Path(folder),audit_enabled=False,
                        write=lambda p:{"languages":languages},resume=previous,only_dish="Pa amb tomàquet")
-            self.assertEqual(result["requested_dishes"],1)
-            self.assertEqual(result["status"],"pending_independent_review")
+            self.assertEqual(result["requested_dishes"],2)
+            self.assertEqual(result["dishes"][1],previous["dishes"][1])
+            self.assertEqual(result["status"],"needs_review")
             self.assertEqual(result["dishes"][0]["documentation"],previous["dishes"][0]["documentation"])
             self.assertFalse(result["publication_allowed"])
 
@@ -198,3 +199,17 @@ class GastronomyTests(unittest.TestCase):
             self.assertEqual(result["dishes"][0]["name"],"Old")
             self.assertEqual(doc.call_count,1)
             self.assertEqual(result["discarded_dishes"],[])
+
+    def test_targeted_replacement_preserves_all_other_records(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        doc={"facts":[{"text":"Fact","sources":urls}],"cited_urls":urls,"origin_kind":"uncertain"}
+        others=[{"name":"Approved","category":"restaurant","status":"audited_candidate","marker":"unchanged"},{"name":"Other pending","category":"restaurant","status":"needs_review"}]
+        previous={"city":"Test","country":"Test","dishes":others+[{"name":"Old","category":"restaurant","status":"needs_review"}]}
+        with tempfile.TemporaryDirectory() as folder,patch("gastronomy_bot.document",side_effect=[{"facts":[]},doc]) as docs,patch("gastronomy_bot.draft",return_value={"name":"New","category":"restaurant"}) as drafts,patch("gastronomy_bot.correct_and_audit",return_value={"name":"New","category":"restaurant","status":"audited_candidate"}) as audits:
+            result=run("Test","Test",3,True,lambda p:({"dishes":[{"name":"New","category":"restaurant"}]},urls),Path(folder),resume=previous,only_dish="Old")
+            self.assertEqual(result["dishes"][:2],others)
+            self.assertEqual(result["dishes"][2]["name"],"New")
+            self.assertEqual(result["requested_dishes"],3)
+            self.assertEqual(docs.call_count,2)
+            self.assertEqual(drafts.call_count,1)
+            self.assertEqual(audits.call_count,1)
