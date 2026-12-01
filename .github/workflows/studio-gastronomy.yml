@@ -2,13 +2,8 @@ name: Bot 1 - Gastronomy research
 on:
   workflow_dispatch:
     inputs:
-      mode:
-        description: 'Resume latest successful live research or start a new city'
-        type: choice
-        options: [resume, new]
-        default: resume
       city:
-        description: 'Only for new research'
+        description: 'New city; leave empty to resume saved research'
         required: false
       country:
         required: false
@@ -62,11 +57,14 @@ jobs:
       - id: resume_ids
         env:
           IDS: ${{ inputs.reuse_run_id }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.city != '' && 'new' || 'resume' }}
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           BRANCH: ${{ github.ref_name }}
         run: |
+          if [[ "$MODE" == new && -n "$IDS" ]]; then
+            echo "Choose a new city or a saved run, not both"; exit 1
+          fi
           if [[ "$EVENT" == workflow_dispatch && "$MODE" == resume && -z "$IDS" ]]; then
             IDS=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/studio-gastronomy.yml/runs" -f branch="$BRANCH" -f event=workflow_dispatch -f status=success -F per_page=50 --jq '.workflow_runs[].id' | while read -r id; do
               tmp=$(mktemp -d)
@@ -112,7 +110,7 @@ jobs:
           COUNTRY: ${{ inputs.country || 'España' }}
           COUNT: '5'
           REUSE_RUN_ID: ${{ steps.resume_ids.outputs.base }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.city != '' && 'new' || 'resume' }}
           NEW_CITY: ${{ inputs.city }}
           REUSE_ONLY: ${{ inputs.reuse_only }}
           ONLY_DISH: ${{ inputs.only_dish }}
