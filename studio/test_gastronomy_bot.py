@@ -187,7 +187,7 @@ class GastronomyTests(unittest.TestCase):
         previous={"city":"Test","country":"Test","dishes":[{"name":"Old","category":"restaurant","status":"needs_review"}]}
         for approved in (True,False):
             with tempfile.TemporaryDirectory() as folder, patch("gastronomy_bot.document",side_effect=[{"facts":[]},doc]),patch("gastronomy_bot.correct_and_audit",side_effect=lambda c,k,item,*a,**kw:dict(item,status="audited_candidate" if approved else "needs_review")):
-                result=run("Test","Test",1,True,lambda p:({"dishes":[{"name":"New","category":"restaurant"}]},urls),Path(folder),write=lambda p:{"languages":languages},resume=previous)
+                result=run("Test","Test",1,True,lambda p:({"dishes":[{"name":"New","category":"restaurant"}]},urls),Path(folder),write=lambda p:{"languages":languages},resume=previous,only_dish="Old")
                 self.assertEqual(result["dishes"][0]["name"],"New" if approved else "Old")
                 self.assertEqual(len(result["discarded_dishes"]),int(approved))
                 self.assertFalse(result["publication_allowed"])
@@ -195,7 +195,7 @@ class GastronomyTests(unittest.TestCase):
     def test_replacement_rejects_duplicate(self):
         previous={"city":"Test","country":"Test","dishes":[{"name":"Old","category":"restaurant","status":"needs_review"}]}
         with tempfile.TemporaryDirectory() as folder,patch("gastronomy_bot.document",return_value={"facts":[]}) as doc:
-            result=run("Test","Test",1,True,lambda p:({"dishes":[{"name":" old ","category":"restaurant"}]},[]),Path(folder),resume=previous)
+            result=run("Test","Test",1,True,lambda p:({"dishes":[{"name":" old ","category":"restaurant"}]},[]),Path(folder),resume=previous,only_dish="Old")
             self.assertEqual(result["dishes"][0]["name"],"Old")
             self.assertEqual(doc.call_count,1)
             self.assertEqual(result["discarded_dishes"],[])
