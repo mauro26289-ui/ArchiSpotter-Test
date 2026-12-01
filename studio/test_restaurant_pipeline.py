@@ -16,6 +16,12 @@ class RestaurantTests(unittest.TestCase):
         del self.candidate["menu_evidence"]["B"]
         self.assertIn("menu_evidence:B",review(self.candidate,self.bounds)["missing"])
 
+    def test_multi_dish_requires_evidence(self):
+        del self.candidate["menu_evidence"]
+        self.assertIn("menu_evidence",review(self.candidate,self.bounds)["missing"])
+        self.candidate["dishes"]=["A"]
+        self.assertEqual(review(self.candidate,self.bounds)["missing"],[])
+
     def test_invalid_entry(self):
         self.candidate["menu_evidence"]["B"]=None
         self.assertIn("menu_evidence:B",review(self.candidate,self.bounds)["missing"])
