@@ -243,27 +243,18 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
         report["replacement_attempts"]=list(resume.get("replacement_attempts",[]))
     if resume and audit_enabled and not reuse_only and only_dish and replacement_name:
-        excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]+report["replacement_attempts"] if d.get("name")}
         for i,item in enumerate(list(report["dishes"])):
             if only_dish and item["name"].casefold()!=only_dish.strip().casefold():continue
             if item.get("status")!="needs_review":continue
             prior=previous.get(item["name"].casefold(),{})
             if prior.get("status")!="needs_review":continue
             try:
-                if replacement_name:
-                    alternatives={"dishes":[{"name":replacement_name,"category":"restaurant","source_hint":replacement_url}]}
-                else:
-                    alternatives,links=research("Find one different representative traditional dish for this city or region. Start with official local tourism and culinary institutions; corroborate with independent local publications. Prefer well documented dishes. Exclude all listed names and their aliases. Return dishes array with exactly one name and category restaurant or street_food. Data: "+json.dumps([city,country,sorted(excluded)],ensure_ascii=False))
-                candidates=alternatives.get("dishes",[])
-                if len(candidates)!=1:continue
-                candidate=candidates[0]
-                name=candidate.get("name","").strip()
-                if not name or (name.casefold() in excluded and not replacement_name) or any(d["name"].casefold()==name.casefold() for d in report["dishes"]) or candidate.get("category") not in ("restaurant","street_food"):continue
-                excluded.add(name.casefold())
-                candidate["name"]=name
+                name=replacement_name.strip()
+                if not name or any(d["name"].strip().casefold()==name.casefold() for d in report["dishes"]):continue
+                candidate={"name":name,"category":"restaurant","source_hint":replacement_url}
                 def targeted_research(prompt):
-                    return research(prompt+("\nRetrieve and verify this source lead independently: "+replacement_url if replacement_name and replacement_url else ""))
-                saved=next((d for d in reversed(report["replacement_attempts"]) if d.get("name")==name and d.get("languages") and d.get("documentation")),None) if replacement_name else None
+                    return research(prompt+("\nRetrieve and verify this source lead independently: "+replacement_url if replacement_url else ""))
+                saved=next((d for d in reversed(report["replacement_attempts"]) if d.get("name")==name and d.get("languages") and d.get("documentation")),None)
                 if saved:
                     replacement=copy.deepcopy(saved)
                     replacement=correct_and_audit(city,country,replacement,research,write,review=editorial_review if research is search else None)
@@ -277,7 +268,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                     report["replacement_attempts"].append(dict(candidate,status="needs_review",errors=["independent_source_hosts"],documentation=doc));save();continue
                 replacement=correct_and_audit(city,country,draft(dict(candidate,category=doc.get("category",candidate["category"])),doc,write),research,write,review=editorial_review if research is search else None)
                 if replacement.get("status")=="audited_candidate":
-                    report["discarded_dishes"].append(dict(item,replacement=name,discard_reason="Repeated incomplete documentary or audit package"))
+                    report["discarded_dishes"].append(dict(item,replacement=name,discard_reason="Explicit replacement"))
                     report["dishes"][i]=replacement
                 else:
                     report.setdefault("replacement_attempts",[]).append(replacement)
