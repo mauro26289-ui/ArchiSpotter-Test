@@ -41,13 +41,19 @@ def commons(query, key=None):
     return rows
 
 def assess(row,dish):
-    if min(row["width"],row["height"])<600:
+    if not all(type(row.get(k)) in (int,float) and row[k]>=600 for k in ("width","height")):
         return "low_resolution"
     if not all(row.get(k) for k in ("author","source","preview","license_url")):
         return "missing_attribution"
     provider=row.get("provider")
-    source=urllib.parse.urlsplit(row["source"])
-    license=urllib.parse.urlsplit(row["license_url"])
+    try:
+        source=urllib.parse.urlsplit(row["source"])
+        license=urllib.parse.urlsplit(row["license_url"])
+        preview=urllib.parse.urlsplit(row["preview"])
+        if any(u.scheme!="https" or not u.hostname or u.username or u.password for u in (source,license,preview)):
+            return "unverified_license"
+    except (ValueError,TypeError):
+        return "unverified_license"
     if source.scheme!="https" or license.scheme!="https":
         return "unverified_license"
     allowed={"Unsplash":({"unsplash.com","www.unsplash.com"},"unsplash.com","/license"),"Pexels":({"pexels.com","www.pexels.com"},"www.pexels.com","/license")}
@@ -126,18 +132,23 @@ def main():
             result["editorial_selection"]=dish["editorial_selection"]
             a=dish["editorial_selection"]
             if a.get("user_approved"):
-                result["candidates"].append(dict(a,provider=a.get("provider","Wikimedia Commons"),preview=a["image"],license_url=a["license"],visual_review={"match":"yes","quality":a["quality"]},review_status="visual_candidate"))
-            report["dishes"].append(result)
-            continue
+                row=dict(a,provider=a.get("provider","Wikimedia Commons"),preview=a.get("image"),license_url=a.get("license"),visual_review={"match":"yes","quality":a["quality"]},review_status="visual_candidate")
+                reason=assess(row,dish)
+                if not reason:
+                    result["candidates"].append(row)
+                    report["dishes"].append(result)
+                    continue
+                result["rejected"].append(dict(row,reason=reason,review_status="rejected_metadata"))
+                result.pop("editorial_selection",None)
         result["fallback"]=dish.get("fallback")
         seen=set()
         prior=previous.get(dish["name"],{})
         completed=set()
         if all(prior.get(k)==result[k] for k in ("queries","visual_criteria","visual_confusers")):
             completed={(a["provider"],a["query"]) for a in prior.get("attempts",[]) if a.get("status")=="ok" and a.get("count",0)>0}
-            for row in prior.get("candidates",[])+prior.get("rejected",[]):
+            for row in prior.get("candidates",[]):
                 k=(row["provider"],row["id"])
-                if k in seen or (row["provider"],row.get("matched_query")) not in completed or assess(row,dish): continue
+                if k in seen or row["provider"] not in {p[0] for p in providers} or (row["provider"],row.get("matched_query")) not in completed or assess(row,dish) or (row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[])) or (row["provider"]=="Unsplash" and row["id"] in dish.get("excluded_unsplash_ids",[])): continue
                 seen.add(k)
                 result["candidates"].append(dict(row,review_status="pending"))
         for name,fn,env in providers:
@@ -185,7 +196,7 @@ def main():
                 if row.get("license_check",{}).get("status")!="license_candidate": continue
                 if not all(row.get(k) for k in ("id","source","preview","author","license_url")): continue
                 key=row["preview"].split("?")[0]
-                if key in seen_urls: continue
+                if key in seen_urls or assess(row,dish): continue
                 seen_urls.add(key)
                 dish["candidates"].append(dict(row,description=row.get("title") or "",review_status="pending"))
     report["visual_validation"]="not_performed"
