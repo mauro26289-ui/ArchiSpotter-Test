@@ -144,7 +144,7 @@ def consolidate(plan, report):
         draft,validation=certify_draft(draft,proposals,findings,citations,plan.get("bounds"))
         candidates.append({"original":task,"proposed_updates":proposals,"draft":draft,"validation":validation,
                            "findings":findings,"status":validation["status"],"publication_allowed":False})
-    return {"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":candidates}
+    return {"city":plan["city"],"country":plan["country"],"bounds":plan.get("bounds"),"city_boundary_evidence":report.get("city_boundary_evidence"),"publication_allowed":False,"candidates":candidates}
 
 def main():
     plan=json.loads(Path(sys.argv[1]).read_text())
@@ -164,6 +164,9 @@ def main():
             shared=research({"name":plan["city"],"pending_checks":["city_bounds"]},plan["city"],plan["country"])
             report["city_boundary_evidence"]=shared
             destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+        entry=shared.get("findings",{}).get("city_bounds",{})
+        if valid_proposal("city_bounds",entry) and all(u in shared.get("cited_urls",[]) for u in entry["source_urls"]):
+            plan["bounds"]=entry["value"]
         for task in plan["tasks"]:
             task["pending_checks"]=[check for check in task["pending_checks"] if check!="city_bounds"]
     for task in plan["tasks"]:
