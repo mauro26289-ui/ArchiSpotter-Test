@@ -65,7 +65,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
             else:
                 doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
             old_doc=item.get("documentation") or {}
-            if evidence_count(old_doc)>=2 and evidence_count(doc)<2:
+            if not doc.get("facts") or (evidence_count(old_doc)>=2 and evidence_count(doc)<2):
                 history[-1]["revision_rejected"]="insufficient independent publishers in replacement documentation"
                 break
             category=doc.get("category",item.get("category"))
@@ -114,6 +114,10 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         doc=stored_doc if usable_doc else None
         try:
             doc=stored_doc if usable_doc else document(city,country,row,research)
+            if not doc.get("facts"):
+                report["dishes"].append(dict(prior or row,status="needs_review",errors=["missing_documented_facts"],pending_documentation=doc))
+                save()
+                continue
             item=dict(prior) if usable_doc and audit_enabled and prior.get("languages") else draft(row,doc,write)
             citations=doc["cited_urls"]
         except Exception as exc:
