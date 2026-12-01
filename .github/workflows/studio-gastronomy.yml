@@ -13,9 +13,6 @@ on:
       country:
         required: false
         default: España
-      count:
-        required: true
-        default: '5'
       reuse_run_id:
         description: 'Previous run ID, or two IDs separated by comma (base,target update)'
         required: false
@@ -36,10 +33,6 @@ on:
         description: 'Recover saved facts; no new documentary search or replacement'
         type: boolean
         default: true
-      editorial_only:
-        description: 'Skip independent web audit, for cheaper editorial smoke testing'
-        type: boolean
-        default: false
       live:
         type: boolean
         default: false
@@ -117,7 +110,7 @@ jobs:
         env:
           CITY: ${{ inputs.city || 'Barcelona' }}
           COUNTRY: ${{ inputs.country || 'España' }}
-          COUNT: ${{ inputs.count || '5' }}
+          COUNT: '5'
           REUSE_RUN_ID: ${{ steps.resume_ids.outputs.base }}
           MODE: ${{ inputs.mode }}
           NEW_CITY: ${{ inputs.city }}
@@ -125,7 +118,6 @@ jobs:
           ONLY_DISH: ${{ inputs.only_dish }}
           REPLACEMENT_NAME: ${{ inputs.replacement_name }}
           REPLACEMENT_URL: ${{ inputs.replacement_url }}
-          EDITORIAL_ONLY: ${{ inputs.editorial_only }}
           LIVE: ${{ inputs.live }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -163,14 +155,8 @@ jobs:
           if [ -n "$REPLACEMENT_URL" ]; then
             args+=(--replacement-url "$REPLACEMENT_URL")
           fi
-          if [ "$EDITORIAL_ONLY" = "true" ]; then
-            args+=(--editorial-only)
-          fi
-          if [ "$LIVE" = "true" ]; then
-            python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" --live "${args[@]}"
-          else
-            python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" "${args[@]}"
-          fi
+          if [ "$LIVE" = "true" ]; then args+=(--live); fi
+          python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" "${args[@]}"
       - name: Export verified documentary registry (offline)
         if: success()
         run: python studio/gastronomy_audit.py studio-gastronomy/gastronomy.json studio-gastronomy/verified-registry.json
