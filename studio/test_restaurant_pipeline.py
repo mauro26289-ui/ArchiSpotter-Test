@@ -1,6 +1,6 @@
 import unittest
 import json
-from restaurant_audit import extract_findings
+from restaurant_audit import extract_findings, valid_proposal
 from restaurant_validate import review
 from restaurant_discovery import is_directory
 
@@ -92,6 +92,31 @@ class RestaurantTests(unittest.TestCase):
                 self.assertFalse(result["publication_allowed"])
             finally:
                 os.chdir(old)
+
+    def test_proposed_ratings(self):
+        url="https://example.com/reviews"
+        rating=dict(score=4.7,platform="Example",source_url=url)
+        entry=dict(verdict="pass",source_urls=[url],evidence="Rating",value=[rating])
+        self.assertTrue(valid_proposal("verified_ratings",entry))
+        self.assertFalse(valid_proposal("verified_ratings",dict(entry,value=[rating,dict(rating,platform=" example ")])))
+        self.assertFalse(valid_proposal("verified_ratings",dict(entry,value=[dict(rating,score=6)])))
+        self.assertFalse(valid_proposal("verified_ratings",dict(entry,source_urls=["https://other.example"])))
+
+    def test_proposed_geography(self):
+        entry=dict(verdict="pass",source_urls=["https://example.com/map"],evidence="Location")
+        self.assertTrue(valid_proposal("city_bounds",dict(entry,value=self.bounds)))
+        self.assertFalse(valid_proposal("city_bounds",dict(entry,value=dict(self.bounds,north=39))))
+        self.assertTrue(valid_proposal("coordinates",dict(entry,value=dict(latitude=40.5,longitude=1.5))))
+        self.assertFalse(valid_proposal("coordinates",dict(entry,value=dict(latitude=100,longitude=1.5))))
+
+    def test_proposed_menu(self):
+        url="https://example.com/menu"
+        entry=dict(verdict="pass",source_urls=[url],evidence="Menu",value=url)
+        self.assertTrue(valid_proposal("official_menu_url",entry))
+        self.assertFalse(valid_proposal("official_menu_url",dict(entry,value="https://other.example/menu")))
+        self.assertFalse(valid_proposal("official_menu_url",dict(entry,verdict="unknown")))
+        self.assertTrue(valid_proposal("menu_evidence:A",dict(entry,value=dict(url=url,excerpt="A"))))
+        self.assertFalse(valid_proposal("menu_evidence:A",dict(entry,value=dict(url=url,excerpt=""))))
 
     def test_credentials(self):
         self.candidate["official_menu_url"]="https://user:password@example.com/menu"
