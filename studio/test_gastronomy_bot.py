@@ -186,11 +186,22 @@ class GastronomyTests(unittest.TestCase):
         languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
         previous={"city":"Test","country":"Test","dishes":[{"name":"Old","category":"restaurant","status":"needs_review"}]}
         for approved in (True,False):
-            with tempfile.TemporaryDirectory() as folder, patch("gastronomy_bot.document",side_effect=[{"facts":[]},doc]),patch("gastronomy_bot.correct_and_audit",side_effect=lambda c,k,item,*a,**kw:dict(item,status="audited_candidate" if approved else "needs_review")):
-                result=run("Test","Test",1,True,lambda p:({"dishes":[{"name":"New","category":"restaurant"}]},urls),Path(folder),write=lambda p:{"languages":languages},resume=previous,only_dish="Old")
+            with tempfile.TemporaryDirectory() as folder, patch("gastronomy_bot.document",return_value=doc),patch("gastronomy_bot.correct_and_audit",side_effect=lambda c,k,item,*a,**kw:dict(item,status="audited_candidate" if approved else "needs_review")):
+                result=run("Test","Test",1,True,lambda p:({"dishes":[{"name":"New","category":"restaurant"}]},urls),Path(folder),write=lambda p:{"languages":languages},resume=previous,only_dish="Old",replacement_name="New")
                 self.assertEqual(result["dishes"][0]["name"],"New" if approved else "Old")
                 self.assertEqual(len(result["discarded_dishes"]),int(approved))
                 self.assertFalse(result["publication_allowed"])
+
+    def test_no_implicit_replacement_even_when_research_offers_candidate(self):
+        previous={"city":"Test","country":"Test","dishes":[{"name":"Old","category":"restaurant","status":"needs_review"}]}
+        with tempfile.TemporaryDirectory() as folder, patch("gastronomy_bot.document",return_value={"facts":[]}) as docs:
+            def no_replacement_discovery(prompt):
+                self.fail("Automatic replacement search must not be called")
+            result=run("Test","Test",1,True,no_replacement_discovery,Path(folder),resume=previous,only_dish="Old")
+            self.assertEqual(result["dishes"][0]["name"],"Old")
+            self.assertEqual(result["discarded_dishes"],[])
+            self.assertEqual(result["replacement_attempts"],[])
+            docs.assert_called_once()
 
     def test_replacement_rejects_duplicate(self):
         previous={"city":"Test","country":"Test","dishes":[{"name":"Old","category":"restaurant","status":"needs_review"}]}
@@ -205,12 +216,12 @@ class GastronomyTests(unittest.TestCase):
         doc={"facts":[{"text":"Fact","sources":urls}],"cited_urls":urls,"origin_kind":"uncertain"}
         others=[{"name":"Approved","category":"restaurant","status":"audited_candidate","marker":"unchanged"},{"name":"Other pending","category":"restaurant","status":"needs_review"}]
         previous={"city":"Test","country":"Test","dishes":others+[{"name":"Old","category":"restaurant","status":"needs_review"}]}
-        with tempfile.TemporaryDirectory() as folder,patch("gastronomy_bot.document",side_effect=[{"facts":[]},doc]) as docs,patch("gastronomy_bot.draft",return_value={"name":"New","category":"restaurant"}) as drafts,patch("gastronomy_bot.correct_and_audit",return_value={"name":"New","category":"restaurant","status":"audited_candidate"}) as audits:
+        with tempfile.TemporaryDirectory() as folder,patch("gastronomy_bot.document",return_value=doc) as docs,patch("gastronomy_bot.draft",return_value={"name":"New","category":"restaurant"}) as drafts,patch("gastronomy_bot.correct_and_audit",return_value={"name":"New","category":"restaurant","status":"audited_candidate"}) as audits:
             result=run("Test","Test",3,True,lambda p:({"dishes":[{"name":"New","category":"restaurant"}]},urls),Path(folder),resume=previous,only_dish="Old")
             self.assertEqual(result["dishes"][:2],others)
             self.assertEqual(result["dishes"][2]["name"],"New")
             self.assertEqual(result["requested_dishes"],3)
-            self.assertEqual(docs.call_count,2)
+            self.assertEqual(docs.call_count,1)
             self.assertEqual(drafts.call_count,1)
             self.assertEqual(audits.call_count,1)
 
