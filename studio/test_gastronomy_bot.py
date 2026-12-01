@@ -95,3 +95,24 @@ class GastronomyTests(unittest.TestCase):
             payload=json.loads(request.call_args.args[0].data.decode())
             self.assertEqual(payload["text"]["format"]["type"],"json_schema")
             self.assertEqual(payload["text"]["format"]["schema"]["properties"]["languages"]["required"],["es","en","it"])
+
+    def test_resume_audits_existing_text_without_redrafting(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
+        doc={"facts":[{"text":"Fact","sources":urls}],"origin_kind":"uncertain","cited_urls":urls}
+        row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":languages,"sources":urls,"cited_urls":urls,"documentation":doc}
+        previous={"city":"Test","country":"Test","dishes":[row]}
+        def research(prompt):
+            return {"checks":{k:{"verdict":"pass","explanation":"Supported","source_urls":[] if k=="translations" else urls} for k in ("local_identity","category","description","origin","translations")}},urls
+        def forbidden(prompt): self.fail("Unexpected redraft")
+        with tempfile.TemporaryDirectory() as folder:
+            result=run("Test","Test",1,True,research,Path(folder),write=forbidden,resume=previous)
+            self.assertEqual(result["dishes"][0]["status"],"audited_candidate")
+            self.assertEqual(result["dishes"][0]["languages"],languages)
+
+    def test_document_deduplicates_and_corrects_category(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        fact={"text":"Fact","sources":urls}
+        result=document("Test","Test",{"name":"Dish","category":"street_food"},lambda p:({"category":"restaurant","facts":[fact,fact],"origin_kind":"uncertain"},urls))
+        self.assertEqual(len(result["facts"]),1)
+        self.assertEqual(result["category"],"restaurant")
