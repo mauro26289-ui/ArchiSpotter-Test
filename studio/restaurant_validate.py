@@ -30,7 +30,19 @@ def review(candidate, bounds=None):
                 missing.append("menu_evidence:"+dish)
     if candidate.get("menu_reviewed") is not True: missing.append("menu_review")
     if candidate.get("location_reviewed") is not True: missing.append("location_review")
-    return {"name":candidate["name"],"dishes":candidate["dishes"],"missing":missing,"status":"pending_review" if missing else "ready_for_final_review","publication_allowed":False}
+    ratings=candidate.get("ratings",[])
+    valid={}
+    for rating in ratings if isinstance(ratings,list) else []:
+        if not isinstance(rating,dict): continue
+        score=rating.get("score")
+        source=rating.get("source_url")
+        platform=rating.get("platform")
+        if type(score) in (int,float) and 0<score<=5 and isinstance(source,str) and urlsplit(source).scheme=="https" and urlsplit(source).hostname and isinstance(platform,str) and platform.strip() and rating.get("verified") is True:
+            valid[platform.strip().casefold()]=score
+    average=sum(valid.values())/len(valid) if valid else None
+    if average is None: missing.append("verified_ratings")
+    elif average<4.5: missing.append("minimum_rating")
+    return {"rating_average":average,"rating_platforms":len(valid),"name":candidate["name"],"dishes":candidate["dishes"],"missing":missing,"status":"pending_review" if missing else "ready_for_final_review","publication_allowed":False}
 
 def main():
     data=json.loads(Path(sys.argv[1]).read_text())
