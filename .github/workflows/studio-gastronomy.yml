@@ -25,6 +25,7 @@ on:
       - 'studio/gastronomy_merge.py'
       - 'studio/gastronomy_recover.py'
       - 'studio/city_discovery.py'
+      - 'studio/city_evidence.py'
       - 'studio/gastronomy_document.py'
       - 'studio/gastronomy_audit.py'
       - 'studio/gastronomy_bot.py'
@@ -48,7 +49,12 @@ jobs:
         env:
           IDS: ${{ inputs.reuse_run_id }}
           MODE: ${{ inputs.city != '' && 'new' || 'resume' }}
+          COUNTRY: ${{ inputs.country }}
+          ONLY_DISH: ${{ inputs.only_dish }}
         run: |
+          if [[ "$MODE" == new && ( -z "${COUNTRY//[[:space:]]/}" || -n "$ONLY_DISH" ) ]]; then
+            echo "New city requires a country and cannot select a previously saved dish"; exit 1
+          fi
           if [[ "$MODE" == new && -n "$IDS" ]]; then
             echo "Choose a new city or a saved run, not both"; exit 1
           fi
