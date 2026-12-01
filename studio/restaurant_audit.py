@@ -156,7 +156,19 @@ def main():
         if (old["city"],old["country"])!=(report["city"],report["country"]):
             raise ValueError("Audit city/country mismatch")
         report=old
+    # City boundaries are a shared claim, not a restaurant-specific search.
+    if not plan.get("bounds") and any("city_bounds" in t["pending_checks"] for t in plan["tasks"]):
+        shared=report.get("city_boundary_evidence",{})
+        entry=shared.get("findings",{}).get("city_bounds",{})
+        if not valid_proposal("city_bounds",entry) or not all(u in shared.get("cited_urls",[]) for u in entry.get("source_urls",[])):
+            shared=research({"name":plan["city"],"pending_checks":["city_bounds"]},plan["city"],plan["country"])
+            report["city_boundary_evidence"]=shared
+            destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+        for task in plan["tasks"]:
+            task["pending_checks"]=[check for check in task["pending_checks"] if check!="city_bounds"]
     for task in plan["tasks"]:
+        if not task["pending_checks"]:
+            continue
         key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         if report["results"].get(key,{}).get("status")=="pending_evidence_review":
             saved=report["results"][key]
