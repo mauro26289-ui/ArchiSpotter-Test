@@ -16,13 +16,11 @@ on:
         description: 'Optional one-dish smoke test (exact name)'
         required: false
         type: string
-      reuse_only:
-        description: 'Recover saved facts; no new documentary search or replacement'
-        type: boolean
-        default: true
-      live:
-        type: boolean
-        default: false
+      execution:
+        description: 'Choose execution budget; preview never calls the model'
+        type: choice
+        options: [preview, reuse, research]
+        default: preview
   push:
     paths:
       - 'studio/gastronomy_merge.py'
@@ -106,9 +104,9 @@ jobs:
           REUSE_RUN_ID: ${{ steps.resume_ids.outputs.base }}
           MODE: ${{ inputs.city != '' && 'new' || 'resume' }}
           NEW_CITY: ${{ inputs.city }}
-          REUSE_ONLY: ${{ inputs.reuse_only }}
+          REUSE_ONLY: ${{ inputs.execution != 'research' }}
           ONLY_DISH: ${{ inputs.only_dish }}
-          LIVE: ${{ inputs.live }}
+          LIVE: ${{ inputs.execution != 'preview' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           args=()
@@ -121,6 +119,9 @@ jobs:
             COUNT="${metadata[2]}"
           elif [ "$MODE" = new ]; then
             test -n "$NEW_CITY" || { echo "City required for new research"; exit 1; }
+            if [ "$REUSE_ONLY" = "true" ] && [ "$LIVE" = "true" ]; then
+              echo "New cities require research mode"; exit 1
+            fi
             REUSE_ONLY=false
           fi
           if [ -n "$REUSE_RUN_ID" ]; then
