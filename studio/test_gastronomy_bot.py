@@ -133,7 +133,7 @@ class GastronomyTests(unittest.TestCase):
         self.assertFalse(result["supported"])
         self.assertIn("local_identity",result["failed_checks"])
         self.assertIn("origin",result["failed_checks"])
-        self.assertEqual(result["audit_version"],2)
+        self.assertEqual(result["audit_version"],3)
 
     def test_invalid_json_retry_is_bounded(self):
         from gastronomy_bot import search
