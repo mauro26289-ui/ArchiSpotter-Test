@@ -1,0 +1,53 @@
+name: Bot 1 - Gastronomy research
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        required: true
+        default: Barcelona
+      country:
+        required: true
+        default: España
+      count:
+        required: true
+        default: '6'
+      live:
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'studio/gastronomy_bot.py'
+      - 'studio/test_gastronomy_bot.py'
+      - '.github/workflows/studio-gastronomy.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
+      - name: Research
+        env:
+          CITY: ${{ inputs.city || 'Barcelona' }}
+          COUNTRY: ${{ inputs.country || 'España' }}
+          COUNT: ${{ inputs.count || '6' }}
+          LIVE: ${{ inputs.live }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ "$LIVE" = "true" ]; then
+            python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" --live
+          else
+            python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gastronomy-research
+          path: |
+            studio-gastronomy/
+            studio-city/
