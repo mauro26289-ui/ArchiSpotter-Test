@@ -63,7 +63,7 @@ def accumulate_identity(item,audit,history):
     result["supported"]=not result["failed_checks"]
     return result
 
-def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True):
+def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True,review=None):
     from gastronomy_audit import preserve_checks,editorial_review,apply_editorial_review
     history=list(item.get("audit_history",[]))
     for attempt in range(2):
@@ -71,8 +71,8 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         item.update(errors=errors,verified_source_overlap=evidence)
         try:
             audit=audit_dish(city,country,item,research) if not errors else {"supported":False,"failed_checks":errors}
-            if not errors and research is search:
-                audit=apply_editorial_review(audit,editorial_review(item))
+            if not errors and review is not None:
+                audit=apply_editorial_review(audit,review(item))
         except Exception as exc:
             history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
             return dict(item,status="processing_error",error=str(exc),audit_history=history)
@@ -167,7 +167,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         report["dishes"].append(item);save()
         if audit_enabled:
             try:
-                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=not reuse_only)
+                report["dishes"][-1]=correct_and_audit(city,country,item,research,write,allow_research=not reuse_only,review=__import__('gastronomy_audit').editorial_review if research is search else None)
             except Exception as exc:
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
