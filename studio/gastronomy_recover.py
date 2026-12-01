@@ -14,14 +14,16 @@ def recover(report,folder):
         pending=row.get("pending_documentation") or {}
         urls=pending.get("cited_urls",[])
         if not urls:continue
-        matches=[]
+        matches={}
         for path in folder.glob("search-response-*.json"):
-            raw=json.loads(path.read_text())
-            if set(raw.get("cited_urls",[]))!=set(urls):continue
-            data=parse_object(raw["text"])
-            if isinstance(data.get("facts"),list):matches.append(data)
+            try:
+                raw=json.loads(path.read_text())
+                if set(raw.get("cited_urls",[]))!=set(urls):continue
+                data=parse_object(raw["text"])
+                if isinstance(data.get("facts"),list):matches[json.dumps(data,sort_keys=True,ensure_ascii=False)]=data
+            except (ValueError,KeyError,TypeError):continue
         if len(matches)==1:
-            doc=normalize_document(matches[0],urls,row)
+            doc=normalize_document(next(iter(matches.values())),urls,row)
             if doc["facts"]:row["documentation"]=doc
     return report
 
