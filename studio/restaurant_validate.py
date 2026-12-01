@@ -52,7 +52,8 @@ def main():
     (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     tasks=[]
     for candidate,result in zip(data["candidates"],rows):
-        pending=[check for check in result["missing"] if check!="minimum_rating"]
+        if "minimum_rating" in result["missing"]: continue
+        pending=result["missing"]
         if not pending: continue
         tasks.append({"name":candidate["name"],"address":candidate.get("verified_address"),"dishes":candidate["dishes"],"menu_evidence":candidate.get("menu_evidence"),"official_menu_url":candidate.get("official_menu_url"),"location_source":candidate.get("location_source"),"pending_checks":pending})
     (out/"audit-plan.json").write_text(json.dumps({"city":data["city"],"country":data.get("country"),"publication_allowed":False,"tasks":tasks},ensure_ascii=False,indent=2))
