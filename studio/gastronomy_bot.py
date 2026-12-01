@@ -90,10 +90,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         if resume.get("city")!=city or resume.get("country")!=country: raise ValueError("Previous city/country mismatch")
         selected={"dishes":reuse_rows(resume)}
         if only_dish:
-            selected["dishes"]=[d for d in selected["dishes"] if d["name"].casefold()==only_dish.strip().casefold()]
-            if len(selected["dishes"])!=1: raise ValueError("Dish not present in previous report")
-            count=1
-            report["requested_dishes"]=1
+            if sum(d["name"].casefold()==only_dish.strip().casefold() for d in selected["dishes"])!=1: raise ValueError("Dish not present in previous report")
         urls=resume.get("selection_sources",[])
     else:
         selected,urls=selection if selection is not None else research("Start discovery with TasteAtlas (site:tasteatlas.com) for the city and its region, then cross-check with official local tourism and culinary institutions. If TasteAtlas lacks coverage, use local sources. Select exactly the requested number of distinctive traditional local dishes, covering restaurant and street food when supported. Distinguish local origin from popularity. Return dishes array with name and category (restaurant or street_food). No venues or photos. Data: "+json.dumps([city,country,count],ensure_ascii=False))
@@ -106,6 +103,9 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     previous={d["name"].casefold():d for d in resume.get("dishes",[])} if resume else {}
     for row in rows:
         prior=previous.get(row["name"].casefold())
+        if only_dish and row["name"].casefold()!=only_dish.strip().casefold():
+            report["dishes"].append(prior);save()
+            continue
         if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==2 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0]:
             report["dishes"].append(prior);save()
             continue
@@ -135,10 +135,11 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
     # Bounded replacement, only for full resumed audited runs; never replace API errors.
-    if resume and audit_enabled and not only_dish:
+    if resume and audit_enabled:
         report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
         excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]}
         for i,item in enumerate(list(report["dishes"])):
+            if only_dish and item["name"].casefold()!=only_dish.strip().casefold():continue
             if item.get("status")!="needs_review":continue
             prior=previous.get(item["name"].casefold(),{})
             if prior.get("status")!="needs_review":continue
