@@ -54,8 +54,6 @@ def assess(row,dish):
             return "unverified_license"
     except (ValueError,TypeError):
         return "unverified_license"
-    if source.scheme!="https" or license.scheme!="https":
-        return "unverified_license"
     allowed={"Unsplash":({"unsplash.com","www.unsplash.com"},"unsplash.com","/license"),"Pexels":({"pexels.com","www.pexels.com"},"www.pexels.com","/license")}
     if provider in allowed:
         hosts,license_host,license_path=allowed[provider]
@@ -106,6 +104,7 @@ def main():
     providers=[("Unsplash",unsplash,"UNSPLASH_ACCESS_KEY"),("Pexels",pexels,"PEXELS_API_KEY")]
     if args.allow_commons:
         providers.append(("Wikimedia Commons",commons,None))
+    allowed_providers={p[0] for p in providers}
     report={"city":manifest["city"],"country":manifest.get("country"),"dry_run":args.dry_run,"providers":{},"dishes":[]}
     keys={}
     for name,fn,env in providers:
@@ -148,7 +147,7 @@ def main():
             completed={(a["provider"],a["query"]) for a in prior.get("attempts",[]) if a.get("status")=="ok" and a.get("count",0)>0}
             for row in prior.get("candidates",[]):
                 k=(row["provider"],row["id"])
-                if k in seen or row["provider"] not in {p[0] for p in providers} or (row["provider"],row.get("matched_query")) not in completed or assess(row,dish) or (row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[])) or (row["provider"]=="Unsplash" and row["id"] in dish.get("excluded_unsplash_ids",[])): continue
+                if k in seen or row["provider"] not in allowed_providers or (row["provider"],row.get("matched_query")) not in completed or assess(row,dish) or (row["provider"]=="Wikimedia Commons" and row["id"] in dish.get("excluded_ids",[])) or (row["provider"]=="Unsplash" and row["id"] in dish.get("excluded_unsplash_ids",[])): continue
                 seen.add(k)
                 result["candidates"].append(dict(row,review_status="pending"))
         completed &= {(row["provider"],row.get("matched_query")) for row in result["candidates"]}
