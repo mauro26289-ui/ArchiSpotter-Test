@@ -162,8 +162,8 @@ def is_closed(row):
     return bool(history and history[-1].get("audit",{}).get("supported") is True)
 
 def reuse_rows(previous):
-    aliases={"dessert":"restaurant","sopa tradicional catalana":"restaurant"}
-    return [{"name":d["name"],"category":aliases.get(d["category"],d["category"])} for d in previous["dishes"]]
+    aliases={"dessert":"restaurant"}
+    return [{"name":d["name"],"category":aliases.get(d["category"],"restaurant" if d["category"].startswith("sopa tradicional ") else d["category"])} for d in previous["dishes"]]
 
 def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True,write=editorial,selection=None,resume=None,only_dish=None,replacement_name=None,replacement_url=None,reuse_only=False):
     out.mkdir(parents=True,exist_ok=True)
