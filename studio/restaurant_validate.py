@@ -55,7 +55,7 @@ def main():
         if "minimum_rating" in result["missing"]: continue
         pending=result["missing"]
         if not pending: continue
-        tasks.append({"name":candidate["name"],"address":candidate.get("verified_address"),"dishes":candidate["dishes"],"menu_evidence":candidate.get("menu_evidence"),"official_menu_url":candidate.get("official_menu_url"),"location_source":candidate.get("location_source"),"pending_checks":pending})
+        tasks.append({"name":candidate["name"],"address":candidate.get("verified_address"),"dishes":candidate["dishes"],"menu_evidence":candidate.get("menu_evidence"),"official_menu_url":candidate.get("official_menu_url"),"location_source":candidate.get("location_source"),"pending_checks":pending,"existing_ratings":candidate.get("ratings",[]),"latitude":candidate.get("latitude"),"longitude":candidate.get("longitude"),"menu_reviewed":candidate.get("menu_reviewed",False),"location_reviewed":candidate.get("location_reviewed",False)})
     (out/"audit-plan.json").write_text(json.dumps({"city":data["city"],"country":data.get("country"),"publication_allowed":False,"tasks":tasks},ensure_ascii=False,indent=2))
     print(json.dumps(report,ensure_ascii=False))
 
