@@ -112,9 +112,10 @@ def consolidate(plan, report):
     for task in plan["tasks"]:
         key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         findings=report["results"].get(key,{}).get("findings",{})
+        citations=report["results"].get(key,{}).get("cited_urls",[])
         proposals={check:{"value":entry["value"],"source_urls":entry["source_urls"],"evidence":entry["evidence"]}
                    for check,entry in findings.items()
-                   if check in task["pending_checks"] and valid_proposal(check,entry)}
+                   if check in task["pending_checks"] and valid_proposal(check,entry) and all(url in citations for url in entry["source_urls"])}
         draft=apply_proposals(task,proposals)
         from restaurant_validate import review
         validation=review(dict(draft,verified_address=draft.get("address"),ratings=draft.get("existing_ratings",[])),plan.get("bounds"))
