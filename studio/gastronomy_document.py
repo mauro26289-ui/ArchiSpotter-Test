@@ -1,14 +1,16 @@
 import json,os,urllib.request
 from city_evidence import canonical
 from city_discovery import search
+from gastronomy_audit import publisher
 
 def document(city,country,row,research=search):
-    data,urls=research("Research facts only, no translations. Prioritize cultural tradition, family customs, celebrations and culinary heritage over invention dates or exact birthplace. Do not search repeatedly for an unknown origin. A century or approximate period still requires evidence. If origins are unclear, classify as uncertain and document cultural tradition instead. Prioritize official tourism, culinary institutions and independent reputable publications; avoid mirrors. Seek at least two independent publishers. Return category (restaurant or street_food), classify by typical serving context, not portability. Return origin_kind (documented, legend, uncertain), facts array of objects with text and sources (exact URLs actually retrieved), covering ingredients, local tradition and origin only when supported. Do not invent dates or legends. A documented tradition does not establish a documented origin; use uncertain when origin is unknown. Data: "+json.dumps([city,country,row],ensure_ascii=False))
+    data,urls=research("Research facts only, no translations. Prioritize cultural tradition, family customs, celebrations and culinary heritage over invention dates or exact birthplace. Do not search repeatedly for an unknown origin. A century or approximate period still requires evidence. If origins are unclear, classify as uncertain and document cultural tradition instead. Prioritize official tourism, culinary institutions and independent reputable publications; avoid mirrors. Never use Wikipedia, Wikimedia, Wiktionary or encyclopedia mirrors as evidence. Search using the local language and exclude those domains. Seek at least two independent publishers. Return category (restaurant or street_food), classify by typical serving context, not portability. Return origin_kind (documented, legend, uncertain), facts array of objects with text and sources (exact URLs actually retrieved), covering ingredients, local tradition and origin only when supported. Do not invent dates or legends. A documented tradition does not establish a documented origin; use uncertain when origin is unknown. Data: "+json.dumps([city,country,row],ensure_ascii=False))
     allowed={canonical(u) for u in urls if canonical(u)}
     facts=[]
     for f in data.get("facts",[]):
         if not isinstance(f,dict) or not isinstance(f.get("text"),str) or not f["text"].strip():continue
         sources=sorted({canonical(u) for u in (f.get("sources") or []) if canonical(u)} & allowed)
+        sources=[u for u in sources if publisher(u)]
         if sources and not any(x["text"].strip().casefold()==f["text"].strip().casefold() for x in facts):facts.append({"text":f["text"],"sources":sources})
     kind=data.get("origin_kind")
     return {"category":data.get("category") if data.get("category") in ("restaurant","street_food") else row.get("category"),"facts":facts,"origin_kind":kind if kind in ("documented","legend","uncertain") else "uncertain","cited_urls":urls}
