@@ -13,8 +13,18 @@ def main():
     out=Path("studio-restaurants");out.mkdir(exist_ok=True)
     report={"city":manifest["city"],"country":manifest.get("country"),"publication_allowed":False,"dishes":[]}
     destination=out/(sys.argv[2] if len(sys.argv)>2 else "restaurants.json")
+    previous={}
+    if destination.exists():
+        saved=json.loads(destination.read_text())
+        if (saved.get("city"),saved.get("country"))!=(report["city"],report["country"]):
+            raise ValueError("Restaurant report city/country mismatch")
+        previous={r["name"]:r for r in saved["dishes"]}
     for dish in manifest["dishes"]:
-        row={"name":dish["name"],"status":"pending_menu_and_location_review"}
+        prior=previous.get(dish["name"])
+        if prior and prior.get("status")=="pending_menu_and_location_review" and prior.get("eligible_source_urls") and prior.get("queries")==dish["queries"]:
+            report["dishes"].append(prior)
+            continue
+        row={"name":dish["name"],"queries":dish["queries"],"status":"pending_menu_and_location_review"}
         prompt=("Find up to three restaurants in "+manifest["city"]+", "+str(manifest.get("country") or "")+" currently offering "+dish["name"]+". Search official restaurant menus and websites. Give name, street address, official menu URL, short menu evidence, and official contact page. Do not return map search links, directories or delivery aggregators as menu evidence. Prefer traditional versions over reinterpretations. Return plain text with one explicit official menu URL per candidate. Do not invent coordinates, prices or ratings. If evidence is missing omit the restaurant. Search variants: "+json.dumps(dish["queries"],ensure_ascii=False))
         payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search_preview","search_context_size":"medium"}],"tool_choice":{"type":"web_search_preview"},"input":prompt,"max_output_tokens":2000}
         try:
@@ -33,5 +43,6 @@ def main():
         destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
         print(row["name"],row["status"],flush=True)
         if row["status"]=="blocked": break
+    destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
     if len(report["dishes"])!=len(manifest["dishes"]) or any(x["status"]=="blocked" for x in report["dishes"]): raise SystemExit("Discovery blocked; inspect artifact")
 if __name__=="__main__": main()
