@@ -37,6 +37,26 @@ def research(task, city, country):
         raise ValueError("Incomplete independent evidence")
     return {"status":"pending_evidence_review","response":messages,"cited_urls":urls,"findings":extract_findings(messages,urls,task["pending_checks"]),"usage":data.get("usage",{})}
 
+def valid_proposal(check, entry):
+    from urllib.parse import urlsplit
+    from restaurant_discovery import is_directory
+    value=entry.get("value")
+    sources=entry.get("source_urls",[])
+    if entry.get("verdict")!="pass" or not sources or not entry.get("evidence"):
+        return False
+    if check in ("official_menu_url","official_menu_source","location_source"):
+        if not isinstance(value,str) or value not in sources:
+            return False
+        url=urlsplit(value)
+        return url.scheme=="https" and bool(url.hostname) and not url.username and not url.password and (check=="location_source" or not is_directory(value))
+    if check in ("coordinates","city_coordinates"):
+        return isinstance(value,dict) and type(value.get("latitude")) in (int,float) and type(value.get("longitude")) in (int,float) and -90<=value["latitude"]<=90 and -180<=value["longitude"]<=180
+    if check in ("verified_address","menu_excerpt"):
+        return isinstance(value,str) and bool(value.strip())
+    if check.startswith("menu_evidence:"):
+        return isinstance(value,dict) and isinstance(value.get("url"),str) and value["url"] in sources and not is_directory(value["url"]) and isinstance(value.get("excerpt"),str) and bool(value["excerpt"].strip())
+    return False
+
 def consolidate(plan, report):
     candidates=[]
     for task in plan["tasks"]:
@@ -44,7 +64,7 @@ def consolidate(plan, report):
         findings=report["results"].get(key,{}).get("findings",{})
         proposals={check:{"value":entry["value"],"source_urls":entry["source_urls"],"evidence":entry["evidence"]}
                    for check,entry in findings.items()
-                   if check in task["pending_checks"] and entry.get("verdict")=="pass" and entry.get("value") is not None}
+                   if check in task["pending_checks"] and valid_proposal(check,entry)}
         candidates.append({"original":task,"proposed_updates":proposals,
                            "findings":findings,"status":"pending_final_review","publication_allowed":False})
     return {"city":plan["city"],"country":plan["country"],"publication_allowed":False,"candidates":candidates}
