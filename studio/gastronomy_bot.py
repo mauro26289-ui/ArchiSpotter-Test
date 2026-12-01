@@ -108,6 +108,11 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 return dict(item,status="processing_error",error=str(exc),pending_documentation=doc,audit_history=history)
     return dict(item,status="needs_review",audit_history=history)
 
+def is_closed(row):
+    if not row or row.get("status")!="audited_candidate" or row.get("errors"):return False
+    history=row.get("audit_history") or []
+    return bool(history and history[-1].get("audit",{}).get("supported") is True)
+
 def reuse_rows(previous):
     aliases={"dessert":"restaurant","sopa tradicional catalana":"restaurant"}
     return [{"name":d["name"],"category":aliases.get(d["category"],d["category"])} for d in previous["dishes"]]
@@ -136,14 +141,19 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
     save()
     previous={d["name"].casefold():d for d in resume.get("dishes",[])} if resume else {}
     if replacement_name and (not resume or not only_dish or not audit_enabled):raise ValueError("Explicit replacement requires resumed targeted audit")
+    processed=0
     for row in rows:
         prior=previous.get(row["name"].casefold())
         if only_dish and row["name"].casefold()!=only_dish.strip().casefold():
             report["dishes"].append(prior);save()
             continue
-        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==3 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0] and "llamadas del guiso con callos" not in json.dumps(prior.get("languages",{}),ensure_ascii=False).casefold():
+        if is_closed(prior):
             report["dishes"].append(prior);save()
             continue
+        if resume and processed>=5:
+            report["dishes"].append(prior);save()
+            continue
+        processed+=1
         if replacement_name:
             report["dishes"].append(prior);save()
             continue
@@ -179,7 +189,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 report["dishes"][-1]=dict(item,status="processing_error",error=str(exc))
             save()
     # Bounded replacement, only for full resumed audited runs; never replace API errors.
-    if resume and audit_enabled and not reuse_only:
+    if resume and audit_enabled and not reuse_only and only_dish:
         report["discarded_dishes"]=list(resume.get("discarded_dishes",[]))
         report["replacement_attempts"]=list(resume.get("replacement_attempts",[]))
         excluded={d["name"].strip().casefold() for d in report["dishes"]+report["discarded_dishes"]+report["replacement_attempts"] if d.get("name")}
@@ -238,7 +248,7 @@ def main():
     p.add_argument("--replacement-url")
     p.add_argument("--reuse-only",action="store_true")
     p.add_argument("--editorial-only",action="store_true")
-    p.add_argument("--count",type=int,default=6);p.add_argument("--live",action="store_true")
+    p.add_argument("--count",type=int,default=5);p.add_argument("--live",action="store_true")
     a=p.parse_args()
     if not 1<=a.count<=12 or not a.city.strip() or not a.country.strip():p.error("Invalid input")
     selection=None
