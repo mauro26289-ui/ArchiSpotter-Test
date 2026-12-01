@@ -192,6 +192,25 @@ class GastronomyTests(unittest.TestCase):
                 self.assertEqual(len(result["discarded_dishes"]),int(approved))
                 self.assertFalse(result["publication_allowed"])
 
+    def test_recover_verified_description_exact_scope(self):
+        import copy
+        from gastronomy_bot import recover_verified_description
+        url="https://example.org/a"
+        old={"name":"Dish","documentation":{"facts":[{"text":"Fact"}]},"languages":{l:{"description":"Original "+l,"history":""} for l in ("es","en","it")}}
+        current=copy.deepcopy(old)
+        current["languages"]["es"]["description"]="Changed"
+        check={"verdict":"pass","accepted_source_urls":[url]}
+        audit={"audit_version":3,"checks":{"description":check},"failed_checks":[],"cited_urls":[url]}
+        history=[{"record":old,"audit":audit}]
+        self.assertEqual(recover_verified_description(current,history),old)
+        self.assertEqual(current["languages"]["es"]["description"],"Changed")
+        changed=copy.deepcopy(current)
+        changed["documentation"]["facts"]=[]
+        self.assertEqual(recover_verified_description(changed,history),changed)
+        rejected=copy.deepcopy(audit)
+        rejected["checks"]["description"]["verdict"]="fail"
+        self.assertEqual(recover_verified_description(current,history+[{"record":old,"audit":rejected}]),current)
+
     def test_pending_documentary_checks_do_not_trigger_editorial_calls(self):
         urls=["https://example.org/a","https://example.net/b"]
         row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":{"es":{"description":"Plato","history":""},"en":{"description":"Dish","history":""},"it":{"description":"Piatto","history":""}},"sources":urls,"cited_urls":urls}
