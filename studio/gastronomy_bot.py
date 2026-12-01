@@ -64,6 +64,7 @@ def accumulate_identity(item,audit,history):
     return result
 
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True):
+    from gastronomy_audit import preserve_checks
     history=list(item.get("audit_history",[]))
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
@@ -73,6 +74,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         except Exception as exc:
             history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
             return dict(item,status="processing_error",error=str(exc),audit_history=history)
+        audit=preserve_checks(item,audit,history)
         audit=accumulate_identity(item,audit,history)
         history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":audit})
         if audit["supported"]:
@@ -130,7 +132,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         if only_dish and row["name"].casefold()!=only_dish.strip().casefold():
             report["dishes"].append(prior);save()
             continue
-        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==2 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0]:
+        if prior and audit_enabled and prior.get("status")=="audited_candidate" and prior.get("audit_history") and prior["audit_history"][-1]["audit"].get("audit_version")==3 and prior["audit_history"][-1]["audit"].get("supported") and not validate_dish(prior,prior.get("cited_urls",[]))[0]:
             report["dishes"].append(prior);save()
             continue
         if replacement_name:
