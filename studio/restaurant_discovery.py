@@ -58,5 +58,16 @@ def main():
             report["dishes"].extend(previous[d["name"]] for d in manifest["dishes"] if d["name"] in previous and d["name"] not in {x["name"] for x in report["dishes"]})
             break
     destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    candidates={}
+    for dish in report["dishes"]:
+        for c in dish.get("candidates",[]):
+            key=(c["name"].strip().casefold(),c["verified_address"].strip().casefold())
+            if key not in candidates:
+                candidates[key]=dict(c,dishes=[],menu_evidence={})
+            item=candidates[key]
+            if dish["name"] not in item["dishes"]:
+                item["dishes"].append(dish["name"])
+            item["menu_evidence"][dish["name"]]={"url":c["official_menu_url"],"excerpt":c["menu_excerpt"]}
+    (out/"restaurant-candidates.json").write_text(json.dumps({"city":report["city"],"country":report["country"],"publication_allowed":False,"candidates":list(candidates.values())},ensure_ascii=False,indent=2))
     if len(report["dishes"])!=len(manifest["dishes"]) or any(x["status"]=="blocked" for x in report["dishes"]): raise SystemExit("Discovery blocked; inspect artifact")
 if __name__=="__main__": main()
