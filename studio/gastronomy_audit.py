@@ -78,3 +78,25 @@ def preserve_checks(item,audit,history):
             break
     result["supported"]=not result["failed_checks"]
     return result
+
+
+def editorial_review(row):
+    """Independent text-only review; no web tool or new historical research."""
+    import os,urllib.request
+    schema={"type":"object","properties":{"translations":AUDIT_CHECK_SCHEMA},"required":["translations"],"additionalProperties":False}
+    prompt="Review all six texts in ES EN IT for grammar, natural wording, semantic equivalence, ingredients, dates and degree of certainty. Compare against supplied documentary facts for unsupported additions. Do not invent facts or judge whether an unknown origin can be discovered. Return pass only if all six texts are sound; explain exact corrections otherwise. source_urls must be empty. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
+    payload={"model":"gpt-4.1-mini","input":prompt,"text":{"format":{"type":"json_schema","name":"editorial_review","strict":True,"schema":schema}},"max_output_tokens":1000}
+    req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=120) as response:raw=json.load(response)
+    if raw.get("status")!="completed":raise ValueError("Incomplete editorial review")
+    return json.loads("".join(c["text"] for o in raw.get("output",[]) if o.get("type")=="message" for c in o.get("content",[]) if c.get("type")=="output_text"))["translations"]
+
+def apply_editorial_review(audit,check):
+    import copy
+    result=copy.deepcopy(audit)
+    result["checks"]["translations"]=dict(check,accepted_source_urls=[],review_mode="text_only")
+    result["failed_checks"]=[k for k in result["failed_checks"] if k!="translations"]
+    if check.get("verdict")!="pass" or not check.get("explanation") or check.get("source_urls")!=[]:
+        result["failed_checks"].append("translations")
+    result["supported"]=not result["failed_checks"]
+    return result
