@@ -23,11 +23,11 @@ def main():
         previous={r["name"]:r for r in saved["dishes"]}
     for dish in manifest["dishes"]:
         prior=previous.get(dish["name"])
-        if prior and prior.get("status")=="pending_menu_and_location_review" and prior.get("eligible_source_urls") and prior.get("queries")==dish["queries"]:
+        if prior and prior.get("status")=="pending_menu_and_location_review" and prior.get("candidates") and prior.get("eligible_source_urls") and prior.get("queries")==dish["queries"]:
             report["dishes"].append(prior)
             continue
         row={"name":dish["name"],"queries":dish["queries"],"status":"pending_menu_and_location_review"}
-        prompt=("Find up to three restaurants in "+manifest["city"]+", "+str(manifest.get("country") or "")+" currently offering "+dish["name"]+". Search official restaurant menus and websites. Give name, street address, official menu URL, short menu evidence, and official contact page. Do not return map search links, directories or delivery aggregators as menu evidence. Prefer traditional versions over reinterpretations. Return plain text with one explicit official menu URL per candidate. Do not invent coordinates, prices or ratings. If evidence is missing omit the restaurant. Search variants: "+json.dumps(dish["queries"],ensure_ascii=False))
+        prompt=("Find up to three restaurants in "+manifest["city"]+", "+str(manifest.get("country") or "")+" currently offering "+dish["name"]+". Search official restaurant menus and websites. Give name, street address, official menu URL, short menu evidence, and official contact page. Do not return map search links, directories or delivery aggregators as menu evidence. Prefer traditional versions over reinterpretations. Return a JSON object with a candidates array. Each candidate must contain name, verified_address, official_menu_url, menu_excerpt and location_source (official contact URL). Do not use Markdown fences. Do not invent coordinates, prices or ratings. If evidence is missing omit the restaurant. Search variants: "+json.dumps(dish["queries"],ensure_ascii=False))
         payload={"model":"gpt-4.1-mini","tools":[{"type":"web_search_preview","search_context_size":"medium"}],"tool_choice":{"type":"web_search_preview"},"input":prompt,"max_output_tokens":2000}
         try:
             req=urllib.request.Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"})
@@ -37,8 +37,15 @@ def main():
             searches=sum(o.get("type")=="web_search_call" for o in data.get("output",[]))
             eligible=[u for u in urls if not is_directory(u)]
             row.update(research=messages,cited_urls=urls,eligible_source_urls=eligible,rejected_directory_urls=[u for u in urls if is_directory(u)],search_calls=searches,usage=data.get("usage",{}))
+            try:
+                parsed=json.loads("".join(c["text"] for c in messages))
+                candidates=parsed["candidates"]
+                if not isinstance(candidates,list): raise ValueError("Expected candidates list")
+                row["candidates"]=[dict(c,dishes=[dish["name"]],menu_reviewed=False,location_reviewed=False) for c in candidates if isinstance(c,dict) and all(isinstance(c.get(k),str) and c[k].strip() for k in ("name","verified_address","official_menu_url","menu_excerpt","location_source")) and c["official_menu_url"] in eligible and c["location_source"] in eligible]
+            except (ValueError,KeyError,TypeError):
+                row["candidates"]=[]
             if data.get("status")!="completed" or not searches: row["status"]="blocked"
-            elif not eligible: row["status"]="insufficient_evidence"
+            elif not eligible or not row["candidates"]: row["status"]="insufficient_evidence"
         except Exception as exc:
             row.update(status="blocked",error=str(exc))
         report["dishes"].append(row)
