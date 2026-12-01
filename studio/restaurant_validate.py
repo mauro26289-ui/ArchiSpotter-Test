@@ -8,7 +8,9 @@ def review(candidate, bounds=None):
     for key in ("official_menu_url","menu_excerpt","verified_address","location_source"):
         if not isinstance(candidate.get(key),str) or not candidate[key].strip(): missing.append(key)
     for key in ("official_menu_url","location_source"):
-        if key not in missing and urlsplit(candidate[key]).scheme!="https": missing.append(key)
+        if key not in missing:
+            parsed=urlsplit(candidate[key])
+            if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password: missing.append(key)
     if "official_menu_url" not in missing and is_directory(candidate["official_menu_url"]): missing.append("official_menu_source")
     lat,lon=candidate.get("latitude"),candidate.get("longitude")
     if type(lat) not in (float,int) or type(lon) not in (float,int) or not (-90<=lat<=90 and -180<=lon<=180): missing.append("coordinates")
@@ -19,6 +21,7 @@ def review(candidate, bounds=None):
     if evidence is not None:
         for dish in candidate["dishes"]:
             entry=evidence.get(dish,{}) if isinstance(evidence,dict) else {}
+            if not isinstance(entry,dict): entry={}
             url=entry.get("url","")
             excerpt=entry.get("excerpt","")
             if not isinstance(url,str) or urlsplit(url).scheme!="https" or is_directory(url) or not isinstance(excerpt,str) or not excerpt.strip():
