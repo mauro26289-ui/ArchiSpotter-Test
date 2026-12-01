@@ -20,10 +20,6 @@ on:
         description: "Explicit replacement dish (optional)"
         required: false
         type: string
-      replacement_url:
-        description: "Source lead for replacement (optional)"
-        required: false
-        type: string
       reuse_only:
         description: 'Recover saved facts; no new documentary search or replacement'
         type: boolean
@@ -115,7 +111,6 @@ jobs:
           REUSE_ONLY: ${{ inputs.reuse_only }}
           ONLY_DISH: ${{ inputs.only_dish }}
           REPLACEMENT_NAME: ${{ inputs.replacement_name }}
-          REPLACEMENT_URL: ${{ inputs.replacement_url }}
           LIVE: ${{ inputs.live }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -149,9 +144,6 @@ jobs:
           fi
           if [ -n "$REPLACEMENT_NAME" ]; then
             args+=(--replacement-name "$REPLACEMENT_NAME")
-          fi
-          if [ -n "$REPLACEMENT_URL" ]; then
-            args+=(--replacement-url "$REPLACEMENT_URL")
           fi
           if [ "$LIVE" = "true" ]; then args+=(--live); fi
           python studio/gastronomy_bot.py --city "$CITY" --country "$COUNTRY" --count "$COUNT" "${args[@]}"
