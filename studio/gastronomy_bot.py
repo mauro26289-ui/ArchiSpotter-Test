@@ -80,6 +80,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
             item=copy.deepcopy(item)
             for lang in ("es","en","it"):
                 item["languages"][lang]["history"]=""
+    omit_history=not allow_research and item.get("origin_kind")=="uncertain" and all((item.get("languages") or {}).get(l,{}).get("history")=="" for l in ("es","en","it"))
     for attempt in range(2):
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
@@ -114,6 +115,10 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 item=draft({"name":item["name"],"category":category,"revision_context":{"previous_languages":item.get("languages"),"failed_checks":audit["failed_checks"],"audit":audit.get("checks",{})}},doc,write)
                 if review is not None:
                     item=lock_verified_fields(previous_item,item,audit)
+                if omit_history:
+                    item["origin_kind"]="uncertain"
+                    for lang in ("es","en","it"):
+                        item["languages"][lang]["history"]=""
             except Exception as exc:
                 return dict(item,status="processing_error",error=str(exc),pending_documentation=doc,audit_history=history)
     return dict(item,status="needs_review",audit_history=history)
