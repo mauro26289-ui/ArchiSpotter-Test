@@ -4,8 +4,10 @@ from urllib.parse import urlsplit
 
 def is_directory(url):
     host=(urlsplit(url).hostname or '').lower()
-    blocked=('google.com','google.it','maps.app.goo.gl','piatti.menu','ordina-online-ristoranti.it','tripadvisor.com','tripadvisor.it','thefork.it','thefork.com')
-    return any(host==d or host.endswith('.'+d) for d in blocked)
+    labels=host.split(".")
+    brands={"google","tripadvisor","thefork","yelp","ubereats","deliveroo","just-eat"}
+    blocked=("maps.app.goo.gl","piatti.menu","ordina-online-ristoranti.it")
+    return not host or any(label in brands for label in labels) or any(host==d or host.endswith("."+d) for d in blocked)
 
 
 def main():
@@ -42,7 +44,9 @@ def main():
         report["dishes"].append(row)
         destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
         print(row["name"],row["status"],flush=True)
-        if row["status"]=="blocked": break
+        if row["status"]=="blocked":
+            report["dishes"].extend(previous[d["name"]] for d in manifest["dishes"] if d["name"] in previous and d["name"] not in {x["name"] for x in report["dishes"]})
+            break
     destination.write_text(json.dumps(report,ensure_ascii=False,indent=2))
     if len(report["dishes"])!=len(manifest["dishes"]) or any(x["status"]=="blocked" for x in report["dishes"]): raise SystemExit("Discovery blocked; inspect artifact")
 if __name__=="__main__": main()
