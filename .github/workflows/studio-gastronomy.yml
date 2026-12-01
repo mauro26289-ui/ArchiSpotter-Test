@@ -107,6 +107,12 @@ jobs:
       - name: Merge targeted update
         if: ${{ steps.resume_ids.outputs.update != '' }}
         run: python studio/gastronomy_merge.py previous-gastronomy/studio-gastronomy/gastronomy.json update-gastronomy/studio-gastronomy/gastronomy.json
+      - name: Restore saved validation registry
+        if: ${{ steps.resume_ids.outputs.base != '' }}
+        run: |
+          if [ -f previous-gastronomy/studio-gastronomy/verified-registry.json ]; then
+            python studio/gastronomy_audit.py previous-gastronomy/studio-gastronomy/gastronomy.json previous-gastronomy/studio-gastronomy/verified-registry.json --import
+          fi
       - name: Research
         env:
           CITY: ${{ inputs.city || 'Barcelona' }}
