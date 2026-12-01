@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from city_discovery import search
 from city_evidence import canonical
+from gastronomy_audit import audit_dish
 
 def validate_dish(row, urls):
     errors=[]
@@ -24,7 +25,21 @@ def validate_dish(row, urls):
             if not any(w in str(t.get("history","")).casefold() for w in words):errors.append("legend_label_"+lang)
     return errors,evidence
 
-def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy")):
+def correct_and_audit(city,country,item,research=search):
+    history=[]
+    for attempt in range(2):
+        errors,evidence=validate_dish(item,item["cited_urls"])
+        item.update(errors=errors,verified_source_overlap=evidence)
+        audit=audit_dish(city,country,item,research) if not errors else {"supported":False,"failed_checks":errors}
+        history.append({"record":dict(item),"audit":audit})
+        if audit["supported"]:
+            return dict(item,status="audited_candidate",audit_history=history)
+        if attempt==0:
+            revised,urls=research("Correct only the unsupported claims in this record using web research. Keep the dish name unchanged. Return category, origin_kind, languages (es,en,it each description and history), sources. Do not invent facts; explicitly label legends or uncertainty. Data: "+json.dumps([city,country,item,audit],ensure_ascii=False))
+            item={**item,**{k:revised.get(k) for k in ("category","origin_kind","languages","sources")},"cited_urls":urls}
+    return dict(item,status="needs_review",audit_history=history)
+
+def run(city,country,count,live=False,research=search,out=Path("studio-gastronomy"),audit_enabled=True):
     out.mkdir(parents=True,exist_ok=True)
     report={"schema_version":1,"city":city,"country":country,"requested_dishes":count,"publication_allowed":False,"status":"planned","dishes":[]}
     def save(): (out/"gastronomy.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
@@ -43,7 +58,9 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         errors,evidence=validate_dish(item,citations)
         item.update(errors=errors,verified_source_overlap=evidence,status="needs_review" if errors else "pending_independent_review")
         report["dishes"].append(item);save()
-    report["status"]="pending_independent_review" if all(not d["errors"] for d in report["dishes"]) else "needs_review"
+        if audit_enabled:
+            report["dishes"][-1]=correct_and_audit(city,country,item,research);save()
+    report["status"]=("audited_candidates" if audit_enabled else "pending_independent_review") if all(d["status"] in ("audited_candidate","pending_independent_review") for d in report["dishes"]) else "needs_review"
     save()
     return report
 
