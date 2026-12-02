@@ -83,8 +83,8 @@ class RestaurantTests(unittest.TestCase):
                 Path("plan.json").write_text(json.dumps({"city":"Example","country":"Example","tasks":[task]}))
                 folder=Path("studio-restaurant-review")
                 folder.mkdir()
-                (folder/"audit-results.json").write_text(json.dumps({"city":"Example","country":"Example","publication_allowed":False,"results":{key:{"status":"pending_evidence_review","findings":{"menu_review":finding}}}}))
-                with patch.object(sys,"argv",["audit","plan.json"]), patch.object(restaurant_audit,"research",return_value={"status":"pending_evidence_review","findings":{"location_review":finding}}) as mock:
+                (folder/"audit-results.json").write_text(json.dumps({"city":"Example","country":"Example","publication_allowed":False,"results":{key:{"status":"pending_evidence_review","cited_urls":finding["source_urls"],"findings":{"menu_review":finding}}}}))
+                with patch.object(sys,"argv",["audit","plan.json"]), patch.object(restaurant_audit,"research",return_value={"status":"pending_evidence_review","cited_urls":finding["source_urls"],"findings":{"location_review":finding}}) as mock:
                     restaurant_audit.main()
                     self.assertEqual(mock.call_args.args[0]["pending_checks"],["location_review"])
                 result=json.loads((folder/"audit-evidence.json").read_text())
