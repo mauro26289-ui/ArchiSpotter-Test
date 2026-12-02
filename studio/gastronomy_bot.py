@@ -142,7 +142,9 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 if not doc.get("facts"):
                     break
             else:
-                doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},structured_research(research,DOCUMENT_SCHEMA))
+                doc=item.get("pending_documentation") or {}
+                if not doc.get("facts") or evidence_count(doc)<2:
+                    doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},structured_research(research,DOCUMENT_SCHEMA))
             old_doc=item.get("documentation") or {}
             if not doc.get("facts") or (evidence_count(old_doc)>=2 and evidence_count(doc)<2):
                 history[-1]["revision_rejected"]="insufficient independent publishers in replacement documentation"
