@@ -43,3 +43,53 @@ def discover_restaurants(manifest, transport=None):
         return {"candidates":[],"errors":["invalid_response"],"response":response}
     return {"candidates":rows,"cited_urls":sorted(u for u in cited if eligible_source(u)),
             "errors":[],"response":response,"publication_allowed":False}
+
+def validate_restaurants(manifest, discovery):
+    """Structural eligibility only; independent factual audit remains necessary."""
+    from gastronomy_v2 import normalized
+    allowed = {d["name"]: d["category"] for d in manifest["dishes"]}
+    cited = set(discovery.get("cited_urls", []))
+    seen = set()
+    results = []
+    def supported(url):
+        return isinstance(url, str) and url in cited and eligible_source(url)
+    for row in discovery.get("candidates", []):
+        if not isinstance(row, dict):
+            continue
+        errors = []
+        name, address = row.get("name"), row.get("address")
+        if not all(isinstance(v,str) and v.strip() for v in (name,address)):
+            errors.append("identity")
+        else:
+            key = (normalized(name), normalized(address))
+            if key in seen:
+                errors.append("duplicate")
+            seen.add(key)
+        dishes = row.get("dishes")
+        category = row.get("category")
+        if category not in ("restaurant","street_food") or not isinstance(dishes,list) or not dishes or any(
+            not isinstance(d,str) or allowed.get(d)!=category for d in dishes):
+            errors.append("dish_coverage")
+        for field in ("menu_sources","location_sources"):
+            urls = row.get(field)
+            if not isinstance(urls,list) or not urls or not all(supported(u) for u in urls):
+                errors.append(field)
+        ratings = {}
+        for rating in row.get("ratings") or [] if isinstance(row.get("ratings"),list) else []:
+            if not isinstance(rating,dict):
+                continue
+            platform, score, count = rating.get("platform"), rating.get("score"), rating.get("review_count")
+            if (isinstance(platform,str) and normalized(platform) and type(score) in (int,float)
+                and 0 < score <= 5 and type(count) is int and count > 0 and supported(rating.get("source"))):
+                ratings.setdefault(normalized(platform),score)
+        average = sum(ratings.values()) / len(ratings) if ratings else None
+        if average is None or average < 4.5:
+            errors.append("minimum_rating")
+        lat, lon = row.get("latitude"), row.get("longitude")
+        if not (type(lat) in (int,float) and type(lon) in (int,float)
+                and -90 <= lat <= 90 and -180 <= lon <= 180):
+            errors.append("coordinates")
+        results.append(dict(row,average_rating=average,rating_platform_count=len(ratings),
+                            validation_errors=errors,eligible_for_audit=not errors,
+                            publication_allowed=False))
+    return results
