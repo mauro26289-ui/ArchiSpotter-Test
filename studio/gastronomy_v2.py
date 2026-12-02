@@ -192,6 +192,23 @@ def review_pending(report, path, transport=None):
     save_report(path, report)
     return report
 
+def photo_manifest(report):
+    """Only unchanged, approved cards may enter image discovery."""
+    rows = []
+    if report.get("validation_errors"):
+        return {"city": report["city"], "country": report["country"], "dishes": rows}
+    for dish in report["dishes"]:
+        key = approval_key(report["city"], report["country"], dish)
+        if not report.get("reviews", {}).get(key, {}).get("approved"):
+            continue
+        rows.append({"approval_key": key, "name": dish["name"],
+                     "queries": [dish["name"], dish["name"] + " " + report["city"]],
+                     "visual_criteria": dish["languages"]["en"]["description"],
+                     "providers": ["unsplash", "pexels"],
+                     "minimum_short_edge": 600, "required_photos": 1,
+                     "license_verified": False})
+    return {"city": report["city"], "country": report["country"], "dishes": rows}
+
 def request(payload):
     req = urllib.request.Request("https://api.openai.com/v1/responses",
         data=json.dumps(payload).encode(), headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
@@ -224,6 +241,7 @@ def main():
         result = research(city, country)
         save_report(path, result)
     review_pending(result, path)
+    save_report(path.parent / 'photo-manifest.json', photo_manifest(result))
 
 if __name__ == "__main__":
     main()

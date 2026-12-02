@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
-from gastronomy_v2 import research, validate, eligible_source, review_dish, REVIEW_CHECKS, review_pending, approval_key
+from gastronomy_v2 import research, validate, eligible_source, review_dish, REVIEW_CHECKS, review_pending, approval_key, photo_manifest
 
 class ResearchTests(unittest.TestCase):
     def test_model_directs_search(self):
@@ -88,6 +88,20 @@ class ResearchTests(unittest.TestCase):
                 self.assertEqual(audit.call_count, 3)
                 self.assertFalse(restored["publication_allowed"])
                 self.assertEqual(restored["status"], "audited_candidates")
+
+    def test_photo_manifest_only_approved_exact_cards(self):
+        dish = {"name": "Example", "languages": {"en": {"description": "Specific ingredients"}}}
+        report = {"city": "City", "country": "Country", "dishes": [dish],
+                  "validation_errors": [], "reviews": {}}
+        self.assertEqual(photo_manifest(report)["dishes"], [])
+        key = approval_key("City", "Country", dish)
+        report["reviews"][key] = {"approved": True}
+        rows = photo_manifest(report)["dishes"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["providers"], ["unsplash", "pexels"])
+        self.assertFalse(rows[0]["license_verified"])
+        dish["name"] = "Changed"
+        self.assertEqual(photo_manifest(report)["dishes"], [])
 
 if __name__ == "__main__":
     unittest.main()
