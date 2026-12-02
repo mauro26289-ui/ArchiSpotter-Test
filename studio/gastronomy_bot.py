@@ -163,6 +163,23 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 proposed=apply_editorial_defects(item,audit.get("checks",{}).get("translations",{}))
                 if proposed is not None:
                     item["pending_editorial_languages"]=proposed["languages"]
+                    # Revalidate only changed scopes through the existing exact-scope cache.
+                    # Offline mode must never trigger documentary research.
+                    try:
+                        errors,evidence=validate_dish(proposed,proposed["cited_urls"])
+                        if not errors:
+                            revised=targeted_audit(city,country,proposed,history,structured_research(research,AUDIT_SCHEMA),offline=not allow_research)
+                            revised=accumulate_identity(proposed,preserve_checks(proposed,revised,history),history)
+                            if not revised["failed_checks"]:
+                                revised=apply_editorial_review(revised,review(proposed))
+                            if revised["supported"]:
+                                proposed.pop("pending_editorial_languages",None)
+                                proposed.update(errors=errors,verified_source_overlap=evidence)
+                                history.append({"record":{k:v for k,v in proposed.items() if k!="audit_history"},"audit":revised})
+                                return dict(proposed,status="audited_candidate",audit_history=history)
+                            item["pending_editorial_audit"]=revised
+                    except Exception as exc:
+                        item["pending_editorial_error"]=str(exc)
                 break
             if review is not None and set(audit["failed_checks"]) <= {"local_identity","translations"}:
                 # Neither an identity evidence gap nor editorial rejection authorizes a documentary rewrite.
