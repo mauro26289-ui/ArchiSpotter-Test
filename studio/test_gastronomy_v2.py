@@ -13,6 +13,9 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(calls[0]["tool_choice"], "required")
         self.assertIn("Test city", calls[0]["input"])
         self.assertIn("five distinctive", calls[0]["input"])
+        self.assertIn("local_identity_sources", calls[0]["input"])
+        self.assertIn("A dish need not originate", calls[0]["input"])
+        self.assertIn("distinctive local variant", calls[0]["input"])
         self.assertFalse(result["publication_allowed"])
         self.assertEqual(result["response"]["usage"]["total_tokens"], 42)
 
