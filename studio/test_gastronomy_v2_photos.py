@@ -1,5 +1,6 @@
 import unittest
-from gastronomy_v2_photos import discover
+import json
+from gastronomy_v2_photos import discover, visual_review
 
 class PhotoTests(unittest.TestCase):
     def test_provider_candidates_deduplicated_and_unapproved(self):
@@ -15,3 +16,15 @@ class PhotoTests(unittest.TestCase):
         self.assertFalse(result["candidates"][0]["license_verified"])
         self.assertFalse(result["candidates"][0]["visual_verified"])
         self.assertEqual(discover(row, fake, {})["errors"], ["pexels:missing_key"])
+
+    def test_visual_review_uses_image_and_preserves_license(self):
+        row = {"name":"Dish","visual_criteria":"Specific ingredients"}
+        candidate = {"preview":"https://images.pexels.com/1.jpg","license_verified":False}
+        def fake(payload):
+            self.assertEqual(payload["input"][0]["content"][1]["image_url"],candidate["preview"])
+            return {"status":"completed","output":[{"type":"message","content":[
+                {"type":"output_text","text":json.dumps({"verdict":"pass","score":90,"explanation":"Matches"})}]}]}
+        result = visual_review(row,candidate,fake)
+        self.assertTrue(result["visual_verified"])
+        self.assertFalse(result["license_verified"])
+        self.assertNotIn("visual_verified",candidate)
