@@ -42,7 +42,7 @@ def search(prompt, schema=None):
     (folder/"search-diagnostics.json").write_text(json.dumps({"status":raw.get("status"),"output_types":[o.get("type") for o in raw.get("output",[])],"source_count":len(citations)},indent=2))
     value="".join(c["text"] for c in parts).strip()
     index=max((int(p.stem.rsplit("-",1)[-1]) for p in folder.glob("search-response-*.json") if p.stem.rsplit("-",1)[-1].isdigit()),default=0)+1
-    (folder/f"search-response-{index:02d}.json").write_text(json.dumps({"text":value,"cited_urls":sorted(citations),"usage":raw.get("usage"),"status":raw.get("status")},ensure_ascii=False,indent=2))
+    (folder/f"search-response-{index:02d}.json").write_text(json.dumps({"prompt":prompt,"text":value,"cited_urls":sorted(citations),"usage":raw.get("usage"),"status":raw.get("status")},ensure_ascii=False,indent=2))
     if not citations: raise ValueError("No web evidence returned; see search-response artifact")
     return parse_object(value), sorted(citations)
 
