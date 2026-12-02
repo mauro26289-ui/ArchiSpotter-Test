@@ -3,8 +3,8 @@ import argparse,json,copy
 from pathlib import Path
 from city_discovery import search as raw_search
 
-def search(prompt):
-    options={"schema":AUDIT_SCHEMA} if prompt.startswith(("Only research these requested checks: ", "Independently research the following dish.")) else ({"schema":DOCUMENT_SCHEMA} if prompt.startswith("Research facts only,") else {})
+def search(prompt, *, schema=None):
+    options={"schema":schema} if schema is not None else {}
     try:
         return raw_search(prompt,**options)
     except ValueError as exc:
@@ -13,6 +13,10 @@ def search(prompt):
 from city_evidence import canonical
 from gastronomy_audit import audit_dish,publisher,AUDIT_SCHEMA,editorial_review,verified_evidence
 from gastronomy_document import document,draft,editorial,DOCUMENT_SCHEMA
+from functools import partial
+
+def structured_research(research,schema):
+    return partial(research,schema=schema) if research is search else research
 
 def validate_dish(row, urls):
     errors=[]
@@ -108,7 +112,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
         try:
-            audit=(targeted_audit(city,country,item,history,research,offline=not allow_research) if review is not None else audit_dish(city,country,item,research)) if not errors else {"supported":False,"failed_checks":errors}
+            audit=(targeted_audit(city,country,item,history,structured_research(research,AUDIT_SCHEMA),offline=not allow_research) if review is not None else audit_dish(city,country,item,structured_research(research,AUDIT_SCHEMA))) if not errors else {"supported":False,"failed_checks":errors}
             audit=accumulate_identity(item,preserve_checks(item,audit,history),history)
             if not errors and review is not None:
                 # Do not pay for editorial review while documentary checks are unresolved.
@@ -138,7 +142,7 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
                 if not doc.get("facts"):
                     break
             else:
-                doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},research)
+                doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},structured_research(research,DOCUMENT_SCHEMA))
             old_doc=item.get("documentation") or {}
             if not doc.get("facts") or (evidence_count(old_doc)>=2 and evidence_count(doc)<2):
                 history[-1]["revision_rejected"]="insufficient independent publishers in replacement documentation"
@@ -236,9 +240,9 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         doc=stored_doc if usable_doc else None
         try:
             if not usable_doc:
-                doc=document(city,country,row,research)
+                doc=document(city,country,row,structured_research(research,DOCUMENT_SCHEMA))
             elif not reuse_only and evidence_count(doc)<2:
-                fresh=document(city,country,row,research)
+                fresh=document(city,country,row,structured_research(research,DOCUMENT_SCHEMA))
                 if evidence_count(fresh)>evidence_count(doc):doc=fresh
             if not doc.get("facts"):
                 report["dishes"].append(dict(prior or row,status="needs_review",errors=["missing_documented_facts"],pending_documentation=doc))
@@ -275,7 +279,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 if not name or any(d["name"].strip().casefold()==name.casefold() for d in report["dishes"]):continue
                 candidate={"name":name,"category":"restaurant","source_hint":replacement_url}
                 def targeted_research(prompt):
-                    return research(prompt+("\nRetrieve and verify this source lead independently: "+replacement_url if replacement_url else ""))
+                    return structured_research(research,DOCUMENT_SCHEMA)(prompt+("\nRetrieve and verify this source lead independently: "+replacement_url if replacement_url else ""))
                 saved=next((d for d in reversed(report["replacement_attempts"]) if d.get("name")==name and d.get("languages") and d.get("documentation")),None)
                 if saved:
                     replacement=copy.deepcopy(saved)
