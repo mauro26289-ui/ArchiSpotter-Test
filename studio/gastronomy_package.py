@@ -1,6 +1,7 @@
 """Offline delivery inventory; never authorizes publication."""
 import json
 from pathlib import Path
+from gastronomy_bot import is_closed
 
 def build(root=Path(".")):
     def load(path):
@@ -26,11 +27,13 @@ def build(root=Path(".")):
         documentary=(record.get("pending_checks")==[] and set(checks)=={"local_identity","category","description","origin"} and all(c.get("verdict")=="pass" for c in checks.values()) and record.get("languages")==dish.get("languages") and record.get("category")==dish.get("category"))
         images=[row for row in photo_rows.get(name,{}).get("candidates",[]) if row.get("review_status")=="visual_candidate" and row.get("license_check",{}).get("status")=="license_candidate"]
         venues=[row["draft"] for row in (restaurants or {}).get("candidates",[]) if row.get("status")=="ready_for_final_review" and name in row.get("draft",{}).get("dishes",[])]
+        editorial=is_closed(dish,require_editorial=True)
         pending=[]
         if not documentary: pending.append("documentation")
+        if not editorial: pending.append("editorial")
         if not images: pending.append("photo")
         if not venues: pending.append("restaurants")
-        dishes.append({"pending":pending,"name":name,"category":dish["category"],"languages":dish["languages"],"documentary_complete":documentary,"photo_candidates":images,"restaurant_candidates":venues,"publication_allowed":False})
+        dishes.append({"pending":pending,"name":name,"category":dish["category"],"languages":dish["languages"],"documentary_complete":documentary,"editorial_complete":editorial,"photo_candidates":images,"restaurant_candidates":venues,"publication_allowed":False})
     return {"city":city,"country":country,"status":"pending_final_review","publication_allowed":False,"dishes":dishes,"missing_artifacts":[name for name,value in (("registry",registry),("licenses",photos),("restaurants",restaurants)) if value is None]}
 
 if __name__=="__main__":
