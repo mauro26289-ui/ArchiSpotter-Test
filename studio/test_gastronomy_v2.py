@@ -103,5 +103,20 @@ class ResearchTests(unittest.TestCase):
         dish["name"] = "Changed"
         self.assertEqual(photo_manifest(report)["dishes"], [])
 
+    def test_module_failure_does_not_block_other_module(self):
+        from gastronomy_v2 import run_modules
+        dish = {"name":"Dish","category":"restaurant",
+                "languages":{"en":{"description":"Ingredients"}}}
+        report = {"city":"City","country":"Country","dishes":[dish],"validation_errors":[],
+                  "reviews":{approval_key("City","Country",dish):{"approved":True}}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"research.json"
+            with patch("gastronomy_v2_photos.process_photos",side_effect=RuntimeError("failure")), \
+                 patch("gastronomy_v2_restaurants.process_restaurants") as restaurants:
+                with self.assertRaises(RuntimeError):
+                    run_modules(report,path)
+                restaurants.assert_called_once()
+                self.assertEqual(json.loads(path.read_text())["module_errors"],{"photos":"RuntimeError"})
+
 if __name__ == "__main__":
     unittest.main()

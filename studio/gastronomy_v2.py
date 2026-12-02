@@ -216,6 +216,28 @@ def request(payload):
     with urllib.request.urlopen(req, timeout=240) as response:
         return json.load(response)
 
+def run_modules(result, path):
+    from gastronomy_v2_photos import process_photos
+    from gastronomy_v2_restaurants import restaurant_manifest, process_restaurants
+    review_pending(result, path)
+    photos = photo_manifest(result)
+    restaurants = restaurant_manifest(result)
+    save_report(path.parent / "photo-manifest.json", photos)
+    save_report(path.parent / "restaurant-manifest.json", restaurants)
+    errors = {}
+    for name, manifest, processor in (("photos", photos, process_photos),
+                                       ("restaurants", restaurants, process_restaurants)):
+        if not manifest["dishes"]:
+            continue
+        try:
+            processor(manifest, path.parent / (name + ".json"))
+        except Exception as exc:
+            errors[name] = type(exc).__name__
+    result["module_errors"] = errors
+    save_report(path, result)
+    if errors:
+        raise RuntimeError("Incomplete modules: " + ", ".join(errors))
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--city", required=True)
@@ -240,12 +262,7 @@ def main():
             parser.error("Output exists; use --resume or a new output path")
         result = research(city, country)
         save_report(path, result)
-    review_pending(result, path)
-    manifest = photo_manifest(result)
-    save_report(path.parent / "photo-manifest.json", manifest)
-    if manifest["dishes"]:
-        from gastronomy_v2_photos import process_photos
-        process_photos(manifest, path.parent / "photos.json")
+    run_modules(result, path)
 
 if __name__ == "__main__":
     main()
