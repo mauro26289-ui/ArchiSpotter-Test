@@ -92,6 +92,33 @@ def recover_verified_description(item,history):
             return candidate
     return item
 
+def apply_editorial_defects(item,check):
+    """Apply only unambiguous, non-overlapping quoted corrections; never transfer approval."""
+    if check.get("verdict")!="fail":return None
+    try:
+        defects=json.loads(check.get("explanation",""))
+        if not isinstance(defects,list) or not defects:return None
+        result=copy.deepcopy(item)
+        edits={}
+        for defect in defects:
+            lang,field,quote,correction=(defect[k] for k in ("language","field","quote","correction"))
+            if lang not in ("es","en","it") or field not in ("description","history"):return None
+            original=item["languages"][lang][field]
+            if not quote.strip() or not correction.strip() or quote==correction or original.count(quote)!=1:return None
+            start=original.index(quote)
+            edits.setdefault((lang,field),[]).append((start,start+len(quote),correction))
+        for (lang,field),changes in edits.items():
+            original=item["languages"][lang][field]
+            end=len(original)
+            for start,stop,replacement in sorted(changes,reverse=True):
+                if stop>end:return None
+                original=original[:start]+replacement+original[stop:]
+                end=start
+            result["languages"][lang][field]=original
+        return result
+    except (ValueError,KeyError,TypeError,AttributeError):
+        return None
+
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True,review=None):
     from gastronomy_audit import preserve_checks,apply_editorial_review,targeted_audit,cached_editorial_review
     if is_closed(item,require_editorial=review is not None):
@@ -131,6 +158,12 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
+            if review is not None and set(audit["failed_checks"])=={"translations"}:
+                # Keep the approved snapshot until the exact correction can be revalidated.
+                proposed=apply_editorial_defects(item,audit.get("checks",{}).get("translations",{}))
+                if proposed is not None:
+                    item["pending_editorial_languages"]=proposed["languages"]
+                break
             if review is not None and set(audit["failed_checks"]) <= {"local_identity","translations"}:
                 # Neither an identity evidence gap nor editorial rejection authorizes a documentary rewrite.
                 break
