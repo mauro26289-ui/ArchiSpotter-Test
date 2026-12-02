@@ -1,4 +1,4 @@
-import json,re,urllib.request,os,argparse
+import json,re,urllib.request,os,argparse,hashlib
 from urllib.parse import quote
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -67,6 +67,9 @@ def inspect(row):
             reusable=p.hostname=="creativecommons.org" and bool(re.fullmatch(r"/(?:licenses/(?:by|by-sa)/[234]\.0|publicdomain/(?:zero|mark)/1\.0)/?",p.path))
             return {"status":"license_candidate" if reusable else "restricted_or_unknown","license_url":license,"author":obj.get("creator") or obj.get("author"),"evidence":row["source"]}
     return {"status":"no_exact_license_metadata"}
+def license_scope(row):
+    return hashlib.sha256(json.dumps([row.get(k) for k in ("provider","id","source","preview","author","license_url")],ensure_ascii=False).encode()).hexdigest()
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--input",default="studio-city/web-photo-review.json")
@@ -74,14 +77,24 @@ def main():
     args=parser.parse_args()
     path=Path(args.input)
     report=json.loads(path.read_text())
+    output=Path(args.output)
+    prior=json.loads(output.read_text()) if output.exists() else {}
+    approved={}
+    if (prior.get("city"),prior.get("country"))==(report.get("city"),report.get("country")):
+        for dish in prior.get("dishes",[]):
+            for row in dish.get("candidates",[]):
+                check=row.get("license_check",{})
+                if check.get("status")=="license_candidate" and check.get("scope")==license_scope(row):
+                    approved[(dish["name"],check["scope"])]=check
     for dish in report["dishes"]:
         for row in dish["candidates"]:
             if not (row.get("visual_pass") or row.get("review_status")=="visual_candidate"):continue
-            try:row["license_check"]=inspect(row)
+            scope=license_scope(row)
+            saved=approved.get((dish["name"],scope))
+            try:row["license_check"]=dict(saved) if saved else dict(inspect(row),scope=scope)
             except Exception as e:row["license_check"]={"status":"error","error":type(e).__name__}
             row["publication_allowed"]=False
     report["publication_allowed"]=False
-    output=Path(args.output)
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
