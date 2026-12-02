@@ -43,12 +43,17 @@ def audit_dish(city,country,row,research=audit_search,targets=CHECKS):
 
     cited={canonical(s) for s in urls if canonical(s)}
     checks=result.get("checks") or {}
+    # Some web responses omit the outer envelope. Accept only exact known check keys.
+    if not checks and result and set(result)<=set(CHECKS):
+        checks=result
     if not isinstance(checks,dict): checks={}
     format_errors=[]
     failures=[]
     for key in targets:
         check=checks.get(key) or {}
         if not isinstance(check,dict): check={}
+        if isinstance(check.get("source_urls"),str):
+            check["source_urls"]=[check["source_urls"]]
         if not isinstance(check.get("source_urls"),list) or not all(isinstance(u,str) for u in check.get("source_urls",[])):
             format_errors.append(key)
             check["source_urls"]=[]
@@ -101,7 +106,6 @@ def preserve_checks(item,audit,history):
 
 def editorial_review(row):
     """Independent text-only review; no web tool or new historical research."""
-    schema={"type":"object","properties":{"translations":AUDIT_CHECK_SCHEMA},"required":["translations"],"additionalProperties":False}
     prompt="Review all six texts in ES EN IT for grammar, natural wording, semantic equivalence, ingredients, dates and degree of certainty. Compare against supplied documentary facts for unsupported additions. Empty history in all three languages is allowed; do not invent missing history. Reject meaningless phrases. Do not invent facts or judge whether an unknown origin can be discovered. Return pass when all supplied texts are sound, including when all histories are empty. Return fail only for a concrete defect, quoting the affected phrase and specifying the correction. Before returning, ensure verdict and explanation agree; never return fail with an explanation that says the texts are correct or that the verdict should be pass. source_urls must be empty. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
     # Require actionable defects rather than a contradictory free-form verdict.
     schema={"type":"object","properties":{"defects":{"type":"array","items":{"type":"object","properties":{"language":{"type":"string","enum":["es","en","it"]},"field":{"type":"string","enum":["description","history"]},"quote":{"type":"string"},"correction":{"type":"string"}},"required":["language","field","quote","correction"],"additionalProperties":False}}},"required":["defects"],"additionalProperties":False}
