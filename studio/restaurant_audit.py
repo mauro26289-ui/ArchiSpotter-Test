@@ -173,15 +173,16 @@ def main():
         if not task["pending_checks"]:
             continue
         key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-        if report["results"].get(key,{}).get("status")=="pending_evidence_review":
-            saved=report["results"][key]
-            findings=saved.get("findings",{})
-            if set(findings)==set(task["pending_checks"]):
-                continue
-            remaining=[check for check in task["pending_checks"] if check not in findings]
-        else:
-            findings={}
-            remaining=task["pending_checks"]
+        saved=report["results"].get(key,{})
+        # Only positive, cited findings are locked. Unknown or rejected checks remain pending.
+        findings={check:entry for check,entry in saved.get("findings",{}).items()
+                  if check in task["pending_checks"] and entry.get("verdict")=="pass"
+                  and entry.get("evidence") and entry.get("source_urls")
+                  and all(u in saved.get("cited_urls",[]) for u in entry["source_urls"])
+                  and (check in ("menu_review","location_review") or valid_proposal(check,entry))}
+        remaining=[check for check in task["pending_checks"] if check not in findings]
+        if not remaining:
+            continue
         try:
             result=research(dict(task,pending_checks=remaining),plan["city"],plan["country"])
             if findings:
