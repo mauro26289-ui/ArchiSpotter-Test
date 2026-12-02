@@ -1,6 +1,9 @@
 import unittest
 import json
-from gastronomy_v2 import research, validate, eligible_source, review_dish, REVIEW_CHECKS
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from gastronomy_v2 import research, validate, eligible_source, review_dish, REVIEW_CHECKS, review_pending, approval_key
 
 class ResearchTests(unittest.TestCase):
     def test_model_directs_search(self):
@@ -68,6 +71,23 @@ class ResearchTests(unittest.TestCase):
         self.assertFalse(review_dish("City", "Country", dish, fake)["approved"])
         self.assertEqual(json.dumps(dish), original)
         self.assertEqual(len(calls), 2)
+
+    def test_resume_skips_saved_reviews_and_scopes_changes(self):
+        report = {"city": "City", "country": "Country", "dishes": [{"name": "A"}, {"name": "B"}],
+                  "validation_errors": [], "publication_allowed": False}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "report.json"
+            with patch("gastronomy_v2.review_dish", return_value={"approved": True}) as audit:
+                review_pending(report, path)
+                self.assertEqual(audit.call_count, 2)
+                restored = json.loads(path.read_text())
+                review_pending(restored, path)
+                self.assertEqual(audit.call_count, 2)
+                restored["dishes"][1]["name"] = "Changed"
+                review_pending(restored, path)
+                self.assertEqual(audit.call_count, 3)
+                self.assertFalse(restored["publication_allowed"])
+                self.assertEqual(restored["status"], "audited_candidates")
 
 if __name__ == "__main__":
     unittest.main()

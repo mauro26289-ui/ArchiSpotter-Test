@@ -1,6 +1,7 @@
 """Independent gastronomy pipeline. No legacy bot imports."""
 import argparse
 import json
+import hashlib
 import os
 import re
 import unicodedata
@@ -163,6 +164,34 @@ def review_dish(city, country, dish, transport=None):
     return {"checks": checks, "approved": all(checks.get(k, {}).get("verdict") == "pass"
             for k in REVIEW_CHECKS), "response": response}
 
+def approval_key(city, country, dish):
+    payload = json.dumps([city, country, dish], ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+def save_report(path, report):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary.replace(path)
+
+def review_pending(report, path, transport=None):
+    """Persist each completed review; never re-review an unchanged approved card."""
+    if report.get("validation_errors"):
+        return report
+    registry = report.setdefault("reviews", {})
+    for dish in report["dishes"]:
+        key = approval_key(report["city"], report["country"], dish)
+        if key in registry:
+            continue
+        registry[key] = review_dish(report["city"], report["country"], dish, transport)
+        save_report(path, report)
+    report["status"] = "audited_candidates" if all(
+        registry[approval_key(report["city"], report["country"], d)]["approved"]
+        for d in report["dishes"]) else "needs_review"
+    save_report(path, report)
+    return report
+
 def request(payload):
     req = urllib.request.Request("https://api.openai.com/v1/responses",
         data=json.dumps(payload).encode(), headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
@@ -176,16 +205,25 @@ def main():
     parser.add_argument("--country", required=True)
     parser.add_argument("--output", default="studio-output-v2/research.json")
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     if not args.city.strip() or not args.country.strip():
         parser.error("City and country are required")
     if not args.live:
         print("Preview only: no API request.")
         return
-    result = research(args.city.strip(), args.country.strip())
     path = Path(args.output)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    city, country = args.city.strip(), args.country.strip()
+    if args.resume:
+        result = json.loads(path.read_text(encoding="utf-8"))
+        if (result.get("city"), result.get("country")) != (city, country):
+            parser.error("Saved destination does not match")
+    else:
+        if path.exists():
+            parser.error("Output exists; use --resume or a new output path")
+        result = research(city, country)
+        save_report(path, result)
+    review_pending(result, path)
 
 if __name__ == "__main__":
     main()
