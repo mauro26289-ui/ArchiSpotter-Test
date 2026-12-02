@@ -93,6 +93,31 @@ class RestaurantTests(unittest.TestCase):
             finally:
                 os.chdir(old)
 
+    def test_uncertain_restaurant_check_is_retried(self):
+        import tempfile, os, sys, hashlib
+        from pathlib import Path
+        from unittest.mock import patch
+        import restaurant_audit
+        task={"name":"Example","address":"Street","dishes":["A"],"pending_checks":["menu_review","location_review"]}
+        key=hashlib.sha256(json.dumps(task,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        finding={"verdict":"pass","source_urls":["https://example.com/menu"],"evidence":"Menu"}
+        old=os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                Path("plan.json").write_text(json.dumps({"city":"Example","country":"Example","tasks":[task]}))
+                folder=Path("studio-restaurant-review")
+                folder.mkdir()
+                (folder/"audit-results.json").write_text(json.dumps({"city":"Example","country":"Example","publication_allowed":False,"results":{key:{"status":"pending_evidence_review","cited_urls":finding["source_urls"],"findings":{"menu_review":finding,"location_review":dict(finding,verdict="unknown")}}}}))
+                with patch.object(sys,"argv",["audit","plan.json"]), patch.object(restaurant_audit,"research",return_value={"status":"pending_evidence_review","cited_urls":finding["source_urls"],"findings":{"location_review":finding}}) as mock:
+                    restaurant_audit.main()
+                    self.assertEqual(mock.call_args.args[0]["pending_checks"],["location_review"])
+                result=json.loads((folder/"audit-evidence.json").read_text())
+                self.assertEqual(set(result["candidates"][0]["findings"]),{"menu_review","location_review"})
+                self.assertFalse(result["publication_allowed"])
+            finally:
+                os.chdir(old)
+
     def test_proposed_ratings(self):
         url="https://example.com/reviews"
         rating=dict(score=4.7,platform="Example",source_url=url)
