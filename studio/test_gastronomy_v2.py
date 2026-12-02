@@ -16,6 +16,9 @@ class ResearchTests(unittest.TestCase):
         self.assertIn("local_identity_sources", calls[0]["input"])
         self.assertIn("A dish need not originate", calls[0]["input"])
         self.assertIn("distinctive local variant", calls[0]["input"])
+        self.assertIn("Never repeat the description in history", calls[0]["input"])
+        self.assertIn("History is optional", calls[0]["input"])
+        self.assertIn("Do not add facts in one translation", calls[0]["input"])
         self.assertFalse(result["publication_allowed"])
         self.assertEqual(result["response"]["usage"]["total_tokens"], 42)
 
