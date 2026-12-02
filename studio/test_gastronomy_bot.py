@@ -306,6 +306,24 @@ class GastronomyTests(unittest.TestCase):
             search("Research facts only, test")
             self.assertNotIn("schema",call.call_args.kwargs)
 
+    def test_recover_audit_requires_exact_scope_and_is_idempotent(self):
+        from gastronomy_recover import recover_audits
+        row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":{}}
+        report={"city":"City","country":"Country"}
+        urls=["https://example.org/a","https://example.net/b"]
+        scope=["City","Country",dict(row)]
+        raw={"prompt":'Only research these requested checks: ["local_identity"]. Data: '+json.dumps(scope),
+             "text":json.dumps({"checks":{"local_identity":{"verdict":"pass","explanation":"Local dish","source_urls":urls}}}),
+             "cited_urls":urls}
+        recover_audits(row,{"city":"Other","country":"Country"},[raw])
+        self.assertFalse(row.get("audit_history"))
+        recover_audits(row,report,[dict(raw,prompt="")])
+        self.assertFalse(row.get("audit_history"))
+        recover_audits(row,report,[raw,raw])
+        self.assertEqual(len(row["audit_history"]),1)
+        self.assertEqual(row["audit_history"][0]["audit"]["failed_checks"],[])
+        self.assertNotIn("translations",row["audit_history"][0]["audit"]["checks"])
+
     def test_recovery_matches_exact_citations(self):
         from gastronomy_recover import recover
         urls=["https://example.org/a"]
