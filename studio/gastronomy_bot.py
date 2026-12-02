@@ -249,6 +249,10 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 save()
                 continue
             item=dict(prior) if usable_doc and audit_enabled and prior.get("languages") else draft(row,doc,write)
+            if usable_doc and doc != stored_doc and item.get("documentation")==stored_doc:
+                # Existing text remains tied to its original evidence; retain new facts for targeted revision.
+                item["pending_documentation"]=doc
+                doc=stored_doc
             citations=doc["cited_urls"]
         except Exception as exc:
             report["dishes"].append(dict(prior or row,status="processing_error",error=str(exc),pending_documentation=doc))
