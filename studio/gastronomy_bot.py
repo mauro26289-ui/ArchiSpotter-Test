@@ -219,20 +219,23 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
             continue
         stored_doc=prior.get("documentation") if prior else None
         usable_doc=bool(isinstance(stored_doc,dict) and stored_doc.get("facts") and stored_doc.get("cited_urls"))
-        if reuse_only and (not usable_doc or evidence_count(stored_doc)<2):
+        if reuse_only and (not usable_doc or evidence_count(stored_doc)<2) and not (research is search and prior and prior.get("languages")):
             report['dishes'].append(prior or dict(row,status='needs_review'));save();continue
         doc=stored_doc if usable_doc else None
         integrated=None
         try:
-            if not usable_doc and research is search:
+            if research is search and prior and prior.get("languages"):
+                integrated=copy.deepcopy(prior)
+                doc=stored_doc or {"facts":[],"cited_urls":prior.get("cited_urls",[])}
+            elif not usable_doc and research is search:
                 integrated=research_card(city,country,row)
                 doc=integrated["documentation"]
             elif not usable_doc:
                 doc=document(city,country,row,structured_research(research,DOCUMENT_SCHEMA))
-            elif not reuse_only and evidence_count(doc)<2:
+            elif not reuse_only and evidence_count(doc)<2 and not (research is search and prior.get("languages")):
                 fresh=document(city,country,row,structured_research(research,DOCUMENT_SCHEMA))
                 if evidence_count(fresh)>evidence_count(doc):doc=fresh
-            if not doc.get("facts"):
+            if not doc.get("facts") and integrated is None:
                 report["dishes"].append(dict(prior or row,status="needs_review",errors=["missing_documented_facts"],pending_documentation=doc))
                 save()
                 continue
@@ -241,7 +244,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 # Existing text remains tied to its original evidence; retain new facts for targeted revision.
                 item["pending_documentation"]=doc
                 doc=stored_doc
-            citations=doc["cited_urls"]
+            citations=item.get("cited_urls",doc["cited_urls"])
         except Exception as exc:
             report["dishes"].append(dict(prior or row,status="processing_error",error=str(exc),pending_documentation=doc))
             save()
