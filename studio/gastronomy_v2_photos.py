@@ -72,3 +72,35 @@ def visual_review(row, candidate, transport=None):
     except (ValueError, KeyError, TypeError, AttributeError):
         pass
     return result
+
+def license_review(candidate, get=fetch, env=None):
+    """Confirm provider identity and record terms; reserve publication approval."""
+    env = os.environ if env is None else env
+    result = dict(candidate, license_verified=False, publication_allowed=False)
+    provider = candidate.get("provider")
+    ident = str(candidate.get("id", ""))
+    if not ident or not all(c.isascii() and (c.isalnum() or c in "-_") for c in ident):
+        return result
+    try:
+        if provider == "unsplash" and env.get("UNSPLASH_ACCESS_KEY"):
+            p = get("https://api.unsplash.com/photos/" + ident,
+                    {"Authorization":"Client-ID " + env["UNSPLASH_ACCESS_KEY"]})
+            actual = (str(p["id"]), p["links"]["html"], p["urls"]["regular"], p["user"]["name"])
+            terms = "https://unsplash.com/license"
+            obligations = ["Review API attribution and hotlinking requirements", "Review third-party rights"]
+        elif provider == "pexels" and env.get("PEXELS_API_KEY"):
+            p = get("https://api.pexels.com/v1/photos/" + ident,
+                    {"Authorization":env["PEXELS_API_KEY"]})
+            actual = (str(p["id"]), p["url"], p["src"]["large"], p["photographer"])
+            terms = "https://www.pexels.com/license/"
+            obligations = ["Review API attribution requirements", "Review third-party rights"]
+        else:
+            return result
+        expected = (ident, candidate["source"], candidate["preview"], candidate["author"])
+        if actual == expected and candidate["author"].strip():
+            result.update(provider_identity_verified=True, license_url=terms,
+                          license_status="provider_confirmed_terms_pending",
+                          usage_obligations=obligations)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return result

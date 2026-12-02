@@ -1,6 +1,6 @@
 import unittest
 import json
-from gastronomy_v2_photos import discover, visual_review
+from gastronomy_v2_photos import discover, visual_review, license_review
 
 class PhotoTests(unittest.TestCase):
     def test_provider_candidates_deduplicated_and_unapproved(self):
@@ -28,3 +28,16 @@ class PhotoTests(unittest.TestCase):
         self.assertTrue(result["visual_verified"])
         self.assertFalse(result["license_verified"])
         self.assertNotIn("visual_verified",candidate)
+
+    def test_license_identity_is_not_publication_permission(self):
+        candidate = {"provider":"pexels","id":"1","source":"https://www.pexels.com/photo/1/",
+                     "preview":"https://images.pexels.com/1.jpg","author":"Author","visual_verified":True}
+        def fake(url, headers):
+            return {"id":1,"url":candidate["source"],"src":{"large":candidate["preview"]},
+                    "photographer":"Author"}
+        result = license_review(candidate, fake, {"PEXELS_API_KEY":"fake"})
+        self.assertTrue(result["provider_identity_verified"])
+        self.assertFalse(result["license_verified"])
+        self.assertFalse(result["publication_allowed"])
+        changed = dict(candidate, author="Other")
+        self.assertFalse(license_review(changed, fake, {"PEXELS_API_KEY":"fake"}).get("provider_identity_verified",False))
