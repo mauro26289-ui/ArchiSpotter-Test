@@ -53,7 +53,13 @@ def parse_object(value):
     try:
         result=json.loads(value)
     except json.JSONDecodeError as exc:
-        # Accept a single intact object embedded in prose, never repair its contents.
+        # Recover only a missing final object delimiter, never alter field values.
+        if value.startswith("{") and value.endswith("}") and exc.pos==len(value):
+            try:
+                repaired=json.loads(value+"}")
+                if isinstance(repaired,dict): return repaired
+            except json.JSONDecodeError: pass
+        # Accept a single intact object embedded in prose.
         decoder=json.JSONDecoder()
         candidates=[]
         end=0
