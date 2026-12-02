@@ -37,6 +37,8 @@ on:
       - 'studio/gastronomy_document.py'
       - 'studio/gastronomy_audit.py'
       - 'studio/gastronomy_bot.py'
+      - 'studio/gastronomy_package.py'
+      - 'studio/test_gastronomy_package.py'
       - 'studio/test_gastronomy_bot.py'
       - '.github/workflows/studio-gastronomy.yml'
 permissions:
@@ -55,6 +57,7 @@ jobs:
       - run: python -m unittest discover -s studio -p 'test_gastronomy_bot.py' -v
       - run: python -m unittest discover -s studio -p 'test_city_photos.py' -v
       - run: python -m unittest discover -s studio -p 'test_restaurant_pipeline.py' -v
+      - run: python -m unittest discover -s studio -p 'test_gastronomy_package.py' -v
       - id: resume_ids
         if: github.event_name == 'workflow_dispatch'
         env:
@@ -271,6 +274,12 @@ jobs:
         run: |
           if [[ "$DISCOVERY" == failure || "$VALIDATION" == failure || "$AUDIT" == failure ]]; then
             echo "Restaurant pipeline incomplete; inspect saved artifacts"; exit 1
+          fi
+      - name: Assemble offline delivery inventory
+        if: always() && github.event_name == 'workflow_dispatch'
+        run: |
+          if [ -f studio-gastronomy/gastronomy.json ]; then
+            python studio/gastronomy_package.py
           fi
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch'
