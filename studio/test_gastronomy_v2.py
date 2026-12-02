@@ -1,6 +1,6 @@
 import unittest
 import json
-from gastronomy_v2 import research, validate, eligible_source
+from gastronomy_v2 import research, validate, eligible_source, review_dish, REVIEW_CHECKS
 
 class ResearchTests(unittest.TestCase):
     def test_model_directs_search(self):
@@ -49,6 +49,25 @@ class ResearchTests(unittest.TestCase):
                     "https://mirror.example/wikipedia/Food", "https://user:pass@example.org",
                     "https://[broken"):
             self.assertFalse(eligible_source(url))
+
+    def test_review_requires_evidence_and_does_not_rewrite(self):
+        url = "https://example.org/local"
+        dish = {"name": "Example", "languages": {l: {"description": "Text", "history": ""}
+                for l in ("es", "en", "it")}}
+        original = json.dumps(dish)
+        checks = {k: {"verdict": "pass", "explanation": "Supported", "sources": [url]}
+                  for k in REVIEW_CHECKS}
+        calls = []
+        def fake(payload):
+            calls.append(payload)
+            return {"status": "completed", "output": [{"type": "message", "content": [
+                {"type": "output_text", "text": json.dumps({"checks": checks}),
+                 "annotations": [{"type": "url_citation", "url": url}]}]}]}
+        self.assertTrue(review_dish("City", "Country", dish, fake)["approved"])
+        checks["description"]["sources"] = []
+        self.assertFalse(review_dish("City", "Country", dish, fake)["approved"])
+        self.assertEqual(json.dumps(dish), original)
+        self.assertEqual(len(calls), 2)
 
 if __name__ == "__main__":
     unittest.main()
