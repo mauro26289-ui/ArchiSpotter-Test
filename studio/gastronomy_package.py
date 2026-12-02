@@ -22,10 +22,15 @@ def build(root=Path(".")):
     for dish in report["dishes"]:
         name=dish["name"]
         record=verified.get(name,{})
-        documentary=not record.get("pending_checks",True) and len(record.get("verified_checks",{}))==4 and record.get("languages")==dish.get("languages")
+        checks=record.get("verified_checks",{})
+        documentary=(record.get("pending_checks")==[] and set(checks)=={"local_identity","category","description","origin"} and all(c.get("verdict")=="pass" for c in checks.values()) and record.get("languages")==dish.get("languages") and record.get("category")==dish.get("category"))
         images=[row for row in photo_rows.get(name,{}).get("candidates",[]) if row.get("review_status")=="visual_candidate" and row.get("license_check",{}).get("status")=="license_candidate"]
         venues=[row["draft"] for row in (restaurants or {}).get("candidates",[]) if row.get("status")=="ready_for_final_review" and name in row.get("draft",{}).get("dishes",[])]
-        dishes.append({"name":name,"category":dish["category"],"languages":dish["languages"],"documentary_complete":documentary,"photo_candidates":images,"restaurant_candidates":venues,"publication_allowed":False})
+        pending=[]
+        if not documentary: pending.append("documentation")
+        if not images: pending.append("photo")
+        if not venues: pending.append("restaurants")
+        dishes.append({"pending":pending,"name":name,"category":dish["category"],"languages":dish["languages"],"documentary_complete":documentary,"photo_candidates":images,"restaurant_candidates":venues,"publication_allowed":False})
     return {"city":city,"country":country,"status":"pending_final_review","publication_allowed":False,"dishes":dishes,"missing_artifacts":[name for name,value in (("registry",registry),("licenses",photos),("restaurants",restaurants)) if value is None]}
 
 if __name__=="__main__":
