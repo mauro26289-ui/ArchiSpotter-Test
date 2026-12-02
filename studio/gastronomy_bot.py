@@ -94,6 +94,8 @@ def recover_verified_description(item,history):
 
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True,review=None):
     from gastronomy_audit import preserve_checks,apply_editorial_review,targeted_audit,cached_editorial_review
+    if is_closed(item,require_editorial=review is not None):
+        return copy.deepcopy(item)
     history=list(item.get("audit_history",[]))
     if review is not None:
         item=recover_verified_description(item,history)
@@ -129,10 +131,8 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
         if attempt==0:
-            if review is not None and set(audit["failed_checks"])=={"local_identity"}:
-                break
-            if review is not None and set(audit["failed_checks"])=={"translations"}:
-                # An editorial rejection must not invalidate verified documentary text.
+            if review is not None and set(audit["failed_checks"]) <= {"local_identity","translations"}:
+                # Neither an identity evidence gap nor editorial rejection authorizes a documentary rewrite.
                 break
             if not allow_research:
                 # Only editorial defects can be corrected without documentary research.
@@ -341,12 +341,6 @@ def lock_verified_fields(previous,revised,audit):
     failed=set(audit.get("failed_checks",[]))
     for check,field in (("description","description"),("origin","history")):
         if check in failed or audit.get("checks",{}).get(check,{}).get("verdict")!="pass":continue
-        # A failed editorial check may require a linguistic change to a verified
-        # field. Only unlock it when the reviewer explicitly identifies that field.
-        # Changed text will require a fresh exact-scope documentary check.
-        editorial_note=str(audit.get("checks",{}).get("translations",{}).get("explanation","")).casefold()
-        if "translations" in failed and field in editorial_note:
-            continue
         for lang,values in (previous.get("languages") or {}).items():
             if lang in (result.get("languages") or {}) and field in values:
                 result["languages"][lang][field]=values[field]
