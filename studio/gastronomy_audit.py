@@ -41,6 +41,13 @@ def audit_dish(city,country,row,research=audit_search,targets=CHECKS):
         "For unrequested keys return uncertain, empty source_urls and explanation not requested. Data: "+
         json.dumps([city,country,{k:row.get(k) for k in ("name","category","origin_kind","languages")}],ensure_ascii=False))
 
+    return validate_audit_response(row,result,urls,targets)
+
+
+def validate_audit_response(row,result,urls,targets=CHECKS):
+    """Apply identical evidence gates to live and recovered audit responses."""
+    import copy
+    result=copy.deepcopy(result)
     cited={canonical(s) for s in urls if canonical(s)}
     checks=result.get("checks") or {}
     # Some web responses omit the outer envelope. Accept only exact known check keys.
