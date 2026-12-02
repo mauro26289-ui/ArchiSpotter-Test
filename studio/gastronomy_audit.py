@@ -103,7 +103,15 @@ def editorial_review(row):
     """Independent text-only review; no web tool or new historical research."""
     schema={"type":"object","properties":{"translations":AUDIT_CHECK_SCHEMA},"required":["translations"],"additionalProperties":False}
     prompt="Review all six texts in ES EN IT for grammar, natural wording, semantic equivalence, ingredients, dates and degree of certainty. Compare against supplied documentary facts for unsupported additions. Empty history in all three languages is allowed; do not invent missing history. Reject meaningless phrases. Do not invent facts or judge whether an unknown origin can be discovered. Return pass when all supplied texts are sound, including when all histories are empty. Return fail only for a concrete defect, quoting the affected phrase and specifying the correction. Before returning, ensure verdict and explanation agree; never return fail with an explanation that says the texts are correct or that the verdict should be pass. source_urls must be empty. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
-    return text_response(prompt,schema,"editorial_review",1000)["translations"]
+    # Require actionable defects rather than a contradictory free-form verdict.
+    schema={"type":"object","properties":{"defects":{"type":"array","items":{"type":"object","properties":{"language":{"type":"string","enum":["es","en","it"]},"field":{"type":"string","enum":["description","history"]},"quote":{"type":"string"},"correction":{"type":"string"}},"required":["language","field","quote","correction"],"additionalProperties":False}}},"required":["defects"],"additionalProperties":False}
+    prompt=prompt.split("Return pass when")[0]+"Return only concrete defects with an exact nonempty quote from the affected text and a specific correction. If there are no defects, return an empty defects array. Do not require optional historical facts. Data: "+json.dumps({"languages":row.get("languages"),"facts":row.get("documentation",{}).get("facts",[])},ensure_ascii=False)
+    defects=text_response(prompt,schema,"editorial_defects",1500)["defects"]
+    for defect in defects:
+        original=row.get("languages",{}).get(defect["language"],{}).get(defect["field"],"")
+        if not defect["quote"].strip() or defect["quote"] not in original or not defect["correction"].strip():
+            return {"verdict":"uncertain","explanation":"Editorial defect lacks an exact textual anchor or correction.","source_urls":[]}
+    return {"verdict":"fail" if defects else "pass","explanation":json.dumps(defects,ensure_ascii=False) if defects else "No concrete editorial defects identified.","source_urls":[]}
 
 
 def text_response(prompt,schema,name,max_tokens):
