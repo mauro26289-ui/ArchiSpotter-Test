@@ -61,6 +61,8 @@ jobs:
           EXECUTION: ${{ inputs.execution }}
           REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           args=()
           if [ -n "$REUSE_RUN_ID" ]; then

@@ -241,7 +241,11 @@ def main():
         result = research(city, country)
         save_report(path, result)
     review_pending(result, path)
-    save_report(path.parent / 'photo-manifest.json', photo_manifest(result))
+    manifest = photo_manifest(result)
+    save_report(path.parent / "photo-manifest.json", manifest)
+    if manifest["dishes"]:
+        from gastronomy_v2_photos import process_photos
+        process_photos(manifest, path.parent / "photos.json")
 
 if __name__ == "__main__":
     main()
