@@ -263,6 +263,9 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           if [ -f studio-output/review.json ]; then
+            if [ -f previous-gastronomy/studio-output/licenses.json ]; then
+              cp -n previous-gastronomy/studio-output/licenses.json studio-output/licenses.json
+            fi
             python studio/photo_license.py --input studio-output/review.json --output studio-output/licenses.json
           fi
       - name: Report incomplete restaurant stages
