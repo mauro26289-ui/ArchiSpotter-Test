@@ -171,6 +171,9 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":audit})
         if audit["supported"]:
             return dict(item,status="audited_candidate",audit_history=history)
+        # Production review is a verdict, not an automatic rewriting loop.
+        if research is search:
+            break
         if attempt==0:
             if review is not None and set(audit["failed_checks"])=={"translations"}:
                 # Keep the approved snapshot until the exact correction can be revalidated.
