@@ -1,5 +1,6 @@
 import unittest
-from gastronomy_v2 import research
+import json
+from gastronomy_v2 import research, validate
 
 class ResearchTests(unittest.TestCase):
     def test_model_directs_search(self):
@@ -21,6 +22,26 @@ class ResearchTests(unittest.TestCase):
         self.assertIn("Do not add facts in one translation", calls[0]["input"])
         self.assertFalse(result["publication_allowed"])
         self.assertEqual(result["response"]["usage"]["total_tokens"], 42)
+
+    def test_validation_preserves_data_and_rejects_duplicates(self):
+        url = "https://example.org/local"
+        dishes = [{"name": str(i), "category": "restaurant", "local_identity": "Local tradition",
+                   "sources": [url], "local_identity_sources": [url],
+                   "languages": {l: {"description": "Description", "history": ""} for l in ("es","en","it")}}
+                  for i in range(5)]
+        def response():
+            return {"status":"completed","output":[{"type":"message","content":[
+                {"type":"output_text","text":json.dumps({"dishes":dishes}),
+                 "annotations":[{"type":"url_citation","url":url}]}]}]}
+        self.assertEqual(validate(response()), (dishes, []))
+        dishes[1]["name"] = dishes[0]["name"]
+        dishes[1]["languages"]["es"]["history"] = "Description!"
+        dishes[1]["sources"] = ["https://example.org/unseen"]
+        rows, errors = validate(response())
+        self.assertEqual(rows, dishes)
+        self.assertIn("dish_2:missing_or_duplicate_name", errors)
+        self.assertIn("dish_2:es:repeated_text", errors)
+        self.assertIn("dish_2:sources", errors)
 
 if __name__ == "__main__":
     unittest.main()
