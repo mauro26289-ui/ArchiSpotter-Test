@@ -1,6 +1,6 @@
 import unittest
 import json
-from gastronomy_v2_photos import discover, visual_review, license_review
+from gastronomy_v2_photos import discover, visual_review, license_review, process_photos
 
 class PhotoTests(unittest.TestCase):
     def test_provider_candidates_deduplicated_and_unapproved(self):
@@ -41,3 +41,20 @@ class PhotoTests(unittest.TestCase):
         self.assertFalse(result["publication_allowed"])
         changed = dict(candidate, author="Other")
         self.assertFalse(license_review(changed, fake, {"PEXELS_API_KEY":"fake"}).get("provider_identity_verified",False))
+
+    def test_photo_resume_no_repeated_calls(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock
+        manifest = {"city":"City","country":"Country","dishes":[{"approval_key":"a"}]}
+        candidate = {"provider":"pexels","id":"1"}
+        discovery = Mock(return_value={"candidates":[candidate]})
+        license_check = Mock(return_value=dict(candidate,provider_identity_verified=True))
+        visual = Mock(return_value=dict(candidate,provider_identity_verified=True,
+                                       visual_verified=True,visual_response={}))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"photos.json"
+            process_photos(manifest,path,discovery,license_check,visual)
+            process_photos(manifest,path,discovery,license_check,visual)
+            for fn in (discovery,license_check,visual):
+                self.assertEqual(fn.call_count,1)

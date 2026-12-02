@@ -104,3 +104,48 @@ def license_review(candidate, get=fetch, env=None):
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass
     return result
+
+def process_photos(manifest, path, discover_fn=discover, license_fn=license_review,
+                   visual_fn=visual_review, budget=8):
+    """Persist provider and visual results separately; no automatic retries."""
+    from pathlib import Path
+    from gastronomy_v2 import save_report
+    import hashlib
+    path = Path(path)
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
+        "city":manifest["city"], "country":manifest["country"], "records":{}}
+    if (state["city"],state["country"]) != (manifest["city"],manifest["country"]):
+        raise ValueError("Photo registry destination mismatch")
+    used = set()
+    for row in manifest["dishes"]:
+        key = hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        record = state["records"].setdefault(key, {"approval_key":row["approval_key"],"reviews":{}})
+        if "discovery" not in record:
+            record["discovery"] = discover_fn(row)
+            save_report(path,state)
+        for candidate in record["discovery"]["candidates"]:
+            ident = candidate["provider"] + ":" + candidate["id"]
+            if ident in used:
+                continue
+            review = record["reviews"].get(ident)
+            if review is None:
+                review = license_fn(candidate)
+                record["reviews"][ident] = review
+                save_report(path,state)
+            if not review.get("provider_identity_verified"):
+                continue
+            if "visual_response" not in review:
+                if budget <= 0:
+                    continue
+                budget -= 1
+                review = visual_fn(row,review)
+                record["reviews"][ident] = review
+                save_report(path,state)
+            if review.get("visual_verified"):
+                used.add(ident)
+                record["selected_candidate"] = ident
+                break
+        else:
+            record.pop("selected_candidate",None)
+        save_report(path,state)
+    return state
