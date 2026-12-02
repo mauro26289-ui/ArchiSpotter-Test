@@ -148,6 +148,17 @@ class GastronomyTests(unittest.TestCase):
             with self.assertRaises(ValueError): search("test")
             self.assertEqual(call.call_count,1)
 
+    def test_fresh_production_card_has_one_combined_review(self):
+        urls=["https://example.org/a","https://example.net/b"]
+        languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
+        row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":languages,"sources":urls,"cited_urls":urls}
+        audit={"supported":True,"failed_checks":[],"checks":{"translations":{"verdict":"pass"}}}
+        with patch("gastronomy_bot.audit_dish",return_value=audit) as combined:
+            result=correct_and_audit("Test","Test",row,review=lambda r:self.fail("No separate editorial review"),write=lambda p:self.fail("No rewrite"))
+        combined.assert_called_once()
+        self.assertEqual(result["status"],"audited_candidate")
+        self.assertEqual(result["languages"],languages)
+
     def test_structural_check_rejects_same_publisher(self):
         from gastronomy_bot import validate_dish
         urls=["https://fr.example.com/a","https://www.example.com/b"]
