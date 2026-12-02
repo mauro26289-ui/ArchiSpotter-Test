@@ -34,9 +34,10 @@ def audit_dish(city,country,row,research=audit_search,targets=CHECKS):
         "Category labels describe dishes, never establishments: restaurant means food typically served for seated consumption; street_food means food traditionally sold for takeaway or immediate casual consumption, including bakery sweets where appropriate. Assess typical serving context, not whether the dish is itself a restaurant. Tapas and cold dishes are not automatically street food. Verify every factual claim. "
         "The origin key means historical accuracy of supplied text, not discovery of invention. Distinguish first mention from invention; "
         "accept documented tradition without an invention date, birthplace or inventor. Approximate centuries require evidence; verify legend attribution. "
-        "Audit only historical claims actually present in the supplied texts. Do not demand an invention date or assess a different origin story. Unknown origin alone is not grounds for failure. Identify unsupported optional history for removal. "
-        "For translations compare all six texts sentence by sentence, not names; reject repetition, grammatical errors, awkward or meaningless wording "
-        "and differences in ingredients, dates, certainty or serving context. Translation checks need no external sources and do not establish factual accuracy. "
+        "Audit only historical claims actually present in the supplied texts. Do not demand an invention date or assess a different origin story. Unknown origin alone is not grounds for failure. Identify unsupported optional history for removal. "+
+        ("For translations compare all six texts sentence by sentence, not names; reject repetition, grammatical errors, awkward or meaningless wording "
+        "and differences in ingredients, dates, certainty or serving context. Translation checks need no external sources and do not establish factual accuracy. " if "translations" in targets else "Do not assess translation quality; a separate editorial review handles it. ")+
+
         "Return checks keyed local_identity, category, description, origin, translations, each with verdict (pass, fail, uncertain), explanation and source_urls. "
         "For unrequested keys return uncertain, empty source_urls and explanation not requested. Data: "+
         json.dumps([city,country,{k:row.get(k) for k in ("name","category","origin_kind","languages")}],ensure_ascii=False))
