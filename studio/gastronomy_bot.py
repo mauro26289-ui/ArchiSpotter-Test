@@ -155,9 +155,10 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
         errors,evidence=validate_dish(item,item["cited_urls"])
         item.update(errors=errors,verified_source_overlap=evidence)
         try:
-            audit=(targeted_audit(city,country,item,history,structured_research(research,AUDIT_SCHEMA),offline=not allow_research) if review is not None else audit_dish(city,country,item,structured_research(research,AUDIT_SCHEMA))) if not errors else {"supported":False,"failed_checks":errors}
+            integrated_review=research is search and allow_research and not history and review is not None
+            audit=(targeted_audit(city,country,item,history,structured_research(research,AUDIT_SCHEMA),offline=not allow_research) if review is not None and not integrated_review else audit_dish(city,country,item,structured_research(research,AUDIT_SCHEMA))) if not errors else {"supported":False,"failed_checks":errors}
             audit=accumulate_identity(item,preserve_checks(item,audit,history),history)
-            if not errors and review is not None:
+            if not errors and review is not None and not integrated_review:
                 # Do not pay for editorial review while documentary checks are unresolved.
                 # Keep any exact-scope editorial approval already obtained.
                 editorial=cached_editorial_review(item,history)
