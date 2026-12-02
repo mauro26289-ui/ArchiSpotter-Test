@@ -1,7 +1,8 @@
 import unittest
+import json
 from unittest.mock import Mock
 from gastronomy_v2 import approval_key
-from gastronomy_v2_restaurants import restaurant_manifest, discover_restaurants, validate_restaurants
+from gastronomy_v2_restaurants import restaurant_manifest, discover_restaurants, validate_restaurants, audit_restaurant, RESTAURANT_CHECKS
 
 class RestaurantTests(unittest.TestCase):
     def test_only_approved_dishes_and_no_empty_request(self):
@@ -37,3 +38,20 @@ class RestaurantTests(unittest.TestCase):
         self.assertIn("duplicate",rows[1]["validation_errors"])
         self.assertFalse(rows[0]["publication_allowed"])
         self.assertFalse(validate_restaurants(manifest,{"candidates":[row],"cited_urls":[]})[0]["eligible_for_audit"])
+
+    def test_independent_audit_requires_cited_evidence(self):
+        manifest = {"city":"City","country":"Country"}
+        row = {"name":"Place","eligible_for_audit":True}
+        url = "https://example.org/evidence"
+        checks = {k:{"verdict":"pass","explanation":"Verified","sources":[url]} for k in RESTAURANT_CHECKS}
+        def fake(payload):
+            return {"status":"completed","output":[{"type":"message","content":[
+                {"type":"output_text","text":json.dumps({"checks":checks}),
+                 "annotations":[{"type":"url_citation","url":url}]}]}]}
+        self.assertTrue(audit_restaurant(manifest,row,fake)["approved"])
+        checks["menu"]["sources"] = []
+        self.assertFalse(audit_restaurant(manifest,row,fake)["approved"])
+        transport = Mock()
+        self.assertFalse(audit_restaurant(manifest,dict(row,eligible_for_audit=False),transport)["approved"])
+        transport.assert_not_called()
+        self.assertEqual(row,{"name":"Place","eligible_for_audit":True})
