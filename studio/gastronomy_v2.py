@@ -235,6 +235,8 @@ def run_modules(result, path):
             errors[name] = type(exc).__name__
     result["module_errors"] = errors
     save_report(path, result)
+    from gastronomy_v2_package import build_package
+    save_report(path.parent / "package.json", build_package(result, path.parent))
     if errors:
         raise RuntimeError("Incomplete modules: " + ", ".join(errors))
 
