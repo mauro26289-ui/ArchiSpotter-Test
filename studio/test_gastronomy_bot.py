@@ -541,3 +541,29 @@ class GastronomyTests(unittest.TestCase):
         self.assertIsNone(cached_editorial_review(changed,history))
         history.append({"record":row,"audit":{"checks":{"translations":dict(check,verdict="fail")},"failed_checks":["translations"]}})
         self.assertIsNone(cached_editorial_review(row,history))
+
+    def test_closed_dish_short_circuits_all_callbacks(self):
+        row={"status":"audited_candidate","audit_history":[{"audit":{"supported":True,"checks":{"translations":{"verdict":"pass"}}}}]}
+        def forbidden(*args,**kwargs):
+            self.fail("Closed dish must not invoke any callback")
+        result=correct_and_audit("Test","Test",row,research=forbidden,write=forbidden,review=forbidden)
+        self.assertEqual(result,row)
+        self.assertIsNot(result,row)
+
+    def test_editorial_patch_isolated_and_unambiguous(self):
+        from gastronomy_bot import apply_editorial_defects
+        from copy import deepcopy
+        row={"languages":{"es":{"description":"Patatas","history":""},"en":{"description":"Poor-style potatoes","history":""},"it":{"description":"Patate","history":""}},"documentation":{"facts":[{"text":"Potatoes"}]}}
+        before=deepcopy(row)
+        defect={"language":"en","field":"description","quote":"Poor-style potatoes","correction":"Traditional fried potatoes"}
+        def apply(defects):
+            return apply_editorial_defects(row,{"verdict":"fail","explanation":json.dumps(defects)})
+        result=apply([defect])
+        self.assertEqual(result["languages"]["en"]["description"],defect["correction"])
+        self.assertEqual(result["languages"]["es"],row["languages"]["es"])
+        self.assertEqual(result["languages"]["it"],row["languages"]["it"])
+        self.assertEqual(result["documentation"],row["documentation"])
+        self.assertEqual(row,before)
+        self.assertIsNone(apply([defect,defect]))
+        self.assertIsNone(apply([dict(defect,quote="Absent")]))
+        self.assertIsNone(apply([dict(defect,correction=defect["quote"])]))
