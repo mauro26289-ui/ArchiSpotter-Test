@@ -1,0 +1,59 @@
+name: Studio Gastronomy V2
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths:
+      - 'studio/*gastronomy_v2.py'
+      - '.github/workflows/studio-gastronomy-v2.yml'
+  workflow_dispatch:
+    inputs:
+      city:
+        description: City
+        required: true
+        type: string
+      country:
+        description: Country
+        required: true
+        type: string
+      execution:
+        description: Execution
+        type: choice
+        options: [preview, research]
+        default: preview
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s studio -p test_gastronomy_v2.py -v
+      - run: python studio/gastronomy_v2.py --city "Test city" --country "Test country"
+  research:
+    needs: test
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute
+        env:
+          CITY: ${{ inputs.city }}
+          COUNTRY: ${{ inputs.country }}
+          EXECUTION: ${{ inputs.execution }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          args=()
+          if [ "$EXECUTION" = research ]; then args+=(--live); fi
+          python studio/gastronomy_v2.py --city "$CITY" --country "$COUNTRY" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: inputs.execution == 'research'
+        with:
+          name: gastronomy-v2-research
+          path: studio-output-v2/
+          if-no-files-found: error
