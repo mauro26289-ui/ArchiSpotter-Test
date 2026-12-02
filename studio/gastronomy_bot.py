@@ -102,33 +102,6 @@ def recover_verified_description(item,history):
             return candidate
     return item
 
-def apply_editorial_defects(item,check):
-    """Apply only unambiguous, non-overlapping quoted corrections; never transfer approval."""
-    if check.get("verdict")!="fail":return None
-    try:
-        defects=json.loads(check.get("explanation",""))
-        if not isinstance(defects,list) or not defects:return None
-        result=copy.deepcopy(item)
-        edits={}
-        for defect in defects:
-            lang,field,quote,correction=(defect[k] for k in ("language","field","quote","correction"))
-            if lang not in ("es","en","it") or field not in ("description","history"):return None
-            original=item["languages"][lang][field]
-            if not quote.strip() or not correction.strip() or quote==correction or original.count(quote)!=1:return None
-            start=original.index(quote)
-            edits.setdefault((lang,field),[]).append((start,start+len(quote),correction))
-        for (lang,field),changes in edits.items():
-            original=item["languages"][lang][field]
-            end=len(original)
-            for start,stop,replacement in sorted(changes,reverse=True):
-                if stop>end:return None
-                original=original[:start]+replacement+original[stop:]
-                end=start
-            result["languages"][lang][field]=original
-        return result
-    except (ValueError,KeyError,TypeError,AttributeError):
-        return None
-
 def correct_and_audit(city,country,item,research=search,write=editorial,allow_research=True,review=None):
     from gastronomy_audit import preserve_checks,apply_editorial_review,targeted_audit,cached_editorial_review
     if is_closed(item,require_editorial=review is not None):
@@ -150,85 +123,26 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
             item=copy.deepcopy(item)
             for lang in ("es","en","it"):
                 item["languages"][lang]["history"]=""
-    omit_history=item.get("origin_kind")=="uncertain" and all((item.get("languages") or {}).get(l,{}).get("history")=="" for l in ("es","en","it"))
-    for attempt in range(2):
-        errors,evidence=validate_dish(item,item["cited_urls"])
-        item.update(errors=errors,verified_source_overlap=evidence)
-        try:
-            integrated_review=research is search and allow_research and not history and review is not None
-            audit=(targeted_audit(city,country,item,history,structured_research(research,AUDIT_SCHEMA),offline=not allow_research) if review is not None and not integrated_review else audit_dish(city,country,item,structured_research(research,AUDIT_SCHEMA))) if not errors else {"supported":False,"failed_checks":errors}
-            audit=accumulate_identity(item,preserve_checks(item,audit,history),history)
-            if not errors and review is not None and not integrated_review:
-                # Do not pay for editorial review while documentary checks are unresolved.
-                # Keep any exact-scope editorial approval already obtained.
-                editorial=cached_editorial_review(item,history)
-                if editorial is not None:
-                    audit=apply_editorial_review(audit,editorial)
-                elif not audit["failed_checks"]:
-                    audit=apply_editorial_review(audit,review(item))
-        except Exception as exc:
-            history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
-            return dict(item,status="processing_error",error=str(exc),audit_history=history)
-        history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":audit})
-        if audit["supported"]:
-            return dict(item,status="audited_candidate",audit_history=history)
-        # Production review is a verdict, not an automatic rewriting loop.
-        if research is search:
-            break
-        if attempt==0:
-            if review is not None and set(audit["failed_checks"])=={"translations"}:
-                # Keep the approved snapshot until the exact correction can be revalidated.
-                proposed=apply_editorial_defects(item,audit.get("checks",{}).get("translations",{}))
-                if proposed is not None:
-                    item["pending_editorial_languages"]=proposed["languages"]
-                    # Revalidate only changed scopes through the existing exact-scope cache.
-                    # Offline mode must never trigger documentary research.
-                    try:
-                        errors,evidence=validate_dish(proposed,proposed["cited_urls"])
-                        if not errors:
-                            revised=targeted_audit(city,country,proposed,history,structured_research(research,AUDIT_SCHEMA),offline=not allow_research)
-                            revised=accumulate_identity(proposed,preserve_checks(proposed,revised,history),history)
-                            if not revised["failed_checks"]:
-                                revised=apply_editorial_review(revised,review(proposed))
-                            if revised["supported"]:
-                                proposed.pop("pending_editorial_languages",None)
-                                proposed.update(errors=errors,verified_source_overlap=evidence)
-                                history.append({"record":{k:v for k,v in proposed.items() if k!="audit_history"},"audit":revised})
-                                return dict(proposed,status="audited_candidate",audit_history=history)
-                            item["pending_editorial_audit"]=revised
-                    except Exception as exc:
-                        item["pending_editorial_error"]=str(exc)
-                break
-            if review is not None and set(audit["failed_checks"]) <= {"local_identity","translations"}:
-                # Neither an identity evidence gap nor editorial rejection authorizes a documentary rewrite.
-                break
-            if not allow_research:
-                # Only editorial defects can be corrected without documentary research.
-                if not any(e.startswith(("text_","repeated_text_","legend_label_","inline_url_","duplicate_translations")) for e in errors) and "translations" not in audit["failed_checks"]:
-                    break
-                doc=item.get("documentation") or {}
-                if not doc.get("facts"):
-                    break
-            else:
-                doc=item.get("pending_documentation") or {}
-                if not doc.get("facts") or evidence_count(doc)<2:
-                    doc=document(city,country,{"name":item["name"],"category":item.get("category"),"failed_checks":audit["failed_checks"]},structured_research(research,DOCUMENT_SCHEMA))
-            old_doc=item.get("documentation") or {}
-            if not doc.get("facts") or (evidence_count(old_doc)>=2 and evidence_count(doc)<2):
-                history[-1]["revision_rejected"]="insufficient independent publishers in replacement documentation"
-                break
-            category=doc.get("category",item.get("category"))
-            try:
-                previous_item=item
-                item=draft({"name":item["name"],"category":category,"revision_context":{"previous_languages":item.get("languages"),"failed_checks":audit["failed_checks"],"audit":audit.get("checks",{})}},doc,write)
-                if review is not None:
-                    item=lock_verified_fields(previous_item,item,audit)
-                if omit_history:
-                    item["origin_kind"]="uncertain"
-                    for lang in ("es","en","it"):
-                        item["languages"][lang]["history"]=""
-            except Exception as exc:
-                return dict(item,status="processing_error",error=str(exc),pending_documentation=doc,audit_history=history)
+    errors,evidence=validate_dish(item,item["cited_urls"])
+    item.update(errors=errors,verified_source_overlap=evidence)
+    try:
+        integrated_review=research is search and allow_research and not history and review is not None
+        audit=(targeted_audit(city,country,item,history,structured_research(research,AUDIT_SCHEMA),offline=not allow_research) if review is not None and not integrated_review else audit_dish(city,country,item,structured_research(research,AUDIT_SCHEMA))) if not errors else {"supported":False,"failed_checks":errors}
+        audit=accumulate_identity(item,preserve_checks(item,audit,history),history)
+        if not errors and review is not None and not integrated_review:
+            # Do not pay for editorial review while documentary checks are unresolved.
+            # Keep any exact-scope editorial approval already obtained.
+            editorial=cached_editorial_review(item,history)
+            if editorial is not None:
+                audit=apply_editorial_review(audit,editorial)
+            elif not audit["failed_checks"]:
+                audit=apply_editorial_review(audit,review(item))
+    except Exception as exc:
+        history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":{"supported":False,"failed_checks":["processing_error"],"error":str(exc)}})
+        return dict(item,status="processing_error",error=str(exc),audit_history=history)
+    history.append({"record":{k:v for k,v in item.items() if k!="audit_history"},"audit":audit})
+    if audit["supported"]:
+        return dict(item,status="audited_candidate",audit_history=history)
     return dict(item,status="needs_review",audit_history=history)
 
 def is_closed(row, require_editorial=False):
@@ -407,20 +321,5 @@ def main():
     if a.only_dish and not resume:p.error("--only-dish requires --resume-report")
     if a.reuse_only and not resume:p.error('--reuse-only requires --resume-report')
     run(a.city,a.country,a.count,a.live,selection=selection,resume=resume,only_dish=a.only_dish,audit_enabled=not a.editorial_only,replacement_name=a.replacement_name,replacement_url=a.replacement_url,reuse_only=a.reuse_only)
-def lock_verified_fields(previous,revised,audit):
-    """Preserve approved documentary text fields; translation failures require explicit targeted review."""
-    result=copy.deepcopy(revised)
-    failed=set(audit.get("failed_checks",[]))
-    for check,field in (("description","description"),("origin","history")):
-        if check in failed or audit.get("checks",{}).get(check,{}).get("verdict")!="pass":continue
-        for lang,values in (previous.get("languages") or {}).items():
-            if lang in (result.get("languages") or {}) and field in values:
-                result["languages"][lang][field]=values[field]
-    if "category" not in failed and audit.get("checks",{}).get("category",{}).get("verdict")=="pass":
-        result["category"]=previous["category"]
-    if "origin" not in failed and audit.get("checks",{}).get("origin",{}).get("verdict")=="pass":
-        result["origin_kind"]=previous["origin_kind"]
-    return result
-
 if __name__=="__main__":main()
 

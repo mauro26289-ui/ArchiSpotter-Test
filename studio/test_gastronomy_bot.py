@@ -23,7 +23,7 @@ class GastronomyTests(unittest.TestCase):
         self.assertIn("independent_source_hosts",errors)
         self.assertIn("text_es",errors)
 
-    def test_correction_and_reaudit(self):
+    def test_rejected_audit_preserves_original(self):
         urls=["https://example.org/a","https://example.net/b"]
         row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":{"es":{"description":"Plato","history":"Origen incierto"},"en":{"description":"Dish","history":"Unknown origin"},"it":{"description":"Piatto","history":"Origine incerta"}},"sources":urls,"cited_urls":urls}
         keys=("local_identity","category","description","origin","translations")
@@ -31,14 +31,15 @@ class GastronomyTests(unittest.TestCase):
         bad={"checks":{**good["checks"],"origin":{"verdict":"fail","explanation":"Unsupported","source_urls":urls}}}
         replies=iter([(bad,urls),({"origin_kind":"uncertain","facts":[{"text":"Test fact","sources":urls}]},urls),(good,urls)])
         result=correct_and_audit("Test","Test",row,lambda p:next(replies),write=lambda p:{"languages":row["languages"]})
-        self.assertEqual(result["status"],"audited_candidate")
-        self.assertEqual(len(result["audit_history"]),2)
+        self.assertEqual(result["status"],"needs_review")
+        self.assertEqual(result["languages"],row["languages"])
+        self.assertEqual(len(result["audit_history"]),1)
     def test_failed_correction_blocks(self):
         row={"name":"Dish","cited_urls":[]}
         result=correct_and_audit("Test","Test",row,lambda p:({},[]),write=lambda p:self.fail("No editorial call without documented facts"))
         self.assertEqual(result["status"],"needs_review")
         self.assertEqual(len(result["audit_history"]),1)
-        self.assertIn("revision_rejected",result["audit_history"][0])
+        self.assertTrue(result["audit_history"][0]["audit"]["failed_checks"])
 
     def test_document_rejects_unretrieved_urls(self):
         urls=["https://example.org/a"]
@@ -444,20 +445,6 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(result["researched_checks"],["origin"])
         self.assertTrue(result["supported"])
 
-    def test_lock_verified_description_during_history_revision(self):
-        from gastronomy_bot import lock_verified_fields
-        previous={"category":"restaurant","origin_kind":"uncertain","languages":{k:{"description":"Original "+k,"history":"Old "+k} for k in ("es","en","it")}}
-        revised={"category":"street_food","origin_kind":"uncertain","languages":{k:{"description":"Changed "+k,"history":"New "+k} for k in ("es","en","it")}}
-        audit={"failed_checks":["origin"],"checks":{"description":{"verdict":"pass"},"category":{"verdict":"pass"}}}
-        result=lock_verified_fields(previous,revised,audit)
-        self.assertEqual(result["category"],"restaurant")
-        for k in ("es","en","it"):
-            self.assertEqual(result["languages"][k]["description"],"Original "+k)
-            self.assertEqual(result["languages"][k]["history"],"New "+k)
-        self.assertEqual(revised["languages"]["es"]["description"],"Changed es")
-        audit["failed_checks"].append("translations")
-        self.assertEqual(lock_verified_fields(previous,revised,audit),result)
-
     def test_offline_recovers_earlier_pass_without_search(self):
         from gastronomy_audit import targeted_audit
         url="https://www.comunidad.madrid/example"
@@ -564,24 +551,6 @@ class GastronomyTests(unittest.TestCase):
         self.assertEqual(result,row)
         self.assertIsNot(result,row)
 
-    def test_editorial_patch_isolated_and_unambiguous(self):
-        from gastronomy_bot import apply_editorial_defects
-        from copy import deepcopy
-        row={"languages":{"es":{"description":"Patatas","history":""},"en":{"description":"Poor-style potatoes","history":""},"it":{"description":"Patate","history":""}},"documentation":{"facts":[{"text":"Potatoes"}]}}
-        before=deepcopy(row)
-        defect={"language":"en","field":"description","quote":"Poor-style potatoes","correction":"Traditional fried potatoes"}
-        def apply(defects):
-            return apply_editorial_defects(row,{"verdict":"fail","explanation":json.dumps(defects)})
-        result=apply([defect])
-        self.assertEqual(result["languages"]["en"]["description"],defect["correction"])
-        self.assertEqual(result["languages"]["es"],row["languages"]["es"])
-        self.assertEqual(result["languages"]["it"],row["languages"]["it"])
-        self.assertEqual(result["documentation"],row["documentation"])
-        self.assertEqual(row,before)
-        self.assertIsNone(apply([defect,defect]))
-        self.assertIsNone(apply([dict(defect,quote="Absent")]))
-        self.assertIsNone(apply([dict(defect,correction=defect["quote"])]))
-
     def test_editorial_transaction_preserves_original_on_failed_revalidation(self):
         from copy import deepcopy
         row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","cited_urls":[],"languages":{"es":{"description":"Patatas","history":""},"en":{"description":"Poor-style potatoes","history":""},"it":{"description":"Patate","history":""}}}
@@ -595,7 +564,6 @@ class GastronomyTests(unittest.TestCase):
             result=correct_and_audit("Test","Test",row,research=forbidden,write=forbidden,allow_research=False,review=lambda item:{})
         self.assertEqual(result["status"],"needs_review")
         self.assertEqual(result["languages"],before)
-        self.assertEqual(result["pending_editorial_languages"]["en"]["description"],defect["correction"])
-        self.assertEqual(result["pending_editorial_audit"],pending)
-        self.assertEqual(audit.call_count,2)
+        self.assertNotIn("pending_editorial_languages",result)
+        self.assertEqual(audit.call_count,1)
         self.assertTrue(all(call.kwargs["offline"] for call in audit.call_args_list))
