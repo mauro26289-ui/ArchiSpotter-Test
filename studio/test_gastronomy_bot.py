@@ -269,9 +269,9 @@ class GastronomyTests(unittest.TestCase):
     def test_audit_schema_required_fields_and_retry(self):
         from gastronomy_bot import search
         from gastronomy_audit import AUDIT_SCHEMA,CHECKS
-        prompt="Independently research the following dish. Test"
+        prompt="Arbitrary audit instruction"
         with patch("gastronomy_bot.raw_search",side_effect=[ValueError("invalid or ambiguous JSON"),({},[])]) as call:
-            search(prompt)
+            search(prompt,schema=AUDIT_SCHEMA)
             self.assertEqual(call.call_count,2)
             for args in call.call_args_list:
                 schema=args.kwargs["schema"]
@@ -301,8 +301,10 @@ class GastronomyTests(unittest.TestCase):
         from gastronomy_bot import search
         from gastronomy_document import DOCUMENT_SCHEMA
         with patch("gastronomy_bot.raw_search",return_value=({},[])) as call:
-            search("Research facts only, test")
+            search("Arbitrary documentary instruction",schema=DOCUMENT_SCHEMA)
             self.assertEqual(call.call_args.kwargs["schema"],DOCUMENT_SCHEMA)
+            search("Research facts only, test")
+            self.assertNotIn("schema",call.call_args.kwargs)
 
     def test_recovery_matches_exact_citations(self):
         from gastronomy_recover import recover
