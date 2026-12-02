@@ -567,3 +567,21 @@ class GastronomyTests(unittest.TestCase):
         self.assertIsNone(apply([defect,defect]))
         self.assertIsNone(apply([dict(defect,quote="Absent")]))
         self.assertIsNone(apply([dict(defect,correction=defect["quote"])]))
+
+    def test_editorial_transaction_preserves_original_on_failed_revalidation(self):
+        from copy import deepcopy
+        row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","cited_urls":[],"languages":{"es":{"description":"Patatas","history":""},"en":{"description":"Poor-style potatoes","history":""},"it":{"description":"Patate","history":""}}}
+        before=deepcopy(row["languages"])
+        defect={"language":"en","field":"description","quote":"Poor-style potatoes","correction":"Traditional fried potatoes"}
+        rejected={"supported":False,"failed_checks":["translations"],"checks":{"translations":{"verdict":"fail","explanation":json.dumps([defect])}}}
+        pending={"supported":False,"failed_checks":["description"],"checks":{}}
+        def forbidden(*args,**kwargs):
+            self.fail("Unexpected research or drafting")
+        with patch("gastronomy_bot.validate_dish",return_value=([],[])), patch("gastronomy_bot.recover_verified_description",side_effect=lambda item,history:item), patch("gastronomy_audit.targeted_audit",side_effect=[{"supported":True,"failed_checks":[],"checks":{}},pending]) as audit, patch("gastronomy_audit.preserve_checks",side_effect=lambda item,result,history:result), patch("gastronomy_bot.accumulate_identity",side_effect=lambda item,result,history:result), patch("gastronomy_audit.cached_editorial_review",return_value=None), patch("gastronomy_audit.cached_documentary_checks",return_value={"origin":{}}), patch("gastronomy_audit.apply_editorial_review",return_value=rejected):
+            result=correct_and_audit("Test","Test",row,research=forbidden,write=forbidden,allow_research=False,review=lambda item:{})
+        self.assertEqual(result["status"],"needs_review")
+        self.assertEqual(result["languages"],before)
+        self.assertEqual(result["pending_editorial_languages"]["en"]["description"],defect["correction"])
+        self.assertEqual(result["pending_editorial_audit"],pending)
+        self.assertEqual(audit.call_count,2)
+        self.assertTrue(all(call.kwargs["offline"] for call in audit.call_args_list))
