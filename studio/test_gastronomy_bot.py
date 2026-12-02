@@ -154,15 +154,17 @@ class GastronomyTests(unittest.TestCase):
         errors,_=validate_dish({"sources":urls},urls)
         self.assertIn("independent_source_hosts",errors)
 
-    def test_second_audit_failure_preserves_revision(self):
+    def test_production_rejection_never_rewrites_or_reaudits(self):
         urls=["https://example.org/a","https://example.net/b"]
         languages={"es":{"description":"Plato","history":"Historia"},"en":{"description":"Dish","history":"History"},"it":{"description":"Piatto","history":"Storia"}}
         row={"name":"Dish","category":"restaurant","origin_kind":"uncertain","languages":languages,"sources":urls,"cited_urls":urls}
-        with patch("gastronomy_bot.audit_dish",side_effect=[{"supported":False,"failed_checks":["origin"]},ValueError("invalid JSON")]),patch("gastronomy_bot.document",return_value={"category":"restaurant","origin_kind":"uncertain","facts":[{"text":"New fact","sources":urls}],"cited_urls":urls}):
-            result=correct_and_audit("Test","Test",row,write=lambda p:{"languages":languages})
-        self.assertEqual(result["status"],"processing_error")
-        self.assertEqual(result["documentation"]["facts"][0]["text"],"New fact")
-        self.assertEqual(len(result["audit_history"]),2)
+        with patch("gastronomy_bot.audit_dish",return_value={"supported":False,"failed_checks":["origin"]}) as audit,patch("gastronomy_bot.document") as document:
+            result=correct_and_audit("Test","Test",row,write=lambda p:self.fail("Must not rewrite"))
+        audit.assert_called_once()
+        document.assert_not_called()
+        self.assertEqual(result["status"],"needs_review")
+        self.assertEqual(result["languages"],languages)
+        self.assertEqual(len(result["audit_history"]),1)
 
     def test_correction_preserves_independent_documentation(self):
         urls=["https://example.org/a","https://example.net/b"]
@@ -173,7 +175,8 @@ class GastronomyTests(unittest.TestCase):
             result=correct_and_audit("Test","Test",row,write=lambda p:self.fail("Must not redraft weaker evidence"))
         self.assertEqual(result["documentation"],doc)
         self.assertEqual(result["status"],"needs_review")
-        self.assertIn("revision_rejected",result["audit_history"][-1])
+        self.assertEqual(result["audit_history"][-1]["audit"]["failed_checks"],["origin"])
+        self.assertEqual(result["languages"],languages)
 
     def test_document_filters_wikipedia_before_draft(self):
         urls=["https://en.wikipedia.org/wiki/Dish","https://example.org/a"]
