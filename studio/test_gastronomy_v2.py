@@ -1,6 +1,6 @@
 import unittest
 import json
-from gastronomy_v2 import research, validate
+from gastronomy_v2 import research, validate, eligible_source
 
 class ResearchTests(unittest.TestCase):
     def test_model_directs_search(self):
@@ -42,6 +42,13 @@ class ResearchTests(unittest.TestCase):
         self.assertIn("dish_2:missing_or_duplicate_name", errors)
         self.assertIn("dish_2:es:repeated_text", errors)
         self.assertIn("dish_2:sources", errors)
+
+    def test_source_eligibility(self):
+        self.assertTrue(eligible_source("https://example.org/food"))
+        for url in ("http://example.org", "https://en.wikipedia.org/wiki/Food",
+                    "https://mirror.example/wikipedia/Food", "https://user:pass@example.org",
+                    "https://[broken"):
+            self.assertFalse(eligible_source(url))
 
 if __name__ == "__main__":
     unittest.main()
