@@ -46,6 +46,16 @@ def validate_dish(row, urls):
             if not any(w in str(t.get("history","")).casefold() for w in words):errors.append("legend_label_"+lang)
     return errors,evidence
 
+def research_card(city,country,row):
+    """One web-assisted research and writing request, with traceable facts."""
+    from gastronomy_document import normalize_document
+    schema=copy.deepcopy(DOCUMENT_SCHEMA)
+    schema["properties"]["languages"]={"type":"object","properties":{lang:{"type":"object","properties":{"description":{"type":"string"},"history":{"type":"string"}},"required":["description","history"],"additionalProperties":False} for lang in ("es","en","it")},"required":["es","en","it"],"additionalProperties":False}
+    schema["required"].append("languages")
+    data,urls=search("Act as a knowledgeable local culinary guide. Use your knowledge to orient a web search, then verify the actual claims against official tourism, cultural institutions and reputable independent publications. Use at least two independent publishers, excluding Wikipedia and mirrors. Write a natural concise description and optional distinct history in Spanish, English and Italian, with equivalent meaning. Use only supported claims, label legends, omit unknown history. Classify by typical seated or takeaway consumption. Return category, origin_kind, facts with exact retrieved source URLs, and languages with description and history. No inline citations in the texts. Data: "+json.dumps([city,country,row],ensure_ascii=False),schema=schema)
+    doc=normalize_document(data,urls,row)
+    return {**row,"category":doc["category"],"origin_kind":doc["origin_kind"],"languages":data.get("languages"),"sources":sorted({u for f in doc["facts"] for u in f["sources"]}),"cited_urls":urls,"documentation":doc}
+
 def evidence_count(doc):
     cited={canonical(u) for u in doc.get('cited_urls',[]) if canonical(u)}
     return len({publisher(canonical(u)) for f in doc.get('facts',[]) for u in f.get('sources',[]) if canonical(u) in cited and publisher(canonical(u))})
@@ -294,8 +304,12 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
         if reuse_only and (not usable_doc or evidence_count(stored_doc)<2):
             report['dishes'].append(prior or dict(row,status='needs_review'));save();continue
         doc=stored_doc if usable_doc else None
+        integrated=None
         try:
-            if not usable_doc:
+            if not usable_doc and research is search:
+                integrated=research_card(city,country,row)
+                doc=integrated["documentation"]
+            elif not usable_doc:
                 doc=document(city,country,row,structured_research(research,DOCUMENT_SCHEMA))
             elif not reuse_only and evidence_count(doc)<2:
                 fresh=document(city,country,row,structured_research(research,DOCUMENT_SCHEMA))
@@ -304,7 +318,7 @@ def run(city,country,count,live=False,research=search,out=Path("studio-gastronom
                 report["dishes"].append(dict(prior or row,status="needs_review",errors=["missing_documented_facts"],pending_documentation=doc))
                 save()
                 continue
-            item=dict(prior) if usable_doc and audit_enabled and prior.get("languages") else draft(row,doc,write)
+            item=integrated if integrated is not None else (dict(prior) if usable_doc and audit_enabled and prior.get("languages") else draft(row,doc,write))
             if usable_doc and doc != stored_doc and item.get("documentation")==stored_doc:
                 # Existing text remains tied to its original evidence; retain new facts for targeted revision.
                 item["pending_documentation"]=doc
