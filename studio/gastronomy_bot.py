@@ -124,6 +124,10 @@ def correct_and_audit(city,country,item,research=search,write=editorial,allow_re
     if is_closed(item,require_editorial=review is not None):
         return copy.deepcopy(item)
     history=list(item.get("audit_history",[]))
+    item=copy.deepcopy(item)
+    archived={k:item.pop(k) for k in ("pending_editorial_languages","pending_editorial_audit","pending_editorial_error") if k in item}
+    if archived:
+        history.append({"record":{"name":item["name"]},"archived_editorial_proposal":archived,"audit":{}})
     if review is not None:
         item=recover_verified_description(item,history)
     # In reuse-only mode, omit optional unverified history rather than repeatedly
