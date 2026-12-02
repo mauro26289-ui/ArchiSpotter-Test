@@ -47,3 +47,26 @@ class PhotoTests(unittest.TestCase):
         for result in ({"match":"yes","quality":101,"reason":"bad"},{"match":"yes","quality":True,"reason":"bad"},{"match":"unknown","quality":90,"reason":"bad"}):
             with self.assertRaises(ValueError):
                 apply_review({},result)
+
+    def test_license_resume_exact_scope(self):
+        import tempfile,sys
+        from pathlib import Path
+        import photo_license
+        row={"provider":"Pexels","id":"123","source":"https://www.pexels.com/photo/example-123/","preview":"https://images.pexels.com/photos/123/example.jpg","author":"A","license_url":"https://www.pexels.com/license/","review_status":"visual_candidate"}
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"review.json"
+            output=Path(tmp)/"licenses.json"
+            def save(candidate,city="Example"):
+                source.write_text(json.dumps({"city":city,"country":"Example","dishes":[{"name":"Dish","candidates":[candidate]}]}))
+            save(row)
+            with patch.object(sys,"argv",["license","--input",str(source),"--output",str(output)]), patch.object(photo_license,"inspect",return_value={"status":"license_candidate","evidence":row["source"]}) as request:
+                photo_license.main()
+                photo_license.main()
+                self.assertEqual(request.call_count,1)
+                save(dict(row,author="B"))
+                photo_license.main()
+                self.assertEqual(request.call_count,2)
+                save(dict(row,author="B"),city="Other")
+                photo_license.main()
+                self.assertEqual(request.call_count,3)
+                self.assertFalse(json.loads(output.read_text())["publication_allowed"])
