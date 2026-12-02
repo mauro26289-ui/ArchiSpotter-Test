@@ -2,7 +2,7 @@ import unittest
 import json
 from unittest.mock import Mock
 from gastronomy_v2 import approval_key
-from gastronomy_v2_restaurants import restaurant_manifest, discover_restaurants, validate_restaurants, audit_restaurant, RESTAURANT_CHECKS
+from gastronomy_v2_restaurants import restaurant_manifest, discover_restaurants, validate_restaurants, audit_restaurant, RESTAURANT_CHECKS, process_restaurants
 
 class RestaurantTests(unittest.TestCase):
     def test_only_approved_dishes_and_no_empty_request(self):
@@ -55,3 +55,22 @@ class RestaurantTests(unittest.TestCase):
         self.assertFalse(audit_restaurant(manifest,dict(row,eligible_for_audit=False),transport)["approved"])
         transport.assert_not_called()
         self.assertEqual(row,{"name":"Place","eligible_for_audit":True})
+
+    def test_restaurant_resume_preserves_reviews(self):
+        import tempfile
+        from pathlib import Path
+        url = "https://example.org/menu"
+        manifest = {"city":"City","country":"Country","dishes":[{"name":"Dish","category":"restaurant"}]}
+        row = {"name":"Place","address":"Street 1","category":"restaurant","dishes":["Dish"],
+               "menu_sources":[url],"location_sources":[url],"latitude":40,"longitude":-3,
+               "ratings":[{"platform":"A","score":4.6,"review_count":10,"source":url}]}
+        discovery = Mock(return_value={"candidates":[row],"cited_urls":[url]})
+        audit = Mock(return_value={"approved":True})
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"restaurants.json"
+            process_restaurants(manifest,path,discovery,audit)
+            result = process_restaurants(manifest,path,discovery,audit)
+            self.assertTrue(result["candidates"][0]["approved"])
+            self.assertFalse(result["candidates"][0]["publication_allowed"])
+            self.assertEqual(discovery.call_count,1)
+            self.assertEqual(audit.call_count,1)

@@ -133,3 +133,38 @@ def audit_restaurant(manifest, row, transport=None):
         checks = {}
     return {"checks":checks,"approved":all(checks.get(k,{}).get("verdict")=="pass"
             for k in RESTAURANT_CHECKS),"response":response}
+
+def process_restaurants(manifest, path, discover_fn=discover_restaurants,
+                        audit_fn=audit_restaurant, budget=10):
+    """Persist discovery per exact dish set and audits per exact candidate."""
+    from pathlib import Path
+    from gastronomy_v2 import save_report
+    import hashlib
+    def digest(value):
+        return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    path = Path(path)
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
+        "city":manifest["city"],"country":manifest["country"],"discoveries":{},"audits":{}}
+    if (state["city"],state["country"]) != (manifest["city"],manifest["country"]):
+        raise ValueError("Restaurant registry destination mismatch")
+    if not manifest["dishes"]:
+        return state
+    scope = digest(manifest)
+    if scope not in state["discoveries"]:
+        state["discoveries"][scope] = discover_fn(manifest)
+        save_report(path,state)
+    rows = validate_restaurants(manifest,state["discoveries"][scope])
+    for row in rows:
+        if not row["eligible_for_audit"]:
+            continue
+        key = digest([manifest["city"],manifest["country"],row])
+        if key not in state["audits"] and budget > 0:
+            budget -= 1
+            state["audits"][key] = audit_fn(manifest,row)
+            save_report(path,state)
+        row["audit_key"] = key
+        row["approved"] = state["audits"].get(key,{}).get("approved",False)
+    state["active_scope"] = scope
+    state["candidates"] = rows
+    save_report(path,state)
+    return state
