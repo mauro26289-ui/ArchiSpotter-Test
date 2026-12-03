@@ -1,0 +1,114 @@
+name: Studio Gastronomy V2
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: City
+        required: true
+        type: string
+      country:
+        description: Country
+        required: true
+        type: string
+      reuse_run_id:
+        description: Previous V2 run ID (optional)
+        required: false
+        type: string
+      retry_failed:
+        description: Retry incomplete technical results only (requires research and previous run ID)
+        type: boolean
+        default: false
+      propose_corrections:
+        description: Propose and audit targeted editorial corrections (requires research and previous run ID)
+        type: boolean
+        default: false
+      execution:
+        description: Execution
+        type: choice
+        options: [preview, research-only, research]
+        default: preview
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.revision.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gastronomy-v2
+      - id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  test:
+    needs: resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.revision }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s studio -p 'test_gastronomy_v2*.py' -v
+      - run: python studio/gastronomy_v2.py --city "Test city" --country "Test country"
+  research:
+    needs: [resolve, test]
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.revision }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore saved V2 research
+        if: inputs.reuse_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v2-research
+          path: studio-output-v2/
+          run-id: ${{ inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
+      - name: Execute
+        env:
+          CITY: ${{ inputs.city }}
+          COUNTRY: ${{ inputs.country }}
+          EXECUTION: ${{ inputs.execution }}
+          PROPOSE_CORRECTIONS: ${{ inputs.propose_corrections }}
+          RETRY_FAILED: ${{ inputs.retry_failed }}
+          REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          args=()
+          if [ -n "$REUSE_RUN_ID" ]; then
+            test -s studio-output-v2/research.json
+            args+=(--resume)
+          fi
+          if [ "$EXECUTION" = research ]; then args+=(--live); fi
+          if [ "$EXECUTION" = research-only ]; then args+=(--live --research-only); fi
+          if [ "$RETRY_FAILED" = true ]; then
+            if [ "$EXECUTION" != research ] || [ -z "$REUSE_RUN_ID" ]; then
+              echo "Retry requires research and previous run ID" >&2
+              exit 1
+            fi
+            args+=(--retry-failed)
+          fi
+          if [ "$PROPOSE_CORRECTIONS" = true ]; then
+            if [ "$EXECUTION" != research ] || [ -z "$REUSE_RUN_ID" ]; then
+              echo "Corrections require research and previous run ID" >&2
+              exit 1
+            fi
+            args+=(--propose-corrections)
+          fi
+          python studio/gastronomy_v2.py --city "$CITY" --country "$COUNTRY" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always() && (inputs.execution == 'research' || inputs.execution == 'research-only' || inputs.reuse_run_id != '')
+        with:
+          name: gastronomy-v2-research
+          path: studio-output-v2/
+          if-no-files-found: warn
