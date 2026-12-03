@@ -30,7 +30,7 @@ on:
       execution:
         description: Execution
         type: choice
-        options: [preview, research-only, research]
+        options: [preview, research-only, complete-missing, research]
         default: preview
 permissions:
   contents: read
@@ -78,6 +78,10 @@ jobs:
           if [ -n "$REUSE_RUN_ID" ]; then
             test -s studio-output-v2/research.json
             args+=(--resume)
+          fi
+          if [ "$EXECUTION" = complete-missing ]; then
+            test -n "$REUSE_RUN_ID"
+            args+=(--live --complete-missing)
           fi
           if [ "$EXECUTION" = research ]; then args+=(--live); fi
           if [ "$EXECUTION" = research-only ]; then args+=(--live --research-only); fi
