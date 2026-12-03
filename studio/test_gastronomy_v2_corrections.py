@@ -2,7 +2,7 @@ import unittest
 import json
 from unittest.mock import Mock
 from gastronomy_v2 import approval_key
-from gastronomy_v2_corrections import propose_translation_correction, propose_history_removal
+from gastronomy_v2_corrections import propose_translation_correction, propose_history_removal, propose_description_correction
 
 class CorrectionTests(unittest.TestCase):
     def test_only_translations_can_change(self):
@@ -35,4 +35,26 @@ class CorrectionTests(unittest.TestCase):
             self.assertEqual(result["proposal"]["languages"][lang]["history"],"")
             self.assertEqual(result["proposal"]["languages"][lang]["description"],"Ingredients")
             self.assertEqual(dish["languages"][lang]["history"],"Unsupported story")
+        self.assertFalse(result["publication_allowed"])
+
+    def test_description_correction_preserves_history(self):
+        dish={"name":"Dish","category":"restaurant","sources":["https://example.org/old"],
+              "languages":{l:{"description":"Old","history":"History"} for l in ("es","en","it")}}
+        key=approval_key("City","Country",dish)
+        checks={k:{"verdict":"pass"} for k in ("local_identity","category","description")}
+        report={"city":"City","country":"Country","reviews":{key:{"checks":checks}}}
+        transport=Mock()
+        self.assertIsNone(propose_description_correction(report,dish,transport))
+        transport.assert_not_called()
+        checks["description"]["verdict"]="fail"
+        url="https://example.org/new"
+        raw={"descriptions":{l:"New" for l in ("es","en","it")},"sources":[url]}
+        part={"type":"output_text","text":json.dumps(raw),"annotations":[]}
+        transport.return_value={"status":"completed","output":[{"type":"message","content":[part]}]}
+        self.assertIsNone(propose_description_correction(report,dish,transport)["proposal"])
+        part["annotations"]=[{"type":"url_citation","url":url}]
+        result=propose_description_correction(report,dish,transport)
+        self.assertEqual(result["proposal"]["languages"]["es"]["history"],"History")
+        self.assertEqual(result["proposal"]["languages"]["es"]["description"],"New")
+        self.assertEqual(dish["languages"]["es"]["description"],"Old")
         self.assertFalse(result["publication_allowed"])
