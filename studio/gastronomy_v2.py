@@ -348,6 +348,44 @@ def run_modules(result, path, retry_failed=False, propose_corrections=False):
     if errors:
         raise RuntimeError("Incomplete modules: " + ", ".join(errors))
 
+def complete_missing(report, path, transport=None):
+    """One explicit completion attempt; retain existing cards and raw evidence."""
+    cards = report.get("dishes", [])
+    missing = 5 - len(cards)
+    if missing <= 0 or not cards or report.get("completion_attempt"):
+        return report
+    if any(not e.startswith("dish_count") for e in report.get("validation_errors", [])):
+        return report
+    names = [d["name"] for d in cards]
+    report["completion_attempt"] = {"status": "started", "missing": missing}
+    save_report(path, report)
+    prompt = (
+        f"Research exactly {missing} additional traditional local dishes for "
+        + json.dumps([report["city"], report["country"]], ensure_ascii=False)
+        + ". Exclude these existing dishes and their aliases: " + json.dumps(names, ensure_ascii=False)
+        + ". Return only JSON with dishes array. Each dish needs name, local_identity, "
+        "local_identity_sources, category (restaurant or street_food), languages "
+        "(es,en,it each with description of 35-65 words and optional history string), "
+        "and sources. Use exact cited HTTPS URLs, no Wikipedia. Verify local connection, "
+        "ingredients and preparation; do not invent origins or history. Label supported legends. "
+        "Translate faithfully and naturally. Do not research or rewrite existing dishes."
+    )
+    response = (transport or request)({"model": os.environ.get("OPENAI_MODEL", "gpt-4.1-mini"),
+        "tools": [{"type": "web_search"}], "tool_choice": "required",
+        "include": ["web_search_call.action.sources"], "max_output_tokens": 6000, "input": prompt})
+    report["completion_attempt"]["response"] = response
+    new, errors = validate(response)
+    errors = [e for e in errors if e != "dish_count"]
+    if len(new) == missing and not errors and not ({normalized(d["name"]) for d in new} & {normalized(n) for n in names}):
+        report["dishes"] = cards + new
+        report["validation_errors"] = []
+        report["completion_attempt"]["status"] = "recovered_pending_review"
+    else:
+        report["completion_attempt"]["status"] = "needs_review"
+        report["completion_attempt"]["validation_errors"] = errors
+    save_report(path, report)
+    return report
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--city", required=True)
@@ -356,11 +394,14 @@ def main():
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--research-only", action="store_true")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--complete-missing", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--propose-corrections", action="store_true")
     args = parser.parse_args()
     if not args.city.strip() or not args.country.strip():
         parser.error("City and country are required")
+    if args.complete_missing and (not args.resume or not args.live or args.retry_failed or args.propose_corrections or args.research_only):
+        parser.error("--complete-missing requires live resume only")
     if args.retry_failed and not (args.resume and args.live):
         parser.error("--retry-failed requires --resume and --live")
     if args.propose_corrections and not (args.resume and args.live):
@@ -388,6 +429,9 @@ def main():
             result["validation_errors"] = errors
             result["status"] = "needs_review"
             save_report(path, result)
+    if args.complete_missing:
+        complete_missing(result, path)
+        return
     if args.research_only:
         print("Initial research saved; downstream modules not executed.")
         return
