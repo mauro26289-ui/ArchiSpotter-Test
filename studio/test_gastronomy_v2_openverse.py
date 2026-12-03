@@ -27,3 +27,19 @@ class OpenverseTests(unittest.TestCase):
         self.assertFalse(result["publication_allowed"])
         self.assertFalse(result["license_verified"])
         self.assertFalse(verify_original_license(dict(candidate,claimed_license="cc0"),fake,{"FLICKR_API_KEY":"fake"})["original_license_confirmed"])
+
+    def test_registry_reuses_discovery_and_verified_license(self):
+        from gastronomy_v2_openverse import process_openverse
+        from unittest.mock import Mock
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        manifest={"city":"City","country":"Country","dishes":[{"name":"Dish","approval_key":"a"}]}
+        discover=Mock(return_value=[{"id":"1"}])
+        verify=Mock(return_value={"original_license_confirmed":True,"publication_allowed":False})
+        with TemporaryDirectory() as folder:
+            path=Path(folder)/"openverse.json"
+            process_openverse(manifest,path,discover,verify)
+            manifest["dishes"][0]["approval_key"]="b"
+            process_openverse(manifest,path,discover,verify,retry_failed=True)
+            discover.assert_called_once()
+            verify.assert_called_once()

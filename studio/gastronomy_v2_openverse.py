@@ -67,3 +67,42 @@ def verify_original_license(candidate, get=fetch, env=None):
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
         pass
     return result
+
+def process_openverse(manifest, path, discover_fn=discover_openverse,
+                      verify_fn=verify_original_license, budget=10, retry_failed=False):
+    """Persist metadata only; never download or publish images."""
+    import json
+    import hashlib
+    from pathlib import Path
+    from gastronomy_v2 import save_report
+    path=Path(path)
+    state=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
+        "city":manifest["city"],"country":manifest["country"],"records":{},"verifications":{}}
+    if (state["city"],state["country"])!=(manifest["city"],manifest["country"]):
+        raise ValueError("Openverse registry destination mismatch")
+    for row in manifest["dishes"]:
+        key=hashlib.sha256(json.dumps([row["name"],manifest["city"],manifest["country"]],
+                                      ensure_ascii=False).encode()).hexdigest()
+        record=state["records"].setdefault(key,{"name":row["name"]})
+        record["approval_key"]=row["approval_key"]
+        if "candidates" not in record and ("error" not in record or retry_failed):
+            try:
+                record["candidates"]=discover_fn(row["name"]+" "+manifest["city"])
+                record.pop("error",None)
+            except (OSError,ValueError,KeyError,TypeError) as exc:
+                record["error"]=type(exc).__name__
+            save_report(path,state)
+        for candidate in record.get("candidates",[]):
+            ident=hashlib.sha256(json.dumps(candidate,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            prior=state["verifications"].get(ident)
+            if prior is not None and (prior.get("original_license_confirmed") or not retry_failed):
+                continue
+            if budget<=0:
+                break
+            budget-=1
+            if prior is not None:
+                state.setdefault("verification_history",{}).setdefault(ident,[]).append(prior)
+            state["verifications"][ident]=verify_fn(candidate)
+            save_report(path,state)
+        save_report(path,state)
+    return state
