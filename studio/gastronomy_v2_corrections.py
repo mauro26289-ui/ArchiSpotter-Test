@@ -33,3 +33,19 @@ def propose_translation_correction(report, dish, transport=None):
     except (ValueError,TypeError,KeyError,AttributeError):
         pass
     return result
+
+def propose_history_removal(report, dish):
+    """Safe fallback for optional unsupported history; no new research or claims."""
+    key = approval_key(report["city"],report["country"],dish)
+    checks = report.get("reviews",{}).get(key,{}).get("checks",{})
+    if checks.get("history",{}).get("verdict") not in ("fail","uncertain"):
+        return None
+    if any(checks.get(k,{}).get("verdict")!="pass" for k in
+           ("local_identity","category","description")):
+        return None
+    if not any(v["history"].strip() for v in dish["languages"].values()):
+        return None
+    proposal = dict(dish,languages={lang:dict(value,history="")
+                                   for lang,value in dish["languages"].items()})
+    return {"original_key":key,"proposal":proposal,"reason":"unsupported_optional_history",
+            "publication_allowed":False,"requires_review":True}
