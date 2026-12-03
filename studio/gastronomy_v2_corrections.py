@@ -167,3 +167,41 @@ def process_corrections(report, path, transport=None, budget=2):
                            "kind":kind,"original_key":key,"result":proposal}
         save_report(path,report)
     return registry
+
+def audit_proposals(report, path, transport=None, budget=2):
+    from gastronomy_v2 import review_pending, save_report, normalized
+    for entry in report.get("correction_proposals",{}).values():
+        if entry.get("status") != "review_required" or budget <= 0:
+            continue
+        proposal = (entry.get("result") or {}).get("proposal")
+        if not isinstance(proposal,dict):
+            continue
+        index = next((i for i,d in enumerate(report["dishes"])
+                      if approval_key(report["city"],report["country"],d)==entry["original_key"]),None)
+        if index is None:
+            entry["status"]="obsolete"
+            save_report(path,report)
+            continue
+        if any(normalized(d["name"])==normalized(proposal["name"])
+               for i,d in enumerate(report["dishes"]) if i!=index):
+            entry["status"]="duplicate"
+            save_report(path,report)
+            continue
+        budget -= 1
+        entry["status"]="audit_started"
+        save_report(path,report)
+        trial = {"city":report["city"],"country":report["country"],"dishes":[proposal],
+                 "validation_errors":[],"reviews":dict(report.get("reviews",{})),
+                 "check_reviews":dict(report.get("check_reviews",{}))}
+        review_pending(trial,path.with_name("correction-audit.json"),transport)
+        key = approval_key(report["city"],report["country"],proposal)
+        review = trial["reviews"][key]
+        report.setdefault("reviews",{}).update(trial["reviews"])
+        report.setdefault("check_reviews",{}).update(trial["check_reviews"])
+        entry["audit_key"]=key
+        entry["status"]="approved" if review.get("approved") else "rejected"
+        if review.get("approved"):
+            report.setdefault("superseded_dishes",[]).append(report["dishes"][index])
+            report["dishes"][index]=proposal
+        save_report(path,report)
+    return report

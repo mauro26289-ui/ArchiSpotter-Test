@@ -257,8 +257,10 @@ def run_modules(result, path, retry_failed=False, propose_corrections=False):
     from gastronomy_v2_restaurants import restaurant_manifest, process_restaurants
     review_pending(result, path, retry_failed=retry_failed)
     if propose_corrections:
-        from gastronomy_v2_corrections import process_corrections
+        from gastronomy_v2_corrections import process_corrections, audit_proposals
         process_corrections(result, path)
+        audit_proposals(result, path)
+        review_pending(result, path)
     photos = photo_manifest(result)
     restaurants = restaurant_manifest(result)
     save_report(path.parent / "photo-manifest.json", photos)

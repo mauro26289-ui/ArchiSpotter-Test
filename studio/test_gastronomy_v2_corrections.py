@@ -98,3 +98,26 @@ class CorrectionTests(unittest.TestCase):
             process_corrections(restored,path,transport)
             self.assertEqual(transport.call_count,1)
             self.assertEqual(restored["dishes"],[dish])
+
+    def test_proposal_requires_approval_before_replacement(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from gastronomy_v2_corrections import audit_proposals
+        old={"name":"Old"}
+        new={"name":"New"}
+        key=approval_key("City","Country",old)
+        newkey=approval_key("City","Country",new)
+        report={"city":"City","country":"Country","dishes":[old],
+                "correction_proposals":{"p":{"status":"review_required","original_key":key,
+                                             "result":{"proposal":new}}}}
+        def review(trial,path,transport):
+            trial["reviews"][newkey]={"approved":True}
+        with tempfile.TemporaryDirectory() as folder:
+            with patch("gastronomy_v2.review_pending",side_effect=review) as mock:
+                path=Path(folder)/"research.json"
+                audit_proposals(report,path)
+                audit_proposals(report,path)
+                self.assertEqual(mock.call_count,1)
+                self.assertEqual(report["dishes"],[new])
+                self.assertEqual(report["superseded_dishes"],[old])
