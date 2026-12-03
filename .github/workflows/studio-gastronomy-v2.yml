@@ -30,7 +30,7 @@ on:
       execution:
         description: Execution
         type: choice
-        options: [preview, research-only, complete-missing, research]
+        options: [preview, research-only, complete-missing, audit-only, research]
         default: preview
 permissions:
   contents: read
@@ -82,6 +82,10 @@ jobs:
           if [ "$EXECUTION" = complete-missing ]; then
             test -n "$REUSE_RUN_ID"
             args+=(--live --complete-missing)
+          fi
+          if [ "$EXECUTION" = audit-only ]; then
+            test -n "$REUSE_RUN_ID"
+            args+=(--live --audit-only)
           fi
           if [ "$EXECUTION" = research ]; then args+=(--live); fi
           if [ "$EXECUTION" = research-only ]; then args+=(--live --research-only); fi
