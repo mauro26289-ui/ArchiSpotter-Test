@@ -23,5 +23,6 @@ def build_package(report, folder):
     return {"city":report["city"],"country":report["country"],"cards":cards,
             "text_approved_count":sum(c["text_approved"] for c in cards),
             "photo_registry":photos,"restaurant_registry":restaurants,
+            "openverse_registry":load("openverse"),
             "module_errors":report.get("module_errors",{}),
             "publication_allowed":False,"status":"review_required"}
