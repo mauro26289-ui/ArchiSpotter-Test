@@ -81,3 +81,20 @@ class CorrectionTests(unittest.TestCase):
         self.assertEqual(result["proposal"]["name"],"Replacement")
         self.assertEqual(report["dishes"],[{"name":"Rejected"},{"name":"Existing"}])
         self.assertFalse(result["publication_allowed"])
+
+    def test_proposals_persist_without_repeating(self):
+        import tempfile
+        from pathlib import Path
+        from gastronomy_v2_corrections import process_corrections
+        dish={"name":"Rejected"}
+        key=approval_key("City","Country",dish)
+        report={"city":"City","country":"Country","dishes":[dish],
+                "reviews":{key:{"checks":{"local_identity":{"verdict":"fail"}}}}}
+        transport=Mock(return_value={"status":"incomplete"})
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"research.json"
+            process_corrections(report,path,transport)
+            restored=json.loads(path.read_text())
+            process_corrections(restored,path,transport)
+            self.assertEqual(transport.call_count,1)
+            self.assertEqual(restored["dishes"],[dish])

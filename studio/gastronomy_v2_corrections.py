@@ -131,3 +131,39 @@ def propose_dish_replacement(report, dish, transport=None):
     except (ValueError,TypeError,KeyError,AttributeError):
         pass
     return result
+
+def process_corrections(report, path, transport=None, budget=2):
+    from gastronomy_v2 import eligible_dishes, save_report
+    registry = report.setdefault("correction_proposals", {})
+    for dish in eligible_dishes(report):
+        key = approval_key(report["city"],report["country"],dish)
+        review = report.get("reviews",{}).get(key,{})
+        if review.get("approved") or not review:
+            continue
+        checks = review.get("checks",{})
+        verdict = lambda k: checks.get(k,{}).get("verdict")
+        if verdict("local_identity") == "fail":
+            kind, fn = "replacement", propose_dish_replacement
+        elif verdict("local_identity") == verdict("category") == "pass":
+            if verdict("description") in ("fail","uncertain"):
+                kind, fn = "description", propose_description_correction
+            elif verdict("description") == "pass" and verdict("history") in ("fail","uncertain"):
+                kind, fn = "history", propose_history_removal
+            elif verdict("description") == verdict("history") == "pass" and verdict("translations") in ("fail","uncertain"):
+                kind, fn = "translations", propose_translation_correction
+            else:
+                continue
+        else:
+            continue
+        token = key + ":" + kind
+        if token in registry or (kind != "history" and budget <= 0):
+            continue
+        if kind != "history":
+            budget -= 1
+        registry[token] = {"status":"started","original_key":key,"kind":kind}
+        save_report(path,report)
+        proposal = fn(report,dish) if kind == "history" else fn(report,dish,transport)
+        registry[token] = {"status":"review_required" if proposal and proposal.get("proposal") else "incomplete",
+                           "kind":kind,"original_key":key,"result":proposal}
+        save_report(path,report)
+    return registry

@@ -252,10 +252,13 @@ def request(payload):
     with urllib.request.urlopen(req, timeout=240) as response:
         return json.load(response)
 
-def run_modules(result, path, retry_failed=False):
+def run_modules(result, path, retry_failed=False, propose_corrections=False):
     from gastronomy_v2_photos import process_photos
     from gastronomy_v2_restaurants import restaurant_manifest, process_restaurants
     review_pending(result, path, retry_failed=retry_failed)
+    if propose_corrections:
+        from gastronomy_v2_corrections import process_corrections
+        process_corrections(result, path)
     photos = photo_manifest(result)
     restaurants = restaurant_manifest(result)
     save_report(path.parent / "photo-manifest.json", photos)
@@ -284,11 +287,14 @@ def main():
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
+    parser.add_argument("--propose-corrections", action="store_true")
     args = parser.parse_args()
     if not args.city.strip() or not args.country.strip():
         parser.error("City and country are required")
     if args.retry_failed and not (args.resume and args.live):
         parser.error("--retry-failed requires --resume and --live")
+    if args.propose_corrections and not (args.resume and args.live):
+        parser.error("--propose-corrections requires --resume and --live")
     if not args.live:
         print("Preview only: no API request.")
         return
@@ -303,7 +309,7 @@ def main():
             parser.error("Output exists; use --resume or a new output path")
         result = research(city, country)
         save_report(path, result)
-    run_modules(result, path, retry_failed=args.retry_failed)
+    run_modules(result, path, retry_failed=args.retry_failed, propose_corrections=args.propose_corrections)
 
 if __name__ == "__main__":
     main()
