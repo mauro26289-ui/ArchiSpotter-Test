@@ -41,7 +41,7 @@ def research(city, country, transport=None):
         "Destination: " + json.dumps({"city": city, "country": country}, ensure_ascii=False)
     )
     payload = {"model": os.environ.get("OPENAI_MODEL", "gpt-4.1-mini"), "tools": [{"type": "web_search"}],
-               "tool_choice": "required", "include": ["web_search_call.action.sources"], "input": prompt}
+               "tool_choice": "required", "include": ["web_search_call.action.sources"], "max_output_tokens": 12000, "input": prompt}
     if transport is None:
         transport = request
     response = transport(payload)
@@ -92,6 +92,29 @@ def source_inventory(response):
                         cited.add(a["url"])
     return {"cited":sorted(cited),"consulted":sorted(consulted)}
 
+def recover_complete_cards(parts):
+    """Recover only fully decoded prefix records; never invent missing fields."""
+    raw = "".join(p["text"] for p in parts).strip()
+    match = re.match(r'\{\s*"dishes"\s*:\s*\[', raw)
+    if not match:
+        return []
+    decoder = json.JSONDecoder()
+    pos = match.end()
+    cards = []
+    while True:
+        try:
+            card, end = decoder.raw_decode(raw, pos + len(raw[pos:]) - len(raw[pos:].lstrip()))
+        except ValueError:
+            break
+        if not isinstance(card, dict):
+            break
+        cards.append(card)
+        tail = raw[end:].lstrip()
+        if not tail.startswith(","):
+            break
+        pos = len(raw) - len(tail) + 1
+    return cards
+
 def validate(response):
     """Offline structural checks; citations are not factual certification."""
     errors = []
@@ -105,7 +128,10 @@ def validate(response):
         if not isinstance(dishes, list):
             raise TypeError()
     except (ValueError, KeyError, TypeError):
-        return [], ["invalid_json"]
+        dishes = recover_complete_cards(parts)
+        if not dishes:
+            return [], ["invalid_json"]
+        errors.append("dish_count:partial_json")
     if len(dishes) != 5:
         errors.append("dish_count")
     cited = {a.get("url") for p in parts for a in p.get("annotations", [])
@@ -127,6 +153,12 @@ def validate(response):
             errors.append(prefix+"local_identity")
         for field in ("sources", "local_identity_sources"):
             urls = dish.get(field)
+            if isinstance(urls, list):
+                for j, url in enumerate(urls):
+                    if isinstance(url, str):
+                        match = re.fullmatch(r"\(\[[^\]]+\]\((https://[^\s]+)\)\)", url)
+                        if match and match.group(1) in cited:
+                            urls[j] = match.group(1)
             if not isinstance(urls, list) or not urls or any(
                 not isinstance(u, str) or u not in cited or not eligible_source(u) for u in urls):
                 errors.append(prefix+field)
