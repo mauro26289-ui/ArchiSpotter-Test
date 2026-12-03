@@ -100,6 +100,10 @@ def license_review(candidate, get=fetch, env=None):
         expected = (ident, candidate["source"], candidate["preview"], candidate["author"])
         if actual == expected and candidate["author"].strip():
             result["usage_policy"] = provider_policy(provider)
+            result["attribution"] = {"author":candidate["author"], "provider":provider,
+                "source_url":candidate["source"], "license_url":terms,
+                "provider_photo_id":ident, "credit_text":candidate["author"] + " / " + provider,
+                "rights_status":"pending", "publication_allowed":False}
             result.update(provider_identity_verified=True, license_url=terms,
                           license_status="provider_confirmed_terms_pending",
                           usage_obligations=obligations)
@@ -182,5 +186,5 @@ def provider_policy(provider):
             "permission_required_for_automated_workflow":True,
         },
     }
-    return dict(policies[provider], reviewed_on="2026-12-03",
+    return dict(policies[provider], policy_snapshot_date="2026-12-03",
                 third_party_rights_review_required=True, publication_allowed=False)
