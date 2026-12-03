@@ -87,3 +87,18 @@ class RestaurantTests(unittest.TestCase):
             manifest["dishes"][0]["approval_key"]="new"
             process_restaurants(manifest,path,discovery)
             discovery.assert_called_once()
+
+    def test_new_dish_only_searches_delta(self):
+        import tempfile
+        from pathlib import Path
+        manifest = {"city":"City","country":"Country","dishes":[{"name":"A","category":"restaurant"}]}
+        discovery = Mock(return_value={"candidates":[],"cited_urls":[]})
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"restaurants.json"
+            process_restaurants(manifest,path,discovery)
+            manifest["dishes"].append({"name":"B","category":"street_food"})
+            process_restaurants(manifest,path,discovery)
+            self.assertEqual(discovery.call_count,2)
+            self.assertEqual(discovery.call_args.args[0]["dishes"],[{"name":"B","category":"street_food"}])
+            process_restaurants(manifest,path,discovery)
+            self.assertEqual(discovery.call_count,2)

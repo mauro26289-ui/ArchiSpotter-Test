@@ -150,10 +150,33 @@ def process_restaurants(manifest, path, discover_fn=discover_restaurants,
         return state
     stable_manifest = dict(manifest, dishes=sorted([{k:v for k,v in d.items() if k!="approval_key"} for d in manifest["dishes"]],key=lambda d:(d["name"],d["category"])))
     scope = digest(stable_manifest)
-    if scope not in state["discoveries"]:
-        state["discoveries"][scope] = discover_fn(stable_manifest)
+    coverage = state.setdefault("discovery_scopes", {})
+    wanted = {(d["name"],d["category"]) for d in stable_manifest["dishes"]}
+    covered = {tuple(pair) for pairs in coverage.values() for pair in pairs}
+    missing = wanted - covered
+    if missing:
+        delta = dict(stable_manifest,dishes=[d for d in stable_manifest["dishes"]
+                     if (d["name"],d["category"]) in missing])
+        delta_key = digest(delta)
+        if delta_key not in state["discoveries"]:
+            state["discoveries"][delta_key] = discover_fn(delta)
+        coverage[delta_key] = sorted(missing)
         save_report(path,state)
-    rows = validate_restaurants(manifest,state["discoveries"][scope])
+    rows = []
+    seen = set()
+    from gastronomy_v2 import normalized
+    for discovery_key, pairs in coverage.items():
+        if not wanted.intersection(map(tuple,pairs)):
+            continue
+        for row in validate_restaurants(manifest,state["discoveries"][discovery_key]):
+            if not row.get("eligible_for_audit"):
+                rows.append(row)
+                continue
+            identity = (normalized(row["name"]),normalized(row["address"]))
+            if identity in seen:
+                continue
+            seen.add(identity)
+            rows.append(row)
     for row in rows:
         if not row["eligible_for_audit"]:
             continue
