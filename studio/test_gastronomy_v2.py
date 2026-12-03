@@ -87,7 +87,7 @@ class ResearchTests(unittest.TestCase):
                 review_pending(restored, path)
                 self.assertEqual(audit.call_count, 3)
                 self.assertFalse(restored["publication_allowed"])
-                self.assertEqual(restored["status"], "audited_candidates")
+                self.assertEqual(restored["status"], "needs_review")
 
     def test_photo_manifest_only_approved_exact_cards(self):
         dish = {"name": "Example", "languages": {"en": {"description": "Specific ingredients"}}}
@@ -117,6 +117,18 @@ class ResearchTests(unittest.TestCase):
                     run_modules(report,path)
                 restaurants.assert_called_once()
                 self.assertEqual(json.loads(path.read_text())["module_errors"],{"photos":"RuntimeError"})
+
+    def test_invalid_card_does_not_block_valid_cards(self):
+        report = {"city":"City","country":"Country","dishes":[{"name":"A"},{"name":"B"}],
+                  "validation_errors":["dish_count","dish_2:sources"]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"report.json"
+            with patch("gastronomy_v2.review_dish",return_value={"approved":True}) as audit:
+                review_pending(report,path)
+                review_pending(report,path)
+                audit.assert_called_once()
+                self.assertEqual(audit.call_args.args[2]["name"],"A")
+                self.assertEqual(report["status"],"needs_review")
 
 if __name__ == "__main__":
     unittest.main()

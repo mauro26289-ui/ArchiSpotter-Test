@@ -1,15 +1,14 @@
 """Model-led restaurant discovery, separate from approved culinary content."""
 import json
 import os
-from gastronomy_v2 import approval_key, eligible_source, request
+from gastronomy_v2 import approval_key, eligible_source, request, eligible_dishes
 
 def restaurant_manifest(report):
     rows = []
-    if not report.get("validation_errors"):
-        for dish in report["dishes"]:
-            key = approval_key(report["city"], report["country"], dish)
-            if report.get("reviews", {}).get(key, {}).get("approved"):
-                rows.append({"approval_key":key,"name":dish["name"],"category":dish["category"]})
+    for dish in eligible_dishes(report):
+        key = approval_key(report["city"], report["country"], dish)
+        if report.get("reviews", {}).get(key, {}).get("approved"):
+            rows.append({"approval_key":key,"name":dish["name"],"category":dish["category"]})
     return {"city":report["city"],"country":report["country"],"dishes":rows}
 
 def discover_restaurants(manifest, transport=None):

@@ -175,18 +175,24 @@ def save_report(path, report):
     temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.replace(path)
 
+def eligible_dishes(report):
+    """A defective card must not block unrelated valid cards."""
+    errors = report.get("validation_errors", [])
+    if any(not e.startswith("dish_") for e in errors):
+        return []
+    return [d for i,d in enumerate(report.get("dishes",[]),1)
+            if isinstance(d,dict) and not any(e.startswith(f"dish_{i}:") for e in errors)]
+
 def review_pending(report, path, transport=None):
     """Persist each completed review; never re-review an unchanged approved card."""
-    if report.get("validation_errors"):
-        return report
     registry = report.setdefault("reviews", {})
-    for dish in report["dishes"]:
+    for dish in eligible_dishes(report):
         key = approval_key(report["city"], report["country"], dish)
         if key in registry:
             continue
         registry[key] = review_dish(report["city"], report["country"], dish, transport)
         save_report(path, report)
-    report["status"] = "audited_candidates" if all(
+    report["status"] = "audited_candidates" if len(report["dishes"]) == 5 and not report.get("validation_errors") and all(
         registry[approval_key(report["city"], report["country"], d)]["approved"]
         for d in report["dishes"]) else "needs_review"
     save_report(path, report)
@@ -195,8 +201,6 @@ def review_pending(report, path, transport=None):
 def photo_manifest(report):
     """Only unchanged, approved cards may enter image discovery."""
     rows = []
-    if report.get("validation_errors"):
-        return {"city": report["city"], "country": report["country"], "dishes": rows}
     for dish in report["dishes"]:
         key = approval_key(report["city"], report["country"], dish)
         if not report.get("reviews", {}).get(key, {}).get("approved"):
