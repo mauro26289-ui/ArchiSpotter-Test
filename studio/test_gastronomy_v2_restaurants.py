@@ -102,3 +102,20 @@ class RestaurantTests(unittest.TestCase):
             self.assertEqual(discovery.call_args.args[0]["dishes"],[{"name":"B","category":"street_food"}])
             process_restaurants(manifest,path,discovery)
             self.assertEqual(discovery.call_count,2)
+
+    def test_failed_discovery_requires_explicit_retry(self):
+        import tempfile
+        from pathlib import Path
+        manifest = {"city":"City","country":"Country","dishes":[{"name":"A","category":"restaurant"}]}
+        discovery = Mock(side_effect=[{"candidates":[],"errors":["invalid_response"]},
+                                      {"candidates":[],"errors":[],"cited_urls":[]}])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"restaurants.json"
+            process_restaurants(manifest,path,discovery)
+            process_restaurants(manifest,path,discovery)
+            self.assertEqual(discovery.call_count,1)
+            state = process_restaurants(manifest,path,discovery,retry_failed=True)
+            self.assertEqual(discovery.call_count,2)
+            self.assertTrue(state["discovery_history"])
+            process_restaurants(manifest,path,discovery,retry_failed=True)
+            self.assertEqual(discovery.call_count,2)

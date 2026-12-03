@@ -134,7 +134,7 @@ def audit_restaurant(manifest, row, transport=None):
             for k in RESTAURANT_CHECKS),"response":response}
 
 def process_restaurants(manifest, path, discover_fn=discover_restaurants,
-                        audit_fn=audit_restaurant, budget=10):
+                        audit_fn=audit_restaurant, budget=10, retry_failed=False):
     """Persist discovery per exact dish set and audits per exact candidate."""
     from pathlib import Path
     from gastronomy_v2 import save_report
@@ -158,9 +158,13 @@ def process_restaurants(manifest, path, discover_fn=discover_restaurants,
         delta = dict(stable_manifest,dishes=[d for d in stable_manifest["dishes"]
                      if (d["name"],d["category"]) in missing])
         delta_key = digest(delta)
-        if delta_key not in state["discoveries"]:
+        if delta_key not in state["discoveries"] or (retry_failed and state["discoveries"][delta_key].get("errors")):
+            previous = state["discoveries"].get(delta_key)
+            if previous is not None:
+                state.setdefault("discovery_history", {}).setdefault(delta_key, []).append(previous)
             state["discoveries"][delta_key] = discover_fn(delta)
-        coverage[delta_key] = sorted(missing)
+        if not state["discoveries"][delta_key].get("errors"):
+            coverage[delta_key] = sorted(missing)
         save_report(path,state)
     rows = []
     seen = set()
@@ -181,8 +185,12 @@ def process_restaurants(manifest, path, discover_fn=discover_restaurants,
         if not row["eligible_for_audit"]:
             continue
         key = digest([manifest["city"],manifest["country"],row])
-        if key not in state["audits"] and budget > 0:
+        previous = state["audits"].get(key)
+        retry = retry_failed and previous is not None and not previous.get("approved") and not previous.get("checks")
+        if (previous is None or retry) and budget > 0:
             budget -= 1
+            if retry:
+                state.setdefault("audit_history", {}).setdefault(key, []).append(previous)
             state["audits"][key] = audit_fn(manifest,row)
             save_report(path,state)
         row["audit_key"] = key
