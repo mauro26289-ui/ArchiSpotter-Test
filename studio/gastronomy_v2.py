@@ -402,11 +402,14 @@ def main():
     parser.add_argument("--research-only", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--complete-missing", action="store_true")
+    parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--propose-corrections", action="store_true")
     args = parser.parse_args()
     if not args.city.strip() or not args.country.strip():
         parser.error("City and country are required")
+    if args.audit_only and (not args.resume or not args.live or args.complete_missing or args.research_only or args.propose_corrections):
+        parser.error("--audit-only requires live resume without completion or corrections")
     if args.complete_missing and (not args.resume or not args.live or args.retry_failed or args.propose_corrections or args.research_only):
         parser.error("--complete-missing requires live resume only")
     if args.retry_failed and not (args.resume and args.live):
@@ -441,6 +444,9 @@ def main():
         return
     if args.research_only:
         print("Initial research saved; downstream modules not executed.")
+        return
+    if args.audit_only:
+        review_pending(result, path, retry_failed=args.retry_failed)
         return
     run_modules(result, path, retry_failed=args.retry_failed, propose_corrections=args.propose_corrections)
 
