@@ -54,7 +54,7 @@ def visual_review(row, candidate, transport=None):
               "return uncertain. Return only JSON with verdict (pass, fail, uncertain), "
               "score (integer 0-100), and explanation. Data: " +
               json.dumps({"name":row["name"],"description":row["visual_criteria"]}, ensure_ascii=False))
-    response = transport({"model":os.environ.get("OPENAI_MODEL","gpt-5"),
+    response = transport({"model":os.environ.get("OPENAI_MODEL","gpt-4.1-mini"),
         "input":[{"role":"user","content":[{"type":"input_text","text":prompt},
                  {"type":"input_image","image_url":candidate["preview"]}]}]})
     result = dict(candidate, visual_verified=False, visual_response=response)

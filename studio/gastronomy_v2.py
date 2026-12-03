@@ -40,7 +40,7 @@ def research(city, country, transport=None):
         "Return only valid JSON, no markdown fences. Include exact web citation URLs in source arrays. "
         "Destination: " + json.dumps({"city": city, "country": country}, ensure_ascii=False)
     )
-    payload = {"model": os.environ.get("OPENAI_MODEL", "gpt-5"), "tools": [{"type": "web_search"}],
+    payload = {"model": os.environ.get("OPENAI_MODEL", "gpt-4.1-mini"), "tools": [{"type": "web_search"}],
                "tool_choice": "required", "include": ["web_search_call.action.sources"], "input": prompt}
     if transport is None:
         transport = request
@@ -160,7 +160,7 @@ def review_dish(city, country, dish, transport=None, requested=REVIEW_CHECKS):
         "For empty history or purely linguistic translation checks sources may be empty. "
         "Only review these requested checks: " + json.dumps(list(requested)) + ". Do not rewrite the card. Data: " + json.dumps([city, country, dish], ensure_ascii=False)
     )
-    response = (transport or request)({"model": os.environ.get("OPENAI_MODEL", "gpt-5"),
+    response = (transport or request)({"model": os.environ.get("OPENAI_MODEL", "gpt-4.1-mini"),
         "tools": [{"type": "web_search"}], "tool_choice": "required", "input": prompt})
     parts = [p for item in response.get("output", []) if item.get("type") == "message"
              for p in item.get("content", []) if p.get("type") == "output_text"]
