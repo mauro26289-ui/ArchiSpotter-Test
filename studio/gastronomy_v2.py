@@ -310,6 +310,7 @@ def main():
     parser.add_argument("--country", required=True)
     parser.add_argument("--output", default="studio-output-v2/research.json")
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--research-only", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--propose-corrections", action="store_true")
@@ -320,6 +321,8 @@ def main():
         parser.error("--retry-failed requires --resume and --live")
     if args.propose_corrections and not (args.resume and args.live):
         parser.error("--propose-corrections requires --resume and --live")
+    if args.research_only and (not args.live or args.resume or args.retry_failed or args.propose_corrections):
+        parser.error("--research-only requires a new live run without resume or corrections")
     if not args.live:
         print("Preview only: no API request.")
         return
@@ -334,6 +337,9 @@ def main():
             parser.error("Output exists; use --resume or a new output path")
         result = research(city, country)
         save_report(path, result)
+    if args.research_only:
+        print("Initial research saved; downstream modules not executed.")
+        return
     run_modules(result, path, retry_failed=args.retry_failed, propose_corrections=args.propose_corrections)
 
 if __name__ == "__main__":

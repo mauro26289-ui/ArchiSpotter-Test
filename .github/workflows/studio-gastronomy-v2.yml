@@ -30,7 +30,7 @@ on:
       execution:
         description: Execution
         type: choice
-        options: [preview, research]
+        options: [preview, research-only, research]
         default: preview
 permissions:
   contents: read
@@ -80,6 +80,7 @@ jobs:
             args+=(--resume)
           fi
           if [ "$EXECUTION" = research ]; then args+=(--live); fi
+          if [ "$EXECUTION" = research-only ]; then args+=(--live --research-only); fi
           if [ "$RETRY_FAILED" = true ]; then
             if [ "$EXECUTION" != research ] || [ -z "$REUSE_RUN_ID" ]; then
               echo "Retry requires research and previous run ID" >&2
@@ -96,7 +97,7 @@ jobs:
           fi
           python studio/gastronomy_v2.py --city "$CITY" --country "$COUNTRY" "${args[@]}"
       - uses: actions/upload-artifact@v4
-        if: always() && (inputs.execution == 'research' || inputs.reuse_run_id != '')
+        if: always() && (inputs.execution == 'research' || inputs.execution == 'research-only' || inputs.reuse_run_id != '')
         with:
           name: gastronomy-v2-research
           path: studio-output-v2/
