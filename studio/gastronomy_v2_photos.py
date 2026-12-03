@@ -76,7 +76,8 @@ def visual_review(row, candidate, transport=None):
 def license_review(candidate, get=fetch, env=None):
     """Confirm provider identity and record terms; reserve publication approval."""
     env = os.environ if env is None else env
-    result = dict(candidate, license_verified=False, publication_allowed=False)
+    result = dict(candidate, provider_identity_verified=False, license_verified=False, publication_allowed=False)
+    result.pop("usage_policy", None)
     provider = candidate.get("provider")
     ident = str(candidate.get("id", ""))
     if not ident or not all(c.isascii() and (c.isalnum() or c in "-_") for c in ident):
@@ -98,6 +99,7 @@ def license_review(candidate, get=fetch, env=None):
             return result
         expected = (ident, candidate["source"], candidate["preview"], candidate["author"])
         if actual == expected and candidate["author"].strip():
+            result["usage_policy"] = provider_policy(provider)
             result.update(provider_identity_verified=True, license_url=terms,
                           license_status="provider_confirmed_terms_pending",
                           usage_obligations=obligations)
@@ -139,6 +141,8 @@ def process_photos(manifest, path, discover_fn=discover, license_fn=license_revi
                 save_report(path,state)
             if not review.get("provider_identity_verified"):
                 continue
+            if not review.get("usage_policy", {}).get("automated_visual_review_authorized", False):
+                continue
             if "visual_response" not in review or (retry_failed and not review.get("visual_review") and not review.get("visual_verified")):
                 if budget <= 0:
                     continue
@@ -156,3 +160,27 @@ def process_photos(manifest, path, discover_fn=discover, license_fn=license_revi
             record.pop("selected_candidate",None)
         save_report(path,state)
     return state
+
+def provider_policy(provider):
+    """Conservative policy snapshot; not a grant of rights or provider permission."""
+    policies = {
+        "unsplash": {
+            "terms":"https://unsplash.com/api-terms",
+            "guidelines":"https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines",
+            "license":"https://unsplash.com/license",
+            "hotlink_required":True,"attribution_required":True,
+            "download_event_required":True,
+            "automated_visual_review_authorized":False,
+            "permission_required_for_automated_workflow":True,
+        },
+        "pexels": {
+            "terms":"https://www.pexels.com/terms-of-service/",
+            "guidelines":"https://www.pexels.com/api/documentation/",
+            "license":"https://www.pexels.com/license/",
+            "attribution_required_by_project":True,
+            "automated_visual_review_authorized":False,
+            "permission_required_for_automated_workflow":True,
+        },
+    }
+    return dict(policies[provider], reviewed_on="2026-12-03",
+                third_party_rights_review_required=True, publication_allowed=False)
