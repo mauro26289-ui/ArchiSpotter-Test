@@ -2,7 +2,7 @@ import unittest
 import json
 from unittest.mock import Mock
 from gastronomy_v2 import approval_key
-from gastronomy_v2_corrections import propose_translation_correction, propose_history_removal, propose_description_correction
+from gastronomy_v2_corrections import propose_translation_correction, propose_history_removal, propose_description_correction, propose_dish_replacement
 
 class CorrectionTests(unittest.TestCase):
     def test_only_translations_can_change(self):
@@ -57,4 +57,27 @@ class CorrectionTests(unittest.TestCase):
         self.assertEqual(result["proposal"]["languages"]["es"]["history"],"History")
         self.assertEqual(result["proposal"]["languages"]["es"]["description"],"New")
         self.assertEqual(dish["languages"]["es"]["description"],"Old")
+        self.assertFalse(result["publication_allowed"])
+
+    def test_replacement_excludes_existing_dishes(self):
+        dish={"name":"Rejected"}
+        report={"city":"City","country":"Country","dishes":[dish,{"name":"Existing"}],"reviews":{}}
+        key=approval_key("City","Country",dish)
+        report["reviews"][key]={"checks":{"local_identity":{"verdict":"pass"}}}
+        transport=Mock()
+        self.assertIsNone(propose_dish_replacement(report,dish,transport))
+        transport.assert_not_called()
+        report["reviews"][key]["checks"]["local_identity"]["verdict"]="fail"
+        url="https://example.org/local"
+        raw={"name":"Existing","category":"restaurant","local_identity":"Local tradition",
+             "sources":[url],"local_identity_sources":[url],
+             "languages":{l:{"description":"Description","history":""} for l in ("es","en","it")}}
+        part={"type":"output_text","text":json.dumps(raw),"annotations":[{"type":"url_citation","url":url}]}
+        transport.return_value={"status":"completed","output":[{"type":"message","content":[part]}]}
+        self.assertIsNone(propose_dish_replacement(report,dish,transport)["proposal"])
+        raw["name"]="Replacement"
+        part["text"]=json.dumps(raw)
+        result=propose_dish_replacement(report,dish,transport)
+        self.assertEqual(result["proposal"]["name"],"Replacement")
+        self.assertEqual(report["dishes"],[{"name":"Rejected"},{"name":"Existing"}])
         self.assertFalse(result["publication_allowed"])
