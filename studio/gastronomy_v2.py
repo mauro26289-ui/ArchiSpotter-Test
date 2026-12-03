@@ -195,6 +195,9 @@ def review_dish(city, country, dish, transport=None, requested=REVIEW_CHECKS):
     )
     response = (transport or request)({"model": os.environ.get("OPENAI_MODEL", "gpt-4.1-mini"),
         "tools": [{"type": "web_search"}], "tool_choice": "required", "include": ["web_search_call.action.sources"], "max_output_tokens": 6000, "input": prompt})
+    return parse_review_response(response, dish, requested)
+
+def parse_review_response(response, dish, requested=REVIEW_CHECKS):
     parts = [p for item in response.get("output", []) if item.get("type") == "message"
              for p in item.get("content", []) if p.get("type") == "output_text"]
     cited = {a.get("url") for p in parts for a in p.get("annotations", [])
@@ -203,7 +206,8 @@ def review_dish(city, country, dish, transport=None, requested=REVIEW_CHECKS):
     try:
         if response.get("status") != "completed":
             raise ValueError("incomplete")
-        raw = parse_json_text(parts)["checks"]
+        parsed = parse_json_text(parts)
+        raw = parsed.get("checks", parsed)
         for key in requested:
             row = raw.get(key, {})
             urls = row.get("sources")
@@ -213,6 +217,16 @@ def review_dish(city, country, dish, transport=None, requested=REVIEW_CHECKS):
                         match = re.fullmatch(r"\(\[[^\]]+\]\((https://[^\s]+)\)\)", url)
                         if match and match.group(1) in cited:
                             urls[j] = match.group(1)
+            if isinstance(urls, list):
+                from urllib.parse import urlsplit, parse_qsl
+                def canonical(u):
+                    p = urlsplit(u)
+                    return (p.scheme, p.netloc, p.path, tuple(sorted((k,v) for k,v in parse_qsl(p.query, keep_blank_values=True) if not (k == "utm_source" and v == "openai"))), p.fragment)
+                for j, url in enumerate(urls):
+                    if isinstance(url, str) and url not in cited:
+                        matches = [u for u in cited if canonical(u) == canonical(url)]
+                        if len(matches) == 1:
+                            urls[j] = matches[0]
             needs_sources = key != "translations" and not (key == "history" and
                 all(not v["history"].strip() for v in dish["languages"].values()))
             if (row.get("verdict") in ("pass", "fail", "uncertain")
@@ -393,6 +407,29 @@ def complete_missing(report, path, transport=None):
     save_report(path, report)
     return report
 
+def recover_reviews(report, path):
+    """Reparse saved evidence without network access; preserve original records."""
+    registry = report.get("reviews", {})
+    cache = report.setdefault("check_reviews", {})
+    for dish in eligible_dishes(report):
+        key = approval_key(report["city"], report["country"], dish)
+        old = registry.get(key)
+        if not old or old.get("approved") or not old.get("response"):
+            continue
+        if old.get("offline_recovered"):
+            continue
+        recovered = parse_review_response(old["response"], dish)
+        checks = dict(old.get("checks", {}))
+        for c in REVIEW_CHECKS:
+            if not checks.get(c) and recovered["checks"].get(c):
+                checks[c] = recovered["checks"][c]
+        report.setdefault("review_history", {}).setdefault(key, []).append(old)
+        # Recovered model verdicts require editorial review before approval.
+        registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
+                             recovery_status="editorial_review_required")
+    save_report(path, report)
+    return report
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--city", required=True)
@@ -403,6 +440,7 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--complete-missing", action="store_true")
     parser.add_argument("--audit-only", action="store_true")
+    parser.add_argument("--recover-audits", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--propose-corrections", action="store_true")
     args = parser.parse_args()
@@ -418,6 +456,15 @@ def main():
         parser.error("--propose-corrections requires --resume and --live")
     if args.research_only and (not args.live or args.resume or args.retry_failed or args.propose_corrections):
         parser.error("--research-only requires a new live run without resume or corrections")
+    if args.recover_audits:
+        if not args.resume or args.live or args.retry_failed or args.propose_corrections or args.audit_only or args.complete_missing or args.research_only:
+            parser.error("--recover-audits requires offline resume only")
+        path = Path(args.output)
+        result = json.loads(path.read_text(encoding="utf-8"))
+        if (result.get("city"), result.get("country")) != (args.city.strip(), args.country.strip()):
+            parser.error("Saved destination does not match")
+        recover_reviews(result, path)
+        return
     if not args.live:
         print("Preview only: no API request.")
         return
