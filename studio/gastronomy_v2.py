@@ -7,6 +7,7 @@ import re
 import unicodedata
 from urllib.parse import urlsplit
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 def research(city, country, transport=None):
@@ -271,8 +272,19 @@ def request(payload):
     req = urllib.request.Request("https://api.openai.com/v1/responses",
         data=json.dumps(payload).encode(), headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
         "Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=240) as response:
-        return json.load(response)
+    try:
+        with urllib.request.urlopen(req, timeout=240) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as exc:
+        try:
+            error = json.loads(exc.read()).get("error", {})
+        except (ValueError, TypeError, AttributeError):
+            error = {}
+        def safe(value):
+            value = str(value or "")
+            key = os.environ.get("OPENAI_API_KEY", "")
+            return value.replace(key, "[redacted]")[:1000] if key else value[:1000]
+        raise RuntimeError(f"OpenAI HTTP {exc.code}; model={safe(payload.get('model'))}; code={safe(error.get('code'))}; param={safe(error.get('param'))}; message={safe(error.get('message'))}") from None
 
 def run_modules(result, path, retry_failed=False, propose_corrections=False):
     from gastronomy_v2_photos import process_photos
