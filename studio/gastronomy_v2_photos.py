@@ -106,7 +106,7 @@ def license_review(candidate, get=fetch, env=None):
     return result
 
 def process_photos(manifest, path, discover_fn=discover, license_fn=license_review,
-                   visual_fn=visual_review, budget=8):
+                   visual_fn=visual_review, budget=8, retry_failed=False):
     """Persist provider and visual results separately; no automatic retries."""
     from pathlib import Path
     from gastronomy_v2 import save_report
@@ -121,7 +121,9 @@ def process_photos(manifest, path, discover_fn=discover, license_fn=license_revi
         key = hashlib.sha256(json.dumps({k:v for k,v in row.items() if k!="approval_key"},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         record = state["records"].setdefault(key, {"approval_key":row["approval_key"],"reviews":{}})
         record["approval_key"] = row["approval_key"]
-        if "discovery" not in record:
+        if "discovery" not in record or (retry_failed and not record["discovery"].get("candidates") and record["discovery"].get("errors")):
+            if "discovery" in record:
+                record.setdefault("discovery_history", []).append(record["discovery"])
             record["discovery"] = discover_fn(row)
             save_report(path,state)
         for candidate in record["discovery"]["candidates"]:
@@ -129,16 +131,20 @@ def process_photos(manifest, path, discover_fn=discover, license_fn=license_revi
             if ident in used:
                 continue
             review = record["reviews"].get(ident)
-            if review is None:
+            if review is None or (retry_failed and not review.get("provider_identity_verified")):
+                if review is not None:
+                    record.setdefault("review_history", {}).setdefault(ident, []).append(review)
                 review = license_fn(candidate)
                 record["reviews"][ident] = review
                 save_report(path,state)
             if not review.get("provider_identity_verified"):
                 continue
-            if "visual_response" not in review:
+            if "visual_response" not in review or (retry_failed and not review.get("visual_review") and not review.get("visual_verified")):
                 if budget <= 0:
                     continue
                 budget -= 1
+                if "visual_response" in review:
+                    record.setdefault("review_history", {}).setdefault(ident, []).append(review)
                 review = visual_fn(row,review)
                 record["reviews"][ident] = review
                 save_report(path,state)

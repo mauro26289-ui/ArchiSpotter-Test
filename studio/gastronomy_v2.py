@@ -197,13 +197,17 @@ def check_key(city, country, dish, check):
     }
     return hashlib.sha256(json.dumps(base+fields[check],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
-def review_pending(report, path, transport=None):
+def review_pending(report, path, transport=None, retry_failed=False):
     """Persist each completed review; never re-review an unchanged approved card."""
     registry = report.setdefault("reviews", {})
     for dish in eligible_dishes(report):
         key = approval_key(report["city"], report["country"], dish)
-        if key in registry:
-            continue
+        previous = registry.get(key)
+        if previous is not None:
+            if not retry_failed or previous.get("approved"):
+                continue
+            if all(c in previous.get("checks",{}) and previous["checks"][c] for c in REVIEW_CHECKS):
+                continue
         cache = report.setdefault("check_reviews", {})
         keys = {c:check_key(report["city"],report["country"],dish,c) for c in REVIEW_CHECKS}
         pending = tuple(c for c in REVIEW_CHECKS if keys[c] not in cache)
@@ -215,6 +219,8 @@ def review_pending(report, path, transport=None):
                 if check.get("verdict") == "pass":
                     cache[keys[c]] = check
         checks = {c:cache.get(keys[c],fresh.get("checks",{}).get(c,{})) for c in REVIEW_CHECKS}
+        if previous is not None:
+            report.setdefault("review_history", {}).setdefault(key, []).append(previous)
         registry[key] = {"checks":checks,"approved":all(v.get("verdict")=="pass" for v in checks.values()),
                          "response":fresh.get("response")}
         save_report(path, report)
