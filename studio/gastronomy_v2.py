@@ -40,14 +40,15 @@ def research(city, country, transport=None):
         "Destination: " + json.dumps({"city": city, "country": country}, ensure_ascii=False)
     )
     payload = {"model": os.environ.get("OPENAI_MODEL", "gpt-5"), "tools": [{"type": "web_search"}],
-               "tool_choice": "required", "input": prompt}
+               "tool_choice": "required", "include": ["web_search_call.action.sources"], "input": prompt}
     if transport is None:
         transport = request
     response = transport(payload)
     dishes, errors = validate(response)
     return {"city": city, "country": country, "publication_allowed": False,
             "status": "needs_review" if errors else "research_pending_review",
-            "dishes": dishes, "validation_errors": errors, "response": response}
+            "dishes": dishes, "validation_errors": errors, "response": response,
+            "source_inventory": source_inventory(response)}
 
 def source_host(url):
     try:
@@ -69,6 +70,27 @@ def eligible_source(url):
 def normalized(text):
     return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold()))
 
+def parse_json_text(parts):
+    """Accept only a JSON document or a single enclosing JSON fence."""
+    raw="".join(p["text"] for p in parts).strip()
+    match=re.fullmatch(r"```(?:json)?\s*\n(.*?)\n```",raw,re.DOTALL|re.IGNORECASE)
+    return json.loads(match.group(1) if match else raw)
+
+def source_inventory(response):
+    cited=set()
+    consulted=set()
+    for item in response.get("output",[]):
+        if item.get("type")=="web_search_call":
+            for source in item.get("action",{}).get("sources") or []:
+                if isinstance(source,dict) and isinstance(source.get("url"),str):
+                    consulted.add(source["url"])
+        elif item.get("type")=="message":
+            for part in item.get("content",[]):
+                for a in part.get("annotations",[]):
+                    if a.get("type")=="url_citation" and isinstance(a.get("url"),str):
+                        cited.add(a["url"])
+    return {"cited":sorted(cited),"consulted":sorted(consulted)}
+
 def validate(response):
     """Offline structural checks; citations are not factual certification."""
     errors = []
@@ -77,7 +99,7 @@ def validate(response):
     parts = [p for item in response.get("output", []) if item.get("type") == "message"
              for p in item.get("content", []) if p.get("type") == "output_text"]
     try:
-        data = json.loads("".join(p["text"] for p in parts))
+        data = parse_json_text(parts)
         dishes = data["dishes"]
         if not isinstance(dishes, list):
             raise TypeError()
@@ -147,7 +169,7 @@ def review_dish(city, country, dish, transport=None, requested=REVIEW_CHECKS):
     try:
         if response.get("status") != "completed":
             raise ValueError("incomplete")
-        raw = json.loads("".join(p["text"] for p in parts))["checks"]
+        raw = parse_json_text(parts)["checks"]
         for key in requested:
             row = raw.get(key, {})
             urls = row.get("sources")
