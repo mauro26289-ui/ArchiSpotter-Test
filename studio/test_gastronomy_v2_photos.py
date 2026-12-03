@@ -49,12 +49,33 @@ class PhotoTests(unittest.TestCase):
         manifest = {"city":"City","country":"Country","dishes":[{"approval_key":"a"}]}
         candidate = {"provider":"pexels","id":"1"}
         discovery = Mock(return_value={"candidates":[candidate]})
-        license_check = Mock(return_value=dict(candidate,provider_identity_verified=True))
+        license_check = Mock(return_value=dict(candidate,provider_identity_verified=True,
+            usage_policy={"automated_visual_review_authorized":True}))
         visual = Mock(return_value=dict(candidate,provider_identity_verified=True,
-                                       visual_verified=True,visual_response={}))
+                                       visual_verified=True,visual_response={},
+                                       usage_policy={"automated_visual_review_authorized":True}))
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/"photos.json"
             process_photos(manifest,path,discovery,license_check,visual)
             process_photos(manifest,path,discovery,license_check,visual)
             for fn in (discovery,license_check,visual):
                 self.assertEqual(fn.call_count,1)
+
+    def test_unconfirmed_permission_blocks_visual_calls(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock
+        manifest={"city":"City","country":"Country","dishes":[{"approval_key":"a"}]}
+        candidate={"provider":"pexels","id":"1"}
+        discovery=Mock(return_value={"candidates":[candidate]})
+        license_check=Mock(return_value=dict(candidate,provider_identity_verified=True,
+            usage_policy={"automated_visual_review_authorized":False}))
+        visual=Mock()
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"photos.json"
+            state=process_photos(manifest,path,discovery,license_check,visual)
+            process_photos(manifest,path,discovery,license_check,visual)
+            visual.assert_not_called()
+            self.assertEqual(discovery.call_count,1)
+            self.assertEqual(license_check.call_count,1)
+            self.assertNotIn("selected_candidate",next(iter(state["records"].values())))
