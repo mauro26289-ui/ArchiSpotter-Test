@@ -254,6 +254,7 @@ def request(payload):
 
 def run_modules(result, path, retry_failed=False, propose_corrections=False):
     from gastronomy_v2_photos import process_photos
+    from gastronomy_v2_photo_pipeline import process_photo_pipeline
     from gastronomy_v2_restaurants import restaurant_manifest, process_restaurants
     review_pending(result, path, retry_failed=retry_failed)
     if propose_corrections:
@@ -266,7 +267,7 @@ def run_modules(result, path, retry_failed=False, propose_corrections=False):
     save_report(path.parent / "photo-manifest.json", photos)
     save_report(path.parent / "restaurant-manifest.json", restaurants)
     errors = {}
-    for name, manifest, processor in (("photos", photos, process_photos),
+    for name, manifest, processor in (("photos", photos, lambda m,p,**kw: process_photo_pipeline(m,p,primary=process_photos,**kw)),
                                        ("restaurants", restaurants, process_restaurants)):
         if not manifest["dishes"]:
             continue
