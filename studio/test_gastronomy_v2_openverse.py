@@ -13,3 +13,17 @@ class OpenverseTests(unittest.TestCase):
         self.assertEqual(len(result),1)
         self.assertFalse(result[0]["publication_allowed"])
         self.assertFalse(result[0]["license_verified"])
+
+    def test_original_license_confirmation_does_not_publish(self):
+        from gastronomy_v2_openverse import verify_original_license
+        candidate={"original_provider":"flickr","source":"https://www.flickr.com/photos/author/123/",
+                   "claimed_license":"by"}
+        def fake(url,headers):
+            if "licenses.getInfo" in url:
+                return {"stat":"ok","licenses":{"license":[{"id":4,"url":"https://creativecommons.org/licenses/by/2.0/"}]}}
+            return {"stat":"ok","photo":{"id":"123","license":"4","owner":{"username":"Author"}}}
+        result=verify_original_license(candidate,fake,{"FLICKR_API_KEY":"fake"})
+        self.assertTrue(result["original_license_confirmed"])
+        self.assertFalse(result["publication_allowed"])
+        self.assertFalse(result["license_verified"])
+        self.assertFalse(verify_original_license(dict(candidate,claimed_license="cc0"),fake,{"FLICKR_API_KEY":"fake"})["original_license_confirmed"])
