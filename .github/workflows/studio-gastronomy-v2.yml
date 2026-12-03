@@ -25,7 +25,7 @@ on:
       execution:
         description: Execution
         type: choice
-        options: [preview, research-only, complete-missing, audit-only, research]
+        options: [preview, research-only, complete-missing, audit-only, recover-audits, research]
         default: preview
 permissions:
   contents: read
@@ -92,6 +92,11 @@ jobs:
           if [ "$EXECUTION" = complete-missing ]; then
             test -n "$REUSE_RUN_ID"
             args+=(--live --complete-missing)
+          fi
+          if [ "$EXECUTION" = recover-audits ]; then
+            test -n "$REUSE_RUN_ID"
+            unset OPENAI_API_KEY UNSPLASH_ACCESS_KEY PEXELS_API_KEY
+            args+=(--recover-audits)
           fi
           if [ "$EXECUTION" = audit-only ]; then
             test -n "$REUSE_RUN_ID"
