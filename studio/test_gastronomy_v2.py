@@ -77,7 +77,7 @@ class ResearchTests(unittest.TestCase):
                   "validation_errors": [], "publication_allowed": False}
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "report.json"
-            with patch("gastronomy_v2.review_dish", return_value={"approved": True}) as audit:
+            with patch("gastronomy_v2.review_dish", return_value={"checks":{k:{"verdict":"pass"} for k in REVIEW_CHECKS}}) as audit:
                 review_pending(report, path)
                 self.assertEqual(audit.call_count, 2)
                 restored = json.loads(path.read_text())
@@ -123,12 +123,26 @@ class ResearchTests(unittest.TestCase):
                   "validation_errors":["dish_count","dish_2:sources"]}
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/"report.json"
-            with patch("gastronomy_v2.review_dish",return_value={"approved":True}) as audit:
+            with patch("gastronomy_v2.review_dish",return_value={"checks":{k:{"verdict":"pass"} for k in REVIEW_CHECKS}}) as audit:
                 review_pending(report,path)
                 review_pending(report,path)
                 audit.assert_called_once()
                 self.assertEqual(audit.call_args.args[2]["name"],"A")
                 self.assertEqual(report["status"],"needs_review")
+
+    def test_translation_change_reuses_factual_checks(self):
+        dish = {"name":"Dish","languages":{l:{"description":"Text","history":""} for l in ("es","en","it")}}
+        report = {"city":"City","country":"Country","dishes":[dish],"validation_errors":[]}
+        def fake(*args, requested):
+            return {"checks":{k:{"verdict":"pass"} for k in requested}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"research.json"
+            with patch("gastronomy_v2.review_dish",side_effect=fake) as audit:
+                review_pending(report,path)
+                dish["languages"]["it"]["description"]="Corrected"
+                review_pending(report,path)
+                self.assertEqual(audit.call_args.kwargs["requested"],("translations",))
+                self.assertTrue(report["reviews"][approval_key("City","Country",dish)]["approved"])
 
 if __name__ == "__main__":
     unittest.main()
