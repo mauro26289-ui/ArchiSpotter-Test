@@ -381,6 +381,13 @@ def main():
             parser.error("Output exists; use --resume or a new output path")
         result = research(city, country)
         save_report(path, result)
+    if args.resume and not result.get("dishes") and result.get("validation_errors") == ["invalid_json"] and not result.get("reviews"):
+        cards, errors = validate(result["response"])
+        if cards:
+            result["dishes"] = cards
+            result["validation_errors"] = errors
+            result["status"] = "needs_review"
+            save_report(path, result)
     if args.research_only:
         print("Initial research saved; downstream modules not executed.")
         return
