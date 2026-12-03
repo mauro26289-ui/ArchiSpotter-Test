@@ -20,3 +20,12 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(result["attribution"]["author"],"Author")
         self.assertFalse(result["attribution"]["publication_allowed"])
         self.assertFalse(result["license_verified"])
+
+    def test_rawpixel_is_not_enabled_for_automatic_collection(self):
+        policy=provider_policy("rawpixel")
+        self.assertEqual(policy["required_item_license"],"CC0")
+        for field in ("automated_discovery_authorized","automated_download_authorized",
+                      "automated_visual_review_authorized","publication_allowed"):
+            self.assertFalse(policy[field])
+        self.assertTrue(policy["exclude_ai_generated"])
+        self.assertTrue(policy["exclude_editorial_only"])

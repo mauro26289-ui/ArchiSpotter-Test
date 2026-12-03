@@ -168,6 +168,17 @@ def process_photos(manifest, path, discover_fn=discover, license_fn=license_revi
 def provider_policy(provider):
     """Conservative policy snapshot; not a grant of rights or provider permission."""
     policies = {
+        "rawpixel": {
+            "terms":"https://www.rawpixel.com/services/user-terms",
+            "license":"https://creativecommons.org/publicdomain/zero/1.0/",
+            "guidelines":"https://www.rawpixel.com/services/faq/licensing-usage",
+            "required_item_license":"CC0",
+            "automated_discovery_authorized":False,
+            "automated_download_authorized":False,
+            "automated_visual_review_authorized":False,
+            "permission_required_for_automated_workflow":True,
+            "exclude_ai_generated":True,"exclude_editorial_only":True,
+        },
         "unsplash": {
             "terms":"https://unsplash.com/api-terms",
             "guidelines":"https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines",
