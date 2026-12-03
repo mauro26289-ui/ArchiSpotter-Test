@@ -19,6 +19,10 @@ on:
         description: Previous V2 run ID (optional)
         required: false
         type: string
+      retry_failed:
+        description: Retry incomplete technical results only (requires research and previous run ID)
+        type: boolean
+        default: false
       execution:
         description: Execution
         type: choice
@@ -59,6 +63,7 @@ jobs:
           CITY: ${{ inputs.city }}
           COUNTRY: ${{ inputs.country }}
           EXECUTION: ${{ inputs.execution }}
+          RETRY_FAILED: ${{ inputs.retry_failed }}
           REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
@@ -70,6 +75,13 @@ jobs:
             args+=(--resume)
           fi
           if [ "$EXECUTION" = research ]; then args+=(--live); fi
+          if [ "$RETRY_FAILED" = true ]; then
+            if [ "$EXECUTION" != research ] || [ -z "$REUSE_RUN_ID" ]; then
+              echo "Retry requires research and previous run ID" >&2
+              exit 1
+            fi
+            args+=(--retry-failed)
+          fi
           python studio/gastronomy_v2.py --city "$CITY" --country "$COUNTRY" "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always() && (inputs.execution == 'research' || inputs.reuse_run_id != '')

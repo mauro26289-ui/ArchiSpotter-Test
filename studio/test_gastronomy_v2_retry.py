@@ -31,3 +31,11 @@ class RetryTests(unittest.TestCase):
             process_photos(manifest,path,discover_fn=discover,retry_failed=True)
             process_photos(manifest,path,discover_fn=discover,retry_failed=True)
             self.assertEqual(discover.call_count,2)
+
+    def test_retry_requires_live_resume(self):
+        from gastronomy_v2 import main
+        with patch("sys.argv",["bot","--city","City","--country","Country","--retry-failed"]), patch("gastronomy_v2.request") as request:
+            with self.assertRaises(SystemExit) as error:
+                main()
+            self.assertEqual(error.exception.code,2)
+            request.assert_not_called()
