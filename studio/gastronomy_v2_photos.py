@@ -118,8 +118,9 @@ def process_photos(manifest, path, discover_fn=discover, license_fn=license_revi
         raise ValueError("Photo registry destination mismatch")
     used = set()
     for row in manifest["dishes"]:
-        key = hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        key = hashlib.sha256(json.dumps({k:v for k,v in row.items() if k!="approval_key"},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         record = state["records"].setdefault(key, {"approval_key":row["approval_key"],"reviews":{}})
+        record["approval_key"] = row["approval_key"]
         if "discovery" not in record:
             record["discovery"] = discover_fn(row)
             save_report(path,state)

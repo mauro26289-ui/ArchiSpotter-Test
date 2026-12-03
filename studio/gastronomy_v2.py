@@ -233,7 +233,7 @@ def photo_manifest(report):
             continue
         rows.append({"approval_key": key, "name": dish["name"],
                      "queries": [dish["name"], dish["name"] + " " + report["city"]],
-                     "visual_criteria": dish["languages"]["en"]["description"],
+                     "visual_criteria": dish["languages"].get("es", dish["languages"]["en"])["description"],
                      "providers": ["unsplash", "pexels"],
                      "minimum_short_edge": 600, "required_photos": 1,
                      "license_verified": False})

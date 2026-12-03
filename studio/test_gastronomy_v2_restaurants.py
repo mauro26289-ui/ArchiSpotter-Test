@@ -74,3 +74,16 @@ class RestaurantTests(unittest.TestCase):
             self.assertFalse(result["candidates"][0]["publication_allowed"])
             self.assertEqual(discovery.call_count,1)
             self.assertEqual(audit.call_count,1)
+
+    def test_editorial_key_change_does_not_repeat_discovery(self):
+        import tempfile
+        from pathlib import Path
+        manifest = {"city":"City","country":"Country","dishes":[
+            {"name":"Dish","category":"restaurant","approval_key":"old"}]}
+        discovery = Mock(return_value={"candidates":[],"cited_urls":[]})
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"restaurants.json"
+            process_restaurants(manifest,path,discovery)
+            manifest["dishes"][0]["approval_key"]="new"
+            process_restaurants(manifest,path,discovery)
+            discovery.assert_called_once()

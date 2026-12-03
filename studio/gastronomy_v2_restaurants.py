@@ -148,9 +148,10 @@ def process_restaurants(manifest, path, discover_fn=discover_restaurants,
         raise ValueError("Restaurant registry destination mismatch")
     if not manifest["dishes"]:
         return state
-    scope = digest(manifest)
+    stable_manifest = dict(manifest, dishes=sorted([{k:v for k,v in d.items() if k!="approval_key"} for d in manifest["dishes"]],key=lambda d:(d["name"],d["category"])))
+    scope = digest(stable_manifest)
     if scope not in state["discoveries"]:
-        state["discoveries"][scope] = discover_fn(manifest)
+        state["discoveries"][scope] = discover_fn(stable_manifest)
         save_report(path,state)
     rows = validate_restaurants(manifest,state["discoveries"][scope])
     for row in rows:
