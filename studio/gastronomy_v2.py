@@ -259,7 +259,7 @@ def run_modules(result, path, retry_failed=False, propose_corrections=False):
     if propose_corrections:
         from gastronomy_v2_corrections import process_corrections, audit_proposals
         process_corrections(result, path)
-        audit_proposals(result, path)
+        audit_proposals(result, path, retry_failed=retry_failed)
         review_pending(result, path)
     photos = photo_manifest(result)
     restaurants = restaurant_manifest(result)

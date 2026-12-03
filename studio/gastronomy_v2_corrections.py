@@ -168,10 +168,10 @@ def process_corrections(report, path, transport=None, budget=2):
         save_report(path,report)
     return registry
 
-def audit_proposals(report, path, transport=None, budget=2):
+def audit_proposals(report, path, transport=None, budget=2, retry_failed=False):
     from gastronomy_v2 import review_pending, save_report, normalized
     for entry in report.get("correction_proposals",{}).values():
-        if entry.get("status") != "review_required" or budget <= 0:
+        if (entry.get("status") != "review_required" and not (retry_failed and entry.get("status") == "audit_started")) or budget <= 0:
             continue
         proposal = (entry.get("result") or {}).get("proposal")
         if not isinstance(proposal,dict):
@@ -193,8 +193,15 @@ def audit_proposals(report, path, transport=None, budget=2):
         trial = {"city":report["city"],"country":report["country"],"dishes":[proposal],
                  "validation_errors":[],"reviews":dict(report.get("reviews",{})),
                  "check_reviews":dict(report.get("check_reviews",{}))}
-        review_pending(trial,path.with_name("correction-audit.json"),transport)
         key = approval_key(report["city"],report["country"],proposal)
+        checkpoint = path.with_name("correction-audit-" + key + ".json")
+        if checkpoint.exists():
+            saved = json.loads(checkpoint.read_text(encoding="utf-8"))
+            if (saved.get("city"),saved.get("country"),saved.get("dishes")) != (trial["city"],trial["country"],trial["dishes"]):
+                raise ValueError("Correction checkpoint mismatch")
+            trial["reviews"].update(saved.get("reviews",{}))
+            trial["check_reviews"].update(saved.get("check_reviews",{}))
+        review_pending(trial,checkpoint,transport,retry_failed=retry_failed)
         review = trial["reviews"][key]
         report.setdefault("reviews",{}).update(trial["reviews"])
         report.setdefault("check_reviews",{}).update(trial["check_reviews"])

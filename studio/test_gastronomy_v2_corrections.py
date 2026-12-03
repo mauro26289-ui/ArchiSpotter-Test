@@ -111,7 +111,7 @@ class CorrectionTests(unittest.TestCase):
         report={"city":"City","country":"Country","dishes":[old],
                 "correction_proposals":{"p":{"status":"review_required","original_key":key,
                                              "result":{"proposal":new}}}}
-        def review(trial,path,transport):
+        def review(trial,path,transport,**kwargs):
             trial["reviews"][newkey]={"approved":True}
         with tempfile.TemporaryDirectory() as folder:
             with patch("gastronomy_v2.review_pending",side_effect=review) as mock:
@@ -121,3 +121,25 @@ class CorrectionTests(unittest.TestCase):
                 self.assertEqual(mock.call_count,1)
                 self.assertEqual(report["dishes"],[new])
                 self.assertEqual(report["superseded_dishes"],[old])
+
+    def test_interrupted_audit_reuses_checkpoint(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from gastronomy_v2_corrections import audit_proposals
+        from gastronomy_v2 import save_report
+        old,new={"name":"Old"},{"name":"New"}
+        key=approval_key("City","Country",old)
+        newkey=approval_key("City","Country",new)
+        report={"city":"City","country":"Country","dishes":[old],
+                "correction_proposals":{"p":{"status":"audit_started","original_key":key,
+                                             "result":{"proposal":new}}}}
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"research.json"
+            save_report(path.with_name("correction-audit-"+newkey+".json"),
+                        {"city":"City","country":"Country","dishes":[new],
+                         "reviews":{newkey:{"approved":True}},"check_reviews":{}})
+            transport=Mock()
+            audit_proposals(report,path,transport,retry_failed=True)
+            transport.assert_not_called()
+            self.assertEqual(report["dishes"],[new])

@@ -23,6 +23,10 @@ on:
         description: Retry incomplete technical results only (requires research and previous run ID)
         type: boolean
         default: false
+      propose_corrections:
+        description: Propose and audit targeted editorial corrections (requires research and previous run ID)
+        type: boolean
+        default: false
       execution:
         description: Execution
         type: choice
@@ -63,6 +67,7 @@ jobs:
           CITY: ${{ inputs.city }}
           COUNTRY: ${{ inputs.country }}
           EXECUTION: ${{ inputs.execution }}
+          PROPOSE_CORRECTIONS: ${{ inputs.propose_corrections }}
           RETRY_FAILED: ${{ inputs.retry_failed }}
           REUSE_RUN_ID: ${{ inputs.reuse_run_id }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -81,6 +86,13 @@ jobs:
               exit 1
             fi
             args+=(--retry-failed)
+          fi
+          if [ "$PROPOSE_CORRECTIONS" = true ]; then
+            if [ "$EXECUTION" != research ] || [ -z "$REUSE_RUN_ID" ]; then
+              echo "Corrections require research and previous run ID" >&2
+              exit 1
+            fi
+            args+=(--propose-corrections)
           fi
           python studio/gastronomy_v2.py --city "$CITY" --country "$COUNTRY" "${args[@]}"
       - uses: actions/upload-artifact@v4
