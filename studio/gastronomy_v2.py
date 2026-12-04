@@ -229,8 +229,27 @@ def eligible_dishes(report):
     errors = report.get("validation_errors", [])
     if any(not e.startswith("dish_") for e in errors):
         return []
+    # Missing citation annotations are an audit issue, not structural corruption.
+    # Only allow this exception when every declared URL was actually consulted.
+    from urllib.parse import parse_qsl
+    def canonical(url):
+        p = urlsplit(url)
+        return (p.scheme, p.netloc, p.path, tuple(sorted((k,v) for k,v in parse_qsl(p.query, keep_blank_values=True) if (k,v) != ("utm_source","openai"))), p.fragment)
+    consulted = {canonical(u) for u in source_inventory(report.get("response", {}))["consulted"] if eligible_source(u)}
+    def blocking(d, i):
+        prefix = f"dish_{i}:"
+        for error in errors:
+            if not error.startswith(prefix):
+                continue
+            field = error[len(prefix):]
+            urls = d.get(field)
+            if field not in ("sources", "local_identity_sources") or not isinstance(urls,list) or not urls:
+                return True
+            if not all(isinstance(u,str) and eligible_source(u) and canonical(u) in consulted for u in urls):
+                return True
+        return False
     return [d for i,d in enumerate(report.get("dishes",[]),1)
-            if isinstance(d,dict) and not any(e.startswith(f"dish_{i}:") for e in errors)]
+            if isinstance(d,dict) and not blocking(d,i)]
 
 def check_key(city, country, dish, check):
     # Spanish is the canonical factual text; translations are checked separately.
