@@ -283,12 +283,13 @@ def review_pending(report, path, transport=None, retry_failed=False):
         if previous is not None:
             if not retry_failed or previous.get("approved"):
                 continue
-            if all(c in previous.get("checks",{}) and previous["checks"][c] for c in REVIEW_CHECKS):
+            if all(previous.get("checks",{}).get(c,{}).get("verdict") == "pass" for c in REVIEW_CHECKS):
                 continue
         cache = report.setdefault("check_reviews", {})
         keys = {c:check_key(report["city"],report["country"],dish,c) for c in REVIEW_CHECKS}
-        provisional = report.get("recovered_check_reviews", {})
-        pending = tuple(c for c in REVIEW_CHECKS if keys[c] not in cache and keys[c] not in provisional)
+        provisional = report.setdefault("recovered_check_reviews", {})
+        pending = tuple(c for c in REVIEW_CHECKS if keys[c] not in cache and
+                        (keys[c] not in provisional or (retry_failed and provisional[keys[c]].get("verdict") != "pass")))
         fresh = {}
         if pending:
             fresh = review_dish(report["city"],report["country"],dish,transport,requested=pending)
@@ -296,6 +297,9 @@ def review_pending(report, path, transport=None, retry_failed=False):
                 check = fresh.get("checks",{}).get(c,{})
                 if check.get("verdict") == "pass":
                     cache[keys[c]] = check
+                    provisional.pop(keys[c], None)
+                elif check:
+                    provisional[keys[c]] = check
         checks = {c:cache.get(keys[c],provisional.get(keys[c],fresh.get("checks",{}).get(c,{}))) for c in REVIEW_CHECKS}
         unresolved = any(keys[c] in provisional and keys[c] not in cache for c in REVIEW_CHECKS)
         if previous is not None:
