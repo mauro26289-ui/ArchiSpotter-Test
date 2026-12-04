@@ -481,6 +481,7 @@ def main():
     parser.add_argument("--complete-missing", action="store_true")
     parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--recover-audits", action="store_true")
+    parser.add_argument("--editorial-decisions", help="JSON file mapping exact recovered check hashes to editorial justifications")
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--propose-corrections", action="store_true")
     args = parser.parse_args()
@@ -496,6 +497,8 @@ def main():
         parser.error("--propose-corrections requires --resume and --live")
     if args.research_only and (not args.live or args.resume or args.retry_failed or args.propose_corrections):
         parser.error("--research-only requires a new live run without resume or corrections")
+    if args.editorial_decisions and not args.recover_audits:
+        parser.error("--editorial-decisions requires offline audit recovery")
     if args.recover_audits:
         if not args.resume or args.live or args.retry_failed or args.propose_corrections or args.audit_only or args.complete_missing or args.research_only:
             parser.error("--recover-audits requires offline resume only")
@@ -504,6 +507,11 @@ def main():
         if (result.get("city"), result.get("country")) != (args.city.strip(), args.country.strip()):
             parser.error("Saved destination does not match")
         recover_reviews(result, path)
+        if args.editorial_decisions:
+            decisions = json.loads(Path(args.editorial_decisions).read_text(encoding="utf-8"))
+            if not isinstance(decisions, dict):
+                parser.error("Editorial decisions must be a JSON object")
+            accept_recovered_checks(result, decisions, path)
         return
     if not args.live:
         print("Preview only: no API request.")
