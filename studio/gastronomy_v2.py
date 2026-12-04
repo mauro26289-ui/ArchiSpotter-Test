@@ -286,7 +286,8 @@ def review_pending(report, path, transport=None, retry_failed=False):
                 continue
         cache = report.setdefault("check_reviews", {})
         keys = {c:check_key(report["city"],report["country"],dish,c) for c in REVIEW_CHECKS}
-        pending = tuple(c for c in REVIEW_CHECKS if keys[c] not in cache)
+        provisional = report.get("recovered_check_reviews", {})
+        pending = tuple(c for c in REVIEW_CHECKS if keys[c] not in cache and keys[c] not in provisional)
         fresh = {}
         if pending:
             fresh = review_dish(report["city"],report["country"],dish,transport,requested=pending)
@@ -294,10 +295,11 @@ def review_pending(report, path, transport=None, retry_failed=False):
                 check = fresh.get("checks",{}).get(c,{})
                 if check.get("verdict") == "pass":
                     cache[keys[c]] = check
-        checks = {c:cache.get(keys[c],fresh.get("checks",{}).get(c,{})) for c in REVIEW_CHECKS}
+        checks = {c:cache.get(keys[c],provisional.get(keys[c],fresh.get("checks",{}).get(c,{}))) for c in REVIEW_CHECKS}
+        unresolved = any(keys[c] in provisional and keys[c] not in cache for c in REVIEW_CHECKS)
         if previous is not None:
             report.setdefault("review_history", {}).setdefault(key, []).append(previous)
-        registry[key] = {"checks":checks,"approved":all(v.get("verdict")=="pass" for v in checks.values()),
+        registry[key] = {"checks":checks,"approved":not unresolved and all(v.get("verdict")=="pass" for v in checks.values()),
                          "response":fresh.get("response")}
         save_report(path, report)
     report["status"] = "audited_candidates" if len(report["dishes"]) == 5 and not report.get("validation_errors") and all(
@@ -416,7 +418,7 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered"):
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 1:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
@@ -424,9 +426,19 @@ def recover_reviews(report, path):
             if not checks.get(c) and recovered["checks"].get(c):
                 checks[c] = recovered["checks"][c]
         report.setdefault("review_history", {}).setdefault(key, []).append(old)
+        # Keep provisional verdicts separate from the approved cache.
+        provisional = report.setdefault("recovered_check_reviews", {})
+        for c, row in checks.items():
+            if c in REVIEW_CHECKS and row and row.get("verdict") in ("pass", "fail", "uncertain"):
+                provisional[check_key(report["city"], report["country"], dish, c)] = row
+        # Empty optional history is a deterministic check, not a factual claim.
+        if all(not v["history"].strip() for v in dish["languages"].values()):
+            row = {"verdict": "pass", "explanation": "Optional history is empty; no historical claim to verify.", "sources": []}
+            checks["history"] = row
+            cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required")
+                             recovery_status="editorial_review_required", recovery_cache_version=1)
     save_report(path, report)
     return report
 
