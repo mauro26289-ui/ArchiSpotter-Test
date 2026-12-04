@@ -409,6 +409,34 @@ def complete_missing(report, path, transport=None):
     save_report(path, report)
     return report
 
+def accept_recovered_checks(report, decisions, path):
+    """Explicit editorial acceptance of exact, previously recovered passing checks."""
+    cache = report.setdefault("check_reviews", {})
+    provisional = report.get("recovered_check_reviews", {})
+    registry = report.get("reviews", {})
+    active = {}
+    for dish in eligible_dishes(report):
+        for c in REVIEW_CHECKS:
+            active[check_key(report["city"], report["country"], dish, c)] = (dish, c)
+    for key, reason in decisions.items():
+        if key not in active or provisional.get(key, {}).get("verdict") != "pass":
+            raise ValueError("Decision must identify an active recovered passing check")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("Editorial justification required")
+    for key, reason in decisions.items():
+        cache[key] = dict(provisional[key], editorial_acceptance=reason)
+    for dish in eligible_dishes(report):
+        key = approval_key(report["city"], report["country"], dish)
+        row = registry.get(key)
+        if not row or not row.get("offline_recovered"):
+            continue
+        keys = {c: check_key(report["city"], report["country"], dish, c) for c in REVIEW_CHECKS}
+        row["checks"].update({c: cache[k] for c, k in keys.items() if k in cache})
+        row["approved"] = all(cache.get(k, {}).get("verdict") == "pass" for k in keys.values())
+        row["recovery_status"] = "accepted" if row["approved"] else "editorial_review_required"
+    save_report(path, report)
+    return report
+
 def recover_reviews(report, path):
     """Reparse saved evidence without network access; preserve original records."""
     registry = report.get("reviews", {})
