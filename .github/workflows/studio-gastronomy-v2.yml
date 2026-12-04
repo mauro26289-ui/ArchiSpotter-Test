@@ -27,6 +27,10 @@ on:
         description: Propose and audit targeted editorial corrections (requires research and previous run ID)
         type: boolean
         default: false
+      editorial_decisions:
+        description: Optional JSON mapping recovered check hashes to editorial justifications (offline recovery only)
+        required: false
+        type: string
       execution:
         description: Execution
         type: choice
@@ -64,6 +68,7 @@ jobs:
           github-token: ${{ github.token }}
       - name: Execute
         env:
+          EDITORIAL_DECISIONS: ${{ inputs.editorial_decisions }}
           CITY: ${{ inputs.city }}
           COUNTRY: ${{ inputs.country }}
           EXECUTION: ${{ inputs.execution }}
@@ -107,6 +112,11 @@ jobs:
               exit 1
             fi
             args+=(--propose-corrections)
+          fi
+          if [ -n "$EDITORIAL_DECISIONS" ]; then
+            test "$EXECUTION" = recover-audits
+            printf '%s' "$EDITORIAL_DECISIONS" > "$RUNNER_TEMP/editorial-decisions.json"
+            args+=(--editorial-decisions "$RUNNER_TEMP/editorial-decisions.json")
           fi
           python studio/gastronomy_v2.py --city "$CITY" --country "$COUNTRY" "${args[@]}"
       - uses: actions/upload-artifact@v4
