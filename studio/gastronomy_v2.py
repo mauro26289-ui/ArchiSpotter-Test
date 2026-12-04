@@ -462,12 +462,19 @@ def recover_reviews(report, path):
     """Reparse saved evidence without network access; preserve original records."""
     registry = report.get("reviews", {})
     cache = report.setdefault("check_reviews", {})
-    for dish in eligible_dishes(report):
+    dishes = list(eligible_dishes(report))
+    for entry in report.get("correction_proposals", {}).values():
+        proposal = (entry.get("result") or {}).get("proposal")
+        if isinstance(proposal, dict):
+            key = approval_key(report["city"], report["country"], proposal)
+            if entry.get("audit_key") == key and key in registry:
+                dishes.append(proposal)
+    for dish in dishes:
         key = approval_key(report["city"], report["country"], dish)
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 3:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 4:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
@@ -488,7 +495,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=3)
+                             recovery_status="editorial_review_required", recovery_cache_version=4)
     save_report(path, report)
     return report
 
