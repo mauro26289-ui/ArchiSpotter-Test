@@ -62,6 +62,15 @@ class ResearchTests(unittest.TestCase):
         report["validation_errors"].append("dish_1:category")
         self.assertEqual(eligible_dishes(report), [])
 
+    def test_saved_destination_matching_case_insensitive(self):
+        from gastronomy_v2 import same_destination
+        saved = {"city": "Palermo", "country": "Italy"}
+        self.assertTrue(same_destination(saved, "palermo", "italy"))
+        self.assertTrue(same_destination(saved, "  PALERMO ", " ITALY "))
+        self.assertFalse(same_destination(saved, "Roma", "Italy"))
+        self.assertFalse(same_destination(saved, "Palermo", "Spain"))
+        self.assertFalse(same_destination({"city": None, "country": "Italy"}, "Palermo", "Italy"))
+
     def test_source_eligibility(self):
         self.assertTrue(eligible_source("https://example.org/food"))
         for url in ("http://example.org", "https://en.wikipedia.org/wiki/Food",
