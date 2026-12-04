@@ -132,6 +132,22 @@ def propose_dish_replacement(report, dish, transport=None):
         pass
     return result
 
+def propose_category_correction(report, dish):
+    """Use a cited rejection that explicitly identifies the alternative category."""
+    from gastronomy_v2 import eligible_source
+    import re
+    key = approval_key(report["city"], report["country"], dish)
+    row = report.get("reviews", {}).get(key, {}).get("checks", {}).get("category", {})
+    if row.get("verdict") != "fail" or not row.get("sources") or not all(eligible_source(u) for u in row["sources"]):
+        return None
+    explanation = row.get("explanation", "").lower()
+    target = "street_food" if dish["category"] == "restaurant" else "restaurant"
+    pattern = r"\b(?:traditionally|typically|primarily) (?:a |served as )?street food\b" if target == "street_food" else r"\b(?:traditionally|typically|primarily) (?:a |served as )?restaurant dish\b"
+    if not re.search(pattern, explanation):
+        return None
+    return {"original_key": key, "proposal": dict(dish, category=target),
+            "reason": "cited_category_rejection", "publication_allowed": False, "requires_review": True}
+
 def process_corrections(report, path, transport=None, budget=2):
     from gastronomy_v2 import eligible_dishes, save_report
     registry = report.setdefault("correction_proposals", {})
@@ -142,7 +158,9 @@ def process_corrections(report, path, transport=None, budget=2):
             continue
         checks = review.get("checks",{})
         verdict = lambda k: checks.get(k,{}).get("verdict")
-        if verdict("local_identity") == "fail":
+        if verdict("category") == "fail" and propose_category_correction(report, dish):
+            kind, fn = "category", propose_category_correction
+        elif verdict("local_identity") == "fail":
             kind, fn = "replacement", propose_dish_replacement
         elif verdict("local_identity") == verdict("category") == "pass":
             if verdict("description") in ("fail","uncertain"):
@@ -156,13 +174,13 @@ def process_corrections(report, path, transport=None, budget=2):
         else:
             continue
         token = key + ":" + kind
-        if token in registry or (kind != "history" and budget <= 0):
+        if token in registry or (kind not in ("history", "category") and budget <= 0):
             continue
         if kind != "history":
             budget -= 1
         registry[token] = {"status":"started","original_key":key,"kind":kind}
         save_report(path,report)
-        proposal = fn(report,dish) if kind == "history" else fn(report,dish,transport)
+        proposal = fn(report,dish) if kind in ("history", "category") else fn(report,dish,transport)
         registry[token] = {"status":"review_required" if proposal and proposal.get("proposal") else "incomplete",
                            "kind":kind,"original_key":key,"result":proposal}
         save_report(path,report)
