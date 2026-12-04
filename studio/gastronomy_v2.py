@@ -200,6 +200,15 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
                         matches = [u for u in cited if canonical(u) == canonical(url)]
                         if len(matches) == 1:
                             urls[j] = matches[0]
+            # Recover only URLs explicitly cited in this check's own explanation.
+            # Never promote merely consulted URLs or citations from another check.
+            explanation = row.get("explanation", "")
+            if isinstance(explanation, str) and isinstance(urls, list):
+                embedded = [u for u in re.findall(r"\]\((https://[^\s)]+)\)", explanation)
+                            if u in cited and eligible_source(u)]
+                if embedded and (not urls or any(not isinstance(u, str) or u not in cited or not eligible_source(u) for u in urls)):
+                    urls = list(dict.fromkeys(embedded))
+                    row["sources"] = urls
             needs_sources = key != "translations" and not (key == "history" and
                 all(not v["history"].strip() for v in dish["languages"].values()))
             if (row.get("verdict") in ("pass", "fail", "uncertain")
@@ -438,7 +447,7 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 1:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 2:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
@@ -458,7 +467,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=1)
+                             recovery_status="editorial_review_required", recovery_cache_version=2)
     save_report(path, report)
     return report
 
