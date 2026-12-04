@@ -50,7 +50,7 @@ class ResearchTests(unittest.TestCase):
         from gastronomy_v2 import eligible_dishes
         url = "https://example.org/food"
         dish = {"name":"A", "sources":[url], "local_identity_sources":[url]}
-        report = {"dishes":[dish], "validation_errors":["dish_1:sources","dish_1:local_identity_sources"],
+        report = {"city":"Palermo", "country":"Italy", "dishes":[dish], "validation_errors":["dish_1:sources","dish_1:local_identity_sources"],
                   "publication_allowed":False, "response":{"output":[{"type":"web_search_call",
                   "action":{"sources":[{"url":url+"?utm_source=openai"}]}}]}}
         self.assertEqual(eligible_dishes(report), [dish])
