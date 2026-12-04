@@ -219,7 +219,23 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
                 checks[key] = row
     except (ValueError, KeyError, TypeError, AttributeError):
         checks = {}
-    return {"checks": checks, "approved": all(checks.get(k, {}).get("verdict") == "pass"
+    # Missing citations are not factual failures. Preserve a candidate for explicit
+    # editorial verification, never automatically transfer another check's approval.
+    candidates = {}
+    if "description" in requested and not checks.get("description"):
+        try:
+            row = raw.get("description", {})
+            identity = checks.get("local_identity", {})
+            if (row.get("verdict") == "pass" and row.get("sources") == []
+                    and identity.get("verdict") == "pass" and identity.get("sources")):
+                candidates["description"] = {
+                    "verdict": "pass", "explanation": row["explanation"],
+                    "sources": identity["sources"],
+                    "evidence_explanation": identity["explanation"],
+                    "requires_editorial_verification": True}
+        except (NameError, KeyError, TypeError, AttributeError):
+            pass
+    return {"evidence_candidates": candidates, "checks": checks, "approved": all(checks.get(k, {}).get("verdict") == "pass"
             for k in requested), "response": response}
 
 def approval_key(city, country, dish):
@@ -451,10 +467,11 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 2:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 3:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
+        report.setdefault("evidence_candidates", {}).update({key: recovered.get("evidence_candidates", {})})
         for c in REVIEW_CHECKS:
             if not checks.get(c) and recovered["checks"].get(c):
                 checks[c] = recovered["checks"][c]
@@ -471,7 +488,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=2)
+                             recovery_status="editorial_review_required", recovery_cache_version=3)
     save_report(path, report)
     return report
 
