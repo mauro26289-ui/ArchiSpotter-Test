@@ -46,6 +46,22 @@ class ResearchTests(unittest.TestCase):
         self.assertIn("dish_2:es:repeated_text", errors)
         self.assertIn("dish_2:sources", errors)
 
+    def test_consulted_draft_can_enter_audit_without_approval(self):
+        from gastronomy_v2 import eligible_dishes
+        url = "https://example.org/food"
+        dish = {"name":"A", "sources":[url], "local_identity_sources":[url]}
+        report = {"dishes":[dish], "validation_errors":["dish_1:sources","dish_1:local_identity_sources"],
+                  "publication_allowed":False, "response":{"output":[{"type":"web_search_call",
+                  "action":{"sources":[{"url":url+"?utm_source=openai"}]}}]}}
+        self.assertEqual(eligible_dishes(report), [dish])
+        self.assertFalse(report["publication_allowed"])
+        self.assertEqual(photo_manifest(report)["dishes"], [])
+        dish["sources"] = [url+"?recipe=other"]
+        self.assertEqual(eligible_dishes(report), [])
+        dish["sources"] = [url]
+        report["validation_errors"].append("dish_1:category")
+        self.assertEqual(eligible_dishes(report), [])
+
     def test_source_eligibility(self):
         self.assertTrue(eligible_source("https://example.org/food"))
         for url in ("http://example.org", "https://en.wikipedia.org/wiki/Food",
