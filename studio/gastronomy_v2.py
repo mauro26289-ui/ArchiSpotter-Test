@@ -462,6 +462,12 @@ def recover_reviews(report, path):
     save_report(path, report)
     return report
 
+def same_destination(saved, city, country):
+    """Match a saved destination ignoring casing and surrounding spaces, without changing its stored identity."""
+    return (isinstance(saved.get("city"), str) and isinstance(saved.get("country"), str)
+            and saved["city"].strip().casefold() == city.strip().casefold()
+            and saved["country"].strip().casefold() == country.strip().casefold())
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--city", required=True)
@@ -496,7 +502,7 @@ def main():
             parser.error("--recover-audits requires offline resume only")
         path = Path(args.output)
         result = json.loads(path.read_text(encoding="utf-8"))
-        if (result.get("city"), result.get("country")) != (args.city.strip(), args.country.strip()):
+        if not same_destination(result, args.city, args.country):
             parser.error("Saved destination does not match")
         recover_reviews(result, path)
         if args.editorial_decisions:
@@ -512,7 +518,7 @@ def main():
     city, country = args.city.strip(), args.country.strip()
     if args.resume:
         result = json.loads(path.read_text(encoding="utf-8"))
-        if (result.get("city"), result.get("country")) != (city, country):
+        if not same_destination(result, city, country):
             parser.error("Saved destination does not match")
     else:
         if path.exists():
