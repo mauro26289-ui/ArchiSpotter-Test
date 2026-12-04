@@ -492,6 +492,7 @@ def main():
     parser.add_argument("--complete-missing", action="store_true")
     parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--recover-audits", action="store_true")
+    parser.add_argument("--corrections-only", action="store_true")
     parser.add_argument("--editorial-decisions", help="JSON file mapping exact recovered check hashes to editorial justifications")
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--propose-corrections", action="store_true")
@@ -550,6 +551,13 @@ def main():
         return
     if args.research_only:
         print("Initial research saved; downstream modules not executed.")
+        return
+    if args.corrections_only:
+        if not args.resume:
+            parser.error("--corrections-only requires resume")
+        from gastronomy_v2_corrections import process_corrections, audit_proposals
+        process_corrections(result, path, budget=0)
+        audit_proposals(result, path, retry_failed=args.retry_failed)
         return
     if args.audit_only:
         review_pending(result, path, retry_failed=args.retry_failed)
