@@ -447,6 +447,11 @@ def accept_recovered_checks(report, decisions, path):
     for dish in dishes:
         for c in REVIEW_CHECKS:
             active[check_key(report["city"], report["country"], dish, c)] = (dish, c)
+    provisional = dict(provisional)
+    for key, (dish, check) in active.items():
+        candidate = report.get("evidence_candidates", {}).get(approval_key(report["city"], report["country"], dish), {}).get(check)
+        if candidate and candidate.get("verdict") == "pass" and candidate.get("sources") and candidate.get("requires_editorial_verification") is True:
+            provisional.setdefault(key, candidate)
     for key, reason in decisions.items():
         if key not in active or provisional.get(key, {}).get("verdict") != "pass":
             raise ValueError("Decision must identify an active recovered passing check")
