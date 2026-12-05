@@ -483,6 +483,26 @@ def accept_recovered_checks(report, decisions, path):
             report["dishes"][index] = proposal
             entry["status"] = "approved"
             break
+    resolved = []
+    remaining = []
+    for error in report.get("validation_errors", []):
+        match = re.fullmatch(r"dish_(\d+):(sources|local_identity_sources)", error)
+        if match:
+            index = int(match.group(1)) - 1
+            if 0 <= index < len(report["dishes"]):
+                dish = report["dishes"][index]
+                review = registry.get(approval_key(report["city"], report["country"], dish), {})
+                check = "description" if match.group(2) == "sources" else "local_identity"
+                evidence = review.get("checks", {}).get(check, {})
+                urls = evidence.get("sources", [])
+                if review.get("approved") and evidence.get("verdict") == "pass" and urls and all(eligible_source(u) for u in urls):
+                    resolved.append({"error": error, "dish": dish["name"], "sources": urls, "resolution": "independent_audit"})
+                    continue
+        remaining.append(error)
+    report.setdefault("resolved_validation_errors", []).extend(resolved)
+    report["validation_errors"] = remaining
+    if len(report["dishes"]) == 5 and not remaining and all(registry.get(approval_key(report["city"], report["country"], d), {}).get("approved") for d in report["dishes"]):
+        report["status"] = "audited_candidates"
     save_report(path, report)
     return report
 
