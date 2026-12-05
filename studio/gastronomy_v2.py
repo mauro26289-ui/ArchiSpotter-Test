@@ -436,7 +436,15 @@ def accept_recovered_checks(report, decisions, path):
     provisional = report.get("recovered_check_reviews", {})
     registry = report.get("reviews", {})
     active = {}
-    for dish in eligible_dishes(report):
+    dishes = list(eligible_dishes(report))
+    proposals = []
+    for entry in report.get('correction_proposals', {}).values():
+        proposal = (entry.get('result') or {}).get('proposal')
+        if isinstance(proposal, dict) and entry.get('audit_key') == approval_key(report['city'], report['country'], proposal):
+            if any(approval_key(report['city'], report['country'], d) == entry['original_key'] for d in dishes):
+                proposals.append((entry, proposal))
+    dishes += [p for _, p in proposals]
+    for dish in dishes:
         for c in REVIEW_CHECKS:
             active[check_key(report["city"], report["country"], dish, c)] = (dish, c)
     for key, reason in decisions.items():
@@ -446,7 +454,7 @@ def accept_recovered_checks(report, decisions, path):
             raise ValueError("Editorial justification required")
     for key, reason in decisions.items():
         cache[key] = dict(provisional[key], editorial_acceptance=reason)
-    for dish in eligible_dishes(report):
+    for dish in dishes:
         key = approval_key(report["city"], report["country"], dish)
         row = registry.get(key)
         if not row or not row.get("offline_recovered"):
@@ -455,6 +463,21 @@ def accept_recovered_checks(report, decisions, path):
         row["checks"].update({c: cache[k] for c, k in keys.items() if k in cache})
         row["approved"] = all(cache.get(k, {}).get("verdict") == "pass" for k in keys.values())
         row["recovery_status"] = "accepted" if row["approved"] else "editorial_review_required"
+    for entry, proposal in proposals:
+        key = approval_key(report["city"], report["country"], proposal)
+        if not registry.get(key, {}).get("approved"):
+            continue
+        for index, original in enumerate(report["dishes"]):
+            if approval_key(report["city"], report["country"], original) != entry["original_key"]:
+                continue
+            if registry.get(entry["original_key"], {}).get("approved"):
+                break
+            if any(normalized(d["name"]) == normalized(proposal["name"]) for i,d in enumerate(report["dishes"]) if i != index):
+                break
+            report.setdefault("superseded_dishes", []).append(original)
+            report["dishes"][index] = proposal
+            entry["status"] = "approved"
+            break
     save_report(path, report)
     return report
 
