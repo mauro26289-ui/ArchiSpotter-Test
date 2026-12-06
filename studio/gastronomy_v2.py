@@ -332,7 +332,9 @@ def review_pending(report, path, transport=None, retry_failed=False):
     for dish in eligible_dishes(report):
         key = approval_key(report["city"], report["country"], dish)
         previous = registry.get(key)
-        if previous is not None:
+        identity_key = check_key(report["city"], report["country"], dish, "local_identity")
+        stale_identity = previous is not None and previous.get("checks", {}).get("local_identity", {}).get("verdict") == "pass" and report.get("check_reviews", {}).get(identity_key, {}).get("verdict") != "pass"
+        if previous is not None and not stale_identity:
             if not retry_failed or previous.get("approved"):
                 continue
             if all(previous.get("checks",{}).get(c,{}).get("verdict") == "pass" for c in REVIEW_CHECKS):
@@ -494,6 +496,8 @@ def accept_recovered_checks(report, decisions, path):
             active[check_key(report["city"], report["country"], dish, c)] = (dish, c)
     provisional = dict(provisional)
     for key, (dish, check) in active.items():
+        if check == "local_identity":
+            continue  # Old recovered identity evidence cannot certify the stricter policy.
         candidate = report.get("evidence_candidates", {}).get(approval_key(report["city"], report["country"], dish), {}).get(check)
         if candidate and candidate.get("verdict") == "pass" and candidate.get("sources") and candidate.get("requires_editorial_verification") is True:
             # A flagged contradiction must remain rejected unless an editor
@@ -503,7 +507,7 @@ def accept_recovered_checks(report, decisions, path):
             else:
                 provisional.setdefault(key, candidate)
     for key, reason in decisions.items():
-        if key not in active or provisional.get(key, {}).get("verdict") != "pass":
+        if key not in active or active[key][1] == "local_identity" or provisional.get(key, {}).get("verdict") != "pass":
             raise ValueError("Decision must identify an active recovered passing check")
         if not isinstance(reason, str) or not reason.strip():
             raise ValueError("Editorial justification required")
@@ -585,12 +589,12 @@ def recover_reviews(report, path):
         # Keep provisional verdicts separate from the approved cache.
         provisional = report.setdefault("recovered_check_reviews", {})
         for c, row in checks.items():
-            if c in REVIEW_CHECKS and row and row.get("verdict") in ("pass", "fail", "uncertain"):
+            if c != "local_identity" and c in REVIEW_CHECKS and row and row.get("verdict") in ("pass", "fail", "uncertain"):
                 provisional[check_key(report["city"], report["country"], dish, c)] = row
         # A valid independently cited verdict can be restored without editorial
         # intervention. Unverified candidates and contradictory failures cannot.
         for c, row in recovered["checks"].items():
-            if c not in REVIEW_CHECKS or row.get("verdict") != "pass":
+            if c == "local_identity" or c not in REVIEW_CHECKS or row.get("verdict") != "pass":
                 continue
             if c in recovered.get("evidence_candidates", {}):
                 continue
