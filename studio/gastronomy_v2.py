@@ -176,6 +176,8 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
     cited = {a.get("url") for p in parts for a in p.get("annotations", [])
              if a.get("type") == "url_citation" and isinstance(a.get("url"), str)}
     checks = {}
+    candidates = {}
+    consulted = {a.get('url') for item in response.get('output', []) if item.get('type') == 'web_search_call' for a in item.get('action', {}).get('sources', []) if isinstance(a.get('url'), str)}
     try:
         if response.get("status") != "completed":
             raise ValueError("incomplete")
@@ -217,11 +219,14 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
                 and all(isinstance(u, str) and u in cited and eligible_source(u) for u in urls)
                 and (row["verdict"] != "pass" or not needs_sources or urls)):
                 checks[key] = row
+            elif row.get("verdict") == "pass" and isinstance(explanation, str) and explanation.strip() and isinstance(urls, list) and urls:
+                matched = [u for u in consulted if eligible_source(u) and any(isinstance(v, str) and canonical(u) == canonical(v) for v in urls)]
+                if all(isinstance(v, str) and any(canonical(u) == canonical(v) for u in matched) for v in urls):
+                    candidates[key] = dict(row, sources=sorted(matched), requires_editorial_verification=True)
     except (ValueError, KeyError, TypeError, AttributeError):
         checks = {}
     # Missing citations are not factual failures. Preserve a candidate for explicit
     # editorial verification, never automatically transfer another check's approval.
-    candidates = {}
     if "description" in requested and not checks.get("description"):
         try:
             row = raw.get("description", {})
@@ -522,7 +527,7 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 4:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 5:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
@@ -543,7 +548,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=4)
+                             recovery_status="editorial_review_required", recovery_cache_version=5)
     save_report(path, report)
     return report
 
