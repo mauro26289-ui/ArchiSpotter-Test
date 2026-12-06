@@ -1,0 +1,66 @@
+name: Studio Gastronomy V3
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        required: true
+        default: paris
+        type: string
+      country:
+        required: true
+        default: france
+        type: string
+      ranked_names:
+        description: Repository input file with ten ranked names
+        required: true
+        default: studio/v3-input/paris.txt
+        type: string
+      reuse_run_id:
+        description: Previous V3 run ID
+        required: false
+        type: string
+      execution:
+        type: choice
+        options: [preview, live]
+        default: preview
+permissions:
+  contents: read
+  actions: read
+jobs:
+  v3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gastronomy-v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: inputs.reuse_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v3
+          path: studio-output-v3
+          run-id: ${{ inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
+      - name: Execute
+        env:
+          CITY: ${{ inputs.city }}
+          COUNTRY: ${{ inputs.country }}
+          NAMES: ${{ inputs.ranked_names }}
+          EXECUTION: ${{ inputs.execution }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          python -m py_compile studio/gastronomy_v3.py
+          if [ "$EXECUTION" = preview ]; then
+            PYTHONPATH=studio python -c 'import os; from pathlib import Path; from gastronomy_v3 import ranked_names; print(ranked_names(Path(os.environ["NAMES"]).read_text()))'
+          else
+            python studio/gastronomy_v3.py --city "$CITY" --country "$COUNTRY" --ranked-names "$NAMES" --output studio-output-v3/gastronomy-v3.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gastronomy-v3
+          path: studio-output-v3/
+          if-no-files-found: ignore
