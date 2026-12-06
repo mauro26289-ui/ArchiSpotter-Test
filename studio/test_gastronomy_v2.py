@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
-from gastronomy_v2 import research, validate, eligible_source, review_dish, REVIEW_CHECKS, review_pending, approval_key, photo_manifest
+from gastronomy_v2 import check_key, research, validate, eligible_source, review_dish, REVIEW_CHECKS, review_pending, approval_key, photo_manifest
 
 class ResearchTests(unittest.TestCase):
     def test_model_directs_search(self):
@@ -121,6 +121,8 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(photo_manifest(report)["dishes"], [])
         key = approval_key("City", "Country", dish)
         report["reviews"][key] = {"approved": True}
+        self.assertEqual(photo_manifest(report)["dishes"], [])
+        report["check_reviews"] = {check_key("City","Country",dish,"local_identity"):{"verdict":"pass"}}
         rows = photo_manifest(report)["dishes"]
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["providers"], ["unsplash", "pexels"])
@@ -134,6 +136,7 @@ class ResearchTests(unittest.TestCase):
                 "languages":{"en":{"description":"Ingredients"}}}
         report = {"city":"City","country":"Country","dishes":[dish],"validation_errors":[],
                   "reviews":{approval_key("City","Country",dish):{"approved":True}}}
+        report["check_reviews"] = {check_key("City","Country",dish,"local_identity"):{"verdict":"pass"}}
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/"research.json"
             with patch("gastronomy_v2_photos.process_photos",side_effect=RuntimeError("failure")), \
