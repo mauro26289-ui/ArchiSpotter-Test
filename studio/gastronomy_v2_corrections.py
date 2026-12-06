@@ -93,7 +93,11 @@ def propose_dish_replacement(report, dish, transport=None):
     if checks.get("local_identity",{}).get("verdict") != "fail":
         return None
     excluded = [d["name"] for d in report["dishes"]]
-    prompt = ("Find exactly one replacement dish genuinely associated with the destination. "
+    for entry in report.get("correction_proposals", {}).values():
+        proposal = (entry.get("result") or {}).get("proposal")
+        if isinstance(proposal, dict) and isinstance(proposal.get("name"), str):
+            excluded.append(proposal["name"])
+    prompt = ("Find exactly one replacement dish with documented city origin, a distinctive local variant, or historically established city-specific tradition. Mere popularity or regional origin elsewhere is insufficient. Return an empty object if no qualifying dish can be documented. "
               "Exclude all existing dish names and their aliases. Do not research or rewrite other dishes. "
               "Return a single JSON object with name, category (restaurant or street_food), "
               "local_identity, local_identity_sources, sources, languages (es,en,it, each with "
@@ -158,10 +162,10 @@ def process_corrections(report, path, transport=None, budget=2):
             continue
         checks = review.get("checks",{})
         verdict = lambda k: checks.get(k,{}).get("verdict")
-        if verdict("category") == "fail" and propose_category_correction(report, dish):
-            kind, fn = "category", propose_category_correction
-        elif verdict("local_identity") == "fail":
+        if verdict("local_identity") == "fail":
             kind, fn = "replacement", propose_dish_replacement
+        elif verdict("local_identity") == "pass" and verdict("category") == "fail" and propose_category_correction(report, dish):
+            kind, fn = "category", propose_category_correction
         elif verdict("local_identity") == verdict("category") == "pass":
             if verdict("description") in ("fail","uncertain"):
                 kind, fn = "description", propose_description_correction
@@ -176,7 +180,7 @@ def process_corrections(report, path, transport=None, budget=2):
         token = key + ":" + kind
         if token in registry or (kind not in ("history", "category") and budget <= 0):
             continue
-        if kind != "history":
+        if kind not in ("history", "category"):
             budget -= 1
         registry[token] = {"status":"started","original_key":key,"kind":kind}
         save_report(path,report)
