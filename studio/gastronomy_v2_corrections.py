@@ -152,8 +152,8 @@ def propose_category_correction(report, dish):
     return {"original_key": key, "proposal": dict(dish, category=target),
             "reason": "cited_category_rejection", "publication_allowed": False, "requires_review": True}
 
-def process_corrections(report, path, transport=None, budget=2):
-    from gastronomy_v2 import eligible_dishes, save_report
+def process_corrections(report, path, transport=None, budget=2, replacements_only=False):
+    from gastronomy_v2 import eligible_dishes, save_report, check_key
     registry = report.setdefault("correction_proposals", {})
     for dish in eligible_dishes(report):
         key = approval_key(report["city"],report["country"],dish)
@@ -177,6 +177,10 @@ def process_corrections(report, path, transport=None, budget=2):
                 continue
         else:
             continue
+        if replacements_only:
+            identity = report.get("check_reviews", {}).get(check_key(report["city"], report["country"], dish, "local_identity"), {})
+            if kind != "replacement" or identity.get("verdict") != "fail":
+                continue
         token = key + ":" + kind
         if token in registry or (kind not in ("history", "category") and budget <= 0):
             continue
@@ -190,9 +194,11 @@ def process_corrections(report, path, transport=None, budget=2):
         save_report(path,report)
     return registry
 
-def audit_proposals(report, path, transport=None, budget=2, retry_failed=False):
-    from gastronomy_v2 import review_pending, save_report, normalized
+def audit_proposals(report, path, transport=None, budget=2, retry_failed=False, replacements_only=False):
+    from gastronomy_v2 import review_pending, save_report, normalized, check_key
     for entry in report.get("correction_proposals",{}).values():
+        if replacements_only and entry.get("kind") != "replacement":
+            continue
         if (entry.get("status") != "review_required" and not (retry_failed and entry.get("status") == "audit_started")) or budget <= 0:
             continue
         proposal = (entry.get("result") or {}).get("proposal")
@@ -204,6 +210,11 @@ def audit_proposals(report, path, transport=None, budget=2, retry_failed=False):
             entry["status"]="obsolete"
             save_report(path,report)
             continue
+        if replacements_only:
+            original = report["dishes"][index]
+            identity = report.get("check_reviews", {}).get(check_key(report["city"], report["country"], original, "local_identity"), {})
+            if identity.get("verdict") != "fail":
+                continue
         if any(normalized(d["name"])==normalized(proposal["name"])
                for i,d in enumerate(report["dishes"]) if i!=index):
             entry["status"]="duplicate"
