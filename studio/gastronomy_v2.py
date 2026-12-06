@@ -185,6 +185,11 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
         raw = parsed.get("checks", parsed)
         for key in requested:
             row = raw.get(key, {})
+            if key == "history" and all(not v["history"].strip() for v in dish["languages"].values()):
+                checks[key] = {"verdict": "pass", "explanation": "Optional history is empty; no historical claim to verify.", "sources": []}
+                continue
+            if not isinstance(row, dict):
+                continue
             urls = row.get("sources")
             if isinstance(urls, list):
                 for j, url in enumerate(urls):
@@ -219,6 +224,12 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
                 and all(isinstance(u, str) and u in cited and eligible_source(u) for u in urls)
                 and (row["verdict"] != "pass" or not needs_sources or urls)):
                 checks[key] = row
+                if key == "category" and row["verdict"] == "fail":
+                    reason = explanation.casefold()
+                    if (dish.get("category") == "restaurant" and
+                        re.search(r"typically served in restaurants|normally served in restaurants|not a category of restaurants", reason)):
+                        candidates[key] = dict(row, verdict="pass", requires_editorial_verification=True,
+                                               original_verdict="fail", recovery_reason="possible category semantics contradiction")
             elif row.get("verdict") == "pass" and isinstance(explanation, str) and explanation.strip() and isinstance(urls, list) and urls:
                 matched = [u for u in consulted if eligible_source(u) and any(isinstance(v, str) and canonical(u) == canonical(v) for v in urls)]
                 if all(isinstance(v, str) and any(canonical(u) == canonical(v) for u in matched) for v in urls):
@@ -230,7 +241,7 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
     if "description" in requested and not checks.get("description"):
         try:
             row = raw.get("description", {})
-            identity = checks.get("local_identity", {})
+            identity = checks.get("local_identity") or candidates.get("local_identity", {})
             if (row.get("verdict") == "pass" and row.get("sources") == []
                     and identity.get("verdict") == "pass" and identity.get("sources")):
                 candidates["description"] = {
@@ -527,7 +538,7 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 5:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 6:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
@@ -548,7 +559,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=5)
+                             recovery_status="editorial_review_required", recovery_cache_version=6)
     save_report(path, report)
     return report
 
