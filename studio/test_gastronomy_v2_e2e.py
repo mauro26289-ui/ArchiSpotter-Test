@@ -45,7 +45,7 @@ class EndToEndTests(unittest.TestCase):
                      patch("gastronomy_v2_photos.visual_review",visual):
                     run_modules(report,path)
                     counts=(audit.call_count,restaurants.call_count,discover.call_count,verify.call_count)
-                    self.assertEqual(counts,(5,2,5,1))
+                    self.assertEqual(counts,(10,2,5,1))
                     run_modules(json.loads(path.read_text()),path)
                     self.assertEqual((audit.call_count,restaurants.call_count,discover.call_count,verify.call_count),counts)
                 package=json.loads((path.parent/"package.json").read_text())
