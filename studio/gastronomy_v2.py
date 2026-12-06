@@ -326,7 +326,7 @@ def check_key(city, country, dish, check):
     }
     return hashlib.sha256(json.dumps(base+fields[check],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
-def review_pending(report, path, transport=None, retry_failed=False):
+def review_pending(report, path, transport=None, retry_failed=False, identity_only=False):
     """Persist each completed review; never re-review an unchanged approved card."""
     registry = report.setdefault("reviews", {})
     for dish in eligible_dishes(report):
@@ -334,7 +334,12 @@ def review_pending(report, path, transport=None, retry_failed=False):
         previous = registry.get(key)
         identity_key = check_key(report["city"], report["country"], dish, "local_identity")
         stale_identity = previous is not None and previous.get("checks", {}).get("local_identity", {}).get("verdict") == "pass" and report.get("check_reviews", {}).get(identity_key, {}).get("verdict") != "pass"
-        if previous is not None and not stale_identity:
+        if identity_only:
+            if report.get("check_reviews", {}).get(identity_key, {}).get("verdict") == "pass":
+                continue
+            if identity_key in report.get("recovered_check_reviews", {}) and not retry_failed:
+                continue
+        elif previous is not None and not stale_identity:
             if not retry_failed or previous.get("approved"):
                 continue
             if all(previous.get("checks",{}).get(c,{}).get("verdict") == "pass" for c in REVIEW_CHECKS):
@@ -344,6 +349,8 @@ def review_pending(report, path, transport=None, retry_failed=False):
         provisional = report.setdefault("recovered_check_reviews", {})
         pending = tuple(c for c in REVIEW_CHECKS if keys[c] not in cache and
                         (keys[c] not in provisional or (retry_failed and provisional[keys[c]].get("verdict") != "pass")))
+        if identity_only:
+            pending = tuple(c for c in pending if c == "local_identity")
         fresh = {}
         batches = []
         if "local_identity" in pending:
@@ -634,6 +641,7 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--complete-missing", action="store_true")
     parser.add_argument("--audit-only", action="store_true")
+    parser.add_argument("--identity-only", action="store_true")
     parser.add_argument("--recover-audits", action="store_true")
     parser.add_argument("--corrections-only", action="store_true")
     parser.add_argument("--editorial-decisions", help="JSON file mapping exact recovered check hashes to editorial justifications")
@@ -642,6 +650,8 @@ def main():
     args = parser.parse_args()
     if not args.city.strip() or not args.country.strip():
         parser.error("City and country are required")
+    if args.identity_only and not args.audit_only:
+        parser.error("--identity-only requires --audit-only")
     if args.audit_only and (not args.resume or not args.live or args.complete_missing or args.research_only or args.propose_corrections):
         parser.error("--audit-only requires live resume without completion or corrections")
     if args.complete_missing and (not args.resume or not args.live or args.retry_failed or args.propose_corrections or args.research_only):
@@ -703,7 +713,7 @@ def main():
         audit_proposals(result, path, retry_failed=args.retry_failed)
         return
     if args.audit_only:
-        review_pending(result, path, retry_failed=args.retry_failed)
+        review_pending(result, path, retry_failed=args.retry_failed, identity_only=args.identity_only)
         return
     run_modules(result, path, retry_failed=args.retry_failed, propose_corrections=args.propose_corrections)
 
