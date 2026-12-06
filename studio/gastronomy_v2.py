@@ -510,7 +510,17 @@ def accept_recovered_checks(report, decisions, path):
     provisional = dict(provisional)
     for key, (dish, check) in active.items():
         if check == "local_identity":
-            continue  # Old recovered identity evidence cannot certify the stricter policy.
+            candidate = report.get("strict_identity_candidates", {}).get(approval_key(report["city"], report["country"], dish), {})
+            if (candidate.get("identity_policy") == "strict-city-identity-v1"
+                    and candidate.get("verdict") in ("pass", "fail")
+                    and candidate.get("response_id")
+                    and candidate.get("matched_sources")
+                    and all(eligible_source(u) for u in candidate["matched_sources"])
+                    and candidate.get("requires_editorial_verification") is True):
+                provisional[key] = dict(candidate, sources=candidate["matched_sources"])
+            else:
+                provisional.pop(key, None)
+            continue
         candidate = report.get("evidence_candidates", {}).get(approval_key(report["city"], report["country"], dish), {}).get(check)
         if candidate and candidate.get("verdict") == "pass" and candidate.get("sources") and candidate.get("requires_editorial_verification") is True:
             # A flagged contradiction must remain rejected unless an editor
@@ -520,7 +530,7 @@ def accept_recovered_checks(report, decisions, path):
             else:
                 provisional.setdefault(key, candidate)
     for key, reason in decisions.items():
-        if key not in active or active[key][1] == "local_identity" or provisional.get(key, {}).get("verdict") != "pass":
+        if key not in active or provisional.get(key, {}).get("verdict") not in (("pass", "fail") if active[key][1] == "local_identity" else ("pass",)):
             raise ValueError("Decision must identify an active recovered passing check")
         if not isinstance(reason, str) or not reason.strip():
             raise ValueError("Editorial justification required")
