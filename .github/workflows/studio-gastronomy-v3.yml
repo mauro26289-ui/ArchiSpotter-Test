@@ -21,7 +21,7 @@ on:
         type: string
       execution:
         type: choice
-        options: [preview, live]
+        options: [preview, live, images-only]
         default: preview
 permissions:
   contents: read
@@ -46,6 +46,7 @@ jobs:
           CITY: ${{ inputs.city }}
           COUNTRY: ${{ inputs.country }}
           NAMES: ${{ inputs.ranked_names }}
+          V3_IMAGES_ONLY: ${{ inputs.execution == 'images-only' && '1' || '0' }}
           EXECUTION: ${{ inputs.execution }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -54,6 +55,10 @@ jobs:
           if [ "$EXECUTION" = preview ]; then
             PYTHONPATH=studio python -c 'import os; from pathlib import Path; from gastronomy_v3 import ranked_names; print(ranked_names(Path(os.environ["NAMES"]).read_text()))'
           else
+            if [ "$EXECUTION" = images-only ]; then
+              test -s studio-output-v3/gastronomy-v3.json
+              unset OPENAI_API_KEY
+            fi
             python studio/gastronomy_v3.py --city "$CITY" --country "$COUNTRY" --ranked-names "$NAMES" --output studio-output-v3/gastronomy-v3.json
           fi
       - uses: actions/upload-artifact@v4
