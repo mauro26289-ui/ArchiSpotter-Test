@@ -573,6 +573,34 @@ def accept_recovered_checks(report, decisions, path):
     save_report(path, report)
     return report
 
+def recover_strict_identity(response, dish):
+    """Recover only evidence from an actual strict identity-only search."""
+    queries = [q for item in response.get("output", []) if item.get("type") == "web_search_call"
+               for q in item.get("action", {}).get("queries", []) if isinstance(q, str)]
+    if not any("Local identity is an eliminatory gate" in q and
+               'Only review these requested checks: ["local_identity"]' in q for q in queries):
+        return None
+    if response.get("status") != "completed":
+        return None
+    parts = [p for item in response.get("output", []) if item.get("type") == "message"
+             for p in item.get("content", []) if p.get("type") == "output_text"]
+    try:
+        row = parse_json_text(parts)["checks"]["local_identity"]
+        if row["verdict"] not in ("pass", "fail", "uncertain") or not row["explanation"].strip():
+            return None
+        from urllib.parse import urlsplit, parse_qsl
+        def canonical(u):
+            p = urlsplit(u)
+            return (p.scheme, p.netloc, p.path, tuple(sorted((k,v) for k,v in parse_qsl(p.query, keep_blank_values=True)
+                    if (k,v) != ("utm_source","openai"))), p.fragment)
+        consulted = [a["url"] for item in response.get("output", []) if item.get("type") == "web_search_call"
+                     for a in item.get("action", {}).get("sources", []) if isinstance(a.get("url"), str) and eligible_source(a["url"])]
+        matched = [u for u in consulted if any(canonical(u) == canonical(v) for v in row["sources"] if isinstance(v,str))]
+        return dict(row, matched_sources=sorted(set(matched)), requires_editorial_verification=True,
+                    identity_policy="strict-city-identity-v1", response_id=response.get("id"))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+
 def recover_reviews(report, path):
     """Reparse saved evidence without network access; preserve original records."""
     registry = report.get("reviews", {})
@@ -589,10 +617,21 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 8:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 9:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
+        strict = recover_strict_identity(old["response"], dish)
+        if strict:
+            report.setdefault("strict_identity_candidates", {})[key] = strict
+            verified = parse_review_response(old["response"], dish, requested=("local_identity",))["checks"].get("local_identity")
+            if verified:
+                checks["local_identity"] = verified
+                identity_key = check_key(report["city"], report["country"], dish, "local_identity")
+                if verified["verdict"] == "pass":
+                    cache[identity_key] = verified
+                else:
+                    report.setdefault("recovered_check_reviews", {})[identity_key] = verified
         report.setdefault("evidence_candidates", {}).update({key: recovered.get("evidence_candidates", {})})
         report.setdefault("alternative_sources", {})[key] = recovered.get("alternative_sources", {})
         for c in REVIEW_CHECKS:
@@ -621,7 +660,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=8)
+                             recovery_status="editorial_review_required", recovery_cache_version=9)
     save_report(path, report)
     return report
 
