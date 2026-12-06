@@ -11,13 +11,13 @@ class RetryTests(unittest.TestCase):
         good={"checks":{k:{"verdict":"pass"} for k in REVIEW_CHECKS}}
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/"research.json"
-            with patch("gastronomy_v2.review_dish",side_effect=[{"checks":{}},good,good]) as audit:
+            with patch("gastronomy_v2.review_dish",side_effect=[{"checks":{}},good]) as audit:
                 review_pending(report,path)
                 review_pending(report,path)
                 self.assertEqual(audit.call_count,1)
                 review_pending(report,path,retry_failed=True)
                 review_pending(report,path,retry_failed=True)
-                self.assertEqual(audit.call_count,3)
+                self.assertEqual(audit.call_count,2)
                 self.assertTrue(report["review_history"])
 
     def test_photo_discovery_retry(self):
