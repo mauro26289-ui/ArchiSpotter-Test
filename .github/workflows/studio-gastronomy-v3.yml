@@ -49,7 +49,6 @@ jobs:
           V3_IMAGES_ONLY: ${{ inputs.execution == 'images-only' && '1' || '0' }}
           EXECUTION: ${{ inputs.execution }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           python -m py_compile studio/gastronomy_v3.py
           if [ "$EXECUTION" = preview ]; then
