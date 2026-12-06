@@ -234,7 +234,7 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
                 and isinstance(row.get("explanation"), str) and row["explanation"].strip()
                 and isinstance(urls, list)
                 and all(isinstance(u, str) and u in cited and eligible_source(u) for u in urls)
-                and (row["verdict"] != "pass" or not needs_sources or urls)):
+                and (not needs_sources or urls)):
                 checks[key] = row
                 if key == "category" and row["verdict"] == "fail":
                     reason = explanation.casefold()
@@ -242,7 +242,7 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
                         re.search(r"typically served in restaurants|normally served in restaurants|not a category of restaurants", reason)):
                         candidates[key] = dict(row, verdict="pass", requires_editorial_verification=True,
                                                original_verdict="fail", recovery_reason="possible category semantics contradiction")
-            elif row.get("verdict") == "pass" and isinstance(explanation, str) and explanation.strip() and isinstance(urls, list) and urls:
+            elif row.get("verdict") in ("pass", "fail", "uncertain") and isinstance(explanation, str) and explanation.strip() and isinstance(urls, list) and urls:
                 matched = [u for u in consulted if eligible_source(u) and any(isinstance(v, str) and canonical(u) == canonical(v) for v in urls)]
                 if all(isinstance(v, str) and any(canonical(u) == canonical(v) for u in matched) for v in urls):
                     candidates[key] = dict(row, sources=sorted(matched), requires_editorial_verification=True)
@@ -353,26 +353,26 @@ def review_pending(report, path, transport=None, retry_failed=False, identity_on
         if identity_only:
             pending = tuple(c for c in pending if c == "local_identity")
         fresh = {}
-        batches = []
-        if "local_identity" in pending:
-            batches.append(("local_identity",))
-        batches.append(tuple(c for c in pending if c != "local_identity"))
+        batches = [pending] if ("local_identity" in pending or cache.get(keys["local_identity"], {}).get("verdict") == "pass") else []
         responses = []
         for batch in batches:
             if not batch:
                 continue
-            if batch != ("local_identity",) and cache.get(keys["local_identity"], {}).get("verdict") != "pass":
-                continue
             fresh = review_dish(report["city"],report["country"],dish,transport,requested=batch)
             responses.append(fresh.get("response"))
+            if fresh.get("evidence_candidates"):
+                report.setdefault("evidence_candidates", {}).setdefault(key, {}).update(fresh["evidence_candidates"])
+            identity_pass = fresh.get("checks", {}).get("local_identity", cache.get(keys["local_identity"], {})).get("verdict") == "pass"
             for c in batch:
+                if c != "local_identity" and not identity_pass:
+                    continue
                 check = fresh.get("checks",{}).get(c,{})
                 if check.get("verdict") == "pass":
                     cache[keys[c]] = check
                     provisional.pop(keys[c], None)
                 elif check:
                     provisional[keys[c]] = check
-        checks = {c:cache.get(keys[c],provisional.get(keys[c],fresh.get("checks",{}).get(c,{}))) for c in REVIEW_CHECKS}
+        checks = {c:cache.get(keys[c],provisional.get(keys[c],{})) for c in REVIEW_CHECKS}
         unresolved = any(keys[c] in provisional and keys[c] not in cache for c in REVIEW_CHECKS)
         if previous is not None:
             report.setdefault("review_history", {}).setdefault(key, []).append(previous)
