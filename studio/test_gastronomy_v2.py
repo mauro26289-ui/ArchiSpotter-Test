@@ -158,6 +158,23 @@ class ResearchTests(unittest.TestCase):
                 self.assertTrue(all(c.args[2]["name"] == "A" for c in audit.call_args_list))
                 self.assertEqual(report["status"],"needs_review")
 
+    def test_identity_only_migrates_without_other_checks(self):
+        dish = {"name":"Dish"}
+        report = {"city":"City","country":"Country","dishes":[dish],"validation_errors":[]}
+        key = approval_key("City","Country",dish)
+        report["reviews"] = {key:{"approved":True,"checks":{"local_identity":{"verdict":"pass"}}}}
+        desc = check_key("City","Country",dish,"description")
+        report["check_reviews"] = {desc:{"verdict":"pass"}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"research.json"
+            with patch("gastronomy_v2.review_dish",return_value={"checks":{"local_identity":{"verdict":"pass"}}}) as audit:
+                review_pending(report,path,identity_only=True)
+                review_pending(report,path,identity_only=True)
+                audit.assert_called_once()
+                self.assertEqual(audit.call_args.kwargs["requested"],("local_identity",))
+                self.assertEqual(report["check_reviews"][desc],{"verdict":"pass"})
+                self.assertFalse(report["reviews"][key]["approved"])
+
     def test_failed_identity_blocks_downstream(self):
         report = {"city":"City","country":"Country","dishes":[{"name":"Dish"}],"validation_errors":[]}
         with tempfile.TemporaryDirectory() as folder:
