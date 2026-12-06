@@ -377,12 +377,18 @@ def review_pending(report, path, transport=None, retry_failed=False):
     save_report(path, report)
     return report
 
+def current_text_approval(report, dish):
+    key = approval_key(report["city"], report["country"], dish)
+    identity = check_key(report["city"], report["country"], dish, "local_identity")
+    return (report.get("reviews", {}).get(key, {}).get("approved") is True
+            and report.get("check_reviews", {}).get(identity, {}).get("verdict") == "pass")
+
 def photo_manifest(report):
     """Only unchanged, approved cards may enter image discovery."""
     rows = []
     for dish in report["dishes"]:
         key = approval_key(report["city"], report["country"], dish)
-        if not report.get("reviews", {}).get(key, {}).get("approved"):
+        if not current_text_approval(report, dish):
             continue
         rows.append({"approval_key": key, "name": dish["name"],
                      "queries": [dish["name"], dish["name"] + " " + report["city"]],
