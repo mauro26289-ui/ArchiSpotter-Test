@@ -461,8 +461,7 @@ def complete_missing(report, path, transport=None):
     else:
         report["completion_attempt"]["status"] = "needs_review"
         report["completion_attempt"]["validation_errors"] = errors
-    save_report(path, report)
-    return report
+    return accept_recovered_checks(report, {}, path)
 
 def accept_recovered_checks(report, decisions, path):
     """Explicit editorial acceptance of exact, previously recovered passing checks."""
@@ -561,7 +560,7 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 7:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 8:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
@@ -576,6 +575,16 @@ def recover_reviews(report, path):
         for c, row in checks.items():
             if c in REVIEW_CHECKS and row and row.get("verdict") in ("pass", "fail", "uncertain"):
                 provisional[check_key(report["city"], report["country"], dish, c)] = row
+        # A valid independently cited verdict can be restored without editorial
+        # intervention. Unverified candidates and contradictory failures cannot.
+        for c, row in recovered["checks"].items():
+            if c not in REVIEW_CHECKS or row.get("verdict") != "pass":
+                continue
+            if c in recovered.get("evidence_candidates", {}):
+                continue
+            k = check_key(report["city"], report["country"], dish, c)
+            if checks.get(c) == row and cache.get(k, {}).get("verdict") not in ("fail", "uncertain"):
+                cache.setdefault(k, row)
         # Empty optional history is a deterministic check, not a factual claim.
         if all(not v["history"].strip() for v in dish["languages"].values()):
             row = {"verdict": "pass", "explanation": "Optional history is empty; no historical claim to verify.", "sources": []}
@@ -583,7 +592,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=7)
+                             recovery_status="editorial_review_required", recovery_cache_version=8)
     save_report(path, report)
     return report
 
