@@ -33,3 +33,16 @@ class IdentityRecoveryTests(unittest.TestCase):
         response = self.response()
         response["status"] = "incomplete"
         self.assertIsNone(recover_strict_identity(response, {}))
+
+    def test_real_api_escaped_query_and_fenced_json(self):
+        response = self.response()
+        action = response["output"][0]["action"]
+        action["queries"] = [q.replace(chr(34), chr(92)+chr(34)) for q in action["queries"]]
+        action["query"] = action["queries"][0]
+        part = response["output"][1]["content"][0]
+        part["text"] = "```json\n" + part["text"] + "\n``` "
+        result = recover_strict_identity(response, {})
+        self.assertIsNotNone(result)
+        self.assertEqual(result["verdict"], "fail")
+        self.assertEqual(result["matched_sources"], ["https://example.org/local?utm_source=openai"])
+        self.assertTrue(result["requires_editorial_verification"])
