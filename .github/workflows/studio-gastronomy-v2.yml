@@ -34,7 +34,7 @@ on:
       execution:
         description: Execution
         type: choice
-        options: [preview, research-only, complete-missing, audit-only, recover-audits, corrections-only, research]
+        options: [preview, research-only, complete-missing, identity-only, audit-only, recover-audits, corrections-only, research]
         default: preview
 permissions:
   contents: read
@@ -96,6 +96,10 @@ jobs:
           if [ "$EXECUTION" = corrections-only ]; then
             test -n "$REUSE_RUN_ID"
             args+=(--live --corrections-only)
+          fi
+          if [ "$EXECUTION" = identity-only ]; then
+            test -n "$REUSE_RUN_ID"
+            args+=(--live --audit-only --identity-only)
           fi
           if [ "$EXECUTION" = audit-only ]; then
             test -n "$REUSE_RUN_ID"
