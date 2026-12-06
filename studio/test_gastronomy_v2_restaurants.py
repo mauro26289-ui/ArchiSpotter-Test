@@ -1,7 +1,7 @@
 import unittest
 import json
 from unittest.mock import Mock
-from gastronomy_v2 import approval_key
+from gastronomy_v2 import check_key, approval_key
 from gastronomy_v2_restaurants import restaurant_manifest, discover_restaurants, validate_restaurants, audit_restaurant, RESTAURANT_CHECKS, process_restaurants
 
 class RestaurantTests(unittest.TestCase):
@@ -13,6 +13,8 @@ class RestaurantTests(unittest.TestCase):
         transport.assert_not_called()
         key = approval_key("City","Country",dish)
         report["reviews"][key] = {"approved":True}
+        self.assertEqual(restaurant_manifest(report)["dishes"], [])
+        report["check_reviews"] = {check_key("City","Country",dish,"local_identity"):{"verdict":"pass"}}
         manifest = restaurant_manifest(report)
         self.assertEqual(manifest["dishes"][0]["name"],"Dish")
         transport.return_value = {"status":"completed","output":[{"type":"message","content":[
