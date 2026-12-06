@@ -561,11 +561,12 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 6:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 7:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
         report.setdefault("evidence_candidates", {}).update({key: recovered.get("evidence_candidates", {})})
+        report.setdefault("alternative_sources", {})[key] = recovered.get("alternative_sources", {})
         for c in REVIEW_CHECKS:
             if not checks.get(c) and recovered["checks"].get(c):
                 checks[c] = recovered["checks"][c]
@@ -582,7 +583,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=6)
+                             recovery_status="editorial_review_required", recovery_cache_version=7)
     save_report(path, report)
     return report
 
