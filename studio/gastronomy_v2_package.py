@@ -1,6 +1,6 @@
 """Conservative delivery summary; never authorizes publication."""
 import json
-from gastronomy_v2 import approval_key, eligible_dishes
+from gastronomy_v2 import current_text_approval, approval_key, eligible_dishes
 
 def build_package(report, folder):
     from pathlib import Path
@@ -18,7 +18,7 @@ def build_package(report, folder):
     eligible = {approval_key(report["city"],report["country"],d) for d in eligible_dishes(report)}
     for dish in report.get("dishes",[]):
         key = approval_key(report["city"],report["country"],dish)
-        approved = key in eligible and report.get("reviews",{}).get(key,{}).get("approved") is True
+        approved = key in eligible and current_text_approval(report, dish)
         cards.append({"approval_key":key,"dish":dish,"text_approved":approved})
     return {"city":report["city"],"country":report["country"],"cards":cards,
             "text_approved_count":sum(c["text_approved"] for c in cards),
