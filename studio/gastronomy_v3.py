@@ -40,11 +40,20 @@ def image_candidates(name):
     """Pexels search results are leads, not verified dish photographs."""
     key=os.getenv("PEXELS_API_KEY")
     if not key:
-        return []
-    url="https://api.pexels.com/v1/search?"+urllib.parse.urlencode({"query":name+" food","per_page":5})
-    req=urllib.request.Request(url,headers={"Authorization":key})
-    with urllib.request.urlopen(req,timeout=30) as response:
-        data=json.load(response)
+        raise RuntimeError("PEXELS_API_KEY is missing; configure the repository secret")
+    aliases={"Soufflé au chocolat":"chocolate souffle","Châteaubriand":"chateaubriand beef tenderloin","Croissant":"butter croissant","Crème brûlée":"creme brulee","Crêpes":"French crepes","Steak au poivre":"peppercorn steak","Gratin dauphinois":"potato gratin","Magret de canard":"seared duck breast","Galette de Bretagne":"buckwheat savory crepe","Kouign-amann":"kouign amann"}
+    results=[]
+    for query in dict.fromkeys([name,aliases.get(name,name+" food")]):
+        url="https://api.pexels.com/v1/search?"+urllib.parse.urlencode({"query":query,"per_page":5})
+        req=urllib.request.Request(url,headers={"Authorization":key})
+        with urllib.request.urlopen(req,timeout=30) as response:
+            data=json.load(response)
+        print(f"Pexels: {query}: {len(data.get('photos',[]))} candidates")
+        results.extend(data.get("photos",[]))
+        if results:
+            break
+    data={"photos":results}
+
     return [{"id":p["id"],"page":p["url"],"image_url":p["src"]["large"],
              "author":p["photographer"],"alt":p.get("alt",""),
              "license_url":"https://www.pexels.com/license/",
@@ -58,6 +67,8 @@ def run(city,country,names,path,transport=request,photos=image_candidates):
         raise ValueError("Different destination")
     if [d["name"] for d in report["dishes"]]!=names[:len(report["dishes"])]:
         raise ValueError("Ranking changed")
+    if os.getenv("V3_IMAGES_ONLY")=="1" and len(report["dishes"])!=10:
+        raise ValueError("Images-only requires ten saved descriptions; no paid calls made")
     for rank,name in enumerate(names,1):
         if rank<=len(report["dishes"]):
             continue
