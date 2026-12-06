@@ -38,8 +38,10 @@ def describe(city, country, name, transport=request):
 
 def image_candidates(name):
     """Discover openly licensed image leads through Openverse; no API key."""
+    aliases={"Soufflé au chocolat":"chocolate souffle dessert","Châteaubriand":"chateaubriand beef tenderloin","Galette de Bretagne":"buckwheat savory crepe"}
+    query=aliases.get(name,name)
     url="https://api.openverse.org/v1/images/?"+urllib.parse.urlencode({
-        "q":name,"page_size":5,"license":"cc0,pdm,by","mature":"false"})
+        "q":query,"page_size":5,"license":"cc0,pdm,by","mature":"false"})
     req=urllib.request.Request(url,headers={"User-Agent":"ArchiSpotter/3.0 (image discovery)"})
     with urllib.request.urlopen(req,timeout=30) as response:
         data=json.load(response)
@@ -75,9 +77,14 @@ def run(city,country,names,path,transport=request,photos=image_candidates):
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2))
         tmp.replace(path)
     for dish in report["dishes"]:
-        if dish.get("image") or dish.get("image_candidates"):
+        if dish.get("image"):
             continue
-        dish["image_candidates"]=photos(dish["name"])
+        retry_names={"Soufflé au chocolat","Châteaubriand","Galette de Bretagne"}
+        if dish.get("image_candidates") and (dish["name"] not in retry_names or dish.get("image_search_revision")==2):
+            continue
+        candidates=photos(dish["name"])
+        dish["image_candidates"]=candidates
+        dish["image_search_revision"]=2
         dish["image_status"]="pending_visual_and_license_review" if dish["image_candidates"] else "no_candidates"
         tmp=path.with_suffix(".tmp")
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2))
