@@ -37,27 +37,23 @@ def describe(city, country, name, transport=request):
             "sources":data.get("sources",[]), "usage":response.get("usage",{})}
 
 def image_candidates(name):
-    """Pexels search results are leads, not verified dish photographs."""
-    key=os.getenv("PEXELS_API_KEY")
-    if not key:
-        raise RuntimeError("PEXELS_API_KEY is missing; configure the repository secret")
-    aliases={"Soufflé au chocolat":"chocolate souffle","Châteaubriand":"chateaubriand beef tenderloin","Croissant":"butter croissant","Crème brûlée":"creme brulee","Crêpes":"French crepes","Steak au poivre":"peppercorn steak","Gratin dauphinois":"potato gratin","Magret de canard":"seared duck breast","Galette de Bretagne":"buckwheat savory crepe","Kouign-amann":"kouign amann"}
+    """Discover openly licensed image leads through Openverse; no API key."""
+    url="https://api.openverse.org/v1/images/?"+urllib.parse.urlencode({
+        "q":name,"page_size":5,"license":"cc0,pdm,by","mature":"false"})
+    req=urllib.request.Request(url,headers={"User-Agent":"ArchiSpotter/3.0 (image discovery)"})
+    with urllib.request.urlopen(req,timeout=30) as response:
+        data=json.load(response)
     results=[]
-    for query in dict.fromkeys([name,aliases.get(name,name+" food")]):
-        url="https://api.pexels.com/v1/search?"+urllib.parse.urlencode({"query":query,"per_page":5})
-        req=urllib.request.Request(url,headers={"Authorization":key})
-        with urllib.request.urlopen(req,timeout=30) as response:
-            data=json.load(response)
-        print(f"Pexels: {query}: {len(data.get('photos',[]))} candidates")
-        results.extend(data.get("photos",[]))
-        if results:
-            break
-    data={"photos":results}
-
-    return [{"id":p["id"],"page":p["url"],"image_url":p["src"]["large"],
-             "author":p["photographer"],"alt":p.get("alt",""),
-             "license_url":"https://www.pexels.com/license/",
-             "status":"pending_visual_and_license_review"} for p in data.get("photos",[])]
+    for p in data.get("results",[]):
+        if p.get("license") not in {"cc0","pdm","by"} or not p.get("license_url") or not p.get("foreign_landing_url"):
+            continue
+        if "pexels" in str(p.get("provider","")).lower() or "pexels" in str(p.get("foreign_landing_url","")).lower():
+            continue
+        results.append({"id":p["id"],"page":p["foreign_landing_url"],"image_url":p.get("url"),
+            "author":p.get("creator"),"alt":p.get("title",""),"license":p["license"],
+            "license_url":p["license_url"],"status":"pending_visual_and_license_review"})
+    print(f"Openverse: {name}: {len(results)} candidates")
+    return results
 
 def run(city,country,names,path,transport=request,photos=image_candidates):
     path=Path(path)
