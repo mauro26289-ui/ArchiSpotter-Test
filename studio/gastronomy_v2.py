@@ -467,7 +467,12 @@ def accept_recovered_checks(report, decisions, path):
     for key, (dish, check) in active.items():
         candidate = report.get("evidence_candidates", {}).get(approval_key(report["city"], report["country"], dish), {}).get(check)
         if candidate and candidate.get("verdict") == "pass" and candidate.get("sources") and candidate.get("requires_editorial_verification") is True:
-            provisional.setdefault(key, candidate)
+            # A flagged contradiction must remain rejected unless an editor
+            # explicitly accepts the alternative evidence for this exact check.
+            if key in decisions and candidate.get("original_verdict") == "fail":
+                provisional[key] = candidate
+            else:
+                provisional.setdefault(key, candidate)
     for key, reason in decisions.items():
         if key not in active or provisional.get(key, {}).get("verdict") != "pass":
             raise ValueError("Decision must identify an active recovered passing check")
