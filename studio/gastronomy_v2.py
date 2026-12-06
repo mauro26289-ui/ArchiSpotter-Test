@@ -343,13 +343,19 @@ def review_pending(report, path, transport=None, retry_failed=False):
         pending = tuple(c for c in REVIEW_CHECKS if keys[c] not in cache and
                         (keys[c] not in provisional or (retry_failed and provisional[keys[c]].get("verdict") != "pass")))
         fresh = {}
+        batches = []
         if "local_identity" in pending:
-            pending = ("local_identity",)
-        elif cache.get(keys["local_identity"], {}).get("verdict") != "pass":
-            pending = ()
-        if pending:
-            fresh = review_dish(report["city"],report["country"],dish,transport,requested=pending)
-            for c in pending:
+            batches.append(("local_identity",))
+        batches.append(tuple(c for c in pending if c != "local_identity"))
+        responses = []
+        for batch in batches:
+            if not batch:
+                continue
+            if batch != ("local_identity",) and cache.get(keys["local_identity"], {}).get("verdict") != "pass":
+                continue
+            fresh = review_dish(report["city"],report["country"],dish,transport,requested=batch)
+            responses.append(fresh.get("response"))
+            for c in batch:
                 check = fresh.get("checks",{}).get(c,{})
                 if check.get("verdict") == "pass":
                     cache[keys[c]] = check
@@ -361,7 +367,7 @@ def review_pending(report, path, transport=None, retry_failed=False):
         if previous is not None:
             report.setdefault("review_history", {}).setdefault(key, []).append(previous)
         registry[key] = {"checks":checks,"approved":not unresolved and all(v.get("verdict")=="pass" for v in checks.values()),
-                         "response":fresh.get("response")}
+                         "response":fresh.get("response"), "audit_responses":responses}
         save_report(path, report)
     report["status"] = "audited_candidates" if len(report["dishes"]) == 5 and not report.get("validation_errors") and all(
         registry[approval_key(report["city"], report["country"], d)]["approved"]
