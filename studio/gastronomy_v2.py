@@ -693,12 +693,15 @@ def main():
     parser.add_argument("--identity-only", action="store_true")
     parser.add_argument("--recover-audits", action="store_true")
     parser.add_argument("--corrections-only", action="store_true")
+    parser.add_argument("--replacements-only", action="store_true")
     parser.add_argument("--editorial-decisions", help="JSON file mapping exact recovered check hashes to editorial justifications")
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--propose-corrections", action="store_true")
     args = parser.parse_args()
     if not args.city.strip() or not args.country.strip():
         parser.error("City and country are required")
+    if args.replacements_only and (not args.resume or not args.live or args.audit_only or args.recover_audits or args.complete_missing or args.research_only or args.corrections_only or args.propose_corrections or args.retry_failed):
+        parser.error("--replacements-only requires exclusive live resume")
     if args.identity_only and not args.audit_only:
         parser.error("--identity-only requires --audit-only")
     if args.audit_only and (not args.resume or not args.live or args.complete_missing or args.research_only or args.propose_corrections):
@@ -753,6 +756,11 @@ def main():
         return
     if args.research_only:
         print("Initial research saved; downstream modules not executed.")
+        return
+    if args.replacements_only:
+        from gastronomy_v2_corrections import process_corrections, audit_proposals
+        process_corrections(result, path, budget=2, replacements_only=True)
+        audit_proposals(result, path, budget=2, replacements_only=True)
         return
     if args.corrections_only:
         if not args.resume:
