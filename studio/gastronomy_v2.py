@@ -578,7 +578,7 @@ def recover_strict_identity(response, dish):
     queries = [q for item in response.get("output", []) if item.get("type") == "web_search_call"
                for q in item.get("action", {}).get("queries", []) if isinstance(q, str)]
     if not any("Local identity is an eliminatory gate" in q and
-               'Only review these requested checks: ["local_identity"]' in q for q in queries):
+               'Only review these requested checks: ["local_identity"]' in q.replace(chr(92) + chr(34), chr(34)) for q in queries):
         return None
     if response.get("status") != "completed":
         return None
@@ -617,7 +617,7 @@ def recover_reviews(report, path):
         old = registry.get(key)
         if not old or old.get("approved") or not old.get("response"):
             continue
-        if old.get("offline_recovered") and old.get("recovery_cache_version") == 9:
+        if old.get("offline_recovered") and old.get("recovery_cache_version") == 10:
             continue
         recovered = parse_review_response(old["response"], dish)
         checks = dict(old.get("checks", {}))
@@ -660,7 +660,7 @@ def recover_reviews(report, path):
             cache[check_key(report["city"], report["country"], dish, "history")] = row
         # Recovered model verdicts require editorial review before approval.
         registry[key] = dict(old, checks=checks, approved=False, offline_recovered=True,
-                             recovery_status="editorial_review_required", recovery_cache_version=9)
+                             recovery_status="editorial_review_required", recovery_cache_version=10)
     save_report(path, report)
     return report
 
