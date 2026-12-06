@@ -87,7 +87,11 @@ def propose_description_correction(report, dish, transport=None):
     return result
 
 def propose_dish_replacement(report, dish, transport=None):
-    from gastronomy_v2 import normalized, eligible_source
+    from gastronomy_v2 import normalized, eligible_source, source_inventory
+    from urllib.parse import urlsplit, parse_qsl
+    def canonical(u):
+        p = urlsplit(u)
+        return (p.scheme, p.netloc, p.path, tuple(sorted((k,v) for k,v in parse_qsl(p.query, keep_blank_values=True) if (k,v) != ("utm_source","openai"))), p.fragment)
     key = approval_key(report["city"],report["country"],dish)
     checks = report.get("reviews",{}).get(key,{}).get("checks",{})
     if checks.get("local_identity",{}).get("verdict") != "fail":
@@ -122,9 +126,10 @@ def propose_dish_replacement(report, dish, transport=None):
             return result
         if raw["category"] not in ("restaurant","street_food") or not isinstance(raw["local_identity"],str) or not raw["local_identity"].strip():
             return result
+        consulted = {canonical(u) for u in source_inventory(response)["consulted"] if eligible_source(u)}
         for field in ("sources","local_identity_sources"):
             urls = raw[field]
-            if not isinstance(urls,list) or not urls or any(not isinstance(u,str) or u not in cited or not eligible_source(u) for u in urls):
+            if not isinstance(urls,list) or not urls or any(not isinstance(u,str) or not eligible_source(u) or (u not in cited and canonical(u) not in consulted) for u in urls):
                 return result
         if set(raw["languages"])!={"es","en","it"}:
             return result
@@ -184,6 +189,11 @@ def process_corrections(report, path, transport=None, budget=2, replacements_onl
             if kind != "replacement" or identity.get("verdict") != "fail":
                 continue
         token = key + ":" + kind
+        if replacements_only and token in registry and registry[token].get("status") in ("incomplete", "rejected"):
+            previous = registry[token]
+            token = token + ":discovery-v2"
+            if token not in registry:
+                report.setdefault("replacement_retry_history", {})[token] = previous
         if token in registry or (kind not in ("history", "category") and budget <= 0):
             continue
         if kind not in ("history", "category"):
