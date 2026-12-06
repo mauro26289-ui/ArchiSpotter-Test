@@ -104,13 +104,13 @@ class ResearchTests(unittest.TestCase):
             path = Path(folder) / "report.json"
             with patch("gastronomy_v2.review_dish", return_value={"checks":{k:{"verdict":"pass"} for k in REVIEW_CHECKS}}) as audit:
                 review_pending(report, path)
-                self.assertEqual(audit.call_count, 2)
+                self.assertEqual(audit.call_count, 4)
                 restored = json.loads(path.read_text())
                 review_pending(restored, path)
-                self.assertEqual(audit.call_count, 2)
+                self.assertEqual(audit.call_count, 4)
                 restored["dishes"][1]["name"] = "Changed"
                 review_pending(restored, path)
-                self.assertEqual(audit.call_count, 3)
+                self.assertEqual(audit.call_count, 6)
                 self.assertFalse(restored["publication_allowed"])
                 self.assertEqual(restored["status"], "needs_review")
 
@@ -151,9 +151,18 @@ class ResearchTests(unittest.TestCase):
             with patch("gastronomy_v2.review_dish",return_value={"checks":{k:{"verdict":"pass"} for k in REVIEW_CHECKS}}) as audit:
                 review_pending(report,path)
                 review_pending(report,path)
-                audit.assert_called_once()
-                self.assertEqual(audit.call_args.args[2]["name"],"A")
+                self.assertEqual(audit.call_count, 2)
+                self.assertTrue(all(c.args[2]["name"] == "A" for c in audit.call_args_list))
                 self.assertEqual(report["status"],"needs_review")
+
+    def test_failed_identity_blocks_downstream(self):
+        report = {"city":"City","country":"Country","dishes":[{"name":"Dish"}],"validation_errors":[]}
+        with tempfile.TemporaryDirectory() as folder:
+            with patch("gastronomy_v2.review_dish", return_value={"checks":{"local_identity":{"verdict":"fail"}}}) as audit:
+                review_pending(report, Path(folder)/"research.json")
+                audit.assert_called_once()
+                self.assertEqual(audit.call_args.kwargs["requested"], ("local_identity",))
+                self.assertFalse(next(iter(report["reviews"].values()))["approved"])
 
     def test_translation_change_reuses_factual_checks(self):
         dish = {"name":"Dish","languages":{l:{"description":"Text","history":""} for l in ("es","en","it")}}
