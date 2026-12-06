@@ -57,7 +57,38 @@ def image_candidates(name):
     print(f"Openverse: {name}: {len(results)} candidates")
     return results
 
-def run(city,country,names,path,transport=request,photos=image_candidates):
+COMMONS_QUERIES={"Soufflé au chocolat":"chocolate souffle","Châteaubriand":"Chateaubriand steak","Galette de Bretagne":"galette bretonne"}
+
+def commons_candidates(name):
+    query=COMMONS_QUERIES.get(name,name)
+    params={"action":"query","format":"json","generator":"search","gsrnamespace":6,
+        "gsrsearch":query,"gsrlimit":15,"prop":"imageinfo","iiprop":"url|mime|extmetadata"}
+    req=urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params),
+        headers={"User-Agent":"ArchiSpotter/3.0 (https://github.com/mauro26289-ui/ArchiSpotter-Test)"})
+    with urllib.request.urlopen(req,timeout=40) as response:
+        data=json.load(response)
+    if "error" in data:
+        raise RuntimeError(str(data["error"]))
+    results=[]
+    for p in sorted(data.get("query",{}).get("pages",{}).values(),key=lambda p:p.get("index",999)):
+        info=p.get("imageinfo",[{}])[0]
+        meta=info.get("extmetadata",{})
+        license_name=meta.get("LicenseShortName",{}).get("value","")
+        license_url=meta.get("LicenseUrl",{}).get("value","")
+        if not (license_name.startswith("CC BY ") or license_name.startswith("CC BY-SA ") or license_name=="CC0"):
+            continue
+        if not license_url or info.get("mime") not in {"image/jpeg","image/png","image/webp"}:
+            continue
+        if not info.get("url") or not info.get("descriptionurl"):
+            continue
+        results.append({"id":"commons-"+str(p["pageid"]),"page":info["descriptionurl"],
+            "image_url":info["url"],"author":meta.get("Artist",{}).get("value",""),
+            "alt":p["title"],"license":license_name,"license_url":license_url,
+            "status":"pending_visual_and_license_review"})
+    print(f"Commons: {name}: {len(results)} candidates")
+    return results[:5]
+
+def run(city,country,names,path,transport=request,photos=image_candidates,commons=commons_candidates):
     path=Path(path)
     report=json.loads(path.read_text()) if path.exists() else {"city":city,"country":country,
         "ranking_source":"TasteAtlas Best rated (user supplied)", "dishes":[], "publication_allowed":False}
@@ -79,12 +110,19 @@ def run(city,country,names,path,transport=request,photos=image_candidates):
     for dish in report["dishes"]:
         if dish.get("image"):
             continue
-        retry_names={"Soufflé au chocolat","Châteaubriand","Galette de Bretagne"}
-        if dish.get("image_candidates") and (dish["name"] not in retry_names or dish.get("image_search_revision")==2):
+        name=dish["name"]
+        if dish.get("image_search_revision")==3:
             continue
-        candidates=photos(dish["name"])
+        if name in COMMONS_QUERIES and dish.get("image_search_revision")==2:
+            candidates=commons(name)
+        elif dish.get("image_candidates"):
+            continue
+        else:
+            candidates=photos(name)
+            if not candidates:
+                candidates=commons(name)
         dish["image_candidates"]=candidates
-        dish["image_search_revision"]=2
+        dish["image_search_revision"]=3
         dish["image_status"]="pending_visual_and_license_review" if dish["image_candidates"] else "no_candidates"
         tmp=path.with_suffix(".tmp")
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2))
