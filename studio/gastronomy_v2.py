@@ -247,6 +247,13 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
                     candidates[key] = dict(row, sources=sorted(matched), requires_editorial_verification=True)
     except (ValueError, KeyError, TypeError, AttributeError):
         checks = {}
+    # Preserve alternative sources as unverified leads, never as supporting citations.
+    # A consulted URL alone does not establish that it supports a particular claim.
+    alternative_sources = {}
+    for key in requested:
+        if key == "translations" or key == "history" or checks.get(key, {}).get("verdict") == "pass" or key in candidates:
+            continue
+        alternative_sources[key] = sorted(u for u in consulted if eligible_source(u))
     # Missing citations are not factual failures. Preserve a candidate for explicit
     # editorial verification, never automatically transfer another check's approval.
     if "description" in requested and not checks.get("description"):
@@ -262,7 +269,7 @@ def parse_review_response(response, dish, requested=REVIEW_CHECKS):
                     "requires_editorial_verification": True}
         except (NameError, KeyError, TypeError, AttributeError):
             pass
-    return {"evidence_candidates": candidates, "checks": checks, "approved": all(checks.get(k, {}).get("verdict") == "pass"
+    return {"alternative_sources": alternative_sources, "evidence_candidates": candidates, "checks": checks, "approved": all(checks.get(k, {}).get("verdict") == "pass"
             for k in requested), "response": response}
 
 def approval_key(city, country, dish):
