@@ -1,0 +1,61 @@
+{
+  "city": "Paris",
+  "country": "France",
+  "replacement": {
+    "from": "Gratin dauphinois",
+    "to": "Soupe à l’oignon"
+  },
+  "publication_allowed": false,
+  "photos": [
+    {
+      "name": "Soufflé au chocolat",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chocolate_souffle_at_Troquet.jpg",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Châteaubriand",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chateaubriand_of_March_Farms_Nature-Fed_Veal_(4202805472).jpg",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Croissant",
+      "source_url": "https://www.flickr.com/photos/46583370@N04/4599562280",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Crème brûlée",
+      "source_url": "https://www.pickpik.com/en/free-stock-photo-yjtrn",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Crêpes",
+      "source_url": "https://www.rawpixel.com/image/5904965/photo-image-public-domain-fruit-food",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Steak au poivre",
+      "source_url": "https://www.flickr.com/photos/48439369@N00/2799950986",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Soupe à l’oignon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:French_Onion_Soup_(6635668505).jpg",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Magret de canard",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=23884917",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Galette de Bretagne",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Galettes_%C3%A0_Lannion.jpg",
+      "status": "selected_pending_final_validation"
+    },
+    {
+      "name": "Kouign-amann",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kouign_Amann,_Suc%C3%A9-sur-Erdre.jpg",
+      "status": "selected_pending_final_validation"
+    }
+  ]
+}
