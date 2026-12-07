@@ -3,59 +3,95 @@
   "country": "France",
   "replacement": {
     "from": "Gratin dauphinois",
-    "to": "Soupe à l’oignon"
+    "to": "Soupe à l’oignon",
+    "descriptions": {
+      "es": "La sopa de cebolla francesa combina cebollas cocinadas lentamente hasta dorarse con caldo. Se sirve caliente, cubierta con pan tostado y queso gratinado. Su sabor intenso y ligeramente dulce la convierte en un clásico de los bistrós parisinos.",
+      "en": "French onion soup combines slowly browned onions with broth. Served hot, it is topped with toasted bread and melted, browned cheese. Its rich, slightly sweet flavour makes it a classic of Parisian bistros.",
+      "it": "La zuppa di cipolle francese unisce cipolle dorate lentamente e brodo. Si serve calda, con pane tostato e formaggio gratinato. Il suo sapore intenso e leggermente dolce la rende un classico dei bistrot parigini."
+    },
+    "description_status": "draft_not_source_verified"
   },
   "publication_allowed": false,
   "photos": [
     {
       "name": "Soufflé au chocolat",
       "source_url": "https://commons.wikimedia.org/wiki/File:Chocolate_souffle_at_Troquet.jpg",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": "Dale Cruse",
+      "license": "CC BY 2.0",
+      "license_evidence": "previous_review"
     },
     {
       "name": "Châteaubriand",
       "source_url": "https://commons.wikimedia.org/wiki/File:Chateaubriand_of_March_Farms_Nature-Fed_Veal_(4202805472).jpg",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": "Arnold Gatilao",
+      "license": "CC BY 2.0",
+      "license_evidence": "previous_review"
     },
     {
       "name": "Croissant",
-      "source_url": "https://www.flickr.com/photos/46583370@N04/4599562280",
-      "status": "selected_pending_final_validation"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Freshly_baked_croissants.jpg",
+      "status": "selected",
+      "author": "Asimilovana",
+      "license": "CC BY-SA 4.0",
+      "license_evidence": "previous_review"
     },
     {
       "name": "Crème brûlée",
       "source_url": "https://www.pickpik.com/en/free-stock-photo-yjtrn",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": null,
+      "license": "PickPik free commercial use",
+      "license_evidence": "user_confirmed"
     },
     {
       "name": "Crêpes",
       "source_url": "https://www.rawpixel.com/image/5904965/photo-image-public-domain-fruit-food",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": null,
+      "license": "CC0 1.0",
+      "license_evidence": "previous_review"
     },
     {
       "name": "Steak au poivre",
       "source_url": "https://www.flickr.com/photos/48439369@N00/2799950986",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": "Tim Pierce",
+      "license": "CC BY 2.0",
+      "license_evidence": "previous_review"
     },
     {
       "name": "Soupe à l’oignon",
       "source_url": "https://commons.wikimedia.org/wiki/File:French_Onion_Soup_(6635668505).jpg",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": "Ralph Daily",
+      "license": "CC BY 2.0",
+      "license_evidence": "previous_review"
     },
     {
       "name": "Magret de canard",
       "source_url": "https://commons.wikimedia.org/w/index.php?curid=23884917",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": "PierreSelim",
+      "license": "CC BY 3.0",
+      "license_evidence": "previous_review"
     },
     {
       "name": "Galette de Bretagne",
       "source_url": "https://commons.wikimedia.org/wiki/File:Galettes_%C3%A0_Lannion.jpg",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": null,
+      "license": "CC0 1.0",
+      "license_evidence": "user_confirmed"
     },
     {
       "name": "Kouign-amann",
       "source_url": "https://commons.wikimedia.org/wiki/File:Kouign_Amann,_Suc%C3%A9-sur-Erdre.jpg",
-      "status": "selected_pending_final_validation"
+      "status": "selected",
+      "author": "Skimel",
+      "license": "CC BY-SA 4.0",
+      "license_evidence": "previous_review"
     }
   ]
 }
