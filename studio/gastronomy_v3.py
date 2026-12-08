@@ -47,7 +47,7 @@ def describe_batch(city,country,names,transport=request,raw_path=None):
     schema={"type":"object","properties":{"dishes":{"type":"array","items":{"type":"object","properties":fields,"required":list(fields),"additionalProperties":False}}},"required":["dishes"],"additionalProperties":False}
     response=transport({"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),
         "tools":[{"type":"web_search","search_context_size":"low"}],"tool_choice":"required",
-        "max_tool_calls":2,"max_output_tokens":3500,
+        "max_tool_calls":max(2,len(names)),"max_output_tokens":3500,
         "text":{"format":{"type":"json_schema","name":"food_batch","strict":True,"schema":schema}},
         "input":f"Research these dishes in {city}, {country}: "+json.dumps(names,ensure_ascii=False)+
         ". Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Classify by customary consumption, no quotas. Do not invent facts or sources."})
@@ -133,7 +133,7 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
     if os.getenv("V3_IMAGES_ONLY")=="1" and len(report["dishes"])!=10:
         raise ValueError("Images-only requires ten saved descriptions; no paid calls made")
     pending=[n for n in names if n not in {d["name"] for d in report["dishes"]}]
-    batch_size=5
+    batch_size=2 if report.get("economy_usage") else 5
     max_batches=2
     for batch_index in range(0,len(pending),batch_size):
         if batch_index//batch_size>=max_batches: raise ValueError("Request budget reached")
