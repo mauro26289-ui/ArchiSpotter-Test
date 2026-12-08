@@ -7,6 +7,7 @@ UA = "ArchiSpotter/3.0 (https://github.com/mauro26289-ui/ArchiSpotter-Test)"
 DIRECT = {
  "Steak au poivre": "https://live.staticflickr.com/3264/2799950986_06524c686e_b.jpg",
  "Crème brûlée": "https://a0.pickpik.com/images/265/720/close-up-of-creme-brulee-with-raspberries-and-mint.jpg",
+ "Crêpes": "https://c.pxhere.com/photos/59/5f/strawberries_pancakes_dessert_breakfast_food_sweet_homemade_fruit-854773.jpg!d",
 }
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=45) as r:
@@ -38,6 +39,15 @@ def main():
     for i,p in enumerate(selection["photos"],1):
         p = dict(p)
         try:
+            existing = ROOT / f"{i:02d}.webp"
+            if existing.exists():
+                with Image.open(existing) as cached:
+                    cached.verify()
+                p.update(asset=existing.name, status="reused_from_prior_artifact")
+                results.append(p)
+                print(p["name"],p["status"],flush=True)
+                (ROOT/"manifest.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
+                continue
             url = resolve(p)
             raw = get(url)
             if len(raw)>35_000_000:
@@ -54,7 +64,7 @@ def main():
         print(p["name"],p["status"],p.get("error",""),flush=True)
         (ROOT/"manifest.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
         time.sleep(2)
-    if any(p["status"]!="downloaded" for p in results):
+    if any(p["status"] not in {"downloaded","reused_from_prior_artifact"} for p in results):
         raise SystemExit(1)
 if __name__=="__main__":
     main()
