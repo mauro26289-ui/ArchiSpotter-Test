@@ -133,7 +133,7 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
     if os.getenv("V3_IMAGES_ONLY")=="1" and len(report["dishes"])!=10:
         raise ValueError("Images-only requires ten saved descriptions; no paid calls made")
     pending=[n for n in names if n not in {d["name"] for d in report["dishes"]}]
-    batch_size=2 if report.get("economy_usage") else 5
+    batch_size=2 if report.get("economy_usage") and len(pending)<=4 else 5
     max_batches=2
     for batch_index in range(0,len(pending),batch_size):
         if batch_index//batch_size>=max_batches: raise ValueError("Request budget reached")
