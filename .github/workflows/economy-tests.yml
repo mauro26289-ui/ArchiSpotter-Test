@@ -21,3 +21,5 @@ jobs:
 # Regression: selective source rejection
 
 # Check recovery search budget
+
+# Validate placeholder rejection
