@@ -1,5 +1,8 @@
 name: Studio Gastronomy V3
 on:
+  push:
+    branches: [main]
+    paths: ['studio/athens-v3-trigger.txt']
   workflow_dispatch:
     inputs:
       city:
@@ -36,7 +39,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - if: inputs.reuse_run_id != ''
+      - if: github.event_name == 'workflow_dispatch' && inputs.reuse_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: gastronomy-v3
@@ -45,11 +48,11 @@ jobs:
           github-token: ${{ github.token }}
       - name: Execute
         env:
-          CITY: ${{ inputs.city }}
-          COUNTRY: ${{ inputs.country }}
-          NAMES: ${{ inputs.ranked_names }}
+          CITY: ${{ inputs.city || 'athens' }}
+          COUNTRY: ${{ inputs.country || 'greece' }}
+          NAMES: ${{ inputs.ranked_names || 'studio/v3-input/athens.txt' }}
           V3_IMAGES_ONLY: ${{ inputs.execution == 'images-only' && '1' || '0' }}
-          EXECUTION: ${{ inputs.execution }}
+          EXECUTION: ${{ inputs.execution || 'live' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python -m py_compile studio/gastronomy_v3.py
