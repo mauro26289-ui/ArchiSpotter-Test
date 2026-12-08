@@ -23,3 +23,5 @@ jobs:
 # Check recovery search budget
 
 # Validate placeholder rejection
+
+# Regression: Openverse timeout fallback and service outages
