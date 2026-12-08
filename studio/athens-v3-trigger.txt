@@ -7,3 +7,5 @@ Resume saved artifact after rate limit.
 V3.1 Economy live resume after user confirmed recharge; offline tests 6/6.
 
 Resume after selective source regression passed.
+
+Resume six saved dishes; two batches of two pending.
