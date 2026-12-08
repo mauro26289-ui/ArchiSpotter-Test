@@ -31,7 +31,7 @@ def request(payload):
             except (ValueError, AttributeError):
                 error = {}
             code = error.get('code') or error.get('type')
-            if code == 'insufficient_quota' or attempt == 3:
+            if code in {'insufficient_quota', 'credit_balance_exhausted'} or attempt == 3:
                 raise RuntimeError('OpenAI 429: '+str(code or 'rate limit')) from None
             delay = max(60 * (attempt+1), float(exc.headers.get('Retry-After','0')) if exc.headers.get('Retry-After','0').isdigit() else 0)
             print(f'Rate limit; waiting {delay}s before retry', flush=True)
