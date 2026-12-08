@@ -1,0 +1,43 @@
+name: Publish Paris preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gastronomy-v2
+          path: v3-source
+      - run: cp v3-source/studio/apply_paris_selection.py studio/ && mkdir -p studio/v3-input && cp v3-source/studio/v3-input/paris-photo-selection.json studio/v3-input/
+      - uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v3
+          run-id: 47649549649
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input-report
+      - uses: actions/download-artifact@v4
+        with:
+          name: paris-photos
+          run-id: 48027521037
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input-photos
+      - uses: actions/download-artifact@v4
+        with:
+          name: paris-photos
+          run-id: 48026433294
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: old-photos
+      - run: pip install Pillow
+      - run: python studio/publish_paris_preview.py
+      - run: node --check preview/assets/data/food-catalog.js && node --check preview/assets/js/food-guide.js
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/assets/data/food-catalog.js preview/assets/images/food/paris
+          git commit -m "Add Paris gastronomy to mobile preview"
+          git push
