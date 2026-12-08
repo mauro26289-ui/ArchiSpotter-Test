@@ -4,7 +4,7 @@ from unittest.mock import patch
 from gastronomy_v3 import run,describe_batch,ranked_names
 N=[f"Dish {i}" for i in range(10)]
 def fake(names):
-    return {"output":[{"type":"web_search_call"},{"type":"message","content":[{"type":"output_text","text":json.dumps({"dishes":[dict(name=n,es="Texto",en="Text",it="Testo",category="restaurant",sources=["https://example.org"]) for n in names]})}]}],"usage":{"input_tokens":100}}
+    return {"output":[{"type":"web_search_call"},{"type":"message","content":[{"type":"output_text","text":json.dumps({"dishes":[dict(name=n,es="Texto "*35,en="Text "*35,it="Testo "*35,category="restaurant",sources=["https://example.org"]) for n in names]})}]}],"usage":{"input_tokens":100}}
 class Economy(unittest.TestCase):
     def test_batches_resume(self):
         with tempfile.TemporaryDirectory() as d:
@@ -12,7 +12,7 @@ class Economy(unittest.TestCase):
             def transport(payload):
                 self.assertEqual(payload["max_tool_calls"],5)
                 self.assertEqual(payload["max_output_tokens"],3500)
-                self.assertTrue(payload["text"]["format"]["strict"])
+                self.assertEqual(payload["temperature"],0.2)
                 names=N[len(calls)*5:len(calls)*5+5];calls.append(names)
                 return fake(names)
             r=run("test","test",N,p,transport,lambda n:[],lambda n:[])
