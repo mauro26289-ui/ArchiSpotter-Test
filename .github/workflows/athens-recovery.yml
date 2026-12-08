@@ -1,0 +1,27 @@
+name: Athens offline recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/athens-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gastronomy-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v3
+          path: studio-output-v3
+          run-id: '48041767646'
+          github-token: ${{ github.token }}
+      - run: python studio/recover_athens.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gastronomy-v3
+          path: studio-output-v3/
