@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import urllib.request
 import urllib.parse
 from pathlib import Path
@@ -19,13 +20,16 @@ def request(payload):
     with urllib.request.urlopen(req, timeout=180) as response:
         return json.load(response)
 
+def clean_description(value):
+    return re.sub(r"\s*\[([^\]]+)\]\(https?://[^\s)]+\)\)?", "", value).strip()
+
 def describe(city, country, name, transport=request):
     response = transport({"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),
         "tools":[{"type":"web_search"}], "tool_choice":"required",
         "include":["web_search_call.action.sources"],
         "input": "Research "+name+" in "+city+", "+country+
         ". Write a short original description of ingredients and preparation in Spanish, English and Italian. "
-        "Return only JSON with es, en, it strings and sources (URLs actually consulted). Do not invent facts."})
+        "Return only JSON with es, en, it plain text strings (no inline citations or Markdown), sources (URLs actually consulted), and category (street_food or restaurant, according to customary consumption). Never change the ranking or balance categories. Do not invent facts."})
     raw = "".join(p["text"] for item in response["output"] if item["type"]=="message"
         for p in item["content"] if p["type"]=="output_text").strip()
     if raw.startswith("```"):
@@ -33,7 +37,9 @@ def describe(city, country, name, transport=request):
     data = json.loads(raw)
     if not all(isinstance(data.get(k),str) and data[k].strip() for k in ("es","en","it")):
         raise ValueError("Missing description")
-    return {"languages":{k:{"description":data[k]} for k in ("es","en","it")},
+    if data.get("category") not in {"street_food","restaurant"}:
+        raise ValueError("Missing valid category")
+    return {"category":data["category"],"languages":{k:{"description":clean_description(data[k])} for k in ("es","en","it")},
             "sources":data.get("sources",[]), "usage":response.get("usage",{})}
 
 def image_candidates(name):
