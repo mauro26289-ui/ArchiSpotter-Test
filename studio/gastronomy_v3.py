@@ -48,22 +48,25 @@ def describe_batch(city,country,names,transport=request,raw_path=None):
     response=transport({"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),
         "tools":[{"type":"web_search","search_context_size":"low"}],"tool_choice":"required",
         "max_tool_calls":max(2,len(names)),"max_output_tokens":3500,
-        "text":{"format":{"type":"json_schema","name":"food_batch","strict":True,"schema":schema}},
+        "temperature":0.2,
         "input":f"Research these dishes in {city}, {country}: "+json.dumps(names,ensure_ascii=False)+
-        ". Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Classify by customary consumption, no quotas. Do not invent facts or sources."})
+        ". Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Classify by customary consumption, no quotas. Do not invent facts or sources. Return only a JSON object with dishes array; each dish has name, es, en, it, category, sources (array of plain URLs). Never use the dish name alone as description."})
     if raw_path is not None:
         raw_path.parent.mkdir(parents=True,exist_ok=True)
         raw_path.write_text(json.dumps(response,ensure_ascii=False,indent=2))
     raw="".join(p["text"] for item in response["output"] if item["type"]=="message" for p in item["content"] if p["type"]=="output_text")
+    raw=raw.strip()
+    if raw.startswith("```"): raw=raw.split("\n",1)[1].rsplit("```",1)[0]
     data=json.loads(raw)["dishes"]
     if [d["name"] for d in data]!=names:
         raise ValueError("Batch ranking mismatch")
     result=[]
     for d in data:
         descriptions={k:{"description":clean_description(d[k])} for k in ("es","en","it")}
-        if not all(v["description"] for v in descriptions.values()) or d["category"] not in {"street_food","restaurant"}:
-            raise ValueError("Invalid description or category")
-        sources=list(dict.fromkeys(u for u in d["sources"] if u.startswith(("https://","http://"))))
+        if not all(25<=len(v["description"].split())<=65 for v in descriptions.values()) or d["category"] not in {"street_food","restaurant"}:
+            result.append(None)
+            continue
+        sources=list(dict.fromkeys(re.sub(r"[?&]utm_source=openai(?=&|$)","",u) for value in d["sources"] for u in re.findall(r"https?://[^\s)\]]+",value)))
         if not sources:
             result.append(None)
             continue
