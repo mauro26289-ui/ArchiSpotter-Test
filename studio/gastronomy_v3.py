@@ -40,7 +40,7 @@ def request(payload):
 def clean_description(value):
     return re.sub(r"\s*\[([^\]]+)\]\(https?://[^\s)]+\)\)?", "", value).strip()
 
-def describe_batch(city,country,names,transport=request):
+def describe_batch(city,country,names,transport=request,raw_path=None):
     fields={k:{"type":"string"} for k in ("name","es","en","it")}
     fields["category"]={"type":"string","enum":["street_food","restaurant"]}
     fields["sources"]={"type":"array","items":{"type":"string"}}
@@ -51,6 +51,9 @@ def describe_batch(city,country,names,transport=request):
         "text":{"format":{"type":"json_schema","name":"food_batch","strict":True,"schema":schema}},
         "input":f"Research these dishes in {city}, {country}: "+json.dumps(names,ensure_ascii=False)+
         ". Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Classify by customary consumption, no quotas. Do not invent facts or sources."})
+    if raw_path is not None:
+        raw_path.parent.mkdir(parents=True,exist_ok=True)
+        raw_path.write_text(json.dumps(response,ensure_ascii=False,indent=2))
     raw="".join(p["text"] for item in response["output"] if item["type"]=="message" for p in item["content"] if p["type"]=="output_text")
     data=json.loads(raw)["dishes"]
     if [d["name"] for d in data]!=names:
@@ -61,7 +64,9 @@ def describe_batch(city,country,names,transport=request):
         if not all(v["description"] for v in descriptions.values()) or d["category"] not in {"street_food","restaurant"}:
             raise ValueError("Invalid description or category")
         sources=list(dict.fromkeys(u for u in d["sources"] if u.startswith(("https://","http://"))))
-        if not sources: raise ValueError("Missing source")
+        if not sources:
+            result.append(None)
+            continue
         result.append({"category":d["category"],"languages":descriptions,"sources":sources})
     return result,{"usage":response.get("usage",{}),"web_search_calls":sum(i["type"]=="web_search_call" for i in response["output"]),"names":names}
 
@@ -123,24 +128,28 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
         "ranking_source":"TasteAtlas Best rated (user supplied)", "dishes":[], "publication_allowed":False}
     if (report["city"],report["country"])!=(city,country):
         raise ValueError("Different destination")
-    if [d["name"] for d in report["dishes"]]!=names[:len(report["dishes"])]:
+    if any(d["name"] not in names or d["rank"]!=names.index(d["name"])+1 for d in report["dishes"]) or len({d["name"] for d in report["dishes"]})!=len(report["dishes"]):
         raise ValueError("Ranking changed")
     if os.getenv("V3_IMAGES_ONLY")=="1" and len(report["dishes"])!=10:
         raise ValueError("Images-only requires ten saved descriptions; no paid calls made")
-    pending=names[len(report["dishes"]):]
+    pending=[n for n in names if n not in {d["name"] for d in report["dishes"]}]
     batch_size=5
     max_batches=2
     for batch_index in range(0,len(pending),batch_size):
         if batch_index//batch_size>=max_batches: raise ValueError("Request budget reached")
         batch=pending[batch_index:batch_index+batch_size]
-        results,usage=describe_batch(city,country,batch,transport)
+        results,usage=describe_batch(city,country,batch,transport,path.parent / ("raw-batch-"+str(names.index(batch[0])+1)+".json"))
         for name,result in zip(batch,results):
-            report["dishes"].append({"rank":len(report["dishes"])+1,"name":name,**result,"image":None,"image_status":"pending_license_verification"})
+            if result is None: continue
+            report["dishes"].append({"rank":names.index(name)+1,"name":name,**result,"image":None,"image_status":"pending_license_verification"})
+        report["dishes"].sort(key=lambda d:d["rank"])
         report.setdefault("economy_usage",[]).append(usage)
         path.parent.mkdir(parents=True,exist_ok=True)
         tmp=path.with_suffix(".tmp")
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2))
         tmp.replace(path)
+    if len(report["dishes"])!=10:
+        raise ValueError("Missing sources for: "+", ".join(n for n in names if n not in {d["name"] for d in report["dishes"]}))
     for dish in report["dishes"]:
         if dish.get("image"):
             continue
