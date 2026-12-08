@@ -34,7 +34,21 @@ def describe(city, country, name, transport=request):
         for p in item["content"] if p["type"]=="output_text").strip()
     if raw.startswith("```"):
         raw = raw.split("\n",1)[1].rsplit("```",1)[0]
-    data = json.loads(raw)
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        # Recover a JSON object surrounded by prose or citation markers without another API call.
+        data = None
+        for match in re.finditer(r"\{", raw):
+            try:
+                candidate, _ = json.JSONDecoder().raw_decode(raw[match.start():])
+            except json.JSONDecodeError:
+                continue
+            if isinstance(candidate, dict) and all(k in candidate for k in ("es","en","it","category")):
+                data = candidate
+                break
+        if data is None:
+            raise ValueError("Response did not contain a complete description JSON object")
     if not all(isinstance(data.get(k),str) and data[k].strip() for k in ("es","en","it")):
         raise ValueError("Missing description")
     if data.get("category") not in {"street_food","restaurant"}:
