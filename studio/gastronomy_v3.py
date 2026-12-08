@@ -40,38 +40,30 @@ def request(payload):
 def clean_description(value):
     return re.sub(r"\s*\[([^\]]+)\]\(https?://[^\s)]+\)\)?", "", value).strip()
 
-def describe(city, country, name, transport=request):
-    response = transport({"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),
-        "tools":[{"type":"web_search"}], "tool_choice":"required",
-        "include":["web_search_call.action.sources"],
-        "input": "Research "+name+" in "+city+", "+country+
-        ". Write a short original description of ingredients and preparation in Spanish, English and Italian. "
-        "Return only JSON with es, en, it plain text strings (no inline citations or Markdown), sources (URLs actually consulted), and category (street_food or restaurant, according to customary consumption). Never change the ranking or balance categories. Do not invent facts."})
-    raw = "".join(p["text"] for item in response["output"] if item["type"]=="message"
-        for p in item["content"] if p["type"]=="output_text").strip()
-    if raw.startswith("```"):
-        raw = raw.split("\n",1)[1].rsplit("```",1)[0]
-    try:
-        data = json.loads(raw)
-    except json.JSONDecodeError:
-        # Recover a JSON object surrounded by prose or citation markers without another API call.
-        data = None
-        for match in re.finditer(r"\{", raw):
-            try:
-                candidate, _ = json.JSONDecoder().raw_decode(raw[match.start():])
-            except json.JSONDecodeError:
-                continue
-            if isinstance(candidate, dict) and all(k in candidate for k in ("es","en","it","category")):
-                data = candidate
-                break
-        if data is None:
-            raise ValueError("Response did not contain a complete description JSON object")
-    if not all(isinstance(data.get(k),str) and data[k].strip() for k in ("es","en","it")):
-        raise ValueError("Missing description")
-    if data.get("category") not in {"street_food","restaurant"}:
-        raise ValueError("Missing valid category")
-    return {"category":data["category"],"languages":{k:{"description":clean_description(data[k])} for k in ("es","en","it")},
-            "sources":data.get("sources",[]), "usage":response.get("usage",{})}
+def describe_batch(city,country,names,transport=request):
+    fields={k:{"type":"string"} for k in ("name","es","en","it")}
+    fields["category"]={"type":"string","enum":["street_food","restaurant"]}
+    fields["sources"]={"type":"array","items":{"type":"string"}}
+    schema={"type":"object","properties":{"dishes":{"type":"array","items":{"type":"object","properties":fields,"required":list(fields),"additionalProperties":False}}},"required":["dishes"],"additionalProperties":False}
+    response=transport({"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),
+        "tools":[{"type":"web_search","search_context_size":"low"}],"tool_choice":"required",
+        "max_tool_calls":2,"max_output_tokens":3500,
+        "text":{"format":{"type":"json_schema","name":"food_batch","strict":True,"schema":schema}},
+        "input":f"Research these dishes in {city}, {country}: "+json.dumps(names,ensure_ascii=False)+
+        ". Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Classify by customary consumption, no quotas. Do not invent facts or sources."})
+    raw="".join(p["text"] for item in response["output"] if item["type"]=="message" for p in item["content"] if p["type"]=="output_text")
+    data=json.loads(raw)["dishes"]
+    if [d["name"] for d in data]!=names:
+        raise ValueError("Batch ranking mismatch")
+    result=[]
+    for d in data:
+        descriptions={k:{"description":clean_description(d[k])} for k in ("es","en","it")}
+        if not all(v["description"] for v in descriptions.values()) or d["category"] not in {"street_food","restaurant"}:
+            raise ValueError("Invalid description or category")
+        sources=list(dict.fromkeys(u for u in d["sources"] if u.startswith(("https://","http://"))))
+        if not sources: raise ValueError("Missing source")
+        result.append({"category":d["category"],"languages":descriptions,"sources":sources})
+    return result,{"usage":response.get("usage",{}),"web_search_calls":sum(i["type"]=="web_search_call" for i in response["output"]),"names":names}
 
 def image_candidates(name):
     """Discover openly licensed image leads through Openverse; no API key."""
@@ -135,11 +127,16 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
         raise ValueError("Ranking changed")
     if os.getenv("V3_IMAGES_ONLY")=="1" and len(report["dishes"])!=10:
         raise ValueError("Images-only requires ten saved descriptions; no paid calls made")
-    for rank,name in enumerate(names,1):
-        if rank<=len(report["dishes"]):
-            continue
-        report["dishes"].append({"rank":rank,"name":name,**describe(city,country,name,transport),
-            "image":None,"image_status":"pending_license_verification"})
+    pending=names[len(report["dishes"]):]
+    batch_size=5
+    max_batches=2
+    for batch_index in range(0,len(pending),batch_size):
+        if batch_index//batch_size>=max_batches: raise ValueError("Request budget reached")
+        batch=pending[batch_index:batch_index+batch_size]
+        results,usage=describe_batch(city,country,batch,transport)
+        for name,result in zip(batch,results):
+            report["dishes"].append({"rank":len(report["dishes"])+1,"name":name,**result,"image":None,"image_status":"pending_license_verification"})
+        report.setdefault("economy_usage",[]).append(usage)
         path.parent.mkdir(parents=True,exist_ok=True)
         tmp=path.with_suffix(".tmp")
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2))
