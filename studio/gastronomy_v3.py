@@ -50,7 +50,7 @@ def describe_batch(city,country,names,transport=request,raw_path=None):
         "max_tool_calls":max(2,len(names)),"max_output_tokens":3500,
         "temperature":0.2,
         "input":f"Research these dishes in {city}, {country}: "+json.dumps(names,ensure_ascii=False)+
-        ". Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Classify by customary consumption, no quotas. Do not invent facts or sources. Return only a JSON object with dishes array; each dish has name, es, en, it, category, sources (array of plain URLs). Never use the dish name alone as description."})
+        ". Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Category must be exactly street_food or restaurant. Classify by customary consumption, no quotas. Do not invent facts or sources. Return only a JSON object with dishes array; each dish has name, es, en, it, category, sources (array of plain URLs). Never use the dish name alone as description."})
     if raw_path is not None:
         raw_path.parent.mkdir(parents=True,exist_ok=True)
         raw_path.write_text(json.dumps(response,ensure_ascii=False,indent=2))
@@ -152,7 +152,7 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2))
         tmp.replace(path)
     if len(report["dishes"])!=10:
-        raise ValueError("Missing sources for: "+", ".join(n for n in names if n not in {d["name"] for d in report["dishes"]}))
+        raise ValueError("Pending validation for: "+", ".join(n for n in names if n not in {d["name"] for d in report["dishes"]}))
     for dish in report["dishes"]:
         if dish.get("image"):
             continue
