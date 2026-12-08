@@ -4,6 +4,8 @@ import json
 import os
 import re
 import urllib.request
+import urllib.error
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -17,8 +19,23 @@ def request(payload):
     req = urllib.request.Request("https://api.openai.com/v1/responses",
         data=json.dumps(payload).encode(), headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],
         "Content-Type":"application/json"})
-    with urllib.request.urlopen(req, timeout=180) as response:
-        return json.load(response)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429:
+                raise
+            try:
+                error = json.loads(exc.read()).get('error', {})
+            except (ValueError, AttributeError):
+                error = {}
+            code = error.get('code') or error.get('type')
+            if code == 'insufficient_quota' or attempt == 3:
+                raise RuntimeError('OpenAI 429: '+str(code or 'rate limit')) from None
+            delay = max(60 * (attempt+1), float(exc.headers.get('Retry-After','0')) if exc.headers.get('Retry-After','0').isdigit() else 0)
+            print(f'Rate limit; waiting {delay}s before retry', flush=True)
+            time.sleep(delay)
 
 def clean_description(value):
     return re.sub(r"\s*\[([^\]]+)\]\(https?://[^\s)]+\)\)?", "", value).strip()
