@@ -3,3 +3,5 @@ Athens, Greece — user-approved ten ranked dishes; initial V3 run
 Retry after JSON parsing correction.
 
 Resume saved artifact after rate limit.
+
+V3.1 Economy live resume after user confirmed recharge; offline tests 6/6.
