@@ -13,3 +13,5 @@ Resume six saved dishes; two batches of two pending.
 Resume pending four with flexible JSON after offline tests.
 
 Images only after offline recovery.
+
+Photo stage V3.1: fallback on 504; no OpenAI calls; offline tests passed.
