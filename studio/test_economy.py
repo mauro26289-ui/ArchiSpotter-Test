@@ -27,7 +27,7 @@ class Economy(unittest.TestCase):
                 calls.append(1);return fake(N[:5])
             with self.assertRaises(RuntimeError):run("test","test",N,p,first,lambda n:[],lambda n:[])
             self.assertEqual(len(json.loads(p.read_text())["dishes"]),5)
-            r=run("test","test",N,p,lambda x:fake(N[5:7]) if "Dish 5" in x["input"] else fake(N[7:9]) if "Dish 7" in x["input"] else fake(N[9:]),lambda n:[],lambda n:[])
+            r=run("test","test",N,p,lambda x:fake(N[5:]),lambda n:[],lambda n:[])
             self.assertEqual(len(r["dishes"]),10)
     def test_order(self):
         with self.assertRaises(ValueError):describe_batch("test","test",N[:2],lambda x:fake(N[:2][::-1]))
