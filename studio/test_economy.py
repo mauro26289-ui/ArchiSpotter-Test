@@ -33,7 +33,7 @@ class Economy(unittest.TestCase):
         with self.assertRaises(ValueError):describe_batch("test","test",N[:2],lambda x:fake(N[:2][::-1]))
     def test_missing_source(self):
         r=fake(N[:1]);v=json.loads(r["output"][1]["content"][0]["text"]);v["dishes"][0]["sources"]=[];r["output"][1]["content"][0]["text"]=json.dumps(v)
-        with self.assertRaises(ValueError):describe_batch("test","test",N[:1],lambda x:r)
+        self.assertEqual(describe_batch("test","test",N[:1],lambda x:r)[0],[None])
     def test_duplicate(self):
         with self.assertRaises(ValueError):ranked_names("\n".join(["x"]*10))
     def test_images_only(self):
