@@ -1,6 +1,9 @@
 name: Paris photo download
 on:
   workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
 jobs:
   photos:
     runs-on: ubuntu-latest
@@ -12,6 +15,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: paris-photos
+          run-id: 48026433294
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: studio-output-photos/
       - run: python studio/download_paris_photos.py
       - uses: actions/upload-artifact@v4
         if: always()
