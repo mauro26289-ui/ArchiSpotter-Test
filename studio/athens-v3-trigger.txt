@@ -11,3 +11,5 @@ Resume after selective source regression passed.
 Resume six saved dishes; two batches of two pending.
 
 Resume pending four with flexible JSON after offline tests.
+
+Images only after offline recovery.
