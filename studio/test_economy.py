@@ -39,4 +39,32 @@ class Economy(unittest.TestCase):
     def test_images_only(self):
         with tempfile.TemporaryDirectory() as d,patch.dict(os.environ,{"V3_IMAGES_ONLY":"1"}):
             with self.assertRaises(ValueError):run("test","test",N,Path(d)/"r.json",lambda x:self.fail("paid call"))
+    def test_openverse_504_falls_back_to_commons(self):
+        import urllib.error
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,{"V3_IMAGES_ONLY":"1"}):
+            p=Path(d)/"report.json"
+            p.write_text(json.dumps({"city":"test","country":"test","dishes":[{"rank":i+1,"name":n,"image":None} for i,n in enumerate(N)]}))
+            hits=[]
+            def fail_openverse(name):
+                raise urllib.error.HTTPError("https://api.openverse.org",504,"Gateway Timeout",{},None)
+            def commons(name):
+                hits.append(name)
+                return [{"page":"https://commons.wikimedia.org/wiki/File:Example.jpg","license":"CC BY 4.0"}]
+            result=run("test","test",N,p,lambda x:self.fail("paid API called"),fail_openverse,commons)
+            self.assertEqual(hits,N)
+            self.assertEqual(len(result["dishes"]),10)
+            self.assertTrue(all(x["image_status"]=="pending_visual_and_license_review" for x in result["dishes"]))
+            self.assertTrue(all(x["image_search_revision"]==3 for x in result["dishes"]))
+    def test_both_photo_services_fail_without_losing_dishes(self):
+        import urllib.error
+        with tempfile.TemporaryDirectory() as d,patch.dict(os.environ,{"V3_IMAGES_ONLY":"1"}):
+            p=Path(d)/"report.json"
+            p.write_text(json.dumps({"city":"test","country":"test","dishes":[{"rank":i+1,"name":n,"image":None} for i,n in enumerate(N)]}))
+            def fail(name):
+                raise urllib.error.HTTPError("https://example.org",504,"Gateway Timeout",{},None)
+            result=run("test","test",N,p,lambda x:self.fail("paid API called"),fail,fail)
+            self.assertEqual(len(result["dishes"]),10)
+            self.assertTrue(all(x["image_status"]=="discovery_failed_retryable" for x in result["dishes"]))
+            self.assertTrue(all("image_search_revision" not in x for x in result["dishes"]))
+            self.assertEqual(len(json.loads(p.read_text())["dishes"]),10)
 if __name__=="__main__":unittest.main()
