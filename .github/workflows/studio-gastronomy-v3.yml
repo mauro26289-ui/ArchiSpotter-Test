@@ -39,12 +39,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - if: github.event_name == 'workflow_dispatch' && inputs.reuse_run_id != ''
+      - if: github.event_name == 'push' || inputs.reuse_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: gastronomy-v3
           path: studio-output-v3
-          run-id: ${{ inputs.reuse_run_id }}
+          run-id: ${{ inputs.reuse_run_id || '48033997615' }}
           github-token: ${{ github.token }}
       - name: Execute
         env:
