@@ -44,15 +44,15 @@ jobs:
         with:
           name: gastronomy-v3
           path: studio-output-v3
-          run-id: ${{ inputs.reuse_run_id || '48041315226' }}
+          run-id: ${{ inputs.reuse_run_id || '48042036991' }}
           github-token: ${{ github.token }}
       - name: Execute
         env:
           CITY: ${{ inputs.city || 'athens' }}
           COUNTRY: ${{ inputs.country || 'greece' }}
           NAMES: ${{ inputs.ranked_names || 'studio/v3-input/athens.txt' }}
-          V3_IMAGES_ONLY: ${{ inputs.execution == 'images-only' && '1' || '0' }}
-          EXECUTION: ${{ inputs.execution || 'live' }}
+          V3_IMAGES_ONLY: ${{ (github.event_name == 'push' || inputs.execution == 'images-only') && '1' || '0' }}
+          EXECUTION: ${{ inputs.execution || 'images-only' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python -m py_compile studio/gastronomy_v3.py
