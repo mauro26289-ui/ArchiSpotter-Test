@@ -159,17 +159,33 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
         name=dish["name"]
         if dish.get("image_search_revision")==3:
             continue
-        if name in COMMONS_QUERIES and dish.get("image_search_revision")==2:
-            candidates=commons(name)
-        elif dish.get("image_candidates"):
-            continue
-        else:
+        candidates=[]
+        errors=[]
+        try:
             candidates=photos(name)
-            if not candidates:
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
+            errors.append(f"Openverse: {type(exc).__name__}: {exc}")
+        if not candidates:
+            try:
                 candidates=commons(name)
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError, RuntimeError) as exc:
+                errors.append(f"Commons: {type(exc).__name__}: {exc}")
         dish["image_candidates"]=candidates
-        dish["image_search_revision"]=3
-        dish["image_status"]="pending_visual_and_license_review" if dish["image_candidates"] else "no_candidates"
+        if candidates:
+            dish["image_search_revision"]=3
+            dish["image_status"]="pending_visual_and_license_review"
+            dish.pop("image_discovery_errors",None)
+        elif len(errors)==2:
+            dish["image_status"]="discovery_failed_retryable"
+            dish["image_discovery_errors"]=errors
+            dish.pop("image_search_revision",None)
+        else:
+            dish["image_search_revision"]=3
+            dish["image_status"]="no_candidates"
+            if errors:
+                dish["image_discovery_errors"]=errors
+        if errors:
+            print(f"Image discovery issue for {name}: {'; '.join(errors)}",flush=True)
         tmp=path.with_suffix(".tmp")
         tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2))
         tmp.replace(path)
