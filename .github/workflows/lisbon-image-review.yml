@@ -1,0 +1,38 @@
+name: Lisbon targeted image review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lisbon-image-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gastronomy-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v3-lisbon
+          run-id: 48296834318
+          github-token: ${{ github.token }}
+          path: saved
+      - run: |
+          unset OPENAI_API_KEY
+          python studio/gastronomy_v33_images.py saved/gastronomy-v3.json
+          python - <<'PY'
+          import json
+          r=json.load(open("photo-review-queue.json"))
+          assert len(r)==10
+          assert all(x["rejected_urls"] for x in r)
+          assert all(x["status"]=="pending_visual_and_license_review" for x in r)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lisboa-targeted-review
+          path: |
+            photo-review-queue.json
+            lisboa-nueva-busqueda.html
