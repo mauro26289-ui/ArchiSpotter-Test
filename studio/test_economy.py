@@ -30,7 +30,12 @@ class Economy(unittest.TestCase):
             r=run("test","test",N,p,lambda x:fake(N[5:]),lambda n:[],lambda n:[])
             self.assertEqual(len(r["dishes"]),10)
     def test_order(self):
-        with self.assertRaises(ValueError):describe_batch("test","test",N[:2],lambda x:fake(N[:2][::-1]))
+        raw=fake(N[:2][::-1])
+        data=json.loads(raw["output"][1]["content"][0]["text"])
+        for d in data["dishes"]:d["sources"]=["https://example.org/"+d["name"].replace(" ","-")]
+        raw["output"][1]["content"][0]["text"]=json.dumps(data)
+        result,_=describe_batch("test","test",N[:2],lambda x:raw)
+        self.assertEqual([d["sources"][0] for d in result],["https://example.org/Dish-0","https://example.org/Dish-1"])
     def test_missing_source(self):
         r=fake(N[:1]);v=json.loads(r["output"][1]["content"][0]["text"]);v["dishes"][0]["sources"]=[];r["output"][1]["content"][0]["text"]=json.dumps(v)
         self.assertEqual(describe_batch("test","test",N[:1],lambda x:r)[0],[None])
