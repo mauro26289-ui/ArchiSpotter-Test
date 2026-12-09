@@ -1,0 +1,50 @@
+name: Lisbon original photo gallery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lisbon-gallery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v3-lisbon
+          run-id: 48296834318
+          github-token: ${{ github.token }}
+          path: saved
+      - run: pip install Pillow requests
+      - run: |
+          python - <<'PY'
+          import json,base64,html,io,requests
+          from PIL import Image,ImageOps
+          from pathlib import Path
+          r=json.loads(Path('saved/gastronomy-v3.json').read_text())
+          esc=lambda s:html.escape(str(s or ''),quote=True)
+          out=['<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lisboa | Fotografías</title><style>body{font:16px system-ui;margin:24px;background:#faf9f6;color:#222}section{margin:32px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}article{background:white;padding:12px;border:1px solid #ddd;border-radius:8px}img{width:100%;height:230px;object-fit:contain;background:#eee}a{color:#315b72}small{display:block}</style><h1>Lisboa · Fotografías candidatas</h1><p>Sin recortes. Licencias e identidad pendientes de revisión.</p>']
+          count=0; failed=0
+          for d in r['dishes']:
+              out.append('<section><h2>'+esc(d['rank'])+'. '+esc(d['name'])+'</h2><div class="grid">')
+              for i,c in enumerate(d.get('image_candidates',[]),1):
+                  out.append('<article><b>Foto '+str(i)+'</b>')
+                  try:
+                      res=requests.get(c['image_url'],headers={'User-Agent':'ArchiSpotter/3.2 photo review (GitHub mauro26289-ui)'},timeout=35);res.raise_for_status()
+                      im=ImageOps.exif_transpose(Image.open(io.BytesIO(res.content))).convert('RGB');im.thumbnail((1000,1000))
+                      b=io.BytesIO();im.save(b,'WEBP',quality=85)
+                      out.append('<img src="data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()+'">');count+=1
+                  except Exception as e:
+                      failed+=1;out.append('<p>Imagen no descargada: '+esc(type(e).__name__)+'</p>')
+                  out.append('<small>'+esc(c.get('author'))+' · '+esc(c.get('license'))+'</small><a href="'+esc(c.get('page'))+'">Original</a> · <a href="'+esc(c.get('license_url'))+'">Licencia</a></article>')
+              out.append('</div></section>')
+          out.append('<p>Descargadas: '+str(count)+' · Fallidas: '+str(failed)+'</p></html>')
+          Path('lisboa-fotos.html').write_text(''.join(out))
+          print('Downloaded',count,'Failed',failed)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lisboa-fotos
+          path: lisboa-fotos.html
