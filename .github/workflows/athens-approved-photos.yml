@@ -1,0 +1,47 @@
+name: Athens approved photo download
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/athens-approved-photos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - name: Download exact approved originals
+        run: |
+          python - <<'PY'
+          import requests, hashlib, urllib.parse, time, json
+          from pathlib import Path
+          from PIL import Image
+          from io import BytesIO
+          names=['Saganaki.jpg','Bougatsa.jpg','Arni_Paidaki_(44833803801).jpg','Nafplio_Gyros.jpg','Souvlaki_457.jpg','Greekoctopus.jpg','Galaktoboureko.jpg','Kleftiko_con_verdure_e_feta.jpg','Greek_Melomakarona_with_Honey.jpg','Giouvetsi.JPG']
+          out=Path('athens-photos');out.mkdir()
+          report=[]
+          for i,n in enumerate(names,1):
+              h=hashlib.md5(n.encode()).hexdigest()
+              url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+              row={'rank':i,'filename':n,'url':url}
+              for attempt in range(3):
+                  try:
+                      r=requests.get(url,headers={'User-Agent':'ArchiSpotter/3.0 (https://github.com/mauro26289-ui/ArchiSpotter-Test)'},timeout=35)
+                      r.raise_for_status()
+                      im=Image.open(BytesIO(r.content));im.load();im.thumbnail((1000,1000));im.convert('RGB').save(out/f'{i}.webp','WEBP',quality=85)
+                      row['status']='downloaded';break
+                  except Exception as e:
+                      row.update(status='failed',error=str(e));time.sleep(2)
+              report.append(row);print(row,flush=True)
+          (out/'manifest.json').write_text(json.dumps(report,indent=2))
+          assert all(x['status']=='downloaded' for x in report), 'Some exact originals unavailable'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: athens-approved-photos
+          path: athens-photos/
