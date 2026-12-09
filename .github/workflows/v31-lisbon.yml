@@ -23,34 +23,12 @@ jobs:
           run-id: 48294860040
           github-token: ${{ github.token }}
           path: studio-output-v3
-      - name: Recover Bacalhau from saved response
+      - name: Research only missing Bacalhau with corrected prompt
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          unset OPENAI_API_KEY
-          PYTHONPATH=studio python - <<'PY'
-          import json,re,unicodedata
-          from pathlib import Path
-          from gastronomy_v3 import describe_batch,run,ranked_names
-          p=Path('studio-output-v3/gastronomy-v3.json')
-          r=json.loads(p.read_text())
-          names=ranked_names(Path('studio/v3-input/lisbon.txt').read_text())
-          assert len(r['dishes'])==9
-          raw=json.loads(p.with_name('raw-batch-10.json').read_text())
-          text=''.join(v['text'] for i in raw['output'] if i['type']=='message' for v in i['content'] if v['type']=='output_text').strip()
-          if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0]
-          data=json.loads(text)
-          print(json.dumps(data,ensure_ascii=False))
-          def norm(s):return unicodedata.normalize('NFKC',s).strip().casefold()
-          matches=[d for d in data['dishes'] if norm(d['name'])=='bacalhau']
-          assert len(matches)==1,'No exact unambiguous Bacalhau in saved response; manual review needed'
-          d=matches[0];d['name']='Bacalhau'
-          replay={'output':[{'type':'message','content':[{'type':'output_text','text':json.dumps({'dishes':[d]})}]}]}
-          results,_=describe_batch('lisbon','portugal',['Bacalhau'],transport=lambda _:replay)
-          assert results[0] is not None,'Saved Bacalhau fails content validation'
-          r['dishes'].append(dict(rank=10,name='Bacalhau',**results[0],image=None,image_status='pending_license_verification'))
-          r['dishes'].sort(key=lambda d:d['rank'])
-          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
-          PY
-          V3_IMAGES_ONLY=1 python studio/gastronomy_v3.py --city lisbon --country portugal --ranked-names studio/v3-input/lisbon.txt --output studio-output-v3/gastronomy-v3.json
+          python -m py_compile studio/gastronomy_v3.py
+          python studio/gastronomy_v3.py --city lisbon --country portugal --ranked-names studio/v3-input/lisbon.txt --output studio-output-v3/gastronomy-v3.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
