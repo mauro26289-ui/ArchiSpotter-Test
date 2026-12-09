@@ -94,7 +94,7 @@ def image_candidates(name):
     print(f"Openverse: {name}: {len(results)} candidates")
     return results
 
-COMMONS_QUERIES={"Soufflé au chocolat":"chocolate souffle","Châteaubriand":"Chateaubriand steak","Galette de Bretagne":"galette bretonne"}
+COMMONS_QUERIES={"Païdakia":"Greek grilled lamb chops paidakia","Chtapodi sti schara":"Greek grilled octopus","Soufflé au chocolat":"chocolate souffle","Châteaubriand":"Chateaubriand steak","Galette de Bretagne":"galette bretonne"}
 
 def commons_candidates(name):
     query=COMMONS_QUERIES.get(name,name)
@@ -157,13 +157,15 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
         if dish.get("image"):
             continue
         name=dish["name"]
-        if dish.get("image_search_revision")==3:
+        if dish.get("image_candidates"):
+            continue
+        if dish.get("image_search_revision")==3 and not dish.get("image_discovery_errors"):
             continue
         candidates=[]
         errors=[]
         try:
             candidates=photos(name)
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError, RuntimeError) as exc:
             errors.append(f"Openverse: {type(exc).__name__}: {exc}")
         if not candidates:
             try:
@@ -175,7 +177,7 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
             dish["image_search_revision"]=3
             dish["image_status"]="pending_visual_and_license_review"
             dish.pop("image_discovery_errors",None)
-        elif len(errors)==2:
+        elif errors:
             dish["image_status"]="discovery_failed_retryable"
             dish["image_discovery_errors"]=errors
             dish.pop("image_search_revision",None)
