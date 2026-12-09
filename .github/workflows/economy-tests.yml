@@ -29,3 +29,5 @@ jobs:
 # Regression: Openverse timeout fallback and service outages
 
 # V3.1 selective retry regression
+
+# Retest corrected license allowlist
