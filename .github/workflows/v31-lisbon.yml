@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   research:
     runs-on: ubuntu-latest
@@ -22,22 +23,23 @@ jobs:
           run-id: 48294085745
           github-token: ${{ github.token }}
           path: studio-output-v3
-      - name: Recover saved response without paid calls
+      - name: Preserve nine saved dishes and research only Bacalhau
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          unset OPENAI_API_KEY
           PYTHONPATH=studio python - <<'PY'
           import json
           from pathlib import Path
-          from gastronomy_v3 import clean_description
           p=Path('studio-output-v3/gastronomy-v3.json')
           r=json.loads(p.read_text())
-          assert len(r['dishes'])==9
-          raw=json.loads(p.with_name('raw-batch-6.json').read_text())
-          text=''.join(v['text'] for i in raw['output'] if i['type']=='message' for v in i['content'] if v['type']=='output_text').strip()
-          if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0]
-          d=next(d for d in json.loads(text)['dishes'] if d['name']=='Pêra Rocha do Oeste')
-          print(json.dumps(d,ensure_ascii=False))
+          names=Path('studio/v3-input/lisbon.txt').read_text().splitlines()
+          assert len(r['dishes'])==9 and set(d['name'] for d in r['dishes'])==set(names)-{'Bacalhau'}
+          for d in r['dishes']:d['rank']=names.index(d['name'])+1
+          r['dishes'].sort(key=lambda d:d['rank'])
+          r['ranking_source']='TasteAtlas Best rated (user supplied; pear replaced by Bacalhau)'
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
           PY
+          python studio/gastronomy_v3.py --city lisbon --country portugal --ranked-names studio/v3-input/lisbon.txt --output studio-output-v3/gastronomy-v3.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
