@@ -43,3 +43,5 @@ jobs:
 # Regression: restore exact ranking and source identity
 
       - run: PYTHONPATH=studio python -m unittest discover -s studio -p test_v32_draft.py -v
+
+      - run: python studio/gastronomy_v3.py --help | grep -- --draft-evidence
