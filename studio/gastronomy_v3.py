@@ -55,16 +55,30 @@ def describe_batch(city,country,names,transport=request,raw_path=None):
     if raw_path is not None:
         raw_path.parent.mkdir(parents=True,exist_ok=True)
         raw_path.write_text(json.dumps(response,ensure_ascii=False,indent=2))
+    return validate_response(response,names)
+
+def validate_response(response,names):
     raw="".join(p["text"] for item in response["output"] if item["type"]=="message" for p in item["content"] if p["type"]=="output_text")
     raw=raw.strip()
     if raw.startswith("```"): raw=raw.split("\n",1)[1].rsplit("```",1)[0]
     data=json.loads(raw)["dishes"]
-    if [d["name"] for d in data]!=names:
-        raise ValueError("Batch ranking mismatch")
-    result=[]
+    by_name={}
     for d in data:
+        if d["name"] in names:
+            by_name.setdefault(d["name"],[]).append(d)
+    unexpected=[d["name"] for d in data if d["name"] not in names]
+    if unexpected: print("Unexpected entries ignored:",unexpected)
+    result=[]
+    for name in names:
+        matches=by_name.get(name,[])
+        if len(matches)!=1:
+            print(f"{name}: missing or duplicate identity")
+            result.append(None)
+            continue
+        d=matches[0]
         descriptions={k:{"description":clean_description(d[k])} for k in ("es","en","it")}
         if not all(25<=len(v["description"].split())<=65 for v in descriptions.values()) or d["category"] not in {"street_food","restaurant"}:
+            print(f"{name}: invalid description lengths", {k:len(v["description"].split()) for k,v in descriptions.items()})
             result.append(None)
             continue
         sources=list(dict.fromkeys(re.sub(r"[?&]utm_source=openai(?=&|$)","",u) for value in d["sources"] for u in re.findall(r"https?://[^\s)\]]+",value)))
@@ -185,8 +199,7 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
         else:
             dish["image_search_revision"]=3
             dish["image_status"]="no_candidates"
-            if errors:
-                dish["image_discovery_errors"]=errors
+            dish.pop("image_discovery_errors",None)
         if errors:
             print(f"Image discovery issue for {name}: {'; '.join(errors)}",flush=True)
         tmp=path.with_suffix(".tmp")
