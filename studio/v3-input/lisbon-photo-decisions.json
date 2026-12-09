@@ -1,0 +1,15 @@
+{
+  "city": "Lisbon",
+  "photos": {
+    "Carne de porco à Alentejana": {
+      "visual_approved": true,
+      "page": "https://commons.wikimedia.org/wiki/File:Carne_de_porco_%C3%A0_Alentejana.jpg",
+      "verification_pending": true
+    },
+    "Polvo à Lagareiro": {
+      "visual_approved": true,
+      "page": "https://commons.wikimedia.org/wiki/File:Polvo_%C3%A0_Lagareiro.jpg",
+      "verification_pending": true
+    }
+  }
+}
