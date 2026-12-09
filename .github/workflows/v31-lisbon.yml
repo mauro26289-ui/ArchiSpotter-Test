@@ -20,15 +20,27 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: gastronomy-v3-lisbon
-          run-id: 48294860040
+          run-id: 48295666057
           github-token: ${{ github.token }}
           path: studio-output-v3
-      - name: Research only missing Bacalhau with corrected prompt
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Recover Bacalhau offline and discover images
         run: |
-          python -m py_compile studio/gastronomy_v3.py
-          python studio/gastronomy_v3.py --city lisbon --country portugal --ranked-names studio/v3-input/lisbon.txt --output studio-output-v3/gastronomy-v3.json
+          unset OPENAI_API_KEY
+          PYTHONPATH=studio python - <<'PY'
+          import json
+          from pathlib import Path
+          from gastronomy_v3 import validate_response, ranked_names
+          p=Path("studio-output-v3/gastronomy-v3.json")
+          r=json.loads(p.read_text())
+          names=ranked_names(Path("studio/v3-input/lisbon.txt").read_text())
+          assert [d["name"] for d in r["dishes"]]==names[:9]
+          d=json.loads(Path("studio/v3-input/lisbon-bacalhau-editorial.json").read_text())
+          result,_=validate_response({"output":[{"type":"message","content":[{"type":"output_text","text":json.dumps({"dishes":[d]})}]}]},[names[9]])
+          assert result[0] is not None
+          r["dishes"].append(dict(rank=10,name=names[9],**result[0],image=None))
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          PY
+          V3_IMAGES_ONLY=1 python studio/gastronomy_v3.py --city lisbon --country portugal --ranked-names studio/v3-input/lisbon.txt --output studio-output-v3/gastronomy-v3.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
