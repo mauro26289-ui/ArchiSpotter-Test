@@ -33,3 +33,5 @@ jobs:
 # Retest corrected license allowlist
 
       - run: python studio/gastronomy_v3.py --help | grep -- --approved-photos
+
+      - run: PYTHONPATH=studio python -m unittest discover -s studio -p test_gastronomy_v31_sources.py -v
