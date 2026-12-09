@@ -1,0 +1,47 @@
+name: Lisbon visual review V4
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lisbon-visual-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v3-lisbon
+          run-id: 48296834318
+          github-token: ${{ github.token }}
+          path: saved
+      - run: |
+          python - <<'PY'
+          import json,html,urllib.parse,copy
+          from pathlib import Path
+          p=Path('saved/gastronomy-v3.json')
+          r=json.loads(p.read_text()); before=copy.deepcopy(r)
+          queries=["pastéis de belém original fábrica Lisboa","pastel de nata português massa folhada creme","carne de porco à alentejana amêijoas batatas","frango assado na brasa piri piri português","polvo à lagareiro batatas a murro azeite","prego no pão bife português","bacalhau à brás batata palha ovos azeitonas","bitoque português bife ovo estrelado batatas","pão com chouriço português forno cortado","bacalhau salgado seco português"]
+          assert len(r['dishes'])==10
+          out=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Lisboa V4</title><style>body{font:17px system-ui;max-width:760px;margin:auto;padding:20px}article{padding:16px;border-bottom:1px solid #ccc}</style><h1>Lisboa — pesquisa visual</h1><p>Google Imagens: candidatas por revisar, no aprobadas.</p>']
+          for i,d in enumerate(r['dishes']):
+              assert d['rank']==i+1
+              d.setdefault('rejected_image_candidates',[]).extend(d.pop('image_candidates',[]))
+              d['image_status']='pending_new_visual_review'
+              d['image_search_revision']=4
+              url='https://www.google.com/search?'+urllib.parse.urlencode({'tbm':'isch','q':queries[i],'hl':'pt'})
+              d['google_images_url']=url
+              out.append('<article><h2>'+str(i+1)+'. '+html.escape(d['name'])+'</h2><a href="'+html.escape(url,quote=True)+'">Google Imagens</a></article>')
+              for k in ('rank','name','languages','sources'): assert d[k]==before['dishes'][i][k]
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          Path('lisboa-google.html').write_text(''.join(out))
+          print('Ten dishes preserved; rejected candidates archived')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lisbon-visual-review
+          path: |
+            saved/gastronomy-v3.json
+            lisboa-google.html
