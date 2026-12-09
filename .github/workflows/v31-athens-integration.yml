@@ -1,0 +1,63 @@
+name: V3.1 saved Athens integration
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v31-athens-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gastronomy-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v3
+          run-id: 48045257096
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input-report
+      - uses: actions/download-artifact@v4
+        with:
+          name: athens-approved-photos
+          run-id: 48286752896
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input-photos
+      - run: pip install Pillow
+      - run: |
+          unset OPENAI_API_KEY
+          PYTHONPATH=studio python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from urllib.parse import quote
+          from gastronomy_v31_package import package
+          from gastronomy_v31_sources import audit
+          from gastronomy_v31_editorial import review
+          report_path=Path('input-report/gastronomy-v3.json')
+          report=json.loads(report_path.read_text())
+          photos=json.loads(Path('input-photos/manifest.json').read_text())
+          authors=['Tammy Green from Chicago, USA','Konstantinos Stampoulis (Geraki)','pelican','Elgaard','paPisc from Bologna','Arnold Gatilao','Badseed','boboseiptu','Christin568','Robert Kindermann']
+          licenses=['BY-SA 2.0','BY-SA 2.5','BY-SA 2.0','BY-SA 4.0','BY-SA 2.0','BY 2.0','BY 3.0','BY-SA 4.0','BY-SA 4.0','BY-SA 2.5']
+          approvals=dict(city=report['city'],country=report['country'],photos={})
+          out=Path('integration');out.mkdir()
+          for i,d in enumerate(report['dishes']):
+              p=photos[i];assert p['rank']==i+1 and p['status']=='downloaded'
+              url=p['url'] if 'url' in p else p['image_url']
+              lic=licenses[i];kind,version=lic.split()
+              approvals['photos'][d['name']]=dict(approved=True,image_url=url,page='https://commons.wikimedia.org/wiki/File:'+quote(p['filename']),author=authors[i],license='CC '+lic,license_url='https://creativecommons.org/licenses/'+kind.lower()+'/'+version+'/')
+              key=hashlib.sha256(url.encode()).hexdigest()[:20]
+              (out/(key+'.webp')).write_bytes((Path('input-photos')/f'{i+1}.webp').read_bytes())
+          Path('approvals.json').write_text(json.dumps(approvals))
+          def forbidden(url):raise AssertionError('Unexpected repeat download')
+          assert len(package(report_path,'approvals.json',out,forbidden))==10
+          assert (out/'preview.html').read_text().count('data:image/webp;base64,')==10
+          (out/'editorial.json').write_text(json.dumps(review(report,{}),ensure_ascii=False))
+          print('10 saved dishes, 10 reused images, zero new downloads or paid calls')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v31-athens-integration
+          path: integration/
