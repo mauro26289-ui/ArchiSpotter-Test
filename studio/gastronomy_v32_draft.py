@@ -19,3 +19,25 @@ def draft(name, evidence, transport=request):
     if result is None or not set(result["sources"]).issubset({e["url"] for e in evidence}):
         raise ValueError("Draft failed validation; preserve evidence for editorial repair")
     return result,usage
+
+def resume_drafts(city,country,names,path,evidence_path,transport=request):
+    from pathlib import Path
+    path=Path(path)
+    report=json.loads(path.read_text())
+    evidence=json.loads(Path(evidence_path).read_text())
+    if (report["city"],report["country"])!=(city,country):
+        raise ValueError("Different destination")
+    saved=report["dishes"]
+    if len({d["name"] for d in saved})!=len(saved) or any(d["name"] not in names or d["rank"]!=names.index(d["name"])+1 for d in saved):
+        raise ValueError("Ranking changed")
+    pending=[n for n in names if n not in {d["name"] for d in saved}]
+    for name in pending:
+        if name not in evidence: continue
+        result,usage=draft(name,evidence[name],transport)
+        saved.append(dict(rank=names.index(name)+1,name=name,**result,image=None,image_status="pending_license_verification"))
+        saved.sort(key=lambda d:d["rank"])
+        report.setdefault("economy_usage",[]).append(usage)
+        tmp=path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+        tmp.replace(path)
+    return report
