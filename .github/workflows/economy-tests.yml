@@ -31,3 +31,5 @@ jobs:
 # V3.1 selective retry regression
 
 # Retest corrected license allowlist
+
+      - run: python studio/gastronomy_v3.py --help | grep -- --approved-photos
