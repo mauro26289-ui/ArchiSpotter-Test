@@ -25,3 +25,5 @@ jobs:
 # Validate placeholder rejection
 
 # Regression: Openverse timeout fallback and service outages
+
+# V3.1 selective retry regression
