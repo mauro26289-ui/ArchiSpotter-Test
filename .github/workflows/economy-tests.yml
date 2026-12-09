@@ -39,3 +39,5 @@ jobs:
       - run: PYTHONPATH=studio python -m unittest discover -s studio -p test_gastronomy_v31_editorial.py -v
 
       - run: PYTHONPATH=studio python -m unittest discover -s studio -p test_v31_recovery.py -v
+
+# Regression: restore exact ranking and source identity
