@@ -67,4 +67,22 @@ class Economy(unittest.TestCase):
             self.assertTrue(all(x["image_status"]=="discovery_failed_retryable" for x in result["dishes"]))
             self.assertTrue(all("image_search_revision" not in x for x in result["dishes"]))
             self.assertEqual(len(json.loads(p.read_text())["dishes"]),10)
+    def test_selective_partial_provider_retry(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"report.json"
+            dishes=[dict(rank=i+1,name=n,image=None,image_search_revision=3,image_candidates=[{"id":str(i)}]) for i,n in enumerate(N)]
+            dishes[2].update(image_candidates=[],image_discovery_errors=["timeout"])
+            dishes[4].update(image={"id":"approved"},image_candidates=[])
+            p.write_text(json.dumps(dict(city="test",country="test",dishes=dishes)))
+            hits=[]
+            def fail(n):
+                hits.append(n)
+                raise TimeoutError("offline")
+            r=run("test","test",N,p,lambda x:self.fail("paid call"),fail,lambda n:[])
+            self.assertEqual(hits,[N[2]])
+            self.assertEqual(r["dishes"][2]["image_status"],"discovery_failed_retryable")
+            self.assertNotIn("image_search_revision",r["dishes"][2])
+            self.assertEqual(r["dishes"][4]["image"],{"id":"approved"})
+            r=run("test","test",N,p,lambda x:self.fail("paid call"),lambda n:[{"id":"recovered"}],lambda n:[])
+            self.assertEqual(r["dishes"][2]["image_candidates"],[{"id":"recovered"}])
 if __name__=="__main__":unittest.main()
