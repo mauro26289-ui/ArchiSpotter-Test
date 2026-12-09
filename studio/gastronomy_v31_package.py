@@ -26,7 +26,7 @@ def package(report_path, approvals_path, output, fetch=None):
         p=approved[d["name"]]
         if p.get("approved") is not True or not all(p.get(k) for k in ("image_url","page","license","license_url","author")):
             raise ValueError("Incomplete approval: "+d["name"])
-        if not re.fullmatch(r"(CC BY(?:-SA)? [1-4]\\.0|CC BY(?:-SA)? 2\\.5|CC0|Public Domain)",p["license"]):
+        if p["license"] not in {"CC0","Public Domain"} | {f"CC {kind} {version}" for kind in ("BY","BY-SA") for version in ("1.0","2.0","2.5","3.0","4.0")}:
             raise ValueError("Unsupported license")
         if not all(p[k].startswith("https://") for k in ("image_url","page","license_url")):raise ValueError("HTTPS required")
         key=hashlib.sha256(p["image_url"].encode()).hexdigest()[:20]
