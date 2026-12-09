@@ -199,5 +199,15 @@ if __name__=="__main__":
     p.add_argument("--country",required=True)
     p.add_argument("--ranked-names",required=True)
     p.add_argument("--output",default="gastronomy-v3.json")
+    p.add_argument("--approved-photos")
+    p.add_argument("--preview-output",default="gastronomy-preview")
     a=p.parse_args()
-    run(a.city,a.country,ranked_names(Path(a.ranked_names).read_text()),a.output)
+    names=ranked_names(Path(a.ranked_names).read_text())
+    if a.approved_photos:
+        from gastronomy_v31_package import package
+        report=json.loads(Path(a.output).read_text())
+        if (report["city"],report["country"])!=(a.city,a.country) or [d["name"] for d in report["dishes"]]!=names:
+            raise ValueError("Saved report destination or ranking mismatch")
+        package(a.output,a.approved_photos,a.preview_output)
+    else:
+        run(a.city,a.country,names,a.output)
