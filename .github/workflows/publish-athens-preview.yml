@@ -1,0 +1,79 @@
+name: Publish Athens preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-athens-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v3
+          run-id: 48045257096
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input-report
+      - uses: actions/download-artifact@v4
+        with:
+          name: athens-approved-photos
+          run-id: 48286752896
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input-photos
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          import json,re,html
+          from pathlib import Path
+          from PIL import Image
+          from urllib.parse import quote,urlsplit,urlunsplit,parse_qsl,urlencode
+          report=json.loads(Path('input-report/gastronomy-v3.json').read_text())
+          manifest=json.loads(Path('input-photos/manifest.json').read_text())
+          authors=['Tammy Green from Chicago, USA','Konstantinos Stampoulis (Geraki)','pelican','Elgaard','paPisc from Bologna','Arnold Gatilao','Badseed','boboseiptu','Christin568','Robert Kindermann']
+          licenses=['BY-SA 2.0','BY-SA 2.5','BY-SA 2.0','BY-SA 4.0','BY-SA 2.0','BY 2.0','BY 3.0','BY-SA 4.0','BY-SA 4.0','BY-SA 2.5']
+          street={2,4,5,7,9}
+          groups=[[],[]];desc=[];photos=[];sources=[]
+          dest=Path('preview/assets/images/food/athens');dest.mkdir(parents=True,exist_ok=True)
+          def clean(t):
+              t=re.sub(r'\s*\(?\[[^\]]+\]\(https?://[^\s)]+\)\)?','',t).strip()
+              t=re.sub(r'\s+([.,;])',r'\1',t)
+              t=re.sub(r'\.{2,}','.',t)
+              if len(t.split())>65:
+                  sentences=re.split(r'(?<=[.!?])\s+',t)
+                  while len(' '.join(sentences).split())>65 and len(sentences)>1: sentences.pop()
+                  t=' '.join(sentences)
+              return t
+          for i,d in sorted(enumerate(report['dishes'],1),key=lambda p:p[0] not in street):
+              groups[int(i not in street)].append(d['name'])
+              desc.append([clean(d['languages'][k]['description']) for k in ('es','en','it')])
+              urls=[]
+              for v in d['sources']:
+                  for u in re.findall(r'https?://[^\s)\]]+',str(v)):
+                      p=urlsplit(u);u=urlunsplit((p.scheme,p.netloc,p.path,urlencode([(k,v) for k,v in parse_qsl(p.query) if not k.startswith('utm_')]),p.fragment))
+                      if u not in urls:urls.append(u)
+              sources.append(urls)
+              p=manifest[i-1];assert p['rank']==i and p['status']=='downloaded'
+              src=Path('input-photos')/f'{i}.webp'
+              with Image.open(src) as im: im.verify()
+              (dest/src.name).write_bytes(src.read_bytes())
+              lic=licenses[i-1];kind,version=lic.split()
+              photos.append(dict(src='./assets/images/food/athens/'+src.name,original='https://commons.wikimedia.org/wiki/File:'+quote(p['filename']),author=authors[i-1],license='CC '+lic,licenseUrl='https://creativecommons.org/licenses/'+kind.lower()+'/'+version+'/'))
+          assert list(map(len,groups))==[5,5] and len(photos)==10 and all(all(t for t in row) for row in desc)
+          entry=dict(groups=groups,descriptions=desc,photos=photos,sources=sources,variableGroups=True,venues=[],tags=[],fixed=[],city='Athens',address='Athens, Greece',cache='archi-food-athens-v3')
+          path=Path('preview/assets/data/food-catalog.js')
+          s=path.read_text();marker="window.ArchiSpotterFoodCatalog['gr|Atenas']="
+          assert marker not in s
+          path.write_text(s.rsplit('})();',1)[0]+marker+json.dumps(entry,ensure_ascii=False)+';\n})();\n')
+          print('Athens: 5 + 5 dishes, 30 descriptions, 10 verified image files')
+          PY
+      - run: node --check preview/assets/data/food-catalog.js && node --check preview/assets/js/food-guide.js
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/assets/data/food-catalog.js preview/assets/images/food/athens
+          git commit -m "Add Athens gastronomy to mobile preview"
+          git push
