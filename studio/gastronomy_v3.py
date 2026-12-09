@@ -47,10 +47,11 @@ def describe_batch(city,country,names,transport=request,raw_path=None):
     schema={"type":"object","properties":{"dishes":{"type":"array","items":{"type":"object","properties":fields,"required":list(fields),"additionalProperties":False}}},"required":["dishes"],"additionalProperties":False}
     response=transport({"model":os.getenv("OPENAI_MODEL","gpt-4.1-mini"),
         "tools":[{"type":"web_search","search_context_size":"low"}],"tool_choice":"required",
+        "text":{"format":{"type":"json_schema","name":"gastronomy_batch","strict":True,"schema":schema}},
         "max_tool_calls":max(2,len(names)),"max_output_tokens":3500,
         "temperature":0.2,
         "input":f"Research these dishes in {city}, {country}: "+json.dumps(names,ensure_ascii=False)+
-        ". Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Category must be exactly street_food or restaurant. Classify by customary consumption, no quotas. Do not invent facts or sources. Return only a JSON object with dishes array; each dish has name, es, en, it, category, sources (array of plain URLs). Never use the dish name alone as description."})
+        f". Return exactly {len(names)} entries, one per supplied name, even if only one name is supplied. Treat each name as a single food entity, not a request for a list of recipes. For generic foods describe the food and its culinary tradition, never expand into separate variants. Preserve exact names and order. Use shared searches where possible, one reliable consulted source per dish minimum. Write 35–50 words per language ES EN IT, ingredients and preparation, plain text. Category must be exactly street_food or restaurant. Classify by customary consumption, no quotas. Do not invent facts or sources. Return only a JSON object with dishes array; each dish has name, es, en, it, category, sources (array of plain URLs). Never use the dish name alone as description."})
     if raw_path is not None:
         raw_path.parent.mkdir(parents=True,exist_ok=True)
         raw_path.write_text(json.dumps(response,ensure_ascii=False,indent=2))
