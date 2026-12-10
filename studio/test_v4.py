@@ -31,7 +31,7 @@ def url(i, host="tourism.example"):
     return f"https://{host}/dish-{i}"
 
 
-def selection_payload(count=12, city="Paris", country="France", recognized=True):
+def selection_payload(count=14, city="Paris", country="France", recognized=True):
     dishes = [{"name": f"Plat {i}", "english_name": f"Dish {i}", "category": "restaurant" if i % 2 else "street_food",
                "origin": "Somewhere", "presence": "Sold daily in the city.", "sources": [url(i)]} for i in range(count)]
     return {"city": city, "country": country, "recognized": recognized, "dishes": dishes}
@@ -47,20 +47,46 @@ def entries_from_prompt(text):
     return json.loads(text[start:text.index("}]", start) + 2])
 
 
-def description_item(name, bad=False, story="legend", hosts=("a.example", "b.example")):
-    return {"name": name, "es": words(5) if bad else words(40), "en": words(40, "word"), "it": words(40, "testo"),
+STORY_KEYWORDS = ["Alpha Duke", "1738"]
+PAGE = "Alpha Duke is said to have created it in 1738, according to local tradition."
+
+
+def slug(name):
+    return name.replace(" ", "-")
+
+
+def description_item(name, bad=False, story="legend", hosts=("a.example", "b.example"), story_source=None, **extra):
+    has_story = story != "none"
+    item = {"name": name, "es": words(5) if bad else words(40), "en": words(40, "word"), "it": words(40, "testo"),
             "category": "restaurant", "story_type": story,
-            "story_es": words(30) if story != "none" else "", "story_en": words(30, "story") if story != "none" else "",
-            "story_it": words(30, "storia") if story != "none" else "",
-            "sources": [f"https://{h}/{name.replace(' ', '-')}" for h in hosts]}
+            "story_es": words(30) if has_story else "",
+            "story_en": ("Alpha Duke created it in 1738 " + words(25, "story")) if has_story else "",
+            "story_it": words(30, "storia") if has_story else "",
+            "story_source": (story_source or f"https://history.example/{slug(name)}") if has_story else "",
+            "story_keywords": list(STORY_KEYWORDS) if has_story else [],
+            "sources": [f"https://{h}/{slug(name)}" for h in hosts]}
+    item.update(extra)
+    return item
+
+
+def ok_fetch(url):
+    return PAGE
 
 
 class FakeApi:
     """Plays the selection and description endpoints, counting paid calls."""
 
-    def __init__(self, bad=(), fail_on_call=None, selection=None):
+    def __init__(self, bad=(), nostory=(), weakstory=(), fail_on_call=None, selection=None):
         self.calls, self.bad, self.fail_on_call = [], set(bad), fail_on_call
+        self.nostory, self.weakstory = set(nostory), set(weakstory)
         self.selection = selection or selection_response()
+
+    def item(self, name):
+        if name in self.nostory:
+            return description_item(name, story="none")
+        if name in self.weakstory:
+            return description_item(name, story_source=f"https://www.opentable.co.uk/restaurant/{slug(name)}")
+        return description_item(name, bad=name in self.bad)
 
     def __call__(self, payload):
         self.calls.append(payload)
@@ -68,9 +94,8 @@ class FakeApi:
             raise RuntimeError("simulated outage")
         if payload["text"]["format"]["name"] == "gastronomy_selection":
             return self.selection
-        names = [e["name"] for e in entries_from_prompt(payload["input"])]
-        items = [description_item(n, bad=n in self.bad) for n in names]
-        sources = [u for i in items for u in i["sources"]]
+        items = [self.item(e["name"]) for e in entries_from_prompt(payload["input"])]
+        sources = [u for i in items for u in i["sources"] + [i["story_source"]] if u]
         return response({"dishes": items}, sources=sources)
 
     @property
@@ -187,10 +212,10 @@ class PaidRequestTests(unittest.TestCase):
 
 
 class SelectionTests(unittest.TestCase):
-    def test_ten_titulars_and_two_reserves_in_order_with_canonical_names(self):
+    def test_ten_titulars_and_four_reserves_in_order_with_canonical_names(self):
         result = sel.parse(selection_response(), "paris", "france")
         self.assertEqual([e["name"] for e in result["titulars"]], [f"Plat {i}" for i in range(10)])
-        self.assertEqual([e["name"] for e in result["reserves"]], ["Plat 10", "Plat 11"])
+        self.assertEqual([e["name"] for e in result["reserves"]], [f"Plat {i}" for i in range(10, 14)])
         self.assertEqual((result["city"], result["country"]), ("Paris", "France"))
 
     def test_unrecognized_destination_stops_before_any_more_spending(self):
@@ -256,63 +281,103 @@ class SelectionTests(unittest.TestCase):
 
 
 class DescriptionTests(unittest.TestCase):
-    ENTRIES = [{"name": "Plat 0", "english_name": "Dish 0", "category": "restaurant", "origin": "x"}]
-
-    def parse(self, item, sources=None):
-        items = item if isinstance(item, list) else [item]
-        urls = sources if sources is not None else [u for i in items for u in i["sources"]]
-        return v4.parse(response({"dishes": items}, sources=urls), self.ENTRIES * 1 if len(items) == 1 else
-                        [{"name": i["name"], "english_name": i["name"], "category": "restaurant", "origin": "x"} for i in items])
+    def outcomes(self, items, urls=None):
+        items = items if isinstance(items, list) else [items]
+        entries = [{"name": i["name"], "english_name": i["name"], "category": "restaurant", "origin": "x"} for i in items]
+        known = urls if urls is not None else [u for i in items for u in i["sources"] + [i["story_source"]] if u]
+        return v4.parse(response({"dishes": items}, sources=known), entries)
 
     def test_complete_result_has_three_languages_story_and_bound_sources(self):
-        (result,) = self.parse(description_item("Plat 0"))
+        ((result, reason),) = self.outcomes(description_item("Plat 0"))
+        self.assertIsNone(reason)
         self.assertEqual(result["story_type"], "legend")
         self.assertEqual(set(result["languages"]), {"es", "en", "it"})
         self.assertTrue(result["languages"]["es"]["history"])
+        self.assertEqual(result["story_source"], "https://history.example/Plat-0")
+        self.assertEqual(result["story_keywords"], STORY_KEYWORDS)
         self.assertEqual(len(result["sources"]), 2)
-        self.assertEqual(result["warnings"], [])
 
-    def test_invented_sources_are_not_accepted(self):
-        self.assertEqual(self.parse(description_item("Plat 0"), sources=["https://other.example/x"]), [None])
+    def test_invented_description_sources_are_not_accepted(self):
+        item = description_item("Plat 0")
+        self.assertEqual(self.outcomes(item, urls=[item["story_source"]]), [(None, "no_valid_source")])
 
     def test_bad_description_length_rejects_only_that_dish(self):
-        good, bad = description_item("Plat A"), description_item("Plat B", bad=True)
-        results = self.parse([good, bad])
-        self.assertIsNotNone(results[0])
-        self.assertIsNone(results[1])
+        (good, _), (bad, reason) = self.outcomes([description_item("Plat A"), description_item("Plat B", bad=True)])
+        self.assertIsNotNone(good)
+        self.assertEqual((bad, reason), (None, "category_or_length"))
 
-    def test_invalid_story_is_dropped_but_the_dish_is_kept(self):
+    def test_story_is_mandatory(self):
+        self.assertEqual(self.outcomes(description_item("Plat 0", story="none")), [(None, "no_story")])
+        self.assertEqual(self.outcomes(description_item("Plat 0", story_it="")), [(None, "no_story")])
+
+    def test_story_source_must_be_consulted_not_weak_and_not_excluded(self):
+        for source in ("https://history.example/never-consulted", "", "https://www.opentable.co.uk/restaurant/1",
+                       "https://bangersandmash.uk/recipes?cat=pub", "https://www.tasteatlas.com/dish",
+                       "https://en.wikipedia.org/wiki/Dish"):
+            item = description_item("Plat 0", story_source=source or None)
+            item["story_source"] = source
+            urls = item["sources"] + ([source] if source and "never" not in source else [])
+            self.assertEqual(self.outcomes(item, urls=urls), [(None, "story_source")], source)
+
+    def test_content_failures_take_precedence_over_format_failures(self):
+        item = description_item("Plat 0", story_source="https://www.opentable.co.uk/restaurant/1", story_es="short")
+        self.assertEqual(self.outcomes(item)[0][1], "story_source")
+
+    def test_story_length_and_keywords_are_format_failures(self):
+        self.assertEqual(self.outcomes(description_item("Plat 0", story_en="Alpha Duke 1738"))[0][1], "story_length")
+        self.assertEqual(self.outcomes(description_item("Plat 0", story_keywords=["Alpha Duke"]))[0][1], "story_keywords")
+        self.assertEqual(self.outcomes(description_item("Plat 0", story_keywords=["Alpha Duke", "Zeta"]))[0][1], "story_keywords")
+        self.assertNotIn("story_length", v4.CONTENT_REASONS)
+        self.assertNotIn("story_keywords", v4.CONTENT_REASONS)
+
+    def test_warnings_for_thin_evidence_and_translated_names(self):
+        item = description_item("Plat 0", hosts=("www.opentable.co.uk",))
+        item["es"] = words(32)
+        ((result, _),) = self.outcomes(item)
+        self.assertEqual(set(result["warnings"]), {"single_publisher_source", "weak_sources_only", "description_short:es",
+                                                   "name_not_in_description:es", "name_not_in_description:en",
+                                                   "name_not_in_description:it"})
+
+    def test_name_kept_in_text_gives_no_name_warning(self):
         item = description_item("Plat 0")
-        item["story_en"] = words(3)
-        (result,) = self.parse(item)
-        self.assertIsNone(result["story_type"])
-        self.assertEqual(result["languages"]["es"]["history"], "")
-        self.assertIn("story_dropped_invalid_length", result["warnings"])
+        for lang in ("es", "en", "it"):
+            item[lang] = "Plat 0 " + words(38)
+        ((result, _),) = self.outcomes(item)
+        self.assertEqual([w for w in result["warnings"] if w.startswith("name_not")], [])
 
-    def test_no_story_when_the_model_says_none(self):
-        (result,) = self.parse(description_item("Plat 0", story="none"))
-        self.assertIsNone(result["story_type"])
-        self.assertTrue(all(v["history"] == "" for v in result["languages"].values()))
-
-    def test_single_publisher_is_a_warning_not_a_failure(self):
-        (result,) = self.parse(description_item("Plat 0", hosts=("a.example",)))
-        self.assertIn("single_publisher_source", result["warnings"])
-
-    def test_missing_or_duplicated_names_give_none(self):
+    def test_missing_or_duplicated_names_give_missing_or_duplicate(self):
         item = description_item("Plat 0")
-        self.assertEqual(self.parse(description_item("Other")), [None])
-        results = v4.parse(response({"dishes": [item, dict(item)]}, sources=item["sources"]), self.ENTRIES)
-        self.assertEqual(results, [None])
+        entries = [{"name": "Plat 0", "english_name": "x", "category": "restaurant", "origin": "x"}]
+        known = item["sources"] + [item["story_source"]]
+        other = v4.parse(response({"dishes": [description_item("Other")]}, sources=known), entries)
+        self.assertEqual(other, [(None, "missing_or_duplicate")])
+        twice = v4.parse(response({"dishes": [item, dict(item)]}, sources=known), entries)
+        self.assertEqual(twice, [(None, "missing_or_duplicate")])
 
     def test_markdown_links_are_removed_from_texts(self):
         item = description_item("Plat 0")
         item["es"] = words(40) + " [Guide](https://a.example/p)"
-        (result,) = self.parse(item)
+        ((result, _),) = self.outcomes(item)
         self.assertNotIn("http", result["languages"]["es"]["description"])
+
+    def test_prompt_demands_a_story_with_a_source_and_untranslated_names(self):
+        text = v4.prompt("Paris", "France", [{"name": "Crêpes", "english_name": "Crepes", "category": "street_food", "origin": "Brittany"}])
+        for needle in ("Every dish needs a story", "story_source", "never translate", "the dish will be replaced",
+                       "story_keywords", "never a restaurant, menu, recipe"):
+            self.assertIn(needle, text)
+
+    def test_schema_is_strict_and_requires_every_story_field(self):
+        item = v4.schema()["properties"]["dishes"]["items"]
+        self.assertEqual(set(item["required"]), set(item["properties"]))
+        self.assertFalse(item["additionalProperties"])
+        self.assertTrue({"story_source", "story_keywords", "story_type"} <= set(item["properties"]))
 
 
 class RunTests(unittest.TestCase):
     def setUp(self):
+        patcher = patch.object(v4, "fetch_page", ok_fetch)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.path = Path(self.folder.name) / "out" / "report.json"
