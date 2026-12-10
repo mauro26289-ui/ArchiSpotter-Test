@@ -11,8 +11,8 @@ from pathlib import Path
 
 def ranked_names(raw):
     names = [s.strip() for s in raw.splitlines() if s.strip()]
-    if len(names) != 10 or len({s.casefold() for s in names}) != 10:
-        raise ValueError("Supply exactly ten distinct names in Best rated order")
+    if len(names) not in (10, 12) or len({s.casefold() for s in names}) != len(names):
+        raise ValueError("Supply ten or twelve distinct names in Best rated order")
     return names
 
 def request(payload):
@@ -140,14 +140,37 @@ def commons_candidates(name):
     print(f"Commons: {name}: {len(results)} candidates")
     return results[:5]
 
-def run(city,country,names,path,transport=request,photos=image_candidates,commons=commons_candidates):
+def active_names(names, rejected=()):
+    rejected=set(rejected)
+    if not rejected.issubset(names[:10]):
+        raise ValueError("Only ranked titular dishes may be replaced")
+    active=[n for n in names if n not in rejected][:10]
+    if len(active)!=10:
+        raise ValueError("Not enough reserve dishes")
+    return active
+
+def run(city,country,names,path,transport=request,photos=image_candidates,commons=commons_candidates,rejected=()):
+    ranking=list(names)
+    names=active_names(ranking,rejected)
     path=Path(path)
     report=json.loads(path.read_text()) if path.exists() else {"city":city,"country":country,
         "ranking_source":"TasteAtlas Best rated (user supplied)", "dishes":[], "publication_allowed":False}
     if (report["city"],report["country"])!=(city,country):
         raise ValueError("Different destination")
-    if any(d["name"] not in names or d["rank"]!=names.index(d["name"])+1 for d in report["dishes"]) or len({d["name"] for d in report["dishes"]})!=len(report["dishes"]):
+    if any(d["name"] not in ranking or d["rank"] not in (ranking.index(d["name"])+1, names.index(d["name"])+1 if d["name"] in names else -1) for d in report["dishes"]) or len({d["name"] for d in report["dishes"]})!=len(report["dishes"]):
         raise ValueError("Ranking changed")
+    archived=report.setdefault("archived_dishes",{})
+    for d in report["dishes"]:
+        if d["name"] not in names: archived[d["name"]]=d
+    report["dishes"]=[d for d in report["dishes"] if d["name"] in names]
+    for n in names:
+        if n in archived and not any(d["name"]==n for d in report["dishes"]): report["dishes"].append(archived.pop(n))
+    for d in report["dishes"]:
+        d["tasteatlas_rank"]=ranking.index(d["name"])+1
+        d["rank"]=names.index(d["name"])+1
+    report["dishes"].sort(key=lambda d:d["rank"])
+    report["tasteatlas_ranking"]=ranking
+    report["rejected_titulars"]=list(rejected)
     if os.getenv("V3_IMAGES_ONLY")=="1" and len(report["dishes"])!=10:
         raise ValueError("Images-only requires ten saved descriptions; no paid calls made")
     pending=[n for n in names if n not in {d["name"] for d in report["dishes"]}]
@@ -159,7 +182,7 @@ def run(city,country,names,path,transport=request,photos=image_candidates,common
         results,usage=describe_batch(city,country,batch,transport,path.parent / ("raw-batch-"+str(names.index(batch[0])+1)+".json"))
         for name,result in zip(batch,results):
             if result is None: continue
-            report["dishes"].append({"rank":names.index(name)+1,"name":name,**result,"image":None,"image_status":"pending_license_verification"})
+            report["dishes"].append({"rank":names.index(name)+1,"tasteatlas_rank":ranking.index(name)+1,"name":name,**result,"image":None,"image_status":"pending_license_verification"})
         report["dishes"].sort(key=lambda d:d["rank"])
         report.setdefault("economy_usage",[]).append(usage)
         path.parent.mkdir(parents=True,exist_ok=True)
@@ -214,18 +237,19 @@ if __name__=="__main__":
     p.add_argument("--ranked-names",required=True)
     p.add_argument("--output",default="gastronomy-v3.json")
     p.add_argument("--approved-photos")
+    p.add_argument("--replace",action="append",default=[],help="Titular dish to replace with next reserve")
     p.add_argument("--draft-evidence",help="JSON mapping pending food names to reviewed evidence; no web search")
     p.add_argument("--preview-output",default="gastronomy-preview")
     a=p.parse_args()
     names=ranked_names(Path(a.ranked_names).read_text())
     if a.draft_evidence:
         from gastronomy_v32_draft import resume_drafts
-        resume_drafts(a.city,a.country,names,a.output,a.draft_evidence)
+        resume_drafts(a.city,a.country,active_names(names,a.replace),a.output,a.draft_evidence)
     elif a.approved_photos:
         from gastronomy_v31_package import package
         report=json.loads(Path(a.output).read_text())
-        if (report["city"],report["country"])!=(a.city,a.country) or [d["name"] for d in report["dishes"]]!=names:
+        if (report["city"],report["country"])!=(a.city,a.country) or [d["name"] for d in report["dishes"]]!=active_names(names,a.replace):
             raise ValueError("Saved report destination or ranking mismatch")
         package(a.output,a.approved_photos,a.preview_output)
     else:
-        run(a.city,a.country,names,a.output)
+        run(a.city,a.country,names,a.output,rejected=a.replace)
