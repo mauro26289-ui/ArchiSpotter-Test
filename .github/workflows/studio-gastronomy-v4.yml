@@ -1,0 +1,72 @@
+name: Studio Gastronomy V4
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths:
+      - 'studio/**'
+      - '.github/workflows/studio-gastronomy-v4.yml'
+  workflow_dispatch:
+    inputs:
+      city:
+        description: City
+        required: true
+        type: string
+      country:
+        description: Country
+        required: true
+        type: string
+      execution:
+        description: preview makes no paid call; live runs selection and descriptions
+        type: choice
+        options: [preview, live]
+        default: preview
+      reuse_run_id:
+        description: Optional previous V4 run ID to resume without repeating paid work
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python -m compileall -q studio
+      - run: python -m unittest discover -s studio -p 'test_*.py'
+  run:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: inputs.reuse_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: gastronomy-v4
+          path: studio-output-v4
+          run-id: ${{ inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
+      - name: Execute
+        env:
+          CITY: ${{ inputs.city }}
+          COUNTRY: ${{ inputs.country }}
+          EXECUTION: ${{ inputs.execution }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          args=()
+          if [ "$EXECUTION" = live ]; then args+=(--live); fi
+          python studio/gastronomy_v4.py --city "$CITY" --country "$COUNTRY" --output studio-output-v4/report.json "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gastronomy-v4
+          path: studio-output-v4/
+          if-no-files-found: ignore
