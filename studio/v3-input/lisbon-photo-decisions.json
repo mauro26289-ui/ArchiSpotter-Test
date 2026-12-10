@@ -28,10 +28,16 @@
     },
     "Prego": {
       "visual_approved": true,
-      "page": "https://www.portugal.com/recipes/the-prego-a-classic-portuguese-sandwich/",
-      "author": "Pedro Henriques",
-      "verification_pending": true,
-      "publication_allowed": false
+      "origin": "AI-generated",
+      "credit": "OpenAI",
+      "generation_id": "c6573d37-9f96-4a21-afa9-fa884ae519e0",
+      "asset_pending_upload": true,
+      "publication_allowed": false,
+      "labels": {
+        "es": "Imagen ilustrativa generada por IA",
+        "en": "AI-generated illustrative image",
+        "it": "Immagine illustrativa generata con IA"
+      }
     },
     "Bacalhau": {
       "visual_approved": true,
@@ -89,5 +95,12 @@
   "rejected_candidates": [
     "Typical menu from Merendeira Jul 2008 — Therese C.",
     "Bitoque — Flickr 2942124417"
-  ]
+  ],
+  "previous_prego_candidate": {
+    "visual_approved": true,
+    "page": "https://www.portugal.com/recipes/the-prego-a-classic-portuguese-sandwich/",
+    "author": "Pedro Henriques",
+    "verification_pending": true,
+    "publication_allowed": false
+  }
 }
