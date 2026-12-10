@@ -46,7 +46,8 @@
       "page": "https://commons.wikimedia.org/wiki/File:Bacalao_a_braz.jpg",
       "author": "Avicentegil",
       "license": "CC BY-SA 4.0",
-      "verification_pending": true
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "verification_pending": false
     }
   },
   "editorial_overrides": {
