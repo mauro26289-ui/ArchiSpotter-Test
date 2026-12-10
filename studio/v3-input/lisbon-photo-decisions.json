@@ -45,6 +45,16 @@
       "visual_approved": true,
       "page": "https://commons.wikimedia.org/wiki/File:Bacalhau_%C3%A0_Br%C3%A1s_at_Restaurante_Figus,_Lisbon_(46935287645).jpg",
       "verification_pending": true
+    },
+    "Cataplana": {
+      "visual_approved": true,
+      "page": "https://cozinhaalacarte.pt/receita/cataplana-carne-e-marisco/",
+      "image_url": "https://cozinhaalacarte.pt/wp-content/uploads/2019/05/cataplana.jpg",
+      "recipe_author": "Carla Rocha",
+      "site_license": "CC BY-NC-ND",
+      "verification_pending": true,
+      "publication_allowed": false,
+      "reason": "Site license restrictive; image-specific permission not confirmed; watermark present"
     }
   },
   "editorial_overrides": {
