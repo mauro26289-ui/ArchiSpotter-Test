@@ -61,10 +61,9 @@ def description_item(name, bad=False, story="legend", hosts=("a.example", "b.exa
     item = {"name": name, "es": words(5) if bad else words(40), "en": words(40, "word"), "it": words(40, "testo"),
             "category": "restaurant", "story_type": story,
             "story_es": words(30) if has_story else "",
-            "story_en": ("Alpha Duke created it in 1738 " + words(25, "story")) if has_story else "",
+            "story_en": ("Then Alpha Duke created it in 1738 " + words(25, "story")) if has_story else "",
             "story_it": words(30, "storia") if has_story else "",
             "story_source": (story_source or f"https://history.example/{slug(name)}") if has_story else "",
-            "story_keywords": list(STORY_KEYWORDS) if has_story else [],
             "sources": [f"https://{h}/{slug(name)}" for h in hosts]}
     item.update(extra)
     return item
@@ -295,7 +294,7 @@ class DescriptionTests(unittest.TestCase):
         self.assertEqual(set(result["languages"]), {"es", "en", "it"})
         self.assertTrue(result["languages"]["es"]["history"])
         self.assertEqual(result["story_source"], "https://history.example/Plat-0")
-        self.assertEqual(result["story_keywords"], STORY_KEYWORDS)
+        self.assertEqual(result["story_keywords"], ["1738", "Alpha Duke"])
         self.assertEqual(len(result["sources"]), 2)
 
     def test_invented_description_sources_are_not_accepted(self):
@@ -327,8 +326,8 @@ class DescriptionTests(unittest.TestCase):
 
     def test_story_length_and_keywords_are_format_failures(self):
         self.assertEqual(self.outcomes(description_item("Plat 0", story_en="Alpha Duke 1738"))[0][1], "story_length")
-        self.assertEqual(self.outcomes(description_item("Plat 0", story_keywords=["Alpha Duke"]))[0][1], "story_keywords")
-        self.assertEqual(self.outcomes(description_item("Plat 0", story_keywords=["Alpha Duke", "Zeta"]))[0][1], "story_keywords")
+        vague = "Then people started cooking it at home and " + "story " * 25
+        self.assertEqual(self.outcomes(description_item("Plat 0", story_en=vague))[0][1], "story_keywords")
         self.assertNotIn("story_length", v4.CONTENT_REASONS)
         self.assertNotIn("story_keywords", v4.CONTENT_REASONS)
 
@@ -365,14 +364,14 @@ class DescriptionTests(unittest.TestCase):
     def test_prompt_demands_a_story_with_a_source_and_untranslated_names(self):
         text = v4.prompt("Paris", "France", [{"name": "Crêpes", "english_name": "Crepes", "category": "street_food", "origin": "Brittany"}])
         for needle in ("Every dish needs a story", "story_source", "never translate", "the dish will be replaced",
-                       "story_keywords", "never a restaurant, menu, recipe"):
+                       "checkable facts", "never a restaurant, menu, recipe"):
             self.assertIn(needle, text)
 
     def test_schema_is_strict_and_requires_every_story_field(self):
         item = v4.schema()["properties"]["dishes"]["items"]
         self.assertEqual(set(item["required"]), set(item["properties"]))
         self.assertFalse(item["additionalProperties"])
-        self.assertTrue({"story_source", "story_keywords", "story_type"} <= set(item["properties"]))
+        self.assertTrue({"story_source", "story_type"} <= set(item["properties"]) and "story_keywords" not in item["properties"])
 
 
 class RunTests(unittest.TestCase):
@@ -387,14 +386,14 @@ class RunTests(unittest.TestCase):
     def test_city_and_country_only_gives_ten_ranked_described_dishes(self):
         api = FakeApi()
         report = v4.run("paris", "france", self.path, api)
-        self.assertEqual(len(api.calls), 6)  # 1 selection + 5 description batches of 2
+        self.assertEqual(len(api.calls), 11)  # 1 selection + 10 single-dish descriptions
         self.assertEqual([d["rank"] for d in report["dishes"]], list(range(1, 11)))
         self.assertEqual([d["name"] for d in report["dishes"]], [f"Plat {i}" for i in range(10)])
         self.assertEqual((report["city"], report["country"]), ("Paris", "France"))
         self.assertFalse(report["publication_allowed"])
         self.assertEqual(report["status"], "descriptions_complete_pending_photos")
         self.assertNotIn("tasteatlas", json.dumps({k: v for k, v in report.items() if k != "dishes"}).lower())
-        self.assertEqual(len(report["economy_usage"]), 6)
+        self.assertEqual(len(report["economy_usage"]), 11)
         self.assertTrue(all(d["image"] is None and d["image_status"] == "pending_photo_selection" for d in report["dishes"]))
         self.assertTrue(all(d["languages"]["en"]["history"] for d in report["dishes"]))
         self.assertEqual(list(self.path.parent.glob("*.tmp")), [])
@@ -408,11 +407,11 @@ class RunTests(unittest.TestCase):
         api = FakeApi(fail_on_call=3)  # selection and first batch succeed, second batch fails
         with self.assertRaises(RuntimeError):
             v4.run("Paris", "France", self.path, api)
-        self.assertEqual(len(json.loads(self.path.read_text())["dishes"]), 2)
+        self.assertEqual(len(json.loads(self.path.read_text())["dishes"]), 1)
         api2 = FakeApi()
         report = v4.run("Paris", "France", self.path, api2)
-        self.assertEqual(api2.described, [[f"Plat {i}", f"Plat {i + 1}"] for i in range(2, 10, 2)])
-        self.assertEqual(len(api2.calls), 4)  # four batches of 2, no new selection
+        self.assertEqual(api2.described, [[f"Plat {i}"] for i in range(1, 10)])
+        self.assertEqual(len(api2.calls), 9)  # nine single-dish calls, no new selection
         self.assertEqual(len(report["dishes"]), 10)
 
     def test_selection_is_not_paid_twice_after_a_crash_before_saving(self):

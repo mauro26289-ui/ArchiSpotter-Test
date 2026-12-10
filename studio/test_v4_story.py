@@ -215,13 +215,13 @@ class StoryRunTests(unittest.TestCase):
         self.assertTrue(all(d["story_check"] == "fetch_failed" for d in report["dishes"]))
 
     def test_replacements_chain_through_reserves_and_then_stop_with_progress_saved(self):
-        api = FakeApi(nostory={"Plat 0"} | {f"Plat {i}" for i in range(10, 16)})
+        api = FakeApi(nostory={"Plat 5"} | {f"Plat {i}" for i in range(10, 16)})
         with self.assertRaises(ValueError) as ctx:
             v4.run("Paris", "France", self.path, api, max_calls=20)
         self.assertIn("no reserve", str(ctx.exception))
         saved = json.loads(self.path.read_text(encoding="utf-8"))
         self.assertEqual(len(saved["replacements"]), 6)  # the fifth failure has no reserve left to take its place
-        self.assertEqual(len(saved["dishes"]), 6)  # dishes described before the reserves ran out are kept
+        self.assertEqual(len(saved["dishes"]), 5)  # dishes described before the reserves ran out are kept
 
     def test_a_chain_of_replacements_succeeds_when_a_later_reserve_has_a_story(self):
         report = v4.run("Paris", "France", self.path, FakeApi(nostory={"Plat 0", "Plat 10"}))
@@ -245,11 +245,11 @@ class StoryRunTests(unittest.TestCase):
 
     def test_report_carries_version_and_evidence_fields(self):
         report = v4.run("Paris", "France", self.path, FakeApi())
-        self.assertEqual(report["version"], "4.2")
+        self.assertEqual(report["version"], "4.3")
         dish = report["dishes"][0]
         self.assertEqual(dish["story_check"], "keywords_found")
-        self.assertEqual(dish["story_keywords_found"], ["Alpha Duke", "1738"])
-        self.assertEqual(report["economy_usage"][1]["story_pages_fetched"], 2)
+        self.assertEqual(dish["story_keywords_found"], ["1738", "Alpha Duke"])
+        self.assertEqual(report["economy_usage"][1]["story_pages_fetched"], 1)
 
 
 class ReportWarningTests(unittest.TestCase):
@@ -289,13 +289,13 @@ class SelectionPromptTests(unittest.TestCase):
 
 
 class SearchStrategyTests(unittest.TestCase):
-    def test_descriptions_run_in_small_batches_with_one_search_per_dish(self):
-        self.assertEqual(v4.BATCH, 2)
+    def test_each_dish_is_researched_in_its_own_call(self):
+        self.assertEqual(v4.BATCH, 1)
         api = FakeApi()
         with patch.object(v4, "fetch_page", ok_fetch), tempfile.TemporaryDirectory() as folder:
             v4.run("Paris", "France", Path(folder) / "r.json", api)
         described = [c for c in api.calls if c["text"]["format"]["name"] == "gastronomy_descriptions"]
-        self.assertTrue(all(c["max_tool_calls"] == 3 * 2 for c in described))
+        self.assertTrue(all(c["max_tool_calls"] == 3 for c in described))
         self.assertIn("separate web search for each dish", described[0]["input"])
 
     def test_selection_asks_for_several_searches_and_publishers(self):
@@ -309,6 +309,23 @@ class SearchStrategyTests(unittest.TestCase):
         with patch.object(v4, "fetch_page", ok_fetch), tempfile.TemporaryDirectory() as folder:
             report = v4.run("Paris", "France", Path(folder) / "r.json", api)
         self.assertEqual(report["failure_reasons"]["Plat 1"], ["story_source_weak", "story_source_weak"])
+
+
+class DerivedKeywordTests(unittest.TestCase):
+    def test_facts_come_from_the_story_not_from_the_model(self):
+        story = "The legend states that Fish and Chips began in London in the 1860s when immigrant Joseph Malin fried fish."
+        self.assertEqual(verify.derive_keywords(story, "Fish and Chips"), ["1860s", "Joseph Malin"])
+
+    def test_generic_words_and_the_dish_name_are_not_evidence(self):
+        self.assertEqual(verify.derive_keywords("It was eaten in London by British workers every day today.", "Pie"), [])
+
+    def test_a_story_with_fewer_than_two_checkable_facts_is_unusable(self):
+        self.assertEqual(verify.derive_keywords("Miners ate it in Cornwall every day long ago."), [])
+
+    def test_wikipedia_mirrors_are_not_valid_sources(self):
+        from gastronomy_v4_sources import excluded
+        for url in ("https://centipedia.org/articles/fish-and-chips", "https://www.dbpedia.org/x", "https://en.wikipedia.org/x"):
+            self.assertTrue(excluded(url), url)
 
 
 if __name__ == "__main__":
