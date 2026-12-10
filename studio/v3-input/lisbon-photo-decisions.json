@@ -40,6 +40,13 @@
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "verification_pending": false
+    },
+    "Bacalhau à brás": {
+      "visual_approved": true,
+      "page": "https://commons.wikimedia.org/wiki/File:Bacalao_a_braz.jpg",
+      "author": "Avicentegil",
+      "license": "CC BY-SA 4.0",
+      "verification_pending": true
     }
   },
   "editorial_overrides": {
@@ -57,5 +64,10 @@
   },
   "rejected_pages": [
     "https://commons.wikimedia.org/wiki/File:Bacalhau_a_Bras.jpg"
+  ],
+  "rejected_candidates": [
+    "Typical menu from Merendeira Jul 2008 — Therese C.",
+    "Bitoque — Flickr 2942124417",
+    "Bacalhau à Brás at Restaurante Figus — Flickr 46935287645"
   ]
 }
