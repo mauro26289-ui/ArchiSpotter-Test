@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import gastronomy_v4 as v4
+from gastronomy_v4_sources import weak_source
 import gastronomy_v4_select as sel
 from gastronomy_v4_api import paid_request
 from gastronomy_v4_sources import bind, canon, clean_url, consulted, independent_hosts, loose, output_json
@@ -316,12 +317,13 @@ class DescriptionTests(unittest.TestCase):
                        "https://en.wikipedia.org/wiki/Dish"):
             item = description_item("Plat 0", story_source=source or None)
             item["story_source"] = source
+            expected = "story_source_weak" if weak_source(source) else "story_source_unconsulted"
             urls = item["sources"] + ([source] if source and "never" not in source else [])
-            self.assertEqual(self.outcomes(item, urls=urls), [(None, "story_source")], source)
+            self.assertEqual(self.outcomes(item, urls=urls), [(None, expected)], source)
 
     def test_content_failures_take_precedence_over_format_failures(self):
         item = description_item("Plat 0", story_source="https://www.opentable.co.uk/restaurant/1", story_es="short")
-        self.assertEqual(self.outcomes(item)[0][1], "story_source")
+        self.assertEqual(self.outcomes(item)[0][1], "story_source_weak")
 
     def test_story_length_and_keywords_are_format_failures(self):
         self.assertEqual(self.outcomes(description_item("Plat 0", story_en="Alpha Duke 1738"))[0][1], "story_length")
@@ -385,14 +387,14 @@ class RunTests(unittest.TestCase):
     def test_city_and_country_only_gives_ten_ranked_described_dishes(self):
         api = FakeApi()
         report = v4.run("paris", "france", self.path, api)
-        self.assertEqual(len(api.calls), 3)  # 1 selection + 2 description batches
+        self.assertEqual(len(api.calls), 6)  # 1 selection + 5 description batches of 2
         self.assertEqual([d["rank"] for d in report["dishes"]], list(range(1, 11)))
         self.assertEqual([d["name"] for d in report["dishes"]], [f"Plat {i}" for i in range(10)])
         self.assertEqual((report["city"], report["country"]), ("Paris", "France"))
         self.assertFalse(report["publication_allowed"])
         self.assertEqual(report["status"], "descriptions_complete_pending_photos")
         self.assertNotIn("tasteatlas", json.dumps({k: v for k, v in report.items() if k != "dishes"}).lower())
-        self.assertEqual(len(report["economy_usage"]), 3)
+        self.assertEqual(len(report["economy_usage"]), 6)
         self.assertTrue(all(d["image"] is None and d["image_status"] == "pending_photo_selection" for d in report["dishes"]))
         self.assertTrue(all(d["languages"]["en"]["history"] for d in report["dishes"]))
         self.assertEqual(list(self.path.parent.glob("*.tmp")), [])
@@ -406,11 +408,11 @@ class RunTests(unittest.TestCase):
         api = FakeApi(fail_on_call=3)  # selection and first batch succeed, second batch fails
         with self.assertRaises(RuntimeError):
             v4.run("Paris", "France", self.path, api)
-        self.assertEqual(len(json.loads(self.path.read_text())["dishes"]), 5)
+        self.assertEqual(len(json.loads(self.path.read_text())["dishes"]), 2)
         api2 = FakeApi()
         report = v4.run("Paris", "France", self.path, api2)
-        self.assertEqual(api2.described, [[f"Plat {i}" for i in range(5, 10)]])
-        self.assertEqual(len(api2.calls), 1)
+        self.assertEqual(api2.described, [[f"Plat {i}", f"Plat {i + 1}"] for i in range(2, 10, 2)])
+        self.assertEqual(len(api2.calls), 4)  # four batches of 2, no new selection
         self.assertEqual(len(report["dishes"]), 10)
 
     def test_selection_is_not_paid_twice_after_a_crash_before_saving(self):

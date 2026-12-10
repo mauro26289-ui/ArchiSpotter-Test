@@ -195,9 +195,9 @@ class StoryRunTests(unittest.TestCase):
 
     def test_weak_story_source_replaces_the_dish(self):
         report = v4.run("Paris", "France", self.path, FakeApi(weakstory={"Plat 1"}))
-        self.assertEqual(report["replacements"][0]["reason"], "story_source")
+        self.assertEqual(report["replacements"][0]["reason"], "story_source_weak")
         self.assertEqual(report["failures"]["Plat 1"], v4.MAX_FAILURES)  # an invalid source gets one retry first
-        self.assertEqual(report["failure_reasons"]["Plat 1"], ["story_source", "story_source"])
+        self.assertEqual(report["failure_reasons"]["Plat 1"], ["story_source_weak", "story_source_weak"])
         self.assertNotIn("Plat 1", [d["name"] for d in report["dishes"]])
 
     def test_story_not_found_on_the_cited_page_replaces_the_dish(self):
@@ -221,7 +221,7 @@ class StoryRunTests(unittest.TestCase):
         self.assertIn("no reserve", str(ctx.exception))
         saved = json.loads(self.path.read_text(encoding="utf-8"))
         self.assertEqual(len(saved["replacements"]), 6)  # the fifth failure has no reserve left to take its place
-        self.assertEqual(len(saved["dishes"]), 9)
+        self.assertEqual(len(saved["dishes"]), 6)  # dishes described before the reserves ran out are kept
 
     def test_a_chain_of_replacements_succeeds_when_a_later_reserve_has_a_story(self):
         report = v4.run("Paris", "France", self.path, FakeApi(nostory={"Plat 0", "Plat 10"}))
@@ -245,11 +245,11 @@ class StoryRunTests(unittest.TestCase):
 
     def test_report_carries_version_and_evidence_fields(self):
         report = v4.run("Paris", "France", self.path, FakeApi())
-        self.assertEqual(report["version"], "4.1")
+        self.assertEqual(report["version"], "4.2")
         dish = report["dishes"][0]
         self.assertEqual(dish["story_check"], "keywords_found")
         self.assertEqual(dish["story_keywords_found"], ["Alpha Duke", "1738"])
-        self.assertEqual(report["economy_usage"][1]["story_pages_fetched"], 5)
+        self.assertEqual(report["economy_usage"][1]["story_pages_fetched"], 2)
 
 
 class ReportWarningTests(unittest.TestCase):
@@ -286,6 +286,29 @@ class SelectionPromptTests(unittest.TestCase):
         for needle in ("specific region or country", "Wales", "documented history, a traditional legend or a folk custom"):
             self.assertIn(needle, text)
         self.assertEqual(RESERVES, 6)
+
+
+class SearchStrategyTests(unittest.TestCase):
+    def test_descriptions_run_in_small_batches_with_one_search_per_dish(self):
+        self.assertEqual(v4.BATCH, 2)
+        api = FakeApi()
+        with patch.object(v4, "fetch_page", ok_fetch), tempfile.TemporaryDirectory() as folder:
+            v4.run("Paris", "France", Path(folder) / "r.json", api)
+        described = [c for c in api.calls if c["text"]["format"]["name"] == "gastronomy_descriptions"]
+        self.assertTrue(all(c["max_tool_calls"] == 3 * 2 for c in described))
+        self.assertIn("separate web search for each dish", described[0]["input"])
+
+    def test_selection_asks_for_several_searches_and_publishers(self):
+        from gastronomy_v4_select import prompt
+        text = prompt("London", "UK")
+        self.assertIn("at least four different web searches", text)
+        self.assertIn("three different publishers", text)
+
+    def test_invalid_story_source_reasons_tell_unconsulted_from_weak(self):
+        api = FakeApi(weakstory={"Plat 1"})
+        with patch.object(v4, "fetch_page", ok_fetch), tempfile.TemporaryDirectory() as folder:
+            report = v4.run("Paris", "France", Path(folder) / "r.json", api)
+        self.assertEqual(report["failure_reasons"]["Plat 1"], ["story_source_weak", "story_source_weak"])
 
 
 if __name__ == "__main__":

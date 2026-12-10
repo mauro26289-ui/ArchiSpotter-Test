@@ -20,12 +20,12 @@ from gastronomy_v4_select import CATEGORIES, TITULARS, select_dishes
 from gastronomy_v4_sources import bind, consulted, host, independent_hosts, loose, output_json, weak_source
 from gastronomy_v4_verify import check_keywords, clean_keywords, fetch_page
 
-VERSION = "4.1"
+VERSION = "4.2"
 LANGS = ("es", "en", "it")
 STORY_TYPES = ["none", "history", "legend", "folklore"]
 STORY_KINDS = ("history", "legend", "folklore")
-BATCH = 5
-MAX_PAID_CALLS = 7
+BATCH = 2
+MAX_PAID_CALLS = 14
 MAX_FAILURES = 2
 REUSE_WARNING = 4
 # Reasons for which retrying cannot help: the dish has no usable story, so it is replaced at once.
@@ -55,7 +55,8 @@ def prompt(city, country, entries):
         "Write original wording, never copied from a source. For each dish: es, en and it are 35-50 words each "
         "covering ingredients, preparation and how it is eaten, as plain text without links; Spanish uses ti, not vos. "
         "category: street_food is eaten on the go (bakery and pastry items count), restaurant is a seated meal. "
-        "Every dish needs a story. Find a documented history, a traditional legend or a folk custom for it and cite the one "
+        "Run a separate web search for each dish about its history or legend (for example \"<dish> history origin\"); "
+        "only cite URLs that those searches returned. Every dish needs a story. Find a documented history, a traditional legend or a folk custom for it and cite the one "
         "page that tells it in story_source: an exact URL you consulted, never a restaurant, menu, recipe, booking or review "
         "page, never Wikipedia or tasteatlas.com. "
         "story_type: history only for documented facts; legend for a traditional tale or a disputed origin (the Spanish text "
@@ -88,8 +89,10 @@ def check_dish(entry, d, known):
     if kind not in STORY_KINDS or not all(story.values()):
         return None, "no_story"
     source, _ = bind([str(d.get("story_source") or "")], known)
-    if not source or weak_source(source[0]):
-        return None, "story_source"
+    if not source:
+        return None, "story_source_unconsulted"
+    if weak_source(source[0]):
+        return None, "story_source_weak"
     if not all(15 <= words(t) <= 60 for t in story.values()):
         return None, "story_length"
     keywords = clean_keywords(d.get("story_keywords"), story["en"])
@@ -163,10 +166,10 @@ def verify_stories(outcomes, fetch):
 
 def describe(city, country, entries, transport=paid_request, raw_path=None, fetch=fetch_page):
     response = transport({
-        "model": model(), "tools": [{"type": "web_search", "search_context_size": "low"}],
+        "model": model(), "tools": [{"type": "web_search", "search_context_size": "medium"}],
         "tool_choice": "required", "include": ["web_search_call.action.sources"],
         "text": {"format": {"type": "json_schema", "name": "gastronomy_descriptions", "strict": True, "schema": schema()}},
-        "max_tool_calls": max(3, 2 * len(entries)), "max_output_tokens": 7000, "temperature": 0.2,
+        "max_tool_calls": 3 * len(entries), "max_output_tokens": 7000, "temperature": 0.2,
         "input": prompt(city, country, entries)})
     if raw_path:
         raw_path = Path(raw_path)
