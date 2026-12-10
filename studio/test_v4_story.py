@@ -196,6 +196,8 @@ class StoryRunTests(unittest.TestCase):
     def test_weak_story_source_replaces_the_dish(self):
         report = v4.run("Paris", "France", self.path, FakeApi(weakstory={"Plat 1"}))
         self.assertEqual(report["replacements"][0]["reason"], "story_source")
+        self.assertEqual(report["failures"]["Plat 1"], v4.MAX_FAILURES)  # an invalid source gets one retry first
+        self.assertEqual(report["failure_reasons"]["Plat 1"], ["story_source", "story_source"])
         self.assertNotIn("Plat 1", [d["name"] for d in report["dishes"]])
 
     def test_story_not_found_on_the_cited_page_replaces_the_dish(self):
@@ -213,12 +215,12 @@ class StoryRunTests(unittest.TestCase):
         self.assertTrue(all(d["story_check"] == "fetch_failed" for d in report["dishes"]))
 
     def test_replacements_chain_through_reserves_and_then_stop_with_progress_saved(self):
-        api = FakeApi(nostory={"Plat 0", "Plat 10", "Plat 11", "Plat 12", "Plat 13"})
+        api = FakeApi(nostory={"Plat 0"} | {f"Plat {i}" for i in range(10, 16)})
         with self.assertRaises(ValueError) as ctx:
-            v4.run("Paris", "France", self.path, api)
+            v4.run("Paris", "France", self.path, api, max_calls=20)
         self.assertIn("no reserve", str(ctx.exception))
         saved = json.loads(self.path.read_text(encoding="utf-8"))
-        self.assertEqual(len(saved["replacements"]), 5 - 1)  # the fifth failure has no reserve left to take its place
+        self.assertEqual(len(saved["replacements"]), 6)  # the fifth failure has no reserve left to take its place
         self.assertEqual(len(saved["dishes"]), 9)
 
     def test_a_chain_of_replacements_succeeds_when_a_later_reserve_has_a_story(self):
@@ -283,7 +285,7 @@ class SelectionPromptTests(unittest.TestCase):
         text = prompt("London", "UK")
         for needle in ("specific region or country", "Wales", "documented history, a traditional legend or a folk custom"):
             self.assertIn(needle, text)
-        self.assertEqual(RESERVES, 4)
+        self.assertEqual(RESERVES, 6)
 
 
 if __name__ == "__main__":

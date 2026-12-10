@@ -12,7 +12,7 @@ from gastronomy_v4_sources import bind, consulted, loose, output_json
 
 CATEGORIES = ["street_food", "restaurant"]
 TITULARS = 10
-RESERVES = 4
+RESERVES = 6
 
 
 def schema():

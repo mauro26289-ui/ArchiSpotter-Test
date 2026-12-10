@@ -29,7 +29,7 @@ MAX_PAID_CALLS = 7
 MAX_FAILURES = 2
 REUSE_WARNING = 4
 # Reasons for which retrying cannot help: the dish has no usable story, so it is replaced at once.
-CONTENT_REASONS = {"no_story", "story_source", "story_not_in_source"}
+CONTENT_REASONS = {"no_story", "story_not_in_source"}
 RANKING_SOURCE = "Selected by the bot from web research, most representative first (no third-party ranking)"
 
 

@@ -31,7 +31,7 @@ def url(i, host="tourism.example"):
     return f"https://{host}/dish-{i}"
 
 
-def selection_payload(count=14, city="Paris", country="France", recognized=True):
+def selection_payload(count=16, city="Paris", country="France", recognized=True):
     dishes = [{"name": f"Plat {i}", "english_name": f"Dish {i}", "category": "restaurant" if i % 2 else "street_food",
                "origin": "Somewhere", "presence": "Sold daily in the city.", "sources": [url(i)]} for i in range(count)]
     return {"city": city, "country": country, "recognized": recognized, "dishes": dishes}
@@ -215,7 +215,7 @@ class SelectionTests(unittest.TestCase):
     def test_ten_titulars_and_four_reserves_in_order_with_canonical_names(self):
         result = sel.parse(selection_response(), "paris", "france")
         self.assertEqual([e["name"] for e in result["titulars"]], [f"Plat {i}" for i in range(10)])
-        self.assertEqual([e["name"] for e in result["reserves"]], [f"Plat {i}" for i in range(10, 14)])
+        self.assertEqual([e["name"] for e in result["reserves"]], [f"Plat {i}" for i in range(10, 16)])
         self.assertEqual((result["city"], result["country"]), ("Paris", "France"))
 
     def test_unrecognized_destination_stops_before_any_more_spending(self):
