@@ -8,7 +8,9 @@ import re
 import unicodedata
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-EXCLUDED_HOSTS = ("tasteatlas.com", "wikipedia.org", "wikiwand.com")
+EXCLUDED_HOSTS = ("tasteatlas.com", "wikipedia.org", "wikiwand.com", "centipedia.org", "dbpedia.org", "alchetron.com",
+                  "wikimili.com", "everybodywiki.com", "justapedia.org", "infogalactic.com", "fandom.com", "reddit.com",
+                  "quora.com")
 
 
 def loose(text):

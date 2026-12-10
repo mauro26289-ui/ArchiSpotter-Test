@@ -78,6 +78,32 @@ def clean_keywords(keywords, story_text):
     return out if 2 <= len(out) <= 5 else []
 
 
+GENERIC_CAPS = {"london", "england", "britain", "british", "english", "uk", "united", "kingdom", "the", "a", "an", "in",
+                "it", "its", "this", "that", "they", "he", "she", "one", "some", "when", "while", "after", "before", "by",
+                "for", "from", "with", "as", "at", "on", "of", "and", "but", "or", "legend", "according", "today", "now",
+                "eastern", "european", "jewish", "working", "class"}
+
+
+def derive_keywords(story, dish_name="", limit=5):
+    """Checkable facts taken from the story itself: years, decades and capitalised names (never from the model)."""
+    story = str(story or "")
+    skip = set(loose(dish_name).split())
+    found = []
+    for m in re.finditer(r"\b(1[0-9]{3}s?|20[0-2][0-9]s?)\b", story):
+        found.append(m.group(1))
+    for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][\w'-]+(?:\s+[A-Z][\w'-]+)*)", story):
+        words = [w for w in m.group(1).split() if loose(w) not in GENERIC_CAPS and loose(w) not in skip]
+        if words:
+            found.append(" ".join(words))
+    out, seen = [], set()
+    for item in found:
+        key = loose(item)
+        if key and key not in seen and len(item) <= 40:
+            seen.add(key)
+            out.append(item)
+    return out[:limit] if len(out) >= 2 else []
+
+
 def check_keywords(keywords, text):
     """Returns (passed, found, missing) for keywords searched in a page's text."""
     words = set(tokens(text))
