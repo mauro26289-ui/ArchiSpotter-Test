@@ -32,6 +32,14 @@
       "author": "Pedro Henriques",
       "verification_pending": true,
       "publication_allowed": false
+    },
+    "Bacalhau": {
+      "visual_approved": true,
+      "page": "https://commons.wikimedia.org/wiki/File:Bacalhau_(Lisbon).jpg",
+      "author": "Mikkel Houmøller",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "verification_pending": false
     }
   },
   "editorial_overrides": {
@@ -46,5 +54,8 @@
         "it": "Panino portoghese con tenera carne di manzo insaporita con aglio. Di origine popolare, il nome significa «chiodo» ed è associato alla tradizione di conficcare l’aglio nella carne. Si trova spesso nelle taverne portoghesi e viene gustato persino come insolito «dessert» dopo un pasto a base di frutti di mare."
       }
     }
-  }
+  },
+  "rejected_pages": [
+    "https://commons.wikimedia.org/wiki/File:Bacalhau_a_Bras.jpg"
+  ]
 }
