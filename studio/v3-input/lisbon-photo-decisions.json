@@ -25,6 +25,26 @@
       "visual_approved": true,
       "page": "https://commons.wikimedia.org/wiki/File:Chicken_Piripiri_26_July_2015_(4).JPG",
       "verification_pending": true
+    },
+    "Prego": {
+      "visual_approved": true,
+      "page": "https://www.portugal.com/recipes/the-prego-a-classic-portuguese-sandwich/",
+      "author": "Pedro Henriques",
+      "verification_pending": true,
+      "publication_allowed": false
+    }
+  },
+  "editorial_overrides": {
+    "Prego": {
+      "approved": true,
+      "sources": [
+        "https://www.portugal.com/recipes/the-prego-a-classic-portuguese-sandwich/"
+      ],
+      "languages": {
+        "es": "Bocadillo portugués de ternera tierna condimentada con ajo. De origen popular, su nombre significa «clavo» y se relaciona con la técnica tradicional de incrustar el ajo en la carne. Es habitual encontrarlo en tabernas portuguesas e incluso disfrutarlo como peculiar «postre» después de una comida de mariscos.",
+        "en": "A Portuguese sandwich filled with tender beef seasoned with garlic. Originally a working-class meal, its name means ‘nail’ and is associated with the tradition of pressing garlic into the meat. It is commonly served in Portuguese taverns and even enjoyed as an unusual ‘dessert’ after a seafood meal.",
+        "it": "Panino portoghese con tenera carne di manzo insaporita con aglio. Di origine popolare, il nome significa «chiodo» ed è associato alla tradizione di conficcare l’aglio nella carne. Si trova spesso nelle taverne portoghesi e viene gustato persino come insolito «dessert» dopo un pasto a base di frutti di mare."
+      }
     }
   }
 }
