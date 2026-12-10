@@ -86,5 +86,24 @@ def bind(values, known):
     return bound, unbound
 
 
+# Pages that can show a dish is sold somewhere but cannot support a claim about its history.
+WEAK_LABELS = {"opentable", "restaurantguru", "tripadvisor", "yelp", "thefork", "ubereats", "deliveroo", "justeat",
+               "just-eat", "zomato", "foursquare", "resy", "toasttab", "sevenrooms", "facebook", "instagram",
+               "tiktok", "pinterest"}
+WEAK_PATH_WORDS = {"menu", "menus", "recipe", "recipes", "restaurant", "restaurants", "booking", "book",
+                   "reservations", "order"}
+
+
+def weak_source(url):
+    """True for restaurant, menu, booking, review, delivery, recipe and social pages."""
+    parts = urlsplit(str(url))
+    labels = (parts.hostname or "").lower().split(".")
+    if WEAK_LABELS & set(labels):
+        return True
+    if "google" in labels and parts.path.lower().startswith("/maps"):
+        return True
+    return bool(WEAK_PATH_WORDS & {seg for seg in re.split(r"[/_-]+", parts.path.lower()) if seg})
+
+
 def independent_hosts(urls):
     return len({host(u) for u in urls if host(u)})
