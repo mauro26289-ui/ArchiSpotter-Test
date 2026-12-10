@@ -59,6 +59,15 @@
       "publication_allowed": false,
       "reason": "Original license verified; image bytes and resolution not yet verified",
       "reference_page": "https://www.costa-portugal.com/portugiesische-rezepte/cataplana-de-marisco"
+    },
+    "Arroz de pato": {
+      "visual_approved": true,
+      "page": "https://commons.wikimedia.org/wiki/File:Aldea_-_Arroz_de_Pato.jpg",
+      "flickr": "https://www.flickr.com/photos/edsel_/10649738374/",
+      "author": "Edsel Little",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "verification_pending": true
     }
   },
   "editorial_overrides": {
