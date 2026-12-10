@@ -48,13 +48,17 @@
     },
     "Cataplana": {
       "visual_approved": true,
-      "page": "https://cozinhaalacarte.pt/receita/cataplana-carne-e-marisco/",
-      "image_url": "https://cozinhaalacarte.pt/wp-content/uploads/2019/05/cataplana.jpg",
-      "recipe_author": "Carla Rocha",
-      "site_license": "CC BY-NC-ND",
+      "page": "https://www.flickr.com/photos/32444077@N00/2475656660",
+      "image_url": "https://live.staticflickr.com/2236/2475656660_ab7d0ae3ab.jpg",
+      "author": "Cayetano",
+      "title": "Cataplana de Marisco (before)",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "license_verified": true,
       "verification_pending": true,
       "publication_allowed": false,
-      "reason": "Site license restrictive; image-specific permission not confirmed; watermark present"
+      "reason": "Original license verified; image bytes and resolution not yet verified",
+      "reference_page": "https://www.costa-portugal.com/portugiesische-rezepte/cataplana-de-marisco"
     }
   },
   "editorial_overrides": {
