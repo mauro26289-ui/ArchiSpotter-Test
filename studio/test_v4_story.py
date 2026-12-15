@@ -217,23 +217,23 @@ class StoryRunTests(unittest.TestCase):
         with patch.object(v4, "fetch_page", blocked):
             report = v4.run("Paris", "France", self.path, FakeApi())
         self.assertEqual(report["replacements"], [])
-        self.assertEqual(len(report["dishes"]), 10)
+        self.assertEqual(len(report["dishes"]), 5)
         self.assertTrue(all(d["story_check"] == "fetch_failed" for d in report["dishes"]))
 
     def test_replacements_chain_through_reserves_and_then_stop_with_progress_saved(self):
-        api = FakeApi(nostory={"Plat 5"} | {f"Plat {i}" for i in range(10, 16)})
+        api = FakeApi(nostory={"Plat 4"} | {f"Plat {i}" for i in range(5, 7)})
         v4.run("Paris", "France", self.path, api, max_calls=20)
         saved = json.loads(self.path.read_text(encoding="utf-8"))
         self.assertEqual(saved["replacements"], [])
-        self.assertEqual(len(saved["dishes"]), 10)
-        self.assertEqual(saved["dishes"][5]["story_check"], "manual_review_required")
-        self.assertEqual(sum("Plat 5" in group for group in api.described), 1)
+        self.assertEqual(len(saved["dishes"]), 5)
+        self.assertEqual(saved["dishes"][4]["story_check"], "manual_review_required")
+        self.assertEqual(sum("Plat 4" in group for group in api.described), 1)
         self.assertFalse(saved["publication_allowed"])
 
     def test_a_chain_of_replacements_succeeds_when_a_later_reserve_has_a_story(self):
         report = v4.run("Paris", "France", self.path, FakeApi(nostory={"Plat 0", "Plat 10"}))
         self.assertEqual(report["replacements"], [])
-        self.assertEqual(len(report["dishes"]), 10)
+        self.assertEqual(len(report["dishes"]), 5)
         self.assertEqual(report["dishes"][0]["name"], "Plat 0")
         self.assertEqual(report["dishes"][0]["story_check"], "manual_review_required")
 
@@ -241,7 +241,7 @@ class StoryRunTests(unittest.TestCase):
         api = FakeApi(nostory={"Plat 0", "Plat 5", "Plat 10"})
         report = v4.run("Paris", "France", self.path, api)
         self.assertLessEqual(len(api.calls), v4.MAX_PAID_CALLS)
-        self.assertEqual(len(report["dishes"]), 10)
+        self.assertEqual(len(report["dishes"]), 5)
 
     def test_approved_dishes_are_never_researched_again_after_a_replacement(self):
         api = FakeApi(nostory={"Plat 3"})
@@ -249,7 +249,7 @@ class StoryRunTests(unittest.TestCase):
         flat = [n for group in api.described for n in group]
         self.assertEqual(flat.count("Plat 0"), 1)
         again = v4.run("Paris", "France", self.path, lambda p: self.fail("paid call"))
-        self.assertEqual(len(again["dishes"]), 10)
+        self.assertEqual(len(again["dishes"]), 5)
 
     def test_report_carries_version_and_evidence_fields(self):
         report = v4.run("Paris", "France", self.path, FakeApi())
@@ -293,7 +293,7 @@ class SelectionPromptTests(unittest.TestCase):
         text = prompt("London", "UK")
         for needle in ("specific region or country", "Wales", "documented history, a traditional legend or a folk custom"):
             self.assertIn(needle, text)
-        self.assertEqual(RESERVES, 6)
+        self.assertEqual(RESERVES, 2)
 
 
 class SearchStrategyTests(unittest.TestCase):
