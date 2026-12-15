@@ -175,7 +175,7 @@ class PaidRequestTests(unittest.TestCase):
             return effect
 
         try:
-            return paid_request({"model": "m"}, sleep=self.sleeps.append, send=send), len(effects) - len(queue)
+            return paid_request({"model": "m"}, sleep=self.sleeps.append, send=send, max_attempts=3), len(effects) - len(queue)
         except Exception as exc:  # noqa: BLE001 - inspected by the test
             return exc, len(effects) - len(queue)
 
