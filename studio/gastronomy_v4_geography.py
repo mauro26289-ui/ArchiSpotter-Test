@@ -91,7 +91,7 @@ def audit_geography(entry, city, country, fetch):
             page = fetch(url)
         except (OSError, ValueError):
             continue
-        for sentence in re.split(r"[.!?\\n]+", page):
+        for sentence in re.split(r"[.!?\n]+", page):
             s = loose(sentence)
             if any(n in s for n in names) and any(p in s for p in places) and any(m in s for m in markers):
                 return {"status":"evidence_found_review_required","source":url,"excerpt":sentence.strip()[:500]}
