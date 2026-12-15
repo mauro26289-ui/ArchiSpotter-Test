@@ -283,6 +283,19 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
                                              "presence": entry["presence"], "selection_sources": entry["selection_sources"],
                                              **result, "image": None, "image_status": "pending_photo_selection"})
                     continue
+                if reason in {"no_story", "story_source_unconsulted", "story_source_weak", "story_length"}:
+                    drafts = report.get("saved_description_drafts", {}).get(name, [])
+                    draft = next((d for d in reversed(drafts) if d["sources"]), None)
+                    if draft:
+                        report["dishes"].append({"name": name, "english_name": entry["english_name"],
+                            "origin": entry["origin"], "presence": entry["presence"],
+                            "selection_sources": entry["selection_sources"], "category": draft["category"],
+                            "languages": {k: {"description": draft["descriptions"][k], "history": ""} for k in LANGS},
+                            "sources": draft["sources"], "sources_unbound": draft["unbound_sources"],
+                            "story_type": None, "story_source": "", "story_keywords": [],
+                            "story_check": "manual_review_required", "warnings": [reason],
+                            "image": None, "image_status": "pending_photo_selection"})
+                        continue
                 report["failures"][name] = report["failures"].get(name, 0) + 1
                 report["failure_reasons"].setdefault(name, []).append(reason)
                 if reason in CONTENT_REASONS or report["failures"][name] >= MAX_FAILURES:
