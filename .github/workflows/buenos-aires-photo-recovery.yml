@@ -1,4 +1,4 @@
-name: Buenos Aires photo recovery
+name: Buenos Aires fugazzetta correction
 on:
   push:
     branches: [gastronomy-v2]
@@ -18,11 +18,13 @@ jobs:
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: pip install Pillow
-      - run: |
-          unset OPENAI_API_KEY
+      - env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
           PYTHONPATH=studio python - <<'PY'
           import json
           from pathlib import Path
+          from gastronomy_v4 import describe
           from gastronomy_v4_images import discover
           from gastronomy_v4_licenses import audit
           p=Path('studio-output-v4/report.json')
@@ -31,6 +33,28 @@ jobs:
           r['editorial_exceptions']=[{'name':'Mate','scope':'Buenos Aires, Argentina only','reason':'User approved culturally representative national beverage; no general beverage selection policy change'}]
           r['publication_allowed']=False
           p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          entry={'name':'Fugazzetta rellena','english_name':'Stuffed onion pizza','origin':'Buenos Aires, Argentina','presence':'Buenos Aires pizzerias','selection_sources':[]}
+          outcomes,usage=describe('Buenos Aires','Argentina',[entry],raw_path=p.parent/'raw-fugazzetta.json')
+          result,reason=outcomes[0]
+          if result is None:
+              from gastronomy_v4 import output_json,consulted,bind,clean_description
+              raw=json.loads((p.parent/'raw-fugazzetta.json').read_text())
+              item=next(x for x in output_json(raw)['dishes'] if x['name']==entry['name'])
+              sources,_=bind(item.get('sources',[]),consulted(raw))
+              texts={k:clean_description(item[k]) for k in ('es','en','it')}
+              assert sources and all(25<=len(t.split())<=65 for t in texts.values()),reason
+              result=dict(category=item['category'],languages={k:dict(description=t,history='') for k,t in texts.items()},sources=sources,story_check='manual_review_required',warnings=[reason])
+          if result.get('story_check')!='keywords_found':
+              for t in result['languages'].values(): t['history']=''
+          old=next(d for d in r['dishes'] if d['name']=='Choripán')
+          r.setdefault('archived_dishes',{})['Choripán']=old
+          r['dishes'][r['dishes'].index(old)]={**entry,**result,'rank':old['rank'],'image':None,'image_status':'pending_photo_selection'}
+          r['active']=[entry['name'] if n=='Choripán' else n for n in r['active']]
+          r['entries'][entry['name']]=entry
+          r['economy_usage'].append(usage)
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          import os
+          os.environ.pop('OPENAI_API_KEY',None)
           discover(p)
           audit(p)
           r=json.loads(p.read_text())
