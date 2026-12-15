@@ -1,0 +1,54 @@
+"""Visual review is opt-in and never certifies a license."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from gastronomy_v4 import save
+from gastronomy_v4_api import model, paid_request
+from gastronomy_v4_sources import output_json
+
+def review(path, transport=paid_request, budget=10):
+    path=Path(path)
+    report=json.loads(path.read_text(encoding="utf-8"))
+    cache=report.setdefault("visual_review_cache",{})
+    calls=0
+    for dish in report["dishes"]:
+        if dish.get("image"):
+            continue
+        for candidate in dish.get("image_candidates",[]):
+            url=candidate.get("image_url","")
+            if not url.startswith("https://"):
+                continue
+            key=hashlib.sha256(json.dumps([dish["name"],dish.get("languages",{}),url],sort_keys=True).encode()).hexdigest()
+            if key not in cache:
+                if calls>=budget:
+                    save(path,report)
+                    return report
+                prompt="Assess the actual photograph against this dish identity. Reject unrelated food, ingredients alone, packaging, collages and ambiguous images. Do not infer licensing. Dish data: "+json.dumps({"name":dish["name"],"description":dish.get("languages",{}).get("en")},ensure_ascii=False)
+                schema={"type":"object","properties":{"verdict":{"type":"string","enum":["match","mismatch","uncertain"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":False}
+                calls+=1
+                try:
+                    response=transport({"model":model(),"input":[{"role":"user","content":[{"type":"input_text","text":prompt},{"type":"input_image","image_url":url}]}],"text":{"format":{"type":"json_schema","name":"photo_identity","strict":True,"schema":schema}},"max_output_tokens":250})
+                    result=output_json(response)
+                    if result.get("verdict") not in ("match","mismatch","uncertain") or not isinstance(result.get("reason"),str):
+                        raise ValueError("Invalid visual result")
+                    cache[key]=result
+                except (ValueError,RuntimeError,OSError) as exc:
+                    candidate["visual_error"]=type(exc).__name__
+                    save(path,report)
+                    continue
+            candidate["visual_review"]=cache[key]
+            candidate.pop("visual_error",None)
+            save(path,report)
+    return report
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("report")
+    p.add_argument("--live",action="store_true")
+    p.add_argument("--budget",type=int,default=10)
+    a=p.parse_args()
+    if a.live:
+        review(a.report,budget=max(0,a.budget))
+    else:
+        print("Preview only; no paid visual calls.")
