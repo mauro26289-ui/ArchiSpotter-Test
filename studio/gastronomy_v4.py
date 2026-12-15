@@ -270,7 +270,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
                         replace_dish(report, name, reason)
                     else:
                         report["status"] = "pending_editorial_review"
-                        raise ValueError("Reserve pool exhausted; saved research requires editorial review")
+                        raise ValueError("no reserve dish is left; saved research requires editorial review")
         finally:
             save(path, report)
 
