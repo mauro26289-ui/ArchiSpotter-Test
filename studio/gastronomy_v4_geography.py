@@ -60,9 +60,14 @@ def discover_reserves(report, search, budget=0):
     report["reserve_search_calls_last_run"] = 0
     if not budget or not report["reserve_deficit"]:
         return report
+    pending = report.get("pending_reserve_candidates", [])
+    rejected = [e for e in pending if geographic_status(e, report["city"], report["country"]) == "excluded" or e.get("geographic_approval") == "rejected"]
+    if rejected:
+        report.setdefault("rejected_reserve_candidates", []).extend(rejected)
+        report["pending_reserve_candidates"] = [e for e in pending if e not in rejected]
     if report.get("pending_reserve_candidates"):
         return report
-    excluded = list(dict.fromkeys(report["active"] + report["reserves"] + list(report.get("archived_dishes", {}))))
+    excluded = list(dict.fromkeys(report["active"] + report["reserves"] + list(report.get("archived_dishes", {})) + [e["name"] for e in report.get("rejected_reserve_candidates", [])]))
     report["reserve_search_calls_last_run"] = 1
     candidates = search(report["city"], report["country"], report["reserve_deficit"], excluded)
     used = {loose(n) for n in excluded}
