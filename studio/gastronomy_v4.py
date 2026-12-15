@@ -414,8 +414,11 @@ def main(argv=None):
                 remaining_total -= 1
             return fn(payload)
         return guarded
-    report = run(a.city, a.country, path, reserve_budget=a.reserve_budget,
-                 transport=consume(paid_request), max_calls=MAX_PAID_CALLS if remaining_total is None else min(MAX_PAID_CALLS, remaining_total))
+    if remaining_total is None:
+        report = run(a.city, a.country, path, reserve_budget=a.reserve_budget)
+    else:
+        report = run(a.city, a.country, path, reserve_budget=a.reserve_budget,
+                     transport=consume(paid_request), max_calls=min(MAX_PAID_CALLS, remaining_total))
     if a.photos:
         from gastronomy_v4_images import discover
         report = discover(path)
