@@ -1,0 +1,46 @@
+name: Buenos Aires photo recovery
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/buenos-aires-photo-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: buenos-aires-v4
+          run-id: 49574399763
+          github-token: ${{ github.token }}
+          path: studio-output-v4
+      - run: pip install Pillow
+      - run: |
+          unset OPENAI_API_KEY
+          PYTHONPATH=studio python - <<'PY'
+          import json
+          from pathlib import Path
+          from gastronomy_v4_images import discover
+          from gastronomy_v4_licenses import audit
+          p=Path('studio-output-v4/report.json')
+          r=json.loads(p.read_text())
+          assert {d['name'] for d in r['dishes']}=={'Asado','Mate','Choripán','Milanesa','Provoleta'}
+          r['editorial_exceptions']=[{'name':'Mate','scope':'Buenos Aires, Argentina only','reason':'User approved culturally representative national beverage; no general beverage selection policy change'}]
+          r['publication_allowed']=False
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          discover(p)
+          audit(p)
+          r=json.loads(p.read_text())
+          for d in r['dishes']:
+              print('PHOTO:',d['name'],d.get('image_status'),len(d.get('image_candidates',[])))
+          PY
+      - if: always()
+        run: python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/buenos-aires.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buenos-aires-photo-recovery
+          path: studio-output-v4/
