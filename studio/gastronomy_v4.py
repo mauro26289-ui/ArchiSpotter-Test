@@ -167,7 +167,8 @@ def verify_stories(outcomes, fetch):
             flags = historical_context_flags(result, pages[url])
             if flags:
                 result["warnings"].extend(flags)
-                result["story_check"] = "manual_review_required"
+                if passed:
+                    result["story_check"] = "manual_review_required"
         verified.append((result, None))
     return verified, checked
 
