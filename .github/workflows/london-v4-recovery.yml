@@ -1,4 +1,4 @@
-name: London V4.13 independent description recovery
+name: London V4.14 offline evidence diagnostics
 on:
   push:
     branches: [gastronomy-v2]
@@ -17,12 +17,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: london-v4-recovered
-          run-id: 49567332930
+          run-id: 49567877000
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
           unset OPENAI_API_KEY
           python studio/gastronomy_v4_recover.py studio-output-v4/report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("studio-output-v4/report.json").read_text())
+          print("ACTIVE:",r["active"])
+          print("RECOVERED:",[d["name"] for d in r["dishes"]])
+          for name,drafts in r["saved_description_drafts"].items():
+              print("DRAFT EVIDENCE:",name,[(d["raw_file"],len(d["sources"]),len(d["unbound_sources"])) for d in drafts])
+          print("FAILURE REASONS:",r.get("failure_reasons"))
+          PY
           python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/review.html
       - uses: actions/upload-artifact@v4
         if: always()
