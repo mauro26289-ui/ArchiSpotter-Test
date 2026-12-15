@@ -74,3 +74,25 @@ def discover_reserves(report, search, budget=0):
         pending.append(entry)
     report["pending_reserve_candidates"] = pending
     return report
+
+
+def audit_geography(entry, city, country, fetch):
+    """Free evidence screening, not semantic proof; never auto-approve ambiguous claims."""
+    import re
+    status = geographic_status(entry, city, country)
+    if status in ("excluded", "pending_evidence"):
+        return {"status": status}
+    names = {loose(entry.get("name", "")), loose(entry.get("english_name", ""))} - {""}
+    places = REGIONS.get(loose(city), {loose(city)})
+    markers = ("originated in", "originario de", "originaria de", "tipico de", "tipica de",
+               "traditional dish of", "traditional specialty of", "specialite de", "tipico di")
+    for url in entry.get("selection_sources", []):
+        try:
+            page = fetch(url)
+        except (OSError, ValueError):
+            continue
+        for sentence in re.split(r"[.!?\\n]+", page):
+            s = loose(sentence)
+            if any(n in s for n in names) and any(p in s for p in places) and any(m in s for m in markers):
+                return {"status":"evidence_found_review_required","source":url,"excerpt":sentence.strip()[:500]}
+    return {"status":"manual_review_required"}
