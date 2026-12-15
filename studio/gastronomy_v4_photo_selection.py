@@ -9,7 +9,9 @@ def photo_rank(c):
         v=c.get(key)
         return v if isinstance(v,int) and not isinstance(v,bool) and 0<v<=30000 else 0
     w,h=dimension("width"),dimension("height")
-    return (min(w,h)>=600, min(w,h), w*h)
+    q=c.get("visual_review",{}).get("quality")
+    q=q if isinstance(q,int) and not isinstance(q,bool) and 0<=q<=100 else -1
+    return (q, min(w,h)>=600, min(w,h), w*h)
 
 def propose(path):
     path=Path(path)
