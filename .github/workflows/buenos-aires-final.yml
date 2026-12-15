@@ -1,0 +1,67 @@
+name: Buenos Aires final review
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/buenos-aires-final.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: buenos-aires-photo-gallery-round2
+          run-id: 49579080015
+          github-token: ${{ github.token }}
+          path: studio-output-v4
+      - run: pip install Pillow
+      - run: |
+          PYTHONPATH=studio python - <<'PY'
+          import json,re,io,urllib.request
+          from pathlib import Path
+          from PIL import Image
+          from gastronomy_v4_licenses import inspect_candidate
+          from gastronomy_v4_html import render
+          p=Path('studio-output-v4/report.json')
+          r=json.loads(p.read_text())
+          for i,d in enumerate(r['dishes']):
+              n=d['name']
+              if n=='Mate':
+                  c=dict(page='https://commons.wikimedia.org/wiki/File:Del_amerikai_yerba_mate_tea.jpg',image_url='https://upload.wikimedia.org/wikipedia/commons/b/b0/Del_amerikai_yerba_mate_tea.jpg',author='Lexspion',license='CC BY-SA 4.0',license_url='https://creativecommons.org/licenses/by-sa/4.0/',license_check={'status':'license_user_evidence','evidence':'Original Commons page independently inspected; own work, Lexspion, CC BY-SA 4.0, revision 1182164939'})
+              elif n=='Asado':
+                  c=d['image_candidates'][0]
+              else:
+                  c=d['user_photo_selection']
+              d['user_photo_selection']=c
+              m=re.search(r'curid=(\d+)',c['page'])
+              if m: c['id']='commons-'+m.group(1)
+              if n!='Mate':
+                  try: c['license_check']=inspect_candidate(c)
+                  except Exception as e: c['license_check']={'status':'error','error':str(e)}
+              print('LICENSE',n,json.dumps(c.get('license_check',{}),ensure_ascii=False))
+              url=c['image_url'].split('?')[0]
+              req=urllib.request.Request(url,headers={'User-Agent':'ArchiSpotter/1.0 (photo review; https://github.com/mauro26289-ui/ArchiSpotter-Test)'})
+              with urllib.request.urlopen(req,timeout=40) as response: data=response.read(25000000)
+              im=Image.open(io.BytesIO(data)).convert('RGB')
+              im.thumbnail((1200,1200))
+              asset=f'photo-{i}.webp'
+              im.save(p.parent/asset,'WEBP',quality=88)
+              check=c.get('license_check',{})
+              d['image']={**c,'asset':asset,'credit':str(check.get('author') or c.get('author',''))+' · '+str(c.get('license',''))+' · resized / WebP'}
+              for lang in ('es','en','it'):
+                  assert d['languages'][lang]['description'].strip(),(n,lang)
+              p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          r['publication_allowed']=False
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          render(p,p.parent/'buenos-aires.html')
+          assert (p.parent/'buenos-aires.html').read_text().count('data:image/webp;base64,')==15
+          print('PREVIEW: 5 photos, 15 descriptions, 3 languages')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buenos-aires-final-review
+          path: studio-output-v4/
