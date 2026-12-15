@@ -168,6 +168,21 @@ def verify_stories(outcomes, fetch):
     return verified, checked
 
 
+def quarantine_unverified_history(report):
+    """Preserve historical drafts without exposing unchecked claims in exports."""
+    for dish in report.get("dishes", []):
+        if dish.get("story_check") == "keywords_found":
+            continue
+        history = {lang: item.get("history", "") for lang, item in dish.get("languages", {}).items()}
+        if not any(history.values()):
+            continue
+        dish.setdefault("editorial_archived_history", history)
+        for item in dish["languages"].values():
+            item["history"] = ""
+        dish["history_publication_status"] = "withheld_pending_evidence"
+    return report
+
+
 def describe(city, country, entries, transport=paid_request, raw_path=None, fetch=fetch_page):
     response = transport({
         "model": model(), "tools": [{"type": "web_search", "search_context_size": "medium"}],
@@ -322,6 +337,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
     for d in report["dishes"]:
         d["rank"] = order[d["name"]]
     report["dishes"].sort(key=lambda d: d["rank"])
+    quarantine_unverified_history(report)
     report["warnings"] = report_warnings(report)
     report["status"] = "descriptions_complete_pending_photos"
     if not report["selection_complete"]:
