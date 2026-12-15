@@ -262,9 +262,9 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
     path = Path(path)
     from functools import lru_cache
     fetch = lru_cache(maxsize=128)(fetch or fetch_page)
-    if max_calls < 0:
-        raise ValueError("Request budget cannot be negative")
-    if reserve_budget not in (0, 1):
+    if type(max_calls) is not int or max_calls < 0:
+        raise ValueError("Request budget must be a nonnegative integer")
+    if type(reserve_budget) is not int or reserve_budget not in (0, 1):
         raise ValueError("Reserve budget must be zero or one")
     original_transport = transport
     actual_calls = 0
