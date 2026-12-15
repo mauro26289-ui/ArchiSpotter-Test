@@ -1,4 +1,4 @@
-name: London V4.24 user supplied license evidence
+name: London V4.25 editorial QA
 on:
   push:
     branches: [gastronomy-v2]
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: london-v4-recovered
-          run-id: 49572125200
+          run-id: 49572704262
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
@@ -27,23 +27,32 @@ jobs:
           from pathlib import Path
           p=Path("studio-output-v4/report.json")
           r=json.loads(p.read_text())
-          evidence={"Fish and Chips":"2011-08-14","Full English Breakfast":"2010-07-06"}
-          for d in r["dishes"]:
-              im=d["image"]
-              if d["name"] in evidence:
-                  im["license"]="CC BY 2.0"
-                  im["license_url"]="https://creativecommons.org/licenses/by/2.0/"
-                  im["license_evidence"]={"type":"user_supplied_flickr_license_history_screenshot","original_license_date":evidence[d["name"]],"review_date":"2026-12-15","photo_mapping":"assumed supplied in requested link order; screenshot does not display photo identifier"}
-                  im["status"]=d["image_status"]="license_user_evidence"
-                  im["credit"]=im["author"]+" — "+im["license"]
-          r["photo_summary"]={"visual_approved":5,"license_verified":3,"license_user_evidence":2}
-          r["publication_allowed"]=False
-          r["status"]="editorial_review_pending"
-          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          edits={
+              "Fish and Chips":{"es":[("en una masa ligera","en un rebozado ligero")]},
+              "Full English Breakfast":{"es":[("desayuno tradicional británico","desayuno tradicional inglés")],"en":[("traditional British meal","traditional English breakfast")],"it":[("pasto tradizionale britannico","colazione tradizionale inglese")]},
+              "Scotch Egg":{"es":[("carne de salchicha","carne picada de salchicha"),("luego frito o al horno","después frito o cocinado al horno")],"it":[("Un Scotch Egg","Lo Scotch Egg"),("carne di salsiccia","carne macinata di salsiccia")]},
+              "Sunday Roast":{"es":[("patatas, verduras y Yorkshire pudding","patatas y verduras, a menudo con Yorkshire pudding")],"en":[("potatoes, vegetables and Yorkshire pudding","potatoes and vegetables, often with Yorkshire pudding")],"it":[("patate, verdure e Yorkshire pudding","patate e verdure, spesso con Yorkshire pudding")]},
+              "Shepherd's Pie":{"es":[("tradicional inglés","tradicional británico")],"en":[("traditional English dish","traditional British dish")],"it":[("La Shepherd's Pie","Lo Shepherd's Pie"),("tradizionale inglese","tradizionale britannico")]}
+          }
           assert len(r["dishes"])==5
-          assert all(d["image"].get("license_url") for d in r["dishes"])
+          for d in r["dishes"]:
+              for lang,t in d["languages"].items():
+                  for old,new in edits[d["name"]].get(lang,[]):
+                      t["description"]=t["description"].replace(old,new)
+                  if d.get("story_check")!="keywords_found" and t.get("history"):
+                      d.setdefault("archived_history",{}).setdefault(lang,t["history"])
+                      t["history"]=""
+                  assert 25<=len(t["description"].split())<=65,(d["name"],lang)
+              assert set(d["languages"])=={"es","en","it"}
+              assert d.get("sources") and d["image"].get("license_url")
+              d["editorial_review"]="language_review_complete"
+              print("EDITORIAL:",json.dumps({k:d.get(k) for k in ("name","languages","sources","warnings")},ensure_ascii=False))
+          assert len({d["image"]["image_url"] for d in r["dishes"]})==5
+          r["publication_allowed"]=False
+          r["status"]="editorial_preview_complete_source_review_pending"
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
           PY
-          python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/review.html
+          python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/london.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
