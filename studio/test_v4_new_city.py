@@ -89,3 +89,21 @@ class NewCitySimulation(unittest.TestCase):
                 for l in ("es","en","it"):
                     self.assertIn(l+" simulated "+n,html)
             self.assertIn("No publication approval",html)
+
+
+class HistoryPublicationTests(unittest.TestCase):
+    def test_unverified_history_is_archived_without_losing_dish(self):
+        from gastronomy_v4 import quarantine_unverified_history
+        for status in ("keywords_missing","fetch_failed","manual_review_required"):
+            d={"name":"Example","story_check":status,"image":{"asset":"approved.webp"},"languages":{l:{"description":"Food","history":"Unverified story"} for l in ("es","en","it")}}
+            r={"dishes":[d]}
+            quarantine_unverified_history(r)
+            quarantine_unverified_history(r)
+            self.assertEqual(d["editorial_archived_history"]["es"],"Unverified story")
+            self.assertTrue(all(v["history"]=="" and v["description"]=="Food" for v in d["languages"].values()))
+            self.assertEqual(d["image"],{"asset":"approved.webp"})
+    def test_keyword_screened_history_unchanged(self):
+        from gastronomy_v4 import quarantine_unverified_history
+        d={"story_check":"keywords_found","languages":{"es":{"history":"Story"}}}
+        quarantine_unverified_history({"dishes":[d]})
+        self.assertEqual(d["languages"]["es"]["history"],"Story")
