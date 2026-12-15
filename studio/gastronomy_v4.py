@@ -255,6 +255,26 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
                                    path.parent / f"raw-describe-{len(report['economy_usage'])}.json", fetch)
         calls += 1
         report["economy_usage"].append(usage)
+        # Preserve independent drafts even when historical validation rejects the response.
+        raw_path = path.parent / f"raw-describe-{len(report['economy_usage'])-1}.json"
+        if raw_path.exists():
+            raw = json.loads(raw_path.read_text(encoding="utf-8"))
+            drafts = report.setdefault("saved_description_drafts", {})
+            for item in output_json(raw).get("dishes", []):
+                if not isinstance(item, dict) or item.get("name") not in pending[:BATCH]:
+                    continue
+                texts = {k: clean_description(str(item.get(k, ""))) for k in LANGS}
+                if item.get("category") not in CATEGORIES or not all(25 <= words(t) <= 65 for t in texts.values()):
+                    continue
+                bound, unbound = bind(item.get("sources") or [], consulted(raw))
+                draft = {"raw_file": raw_path.name, "descriptions": texts, "category": item["category"],
+                         "sources": bound, "unbound_sources": unbound,
+                         "story": {k: item.get("story_" + k, "") for k in LANGS},
+                         "story_source": item.get("story_source"), "publication_allowed": False}
+                bucket = drafts.setdefault(item["name"], [])
+                if draft not in bucket:
+                    bucket.append(draft)
+            save(path, report)
         try:
             for entry, (result, reason) in zip(batch, outcomes):
                 name = entry["name"]
