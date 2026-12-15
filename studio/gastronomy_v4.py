@@ -17,7 +17,8 @@ from pathlib import Path
 from gastronomy_v3 import clean_description
 from gastronomy_v4_api import model, paid_request
 from gastronomy_v4_select import CATEGORIES, TITULARS, select_dishes
-from gastronomy_v4_geography import geographic_status, replenish
+from gastronomy_v4_geography import geographic_status, replenish, discover_reserves
+from gastronomy_v4_select import search_reserves
 from gastronomy_v4_sources import bind, consulted, host, independent_hosts, loose, output_json, weak_source
 from gastronomy_v4_verify import check_keywords, derive_keywords, fetch_page
 
@@ -225,7 +226,7 @@ def replace_dish(report, name, reason):
     report["replacements"].append({"replaced": name, "by": new, "reason": reason})
 
 
-def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, fetch=None):
+def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, fetch=None, reserve_budget=0):
     path = Path(path)
     fetch = fetch or fetch_page
     calls = 0
@@ -310,7 +311,8 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
 
     # Reuse independently approved saved candidates without new research.
     report["geographic_audit"] = {n: geographic_status(report["entries"][n], report["city"], report["country"]) for n in report["active"] + report["reserves"]}
-    replenish(report, report.get("approved_reserve_candidates", []))
+    discover_reserves(report, lambda c, k, n, excluded: search_reserves(c, k, n, excluded, transport=transport), budget=reserve_budget)
+    save(path, report)
     report["geographic_audit"] = {n: geographic_status(report["entries"][n], report["city"], report["country"]) for n in report["active"] + report["reserves"]}
     report["selection_complete"] = len(report["active"]) == TITULARS and report["reserve_deficit"] == 0 and all(report["entries"][n].get("geographic_approval") == "approved" and report["entries"][n].get("geographic_evidence") in report["entries"][n].get("selection_sources", []) and status != "excluded" for n, status in report["geographic_audit"].items())
     order = {n: i + 1 for i, n in enumerate(report["active"])}
@@ -335,6 +337,7 @@ def main(argv=None):
     p.add_argument("--photos", action="store_true", help="Discover photo candidates after descriptions")
     p.add_argument("--visual-budget", type=int, default=0, help="Opt-in paid visual checks; zero disables")
     p.add_argument('--ai-image-budget', type=int, default=0)
+    p.add_argument("--reserve-budget", type=int, choices=(0,1), default=0, help="Opt-in one targeted reserve research request")
     a = p.parse_args(argv)
     if a.ai_image_budget < 0 or (a.ai_image_budget and not a.photos):
         p.error('AI image budget must be nonnegative and requires --photos')
@@ -349,7 +352,7 @@ def main(argv=None):
     if not os.environ.get("OPENAI_API_KEY"):
         print("OPENAI_API_KEY is not set in this terminal window; export it first, then run again.", file=sys.stderr)
         return 2
-    report = run(a.city, a.country, path)
+    report = run(a.city, a.country, path, reserve_budget=a.reserve_budget)
     if a.photos:
         from gastronomy_v4_images import discover
         report = discover(path)
