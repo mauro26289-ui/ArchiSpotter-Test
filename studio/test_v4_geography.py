@@ -38,3 +38,20 @@ class GeographyTests(unittest.TestCase):
         from gastronomy_v4_geography import discover_reserves
         with self.assertRaises(ValueError):
             discover_reserves({},None,2)
+
+
+    def test_provider_only_returns_new_bound_candidates(self):
+        from unittest.mock import patch
+        from gastronomy_v4_select import search_reserves
+        calls=[]
+        def transport(payload):
+            calls.append(payload)
+            return {}
+        def dish(name, sources):
+            return {"name":name,"english_name":name,"origin":"Madrid","category":"restaurant","sources":sources}
+        with patch("gastronomy_v4_select.model",return_value="fake"), patch("gastronomy_v4_select.output_json",return_value={"recognized":True,"dishes":[dish("A",["good"]),dish("B",[]),dish("C",["good"]),dish("D",["good"])]}), patch("gastronomy_v4_select.consulted",return_value={"good"}), patch("gastronomy_v4_select.bind",side_effect=lambda urls,known:([u for u in urls if u in known],[])):
+            result=search_reserves("Madrid","España",1,["A"],transport=transport)
+        self.assertEqual([d["name"] for d in result],["C"])
+        self.assertEqual(len(calls),1)
+        self.assertEqual(calls[0]["max_tool_calls"],4)
+        self.assertIn("exactly 1",calls[0]["input"])
