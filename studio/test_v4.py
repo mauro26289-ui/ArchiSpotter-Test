@@ -492,7 +492,7 @@ class CliTests(unittest.TestCase):
         with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key"}), patch.object(v4, "run", return_value=report) as run:
             code, out = self.run_cli("--city", "paris", "--country", "france", "--live", "--output", "x/y.json")
         self.assertEqual(code, 0)
-        run.assert_called_once_with("paris", "france", Path("x/y.json"))
+        run.assert_called_once_with("paris", "france", Path("x/y.json"), reserve_budget=0)
         self.assertIn("10 dishes", out)
 
 
