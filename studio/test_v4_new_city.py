@@ -167,3 +167,19 @@ class SharedBudgetTests(unittest.TestCase):
         with patch.dict(os.environ,{"OPENAI_API_KEY":"fake"}), patch.object(v4,"run",side_effect=research), patch.object(v4,"paid_request",side_effect=lambda p:calls.append(p)), patch("gastronomy_v4_images.discover",return_value=report), patch("gastronomy_v4_visual.review",side_effect=visual), patch("gastronomy_v4_licenses.audit",return_value=dict(report,visual_calls_last_run=1)), patch("gastronomy_v4_photo_selection.recover_photos",return_value=report), patch("gastronomy_v4_photo_selection.propose",return_value=report), patch("gastronomy_v4_generate.generate",side_effect=generate), patch("gastronomy_v4_generate.request",side_effect=lambda p:calls.append(p)):
             self.assertEqual(v4.main(["--city","Vienna","--country","Austria","--live","--photos","--visual-budget","1","--ai-image-budget","5","--total-budget","3"]),0)
         self.assertEqual(calls,[{"stage":"research"},{"stage":"visual"},"image"])
+
+
+class ProductionRetryBudgetTests(unittest.TestCase):
+    def test_production_never_retries_http_or_network_failure(self):
+        import urllib.error
+        from unittest.mock import patch, Mock
+        import gastronomy_v4_api as api
+        for error in (urllib.error.HTTPError("https://example.org",429,"rate limit",{},None),
+                      urllib.error.HTTPError("https://example.org",503,"server error",{},None),
+                      urllib.error.URLError("connection interrupted")):
+            with self.subTest(error=error), patch.object(api,"request_once",side_effect=error) as send:
+                sleep=Mock()
+                with self.assertRaises(RuntimeError):
+                    api.paid_request({},sleep=sleep)
+                send.assert_called_once()
+                sleep.assert_not_called()
