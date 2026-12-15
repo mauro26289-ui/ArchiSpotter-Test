@@ -1,4 +1,4 @@
-name: London V4.18 retained selection descriptions
+name: London V4.19 licensed image discovery
 on:
   push:
     branches: [gastronomy-v2]
@@ -17,46 +17,21 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: london-v4-recovered
-          run-id: 49569520899
+          run-id: 49569868681
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
           unset OPENAI_API_KEY
-          python studio/gastronomy_v4_recover.py studio-output-v4/report.json
+          python studio/gastronomy_v4_images.py studio-output-v4/report.json
           python - <<'PY'
           import json
           from pathlib import Path
           r=json.loads(Path("studio-output-v4/report.json").read_text())
-          print("ACTIVE:",r["active"])
-          print("RECOVERED:",[d["name"] for d in r["dishes"]])
-          for name,drafts in r["saved_description_drafts"].items():
-              print("DRAFT EVIDENCE:",name,[(d["raw_file"],len(d["sources"]),len(d["unbound_sources"])) for d in drafts])
-          texts={
-              "Sunday Roast": ["El Sunday Roast es una comida tradicional de los domingos que reúne carne asada, patatas, verduras y Yorkshire pudding. Es una opción clásica para disfrutar de la cocina británica en los pubs y restaurantes de Londres.","Sunday Roast is a traditional Sunday meal featuring roasted meat, potatoes, vegetables and Yorkshire pudding. It is a classic way to enjoy British cooking in London's pubs and restaurants.","Il Sunday Roast è un tradizionale pasto domenicale a base di carne arrosto, patate, verdure e Yorkshire pudding. È un classico della cucina britannica servito nei pub e nei ristoranti di Londra."],
-              "Shepherd's Pie": ["El Shepherd's Pie es un plato tradicional inglés de carne picada de cordero cubierta con puré de patatas. Es una preparación reconfortante que forma parte de la oferta de los pubs y restaurantes tradicionales de Londres.","Shepherd's Pie is a traditional English dish of minced lamb topped with mashed potatoes. This comforting combination of meat and potatoes is found in London's traditional pubs and eateries.","La Shepherd's Pie è un piatto tradizionale inglese a base di carne macinata di agnello ricoperta di purè di patate. È una preparazione sostanziosa proposta nei pub e nei locali tradizionali di Londra."],
-              "Bangers and Mash": ["El Bangers and Mash combina salchichas con puré de patatas, normalmente acompañado de una salsa de cebolla. Es una preparación clásica de la cocina inglesa que se encuentra en numerosos pubs de Londres.","Bangers and Mash is a classic English combination of sausages and mashed potatoes, often served with onion gravy. This traditional dish is a familiar choice in many London pubs.","Il Bangers and Mash è un classico piatto inglese che abbina salsicce e purè di patate, spesso accompagnati da una salsa di cipolle. È una specialità tradizionale proposta in numerosi pub di Londra."]}
-          done={d["name"] for d in r["dishes"]}
-          for n,translations in texts.items():
-              if n in done: continue
-              e=r["entries"][n]
-              assert e["selection_sources"]
-              r["dishes"].append({**e,"languages":{k:{"description":t,"history":""} for k,t in zip(("es","en","it"),translations)},"sources":e["selection_sources"],"story_check":"manual_review_required","story_source":"","story_keywords":[],"warnings":["selection_evidence_only","description_evidence_manual_review"],"image":None,"image_status":"pending_photo_selection"})
-          for d in r["dishes"]: d["rank"]=r["active"].index(d["name"])+1
-          r["dishes"].sort(key=lambda d:d["rank"])
-          r["status"]="ten_drafts_pending_editorial_review"
-          Path("studio-output-v4/report.json").write_text(json.dumps(r,ensure_ascii=False,indent=2))
           assert len(r["dishes"])==len({d["name"] for d in r["dishes"]})==10
-          from collections import Counter
-          done={d["name"] for d in r["dishes"]}
-          print("CATEGORY COUNTS:",dict(Counter(d["category"] for d in r["dishes"])))
-          for d in r["dishes"]:
-              print("EDITORIAL:",json.dumps({k:d.get(k) for k in ("name","category","languages","sources","warnings")},ensure_ascii=False))
-          for n in r["active"]:
-              if n not in done: print("PENDING ENTRY:",json.dumps(r["entries"][n],ensure_ascii=False))
-          print("RESERVE ENTRIES:",json.dumps([r["entries"][n] for n in r["reserves"]],ensure_ascii=False))
-          assert len(done)==len(r["dishes"])
           assert not r["publication_allowed"]
-          assert all(not t.get("history") for d in r["dishes"] if d.get("story_check")!="keywords_found" for t in d["languages"].values())
+          for d in r["dishes"]:
+              print("PHOTO LEADS:",d["name"],json.dumps(d.get("image_candidates",[]),ensure_ascii=False))
+              print("PHOTO ERRORS:",d["name"],d.get("image_discovery_errors",[]))
           PY
           python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/review.html
       - uses: actions/upload-artifact@v4
