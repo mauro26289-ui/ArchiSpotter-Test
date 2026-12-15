@@ -42,3 +42,50 @@ class NewCitySimulation(unittest.TestCase):
             resumed=v4.run("Vienna","Austria",path,transport=lambda p:self.fail("repeated paid research"),fetch=fetch,reserve_budget=1)
             self.assertEqual(resumed["dishes"],report["dishes"])
             self.assertEqual(resumed["reserves"],report["reserves"])
+
+
+    def test_vienna_photo_license_html(self):
+        from PIL import Image
+        from gastronomy_v4_images import discover
+        from gastronomy_v4_visual import review
+        from gastronomy_v4_licenses import audit
+        from gastronomy_v4_photo_selection import propose
+        from gastronomy_v4_html import render
+        names=["Wiener Schnitzel","Tafelspitz","Sachertorte","Apfelstrudel","Kaiserschmarrn"]
+        with tempfile.TemporaryDirectory() as folder, patch("gastronomy_v4_visual.model",return_value="fake"):
+            root=Path(folder)
+            path=root/"report.json"
+            path.write_text(json.dumps({"city":"Vienna","country":"Austria","publication_allowed":False,"dishes":[{"name":n,"languages":{l:{"description":l+" simulated "+n} for l in ("es","en","it")}} for n in names]}))
+            def provider(name):
+                slug=name.replace(" ","-")
+                return [{"id":slug,"page":"https://commons.wikimedia.org/wiki/File:"+slug+".jpg","image_url":"https://images.example/"+slug+".jpg","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","author":"Fixture author","width":800,"height":600}]
+            discover(path,providers=(provider,))
+            calls=[]
+            def visual(p):
+                calls.append(p)
+                return response({"verdict":"match","reason":"Simulated match","quality":80})
+            review(path,transport=visual,budget=5)
+            self.assertEqual(len(calls),5)
+            def license_check(c):
+                return {"status":"license_candidate","author":"Fixture author","evidence":c["page"],"license_url":c["license_url"]}
+            audit(path,inspect=license_check)
+            report=propose(path)
+            self.assertFalse(report["publication_allowed"])
+            for i,d in enumerate(report["dishes"]):
+                c=d["automatic_photo_proposal"]
+                self.assertIsNotNone(c)
+                asset=f"fixture-{i}.webp"
+                Image.new("RGB",(800,600),(i*40,100,150)).save(root/asset,"WEBP")
+                # Simulate explicit editorial acceptance; fixtures are not real food photos.
+                d["image"]={"asset":asset,"author":c["license_check"]["author"],"page":c["page"],"license_url":c["license_check"]["license_url"]}
+            path.write_text(json.dumps(report))
+            output=root/"vienna.html"
+            render(path,output)
+            html=output.read_text()
+            self.assertEqual(html.count("data:image/webp;base64,"),15)
+            self.assertEqual(html.count("Fixture author"),15)
+            self.assertEqual(html.count("https://creativecommons.org/licenses/by/4.0/"),15)
+            for n in names:
+                for l in ("es","en","it"):
+                    self.assertIn(l+" simulated "+n,html)
+            self.assertIn("No publication approval",html)
