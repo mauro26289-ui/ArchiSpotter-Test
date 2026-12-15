@@ -30,16 +30,26 @@ def recover(path):
             result["story_check"]="manual_review_required"
             result["warnings"].append("recovered_from_saved_response")
             done[name]={"name":name,"english_name":e["english_name"],"origin":e["origin"],"presence":e["presence"],"selection_sources":e["selection_sources"],**result,"image":None,"image_status":"pending_photo_selection"}
-    original=list(r["active"])
+    for name, bucket in drafts.items():
+        if name in done or name not in r["entries"]: continue
+        valid=[d for d in bucket if d["sources"] and d["category"] in CATEGORIES and all(25<=words(d["descriptions"].get(k,""))<=65 for k in LANGS)]
+        if not valid: continue
+        draft=max(valid,key=lambda d:len(set(d["sources"])))
+        e=r["entries"][name]
+        done[name]={"name":name,"english_name":e["english_name"],"origin":e["origin"],"presence":e["presence"],"selection_sources":e["selection_sources"],"category":draft["category"],"languages":{k:{"description":draft["descriptions"][k],"history":""} for k in LANGS},"sources":draft["sources"],"sources_unbound":draft["unbound_sources"],"story_type":None,"story_source":"","story_keywords":[],"story_check":"manual_review_required","warnings":["description_evidence_manual_review","history_hidden_pending_review"],"image":None,"image_status":"pending_photo_selection"}
+    original=list(r.setdefault("recovery_original_active",r["active"][:]))
     for replacement in reversed(r.get("replacements",[])):
         if replacement["by"] in original:
             original[original.index(replacement["by"])]=replacement["replaced"]
+    original=list(dict.fromkeys(original))
     order=[n for n in original if n in done]
     order+= [n for n in r["active"] if n in done and n not in order]
-    order=order[:10]
+    order=list(dict.fromkeys(order+list(done)))[:10]
     r["recovery_previous_active"]=r["active"]
     r["active"]=order+[n for n in original if n not in order][:10-len(order)]
     r["dishes"]=[dict(done[n],rank=i+1) for i,n in enumerate(r["active"]) if n in done]
+    assert len(r["active"])==len(set(r["active"]))
+    assert len(r["dishes"])==len({d["name"] for d in r["dishes"]})
     r["reserves"]=[n for n in r["entries"] if n not in r["active"]]
     r["status"]="recovered_pending_editorial_review"
     r["publication_allowed"]=False
