@@ -228,7 +228,8 @@ def replace_dish(report, name, reason):
 
 def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, fetch=None, reserve_budget=0):
     path = Path(path)
-    fetch = fetch or fetch_page
+    from functools import lru_cache
+    fetch = lru_cache(maxsize=128)(fetch or fetch_page)
     calls = 0
     if path.exists():
         report = json.loads(path.read_text(encoding="utf-8"))
@@ -311,7 +312,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
 
     # Reuse independently approved saved candidates without new research.
     report["geographic_audit"] = {n: geographic_status(report["entries"][n], report["city"], report["country"]) for n in report["active"] + report["reserves"]}
-    discover_reserves(report, lambda c, k, n, excluded: search_reserves(c, k, n, excluded, transport=transport), budget=reserve_budget)
+    discover_reserves(report, lambda c, k, n, excluded: search_reserves(c, k, n, excluded, transport=transport), budget=min(reserve_budget, max(0, max_calls-calls)))
     audit_selection(report, fetch)
     auto_approve_selection(report, fetch)
     save(path, report)
