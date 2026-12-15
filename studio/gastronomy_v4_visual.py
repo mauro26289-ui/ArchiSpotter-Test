@@ -12,6 +12,7 @@ def review(path, transport=paid_request, budget=10):
     report=json.loads(path.read_text(encoding="utf-8"))
     cache=report.setdefault("visual_review_cache",{})
     calls=0
+    report["visual_calls_last_run"]=0
     for dish in report["dishes"]:
         if dish.get("image"):
             continue
@@ -24,9 +25,10 @@ def review(path, transport=paid_request, budget=10):
                 if calls>=budget:
                     save(path,report)
                     return report
-                prompt="Assess the actual photograph against this dish identity. Reject unrelated food, ingredients alone, packaging, collages and ambiguous images. Do not infer licensing. Dish data: "+json.dumps({"name":dish["name"],"description":dish.get("languages",{}).get("en")},ensure_ascii=False)
-                schema={"type":"object","properties":{"verdict":{"type":"string","enum":["match","mismatch","uncertain"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":False}
+                prompt="Assess the actual photograph against this dish identity. Reject unrelated food, ingredients alone, packaging, collages and ambiguous images. For matching photos, assess sharpness, lighting and composition together on a 0–100 scale. Do not infer licensing. Dish data: "+json.dumps({"name":dish["name"],"description":dish.get("languages",{}).get("en")},ensure_ascii=False)
+                schema={"type":"object","properties":{"verdict":{"type":"string","enum":["match","mismatch","uncertain"]},"reason":{"type":"string"},"quality":{"type":"integer","minimum":0,"maximum":100}},"required":["verdict","reason","quality"],"additionalProperties":False}
                 calls+=1
+                report["visual_calls_last_run"]=calls
                 try:
                     response=transport({"model":model(),"input":[{"role":"user","content":[{"type":"input_text","text":prompt},{"type":"input_image","image_url":url}]}],"text":{"format":{"type":"json_schema","name":"photo_identity","strict":True,"schema":schema}},"max_output_tokens":250})
                     result=output_json(response)
