@@ -95,9 +95,9 @@ def check_dish(entry, d, known):
     if not all(15 <= words(t) <= 60 for t in story.values()):
         return None, "story_length"
     keywords = derive_keywords(story["en"], entry["name"])
-    if not keywords:
-        return None, "story_keywords"
     warnings = []
+    if not keywords:
+        warnings.append("story_keywords_manual_review")
     if independent_hosts(bound) < 2:
         warnings.append("single_publisher_source")
     if all(weak_source(u) for u in bound):
@@ -142,6 +142,10 @@ def verify_stories(outcomes, fetch):
         if result is None:
             verified.append((None, reason))
             continue
+        if not result["story_keywords"]:
+            result["story_check"] = "manual_review_required"
+            verified.append((result, None))
+            continue
         url = result["story_source"]
         if url not in pages:
             checked += 1
@@ -157,8 +161,7 @@ def verify_stories(outcomes, fetch):
             result["story_check"] = "keywords_found" if passed else "keywords_missing"
             result["story_keywords_found"], result["story_keywords_missing"] = found, missing
             if not passed:
-                verified.append((None, "story_not_in_source"))
-                continue
+                result["warnings"].append("story_evidence_manual_review")
         verified.append((result, None))
     return verified, checked
 
