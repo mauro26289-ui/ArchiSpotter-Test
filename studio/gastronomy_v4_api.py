@@ -27,7 +27,9 @@ def model():
 
 def paid_request(payload, sleep=time.sleep, send=None, max_attempts=None):
     send = send or request_once
-    attempts = (1 if send is request_once else ATTEMPTS) if max_attempts is None else max_attempts
+    # Never infer permission to retry from an injected transport. The caller must
+    # opt in explicitly; production requests remain single-attempt by default.
+    attempts = 1 if max_attempts is None else max_attempts
     if attempts < 1:
         raise ValueError("Attempt budget must be positive")
     for attempt in range(attempts):
