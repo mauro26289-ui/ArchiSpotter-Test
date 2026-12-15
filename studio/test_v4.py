@@ -363,9 +363,9 @@ class DescriptionTests(unittest.TestCase):
         ((result, _),) = self.outcomes(item)
         self.assertNotIn("http", result["languages"]["es"]["description"])
 
-    def test_prompt_demands_a_story_with_a_source_and_untranslated_names(self):
+    def test_prompt_allows_optional_story_with_a_source_and_untranslated_names(self):
         text = v4.prompt("Paris", "France", [{"name": "Crêpes", "english_name": "Crepes", "category": "street_food", "origin": "Brittany"}])
-        for needle in ("Every dish needs a story", "story_source", "never translate", "the dish will be replaced",
+        for needle in ("A story is optional", "story_source", "never translate", "retain the dish description",
                        "checkable facts", "never a restaurant, menu, recipe"):
             self.assertIn(needle, text)
 
