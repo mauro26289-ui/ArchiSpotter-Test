@@ -4,6 +4,13 @@ from pathlib import Path
 from gastronomy_v4 import save
 from gastronomy_v4_images import discover
 
+def photo_rank(c):
+    def dimension(key):
+        v=c.get(key)
+        return v if isinstance(v,int) and not isinstance(v,bool) and 0<v<=30000 else 0
+    w,h=dimension("width"),dimension("height")
+    return (min(w,h)>=600, min(w,h), w*h)
+
 def propose(path):
     path=Path(path)
     report=json.loads(path.read_text())
@@ -15,7 +22,7 @@ def propose(path):
             check=c.get("license_check",{})
             if c.get("visual_review",{}).get("verdict")=="match" and check.get("status")=="license_candidate" and all(check.get(k) for k in ("author","evidence","license_url","scope")) and c.get("image_url"):
                 ready.append(c)
-        dish["automatic_photo_proposal"]=ready[0] if ready else None
+        dish["automatic_photo_proposal"]=max(ready,key=photo_rank) if ready else None
         dish["photo_proposal_status"]="ready_for_review" if ready else "needs_photo"
     report["publication_allowed"]=False
     save(path,report)
