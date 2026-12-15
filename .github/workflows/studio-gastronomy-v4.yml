@@ -20,6 +20,14 @@ on:
         type: choice
         options: [preview, live]
         default: preview
+      photos:
+        description: Discover photo candidates after descriptions
+        type: boolean
+        default: true
+      visual_budget:
+        description: Maximum paid visual checks (0 disables)
+        type: number
+        default: 0
       reuse_run_id:
         description: Optional previous V4 run ID to resume without repeating paid work
         required: false
@@ -59,10 +67,13 @@ jobs:
           CITY: ${{ inputs.city }}
           COUNTRY: ${{ inputs.country }}
           EXECUTION: ${{ inputs.execution }}
+          PHOTOS: ${{ inputs.photos }}
+          VISUAL_BUDGET: ${{ inputs.visual_budget }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           args=()
           if [ "$EXECUTION" = live ]; then args+=(--live); fi
+          if [ "$PHOTOS" = true ]; then args+=(--photos --visual-budget "$VISUAL_BUDGET"); fi
           python studio/gastronomy_v4.py --city "$CITY" --country "$COUNTRY" --output studio-output-v4/report.json "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
