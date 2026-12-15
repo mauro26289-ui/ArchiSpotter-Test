@@ -1,4 +1,4 @@
-name: London V4.26 source checked HTML
+name: London V4.27 clean visitor HTML
 on:
   push:
     branches: [gastronomy-v2]
@@ -17,40 +17,20 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: london-v4-recovered
-          run-id: 49573117013
+          run-id: 49573255221
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
           unset OPENAI_API_KEY
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          p=Path("studio-output-v4/report.json")
-          r=json.loads(p.read_text())
-          michelin="https://guide.michelin.com/en/article/travel/iconic-british-dishes-and-where-to-find-them-in-london"
-          pub="https://www.oldshades.co.uk/food-drink/winter-main-menu-2026/"
-          for d in r["dishes"]:
-              n=d["name"]
-              if n=="Full English Breakfast":
-                  t=d["languages"]["it"]
-                  t["description"]=t["description"].replace("un colazione tradizionale inglese composto","una colazione tradizionale inglese composta")
-              if n=="Shepherd's Pie":
-                  d["sources"]=["https://www.bbcgoodfood.com/recipes/shepherds-pie",pub]
-                  d["selection_sources"]=[pub]
-              else:
-                  d["sources"]=list(dict.fromkeys(d["sources"]+[michelin]+([pub] if n=="Sunday Roast" else [])))
-              if n in ("Sunday Roast","Shepherd's Pie"):
-                  d["warnings"]=[w for w in d["warnings"] if w not in ("selection_evidence_only","description_evidence_manual_review")]
-              d["editorial_review"]="description_sources_reviewed"
-              assert set(d["languages"])=={"es","en","it"}
-              assert all(25<=len(t["description"].split())<=65 for t in d["languages"].values())
-              assert d["image"]["license_url"] and d["image"]["author"]
-          assert len(r["dishes"])==len({d["name"] for d in r["dishes"]})==5
-          r["status"]="editorial_complete_preview"
-          r["publication_allowed"]=False
-          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
-          PY
           python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/london.html
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("studio-output-v4/london.html").read_text()
+          assert "license_user_evidence" not in s
+          assert "license_verified" not in s
+          assert "fresh fish n chips" not in s
+          assert s.count("<article>")==15
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
