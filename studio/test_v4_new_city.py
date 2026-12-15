@@ -183,3 +183,34 @@ class ProductionRetryBudgetTests(unittest.TestCase):
                     api.paid_request({},sleep=sleep)
                 send.assert_called_once()
                 sleep.assert_not_called()
+
+
+class ExplicitRetryPolicyTests(unittest.TestCase):
+    def test_injected_transport_has_one_attempt_by_default(self):
+        import urllib.error
+        from unittest.mock import Mock
+        from gastronomy_v4_api import paid_request
+        send = Mock(side_effect=urllib.error.HTTPError("https://example.org", 503, "unavailable", {}, None))
+        sleep = Mock()
+        with self.assertRaisesRegex(RuntimeError, "HTTP 503"):
+            paid_request({}, send=send, sleep=sleep)
+        send.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_explicit_retry_budget_allows_only_requested_attempts(self):
+        import urllib.error
+        from unittest.mock import Mock
+        from gastronomy_v4_api import paid_request
+        send = Mock(side_effect=[urllib.error.HTTPError("https://example.org", 503, "unavailable", {}, None), {"ok": True}])
+        sleep = Mock()
+        self.assertEqual(paid_request({}, send=send, sleep=sleep, max_attempts=2), {"ok": True})
+        self.assertEqual(send.call_count, 2)
+        sleep.assert_called_once_with(5)
+
+    def test_invalid_explicit_retry_budget_fails_before_request(self):
+        from unittest.mock import Mock
+        from gastronomy_v4_api import paid_request
+        send = Mock()
+        with self.assertRaisesRegex(ValueError, "positive"):
+            paid_request({}, send=send, max_attempts=0)
+        send.assert_not_called()
