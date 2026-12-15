@@ -327,7 +327,9 @@ class DescriptionTests(unittest.TestCase):
     def test_story_length_and_keywords_are_format_failures(self):
         self.assertEqual(self.outcomes(description_item("Plat 0", story_en="Alpha Duke 1738"))[0][1], "story_length")
         vague = "Then people started cooking it at home and " + "story " * 25
-        self.assertEqual(self.outcomes(description_item("Plat 0", story_en=vague))[0][1], "story_keywords")
+        result, reason = self.outcomes(description_item("Plat 0", story_en=vague))[0]
+        self.assertIsNone(reason)
+        self.assertIn("story_keywords_manual_review", result["warnings"])
         self.assertNotIn("story_length", v4.CONTENT_REASONS)
         self.assertNotIn("story_keywords", v4.CONTENT_REASONS)
 
