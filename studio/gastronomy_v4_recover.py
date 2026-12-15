@@ -1,17 +1,25 @@
 import json,sys
 from pathlib import Path
-from gastronomy_v4 import parse,save,report_warnings
+from gastronomy_v4 import parse,save,report_warnings,clean_description,words,LANGS,CATEGORIES,bind,consulted
 from gastronomy_v4_sources import output_json
 
 def recover(path):
     path=Path(path)
     r=json.loads(path.read_text())
     done={d["name"]:d for d in r["dishes"]}
-    for raw in sorted(path.parent.glob("raw-describe-*.json")):
+    drafts=r.setdefault("saved_description_drafts",{})
+    for raw in sorted(path.parent.glob("raw-describe-*.json"),key=lambda p:int(p.stem.rsplit("-",1)[1])):
         response=json.loads(raw.read_text())
         for item in output_json(response).get("dishes",[]):
             name=item.get("name")
-            if name in done or name not in r["entries"]: continue
+            if name not in r["entries"]: continue
+            texts={k:clean_description(str(item.get(k,""))) for k in LANGS}
+            bound,unbound=bind(item.get("sources") or [],consulted(response))
+            if item.get("category") in CATEGORIES and all(25<=words(t)<=65 for t in texts.values()):
+                drafts.setdefault(name,[])
+                draft={"raw_file":raw.name,"descriptions":texts,"category":item["category"],"sources":bound,"unbound_sources":unbound,"story":{k:item.get("story_"+k,"") for k in LANGS},"story_source":item.get("story_source"),"publication_allowed":False}
+                if draft not in drafts[name]: drafts[name].append(draft)
+            if name in done: continue
             e=r["entries"][name]
             result,reason=parse(response,[e])[0]
             if result is None: continue
@@ -34,6 +42,7 @@ def recover(path):
     r["warnings"]=report_warnings(r)
     save(path,r)
     print("Recovered",len(r["dishes"]),"of 10 dishes; no paid requests")
+    print("Saved independent description drafts:",len(drafts),sorted(drafts))
     return r
 
 if __name__=="__main__":
