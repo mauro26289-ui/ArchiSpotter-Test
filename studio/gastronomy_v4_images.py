@@ -9,8 +9,8 @@ def discover(path, providers=(image_candidates, commons_candidates), retry=False
     path=Path(path)
     report=json.loads(path.read_text(encoding="utf-8"))
     dishes=report["dishes"]
-    if len(dishes)!=10 or len({d["name"] for d in dishes})!=10:
-        raise ValueError("Ten distinct completed dishes required")
+    if len(dishes) not in (5,10) or len({d["name"] for d in dishes})!=len(dishes):
+        raise ValueError("Five distinct dishes required (ten accepted for legacy reports)")
     for dish in dishes:
         if dish.get("image") or dish.get("image_candidates"):
             continue
