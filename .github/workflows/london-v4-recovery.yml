@@ -1,4 +1,4 @@
-name: London V4 offline recovery
+name: London V4.12 offline recovery
 on:
   push:
     branches: [gastronomy-v2]
