@@ -1,0 +1,65 @@
+name: Publish Buenos Aires gastronomy preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-buenos-aires-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: buenos-aires-editorial
+          run-id: 49581476842
+          github-token: ${{ github.token }}
+          path: input-report
+      - run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          r=json.loads(Path('input-report/report.json').read_text())
+          edits={
+          'Asado':["El asado es una parrillada tradicional argentina que reúne cortes de carne, como el costillar, y embutidos, como chorizos y morcillas. Se cocina sobre brasas de leña o carbón y suele compartirse en reuniones familiares o con amigos, acompañado de ensaladas y pan.","Asado is a traditional Argentine barbecue featuring cuts of meat such as ribs, along with sausages and blood sausages. Cooked over wood or charcoal embers, it is often shared with family and friends, accompanied by salads and bread.","L'asado è una grigliata tradizionale argentina con tagli di carne come le costine, oltre a salsicce e sanguinacci. Si cuoce sulle braci di legna o carbone e si condivide spesso con familiari e amici, accompagnato da insalate e pane."],
+          'Mate':["El mate es una infusión de hojas secas y trituradas de yerba mate (Ilex paraguariensis). Se prepara en un recipiente llamado mate, con agua caliente, no hirviendo, y se bebe mediante una bombilla metálica con filtro. Es una bebida tradicional de raíces guaraníes.","Mate is an infusion of dried, ground yerba mate leaves (Ilex paraguariensis). It is prepared in a vessel called a mate with hot, not boiling, water and sipped through a filtered metal straw called a bombilla. This traditional drink has Guarani roots.","Il mate è un infuso di foglie essiccate e macinate di yerba mate (Ilex paraguariensis). Si prepara in un recipiente chiamato mate con acqua calda, non bollente, e si beve attraverso una cannuccia metallica con filtro, detta bombilla. È una bevanda tradizionale di origine guaraní."],
+          'Fugazzeta rellena':["La fugazzeta rellena es una pizza típica de Buenos Aires, formada por dos capas de masa rellenas de queso, generalmente mozzarella, y cubiertas con cebolla en rodajas. Al hornearse, la masa se dora y el queso se funde.","Fugazzeta rellena is a typical Buenos Aires pizza made with two layers of dough filled with cheese, usually mozzarella, and topped with sliced onions. Baking produces a golden crust and a melted cheese filling.","La fugazzeta rellena è una pizza tipica di Buenos Aires, composta da due strati di impasto farciti di formaggio, solitamente mozzarella, e ricoperti di cipolle affettate. Durante la cottura la crosta si dora e il formaggio si fonde."],
+          'Milanesa':["La milanesa es un filete de carne, generalmente vacuna, pasado por huevo batido y pan rallado antes de freírse. Se sirve habitualmente con papas fritas o ensalada. Una variante porteña es la milanesa napolitana, cubierta con tomate, jamón y queso.","Milanesa is a meat cutlet, usually beef, dipped in beaten egg and breadcrumbs before frying. It is commonly served with fries or salad. A Buenos Aires variation, milanesa napolitana, is topped with tomato, ham and cheese.","La milanesa è una fettina di carne, generalmente bovina, passata nell'uovo sbattuto e nel pangrattato prima di essere fritta. Si serve spesso con patatine fritte o insalata. Una variante di Buenos Aires, la milanesa napolitana, è ricoperta di pomodoro, prosciutto e formaggio."],
+          'Provoleta':["La provoleta es una rodaja gruesa de queso provolone, a menudo condimentada con orégano y ají molido. Se cocina a la parrilla hasta dorarse por fuera y quedar fundida por dentro. Se sirve caliente, generalmente como entrada del asado.","Provoleta is a thick slice of provolone cheese, often seasoned with oregano and crushed chili. It is grilled until golden outside and melted inside, and usually served hot as a starter at an asado.","La provoleta è una fetta spessa di provolone, spesso condita con origano e peperoncino. Si cuoce sulla griglia fino a dorarsi all'esterno e fondersi all'interno. Si serve calda, generalmente come antipasto dell'asado."]}
+          dest=Path('preview/assets/images/food/buenos-aires')
+          dest.mkdir(parents=True,exist_ok=True)
+          groups=[[],[]];desc=[];photos=[];sources=[]
+          dishes=sorted(r['dishes'],key=lambda d:d['category']!='street_food')
+          assert set(edits)=={d['name'] for d in dishes}
+          for i,d in enumerate(dishes,1):
+              n=d['name']; p=d['image']
+              groups[int(d['category']!='street_food')].append(n)
+              desc.append(edits[n])
+              sources.append(d['sources'])
+              shutil.copyfile(Path('input-report')/p['asset'],dest/f'{i}.webp')
+              photos.append(dict(src=f'./assets/images/food/buenos-aires/{i}.webp',original=p['page'],author=p['author'],license=p['license'],licenseUrl=p['license_url']))
+          entry=dict(groups=groups,descriptions=desc,photos=photos,sources=sources,variableGroups=True,venues=[],tags=[],fixed=[],city='Buenos Aires',address='Buenos Aires, Argentina',cache='archi-food-buenos-aires-v4')
+          path=Path('preview/assets/data/food-catalog.js')
+          s=path.read_text()
+          marker="window.ArchiSpotterFoodCatalog['ar|Buenos Aires']="
+          assert marker not in s and s.rstrip().endswith('})();')
+          path.write_text(s.rsplit('})();',1)[0]+marker+json.dumps(entry,ensure_ascii=False)+';\n})();\n')
+          PY
+      - run: |
+          node --check preview/assets/data/food-catalog.js
+          node --check preview/assets/js/food-guide.js
+          node - <<'JS'
+          global.window={};require('./preview/assets/data/food-catalog.js');
+          const e=window.ArchiSpotterFoodCatalog['ar|Buenos Aires'];
+          if(e.groups.flat().length!==5||e.descriptions.length!==5||e.photos.length!==5||!e.descriptions.every(x=>x.length===3))throw Error('Buenos Aires validation failed');
+          for(const key of ['it|Roma','it|Florencia','es|Barcelona','fr|París','gr|Atenas'])if(!window.ArchiSpotterFoodCatalog[key])throw Error('Missing '+key);
+          JS
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/assets/data/food-catalog.js preview/assets/images/food/buenos-aires
+          git commit -m "Add Buenos Aires gastronomy to mobile preview"
+          git push
