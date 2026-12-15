@@ -8,7 +8,8 @@ REGIONS = {
     "buenos aires": {"buenos aires", "ciudad autonoma de buenos aires"},
 }
 # Explicit editorial exclusions; not a comprehensive geographic database.
-EXCLUSIONS = {"madrid": {"tarta de santiago", "cochinillo asado"}}
+EXCLUSIONS = {"madrid": {"tarta de santiago", "cochinillo asado"}, "vienna": {"bosna"}, "wien": {"bosna"}, "viena": {"bosna"}}
+REGIONS.update({k: {"vienna", "wien", "viena"} for k in ("vienna", "wien", "viena")})
 
 def geographic_status(entry, city, country):
     name, origin = loose(entry.get("name", "")), loose(entry.get("origin", ""))
@@ -127,12 +128,15 @@ def auto_approve_selection(report, fetch):
     entries = [report["entries"][n] for n in report["active"] + report["reserves"]]
     entries += report.get("pending_reserve_candidates", [])
     for entry in entries:
-        if entry.get("geographic_approval") or geographic_status(entry, report["city"], report["country"]) != "local_claim":
+        if entry.get("geographic_approval") or geographic_status(entry, report["city"], report["country"]) in ("excluded", "pending_evidence"):
             continue
         name = loose(entry["name"])
         city = loose(report["city"])
         patterns = [name+" is a traditional dish of "+city, name+" originated in "+city,
                     name+" es un plato tipico de "+city, name+" es originario de "+city]
+        patterns += [name+" is a traditional specialty of "+city, name+" is a traditional street food in "+city, name+" es una especialidad tradicional de "+city]
+        if geographic_status(entry, report["city"], report["country"]) != "local_claim":
+            patterns = [p for p in patterns if "originated in" not in p and "originario de" not in p]
         key = hashlib.sha256(json.dumps([report["city"], report["country"], name, entry.get("origin"), entry.get("selection_sources", [])], ensure_ascii=False).encode()).hexdigest()
         matches = dict(cache.get(key, {}))
         for url in entry.get("selection_sources", []):
@@ -150,6 +154,7 @@ def auto_approve_selection(report, fetch):
             entry["geographic_approval"] = "approved"
             entry["geographic_evidence"] = next(iter(matches.values()))
             entry["geographic_corroboration"] = list(matches.values())
+            entry["geographic_approval_basis"] = "local culinary tradition; birthplace not certified"
     replenish(report, report.get("pending_reserve_candidates", []))
     report["pending_reserve_candidates"] = [e for e in report.get("pending_reserve_candidates", []) if e["name"] not in report["reserves"]]
     return report
