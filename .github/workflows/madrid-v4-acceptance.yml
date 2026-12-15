@@ -1,0 +1,30 @@
+name: Madrid V4 acceptance
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/madrid-v4-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python -m unittest discover -s studio -p 'test_*.py'
+      - name: Madrid research and photo audit
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python studio/gastronomy_v4.py --city Madrid --country España --output studio-output-v4/report.json --live --photos --visual-budget 15 --ai-image-budget 0
+      - name: Export HTML
+        if: always()
+        run: |
+          if [ -f studio-output-v4/report.json ]; then python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/review.html; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: madrid-v4-acceptance
+          path: studio-output-v4/
