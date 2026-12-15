@@ -30,8 +30,8 @@ def paid_request(payload, sleep=time.sleep, send=None, max_attempts=None):
     # Never infer permission to retry from an injected transport. The caller must
     # opt in explicitly; production requests remain single-attempt by default.
     attempts = 1 if max_attempts is None else max_attempts
-    if attempts < 1:
-        raise ValueError("Attempt budget must be positive")
+    if type(attempts) is not int or attempts < 1:
+        raise ValueError("Attempt budget must be a positive integer")
     for attempt in range(attempts):
         try:
             return send(payload)
@@ -46,7 +46,7 @@ def paid_request(payload, sleep=time.sleep, send=None, max_attempts=None):
                 pass
             raise RuntimeError(f"OpenAI HTTP {exc.code}: {redact(detail)}") from None
         except urllib.error.URLError as exc:
-            if attempt < attempts - 1:
+            if not isinstance(exc.reason, TimeoutError) and attempt < attempts - 1:
                 sleep(5 * 2 ** attempt)
                 continue
             raise RuntimeError(f"OpenAI network error: {type(exc.reason).__name__}") from None
