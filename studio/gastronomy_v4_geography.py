@@ -96,3 +96,20 @@ def audit_geography(entry, city, country, fetch):
             if any(n in s for n in names) and any(p in s for p in places) and any(m in s for m in markers):
                 return {"status":"evidence_found_review_required","source":url,"excerpt":sentence.strip()[:500]}
     return {"status":"manual_review_required"}
+
+
+def audit_selection(report, fetch):
+    """Cache checks by destination, identity and sources; preserve editorial decisions."""
+    import hashlib
+    import json
+    cache = report.setdefault("geographic_source_cache", {})
+    results = {}
+    entries = [report["entries"][n] for n in report["active"] + report["reserves"]]
+    entries += report.get("pending_reserve_candidates", [])
+    for entry in entries:
+        key = hashlib.sha256(json.dumps([report["city"], report["country"], entry.get("name"), entry.get("english_name"), entry.get("origin"), entry.get("selection_sources", [])], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        if key not in cache:
+            cache[key] = audit_geography(entry, report["city"], report["country"], fetch)
+        results[entry["name"]] = cache[key]
+    report["geographic_source_audit"] = results
+    return report
