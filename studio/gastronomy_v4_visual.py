@@ -8,6 +8,8 @@ from gastronomy_v4_api import model, paid_request
 from gastronomy_v4_sources import output_json
 
 def review(path, transport=paid_request, budget=10):
+    if type(budget) is not int or budget < 0:
+        raise ValueError("Image budget must be a nonnegative integer")
     path=Path(path)
     report=json.loads(path.read_text(encoding="utf-8"))
     cache=report.setdefault("visual_review_cache",{})
