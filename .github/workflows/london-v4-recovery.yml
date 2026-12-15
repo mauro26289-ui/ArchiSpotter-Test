@@ -1,4 +1,4 @@
-name: London V4.19 licensed image discovery
+name: London V4.22 approved photo selection
 on:
   push:
     branches: [gastronomy-v2]
@@ -17,21 +17,35 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: london-v4-recovered
-          run-id: 49569868681
+          run-id: 49570195254
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
           unset OPENAI_API_KEY
-          python studio/gastronomy_v4_images.py studio-output-v4/report.json
           python - <<'PY'
           import json
           from pathlib import Path
-          r=json.loads(Path("studio-output-v4/report.json").read_text())
-          assert len(r["dishes"])==len({d["name"] for d in r["dishes"]})==10
-          assert not r["publication_allowed"]
-          for d in r["dishes"]:
-              print("PHOTO LEADS:",d["name"],json.dumps(d.get("image_candidates",[]),ensure_ascii=False))
-              print("PHOTO ERRORS:",d["name"],d.get("image_discovery_errors",[]))
+          p=Path("studio-output-v4/report.json")
+          r=json.loads(p.read_text())
+          choices={"Fish and Chips":"6040671408","Full English Breakfast":"4766651860","Sunday Roast":"Sunday_roast_-_roast_beef_1.jpg","Shepherd's Pie":"Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg","Scotch Egg":"File:Scotch_Eggs.jpg"}
+          Path("studio-output-v4/report-ten-archive.json").write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          byname={d["name"]:d for d in r["dishes"]}
+          r["dishes"]=[byname[n] for n in choices]
+          r["active"]=list(choices)
+          r["reserves"]=["Bangers and Mash","Steak and Kidney Pie"]
+          for i,d in enumerate(r["dishes"],1):
+              c=next(c for c in d["image_candidates"] if choices[d["name"]] in c["page"])
+              assert c.get("license_url") and c.get("image_url")
+              d["rank"]=i
+              d["image"]={**c,"status":"visual_approved_license_pending"}
+              d["image_status"]="visual_approved_license_pending"
+              print("SELECTED:",d["name"],c["page"],c["license"],c.get("author"))
+          r["photo_summary"]={"visual_approved":5,"license_verified":0}
+          r["publication_allowed"]=False
+          r["status"]="five_dishes_license_review_pending"
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          assert len(r["dishes"])==5
+          assert len({d["image"]["image_url"] for d in r["dishes"]})==5
           PY
           python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/review.html
       - uses: actions/upload-artifact@v4
