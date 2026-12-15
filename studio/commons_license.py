@@ -5,7 +5,7 @@ def inspect(row):
     ids=urllib.parse.parse_qs(source.query).get("curid",[])
     if source.hostname!="commons.wikimedia.org" or source.scheme!="https":
         return {"status":"invalid_source"}
-    params={"action":"query","prop":"imageinfo","iiprop":"url|extmetadata","format":"json"}
+    params={"action":"query","prop":"imageinfo","iiprop":"url|extmetadata|user|comment","format":"json"}
     if len(ids)==1 and ids[0].isdigit():
         params["pageids"]=ids[0]
     elif not ids and source.path.startswith("/wiki/File:"):
@@ -31,6 +31,13 @@ def inspect(row):
             author=match.group(1).strip()
     if author.casefold() in ("unknown","anonymous","own work","desconocido","unbekannt"):
         author=""
+    author_basis="metadata"
+    if not author:
+        comment=clean(info.get("comment",""))
+        uploader=info.get("user","")
+        if isinstance(uploader,str) and uploader.strip() and re.search(r"\b(?:the photograph was taken by me|I took (?:this|the) (?:photo|photograph))\b",comment,re.I):
+            author=uploader.strip()
+            author_basis="explicit_self_authorship_in_file_comment"
     def image_key(url):
         p=urllib.parse.urlsplit(url)
         if p.hostname!="upload.wikimedia.org" or p.scheme not in ("http","https"):return None
@@ -39,7 +46,7 @@ def inspect(row):
     same=bool(original and original==image_key(row["preview"]))
     allowed=bool(re.fullmatch(r"https://creativecommons.org/(licenses/(by|by-sa)/(2\.0|2\.5|3\.0|4\.0)|publicdomain/zero/1\.0)",license_url))
     ok=same and allowed and bool(author) and license_url==row["license_url"].replace("http://","https://").rstrip("/") and not value("Restrictions")
-    return {"status":"license_candidate" if ok else "restricted_or_unknown","author":author,"license_url":license_url,"evidence":info.get("descriptionurl"),"image_matches":same,"official_image_url":info["url"],"restrictions":value("Restrictions")}
+    return {"status":"license_candidate" if ok else "restricted_or_unknown","author":author,"author_basis":author_basis,"license_url":license_url,"evidence":info.get("descriptionurl"),"image_matches":same,"official_image_url":info["url"],"restrictions":value("Restrictions")}
 def main():
     p=Path("studio-city/web-photos.json")
     report=json.loads(p.read_text())
