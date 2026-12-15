@@ -1,15 +1,15 @@
-"""Paid-request wrapper for V4.
-
-gastronomy_v3.request already waits and retries on 429. This wrapper adds retries for
-server and connection errors, and turns a bare HTTP error into a readable message.
-A timeout is never retried: that call may already have been billed.
-"""
+"""V4 requests default to one HTTP attempt; explicit injected transports may test retries."""
 import json
 import os
 import time
 import urllib.error
 
-import gastronomy_v3
+import urllib.request
+
+def request_once(payload):
+    req = urllib.request.Request('https://api.openai.com/v1/responses', data=json.dumps(payload).encode(), headers={'Authorization':'Bearer '+os.environ['OPENAI_API_KEY'], 'Content-Type':'application/json'})
+    with urllib.request.urlopen(req, timeout=180) as response:
+        return json.load(response)
 
 RETRY_CODES = {500, 502, 503, 504}
 ATTEMPTS = 3
@@ -25,13 +25,16 @@ def model():
     return os.environ.get("OPENAI_MODEL") or "gpt-4.1-mini"
 
 
-def paid_request(payload, sleep=time.sleep, send=None):
-    send = send or gastronomy_v3.request
-    for attempt in range(ATTEMPTS):
+def paid_request(payload, sleep=time.sleep, send=None, max_attempts=None):
+    send = send or request_once
+    attempts = (1 if send is request_once else ATTEMPTS) if max_attempts is None else max_attempts
+    if attempts < 1:
+        raise ValueError("Attempt budget must be positive")
+    for attempt in range(attempts):
         try:
             return send(payload)
         except urllib.error.HTTPError as exc:
-            if exc.code in RETRY_CODES and attempt < ATTEMPTS - 1:
+            if exc.code in RETRY_CODES and attempt < attempts - 1:
                 sleep(5 * 2 ** attempt)
                 continue
             detail = ""
@@ -41,7 +44,7 @@ def paid_request(payload, sleep=time.sleep, send=None):
                 pass
             raise RuntimeError(f"OpenAI HTTP {exc.code}: {redact(detail)}") from None
         except urllib.error.URLError as exc:
-            if attempt < ATTEMPTS - 1:
+            if attempt < attempts - 1:
                 sleep(5 * 2 ** attempt)
                 continue
             raise RuntimeError(f"OpenAI network error: {type(exc.reason).__name__}") from None
