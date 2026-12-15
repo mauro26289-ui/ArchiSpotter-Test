@@ -1,0 +1,66 @@
+name: Vienna editorial recovery
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/vienna-v4-editorial.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: vienna-v4-review
+          run-id: 49594163626
+          github-token: ${{ github.token }}
+          path: saved
+      - run: pip install Pillow
+      - run: |
+          PYTHONPATH=studio python - <<'PY'
+          import json,html,io,urllib.request,time
+          from pathlib import Path
+          from PIL import Image
+          from gastronomy_v4_html import render
+          p=Path("saved/report.json")
+          r=json.loads(p.read_text())
+          r["publication_allowed"]=False
+          for d in r["dishes"]:
+              if d["name"] in ("Apfelstrudel","Wiener Schnitzel","Wiener Würstchen"):
+                  d["editorial_archived_history"]={l:v.get("history","") for l,v in d["languages"].items()}
+                  for v in d["languages"].values(): v["history"]=""
+              if d["name"]=="Käsekrainer":
+                  d["languages"]["es"]["description"]=d["languages"]["es"]["description"].replace("rábanos frescos","rábano picante recién rallado")
+              if d["name"]=="Wiener Würstchen":
+                  d["languages"]["es"]["description"]=d["languages"]["es"]["description"].replace("rábanos picantes","rábano picante")
+              c=d.get("automatic_photo_proposal") or {}
+              if not c: continue
+              asset="preview-"+str(r["dishes"].index(d))+".webp"
+              for attempt in range(3):
+                  try:
+                      req=urllib.request.Request(c["image_url"],headers={"User-Agent":"ArchiSpotter editorial review/1.0"})
+                      with urllib.request.urlopen(req,timeout=25) as f: data=f.read(20000000)
+                      im=Image.open(io.BytesIO(data)).convert("RGB")
+                      im.thumbnail((1200,1200))
+                      im.save(p.parent/asset,"WEBP",quality=85)
+                      break
+                  except Exception as exc:
+                      print("DOWNLOAD",d["name"],type(exc).__name__)
+                      time.sleep(3*(attempt+1))
+              d["editorial_preview_photo"]={"asset":asset if (p.parent/asset).exists() else None,"author":c["license_check"]["author"],"page":c["page"],"license_url":c["license_check"]["license_url"],"labels":{l:"Photo proposal — pending approval" for l in ("es","en","it")}}
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          preview=json.loads(p.read_text())
+          for d in preview["dishes"]: d["image"]=d.get("editorial_preview_photo")
+          q=p.parent/"preview-report.json"
+          q.write_text(json.dumps(preview,ensure_ascii=False))
+          render(q,p.parent/"vienna-editorial.html")
+          print("EMBEDDED",sum(bool(d.get("image",{}).get("asset")) for d in preview["dishes"]))
+          print("PENDING",json.dumps(r.get("pending_reserve_candidates",[]),ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vienna-editorial-review
+          path: saved/
