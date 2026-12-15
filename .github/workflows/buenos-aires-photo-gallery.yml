@@ -1,4 +1,4 @@
-name: Buenos Aires photo gallery
+name: Buenos Aires second photo gallery
 on:
   push:
     branches: [gastronomy-v2]
@@ -10,6 +10,7 @@ jobs:
   gallery:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: buenos-aires-fugazzeta-search
@@ -18,20 +19,42 @@ jobs:
           path: studio-output-v4
       - run: pip install Pillow
       - run: |
-          python - <<'PY'
+          PYTHONPATH=studio python - <<'PY'
           import json,html,base64,io,urllib.request,time
           from pathlib import Path
           from PIL import Image
           r=json.loads(Path('studio-output-v4/report.json').read_text())
+          from gastronomy_v3 import image_candidates,commons_candidates
+          for d in r['dishes']:
+              name=d['name']
+              old=d.get('image_candidates',[])
+              if name in ('Milanesa','Provoleta','Fugazzeta rellena'):
+                  choices=([c for c in old if 'Horacio Cambeiro' in str(c.get('author'))] if name=='Fugazzeta rellena' else [c for c in old if c.get('visual_review',{}).get('verdict')=='match'])
+                  d['user_photo_selection']=choices[0]
+                  continue
+              if name not in ('Asado','Mate'): continue
+              d['rejected_photo_candidates']=old
+              seen={c['image_url'].split('?')[0] for c in old}
+              new=[]
+              for query in (('asado argentino parrilla','argentinean asado','asado argentina') if name=='Asado' else ('yerba mate bombilla termo','mate argentino','mate infusion')):
+                  for fn in (commons_candidates,image_candidates):
+                      try:
+                          for c in fn(query):
+                              u=c['image_url'].split('?')[0]
+                              if u not in seen:
+                                  seen.add(u);new.append(c)
+                      except Exception as e: print('SEARCH ERROR',query,str(e))
+              d['image_candidates']=new
+          Path('studio-output-v4/report.json').write_text(json.dumps(r,ensure_ascii=False,indent=2))
           out=['<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buenos Aires - fotografías</title><style>body{font:17px system-ui;max-width:1100px;margin:24px auto;padding:16px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}article{border:1px solid #ccc;padding:12px;border-radius:12px}img{width:100%;height:250px;object-fit:contain}</style><h1>Buenos Aires · fotografías candidatas</h1>']
           ok=0
           for d in r['dishes']:
               out.append('<h2>'+html.escape(d['name'])+'</h2><section>')
-              candidates=d.get('image_candidates',[])
+              if d['name'] not in ('Asado','Mate'): continue
+              candidates=d.get('image_candidates',[])[:8]
               if d['name']=='Fugazzeta rellena':
                   candidates=[c for c in candidates if 'Horacio Cambeiro' in str(c.get('author'))][:5]
-              else:
-                  candidates=[c for c in candidates if c.get('visual_review',{}).get('verdict')=='match'][:3]
+
               for i,c in enumerate(candidates):
                   url=c['image_url'].split('?')[0]
                   try:
@@ -56,5 +79,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: buenos-aires-photo-gallery
-          path: studio-output-v4/photo-gallery.html
+          name: buenos-aires-photo-gallery-round2
+          path: |
+            studio-output-v4/photo-gallery.html
+            studio-output-v4/report.json
