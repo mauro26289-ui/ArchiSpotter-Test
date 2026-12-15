@@ -1,0 +1,71 @@
+name: Madrid pending photos
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/madrid-v4-pending-photos.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: madrid-v4-corrected
+          run-id: 49587644181
+          github-token: ${{ github.token }}
+          path: saved
+      - env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          PYTHONPATH=studio python - <<'PY'
+          import json,html
+          from pathlib import Path
+          from gastronomy_v4 import save
+          from gastronomy_v4_visual import review
+          from gastronomy_v4_licenses import audit
+          from gastronomy_v4_photo_selection import propose
+          p=Path('saved/report.json')
+          r=json.loads(p.read_text())
+          original=r['dishes']
+          names={'Churros con chocolate','Bocadillo de calamares','Huevos rotos'}
+          assert len(original)==5 and names <= {d['name'] for d in original}
+          for d in original:
+              print('TEXT',json.dumps({k:d.get(k) for k in ('name','languages','sources','warnings','story_check')},ensure_ascii=False))
+          r['dishes']=[d for d in original if d['name'] in names and not d.get('automatic_photo_proposal') and not d.get('image')]
+          save(p,r)
+          try:
+              r=review(p,budget=6)
+              r=audit(p)
+              r=propose(p)
+          finally:
+              r=json.loads(p.read_text())
+              updated={d['name']:d for d in r['dishes']}
+              r['dishes']=[updated.get(d['name'],d) for d in original]
+              save(p,r)
+          print('VISUAL_CALLS',r.get('visual_calls_last_run'))
+          esc=lambda x:html.escape(str(x),quote=True)
+          out=['<!doctype html><meta charset="utf-8"><title>Madrid — revisión</title><style>body{font:17px system-ui;max-width:850px;margin:auto;padding:24px}article{margin:30px 0;border-bottom:1px solid #aaa;padding-bottom:24px}img{max-width:100%;max-height:420px}</style><h1>Madrid — revisión editorial</h1>']
+          for d in r['dishes']:
+              out.append('<article><h2>'+esc(d['name'])+'</h2>')
+              c=d.get('automatic_photo_proposal')
+              print('PROPOSAL',d['name'],json.dumps(c,ensure_ascii=False))
+              if c:
+                  l=c['license_check']
+                  out.append('<img src="'+esc(c['image_url'])+'"><p>Propuesta pendiente de aprobación · '+esc(l['author'])+' · <a href="'+esc(l['license_url'])+'">Licencia</a> · <a href="'+esc(l['evidence'])+'">Original</a></p>')
+              else: out.append('<p>Fotografía pendiente</p>')
+              for lang,v in d['languages'].items():
+                  out.append('<h3>'+esc(lang.upper())+'</h3><p>'+esc(v.get('description',''))+'</p>')
+              out.append('</article>')
+          Path('saved/photo-review.html').write_text(''.join(out),encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: madrid-photo-review
+          path: saved/
