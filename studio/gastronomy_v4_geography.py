@@ -121,6 +121,9 @@ def auto_approve_selection(report, fetch):
     """
     import re
     from gastronomy_v4_sources import host
+    import hashlib
+    import json
+    cache = report.setdefault("geographic_approval_cache", {})
     entries = [report["entries"][n] for n in report["active"] + report["reserves"]]
     entries += report.get("pending_reserve_candidates", [])
     for entry in entries:
@@ -130,8 +133,11 @@ def auto_approve_selection(report, fetch):
         city = loose(report["city"])
         patterns = [name+" is a traditional dish of "+city, name+" originated in "+city,
                     name+" es un plato tipico de "+city, name+" es originario de "+city]
-        matches = {}
+        key = hashlib.sha256(json.dumps([report["city"], report["country"], name, entry.get("origin"), entry.get("selection_sources", [])], ensure_ascii=False).encode()).hexdigest()
+        matches = dict(cache.get(key, {}))
         for url in entry.get("selection_sources", []):
+            if host(url) in matches:
+                continue
             try:
                 page = fetch(url)
             except (OSError, ValueError):
@@ -139,6 +145,7 @@ def auto_approve_selection(report, fetch):
             for sentence in re.split(r"[.!?\n]+", page):
                 if loose(sentence) in patterns:
                     matches[host(url)] = url
+        cache[key] = matches
         if len(matches) >= 2:
             entry["geographic_approval"] = "approved"
             entry["geographic_evidence"] = next(iter(matches.values()))
