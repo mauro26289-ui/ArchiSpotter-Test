@@ -55,3 +55,18 @@ class GeographyTests(unittest.TestCase):
         self.assertEqual(len(calls),1)
         self.assertEqual(calls[0]["max_tool_calls"],4)
         self.assertIn("exactly 1",calls[0]["input"])
+
+
+    def test_source_screening(self):
+        from gastronomy_v4_geography import audit_geography
+        entry={"name":"Cocido madrileño","origin":"Madrid","selection_sources":["https://example.org"]}
+        result=audit_geography(entry,"Madrid","España",lambda url:"El cocido madrileño es un plato típico de Madrid.")
+        self.assertEqual(result["status"],"evidence_found_review_required")
+        self.assertEqual(result["source"],"https://example.org")
+        result=audit_geography(entry,"Madrid","España",lambda url:"Vendemos cocido madrileño en Madrid.")
+        self.assertEqual(result["status"],"manual_review_required")
+    def test_source_failure_is_not_approval(self):
+        from gastronomy_v4_geography import audit_geography
+        def offline(url):
+            raise OSError("offline")
+        self.assertEqual(audit_geography({"name":"Cocido","origin":"Madrid","selection_sources":["https://example.org"]},"Madrid","España",offline)["status"],"manual_review_required")
