@@ -121,3 +121,23 @@ class HistoricalContextTests(unittest.TestCase):
         self.assertIn("historical_uncertainty_in_source",historical_context_flags(r,"Legend says it was created in 1832."))
         r["story_type"]="legend"
         self.assertEqual(historical_context_flags(r,"Legend says it was created in 1832."),[])
+
+
+class HardBudgetTests(unittest.TestCase):
+    def test_zero_budget_never_calls_provider_for_new_city(self):
+        from gastronomy_v4 import run
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock, patch
+        provider=Mock(side_effect=AssertionError("Paid call forbidden"))
+        with TemporaryDirectory() as folder, patch("gastronomy_v4_select.model",return_value="fake"):
+            with self.assertRaisesRegex(ValueError,"budget"):
+                run("Vienna","Austria",Path(folder)/"report.json",transport=provider,max_calls=0)
+        provider.assert_not_called()
+    def test_invalid_reserve_budget_fails_before_provider(self):
+        from gastronomy_v4 import run
+        from unittest.mock import Mock
+        provider=Mock()
+        with self.assertRaisesRegex(ValueError,"Reserve budget"):
+            run("Vienna","Austria","unused.json",transport=provider,reserve_budget=2)
+        provider.assert_not_called()
