@@ -20,6 +20,8 @@ def review(path, transport=paid_request, budget=10):
             if index>=len(queue):
                 continue
             candidate=queue[index]
+            if candidate.get("visual_review",{}).get("verdict") in ("match","mismatch"):
+                continue
             url=candidate.get("image_url","")
             if not url.startswith("https://"):
                 continue
@@ -45,6 +47,7 @@ def review(path, transport=paid_request, budget=10):
             candidate["visual_review"]=cache[key]
             candidate.pop("visual_error",None)
             save(path,report)
+    save(path,report)
     return report
 
 if __name__=="__main__":
