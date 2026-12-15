@@ -1,0 +1,48 @@
+name: Vienna reserve editorial resolution
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/vienna-v4-reserves.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vienna-editorial-review
+          run-id: 49594911910
+          github-token: ${{ github.token }}
+          path: saved
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("saved/report.json")
+          r=json.loads(p.read_text())
+          pending=r.get("pending_reserve_candidates",[])
+          leber=next(e for e in pending if e["name"]=="Leberkäse-Semmel")
+          leber["origin"]="Austria / Central Europe (local tradition; birthplace not established)"
+          leber["geographic_approval"]="approved"
+          leber["geographic_evidence"]=leber["selection_sources"][0]
+          leber["geographic_approval_basis"]="Editorial review: official Vienna tourism describes it as characteristic local street food, not proof of birthplace."
+          bosna=next(e for e in pending if e["name"]=="Bosna")
+          r.setdefault("rejected_reserve_candidates",[]).append({**bosna,"reason":"Incorrect Vienna origin claim; Salzburg tradition","evidence":"https://www.salzburg.info/es/guia-de-viaje/salzburg-a-z/balkan-grill_az_12363"})
+          source="https://www.wien.info/en/dine-drink/viennese-cuisine/recipes"
+          tafel={"name":"Tafelspitz","english_name":"Boiled beef","category":"restaurant","origin":"Vienna (culinary tradition)","presence":"Classic Viennese boiled beef dish.","selection_sources":[source,"https://www.wien.info/es/gastronomia/cocina-vienesa/los-cl%C3%A1sicos-de-la-cocina-vienesa-364200"],"geographic_approval":"approved","geographic_evidence":source,"geographic_approval_basis":"Editorial review of official Vienna tourism recipes and classic cuisine guide"}
+          for e in (leber,tafel):
+              r["entries"][e["name"]]=e
+          r["reserves"]=[leber["name"],tafel["name"]]
+          r["pending_reserve_candidates"]=[]
+          r["reserve_deficit"]=0
+          r["selection_complete"]=False
+          r["publication_allowed"]=False
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          print("RESERVES",r["reserves"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vienna-resolved-reserves
+          path: saved/
