@@ -1,8 +1,8 @@
 """Autonomous dish selection.
 
-One web-searched call chooses twelve dishes people really eat in the destination, ordered
+One web-searched call chooses seven dishes people really eat in the destination, ordered
 from most representative to least. Only dishes with at least one source the search
-really consulted can become titulars (first ten) or reserves (next two).
+really consulted can become titulars (first five) or reserves (next two).
 """
 import json
 from pathlib import Path
@@ -11,8 +11,8 @@ from gastronomy_v4_api import model, paid_request
 from gastronomy_v4_sources import bind, consulted, loose, output_json
 
 CATEGORIES = ["street_food", "restaurant"]
-TITULARS = 10
-RESERVES = 6
+TITULARS = 5
+RESERVES = 2
 
 
 def schema():
