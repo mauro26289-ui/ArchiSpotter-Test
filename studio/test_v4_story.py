@@ -288,10 +288,10 @@ class ReportWarningTests(unittest.TestCase):
 
 
 class SelectionPromptTests(unittest.TestCase):
-    def test_prompt_asks_for_regional_origin_and_dishes_with_a_story(self):
+    def test_prompt_prioritizes_regional_origin_over_optional_history(self):
         from gastronomy_v4_select import RESERVES, prompt
         text = prompt("London", "UK")
-        for needle in ("specific region or country", "Wales", "documented history, a traditional legend or a folk custom"):
+        for needle in ("specific region or country", "Wales", "missing history is not a reason to reject", "Apply this equally to reserves"):
             self.assertIn(needle, text)
         self.assertEqual(RESERVES, 2)
 
