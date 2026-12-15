@@ -101,3 +101,34 @@ def select_dishes(city, country, transport=paid_request, raw_path=None):
     usage = {"stage": "select", "usage": response.get("usage", {}),
              "web_search_calls": sum(i.get("type") == "web_search_call" for i in response.get("output", []))}
     return parse(response, city, country), usage
+
+
+def search_reserves(city, country, count, excluded, transport=paid_request):
+    if count not in (1, 2):
+        raise ValueError("Invalid reserve deficit")
+    response = transport({
+        "model": model(), "tools": [{"type":"web_search","search_context_size":"medium"}],
+        "tool_choice":"required", "include":["web_search_call.action.sources"],
+        "text":{"format":{"type":"json_schema","name":"gastronomy_reserves","strict":True,"schema":schema()}},
+        "max_tool_calls":4,"max_output_tokens":2000,"temperature":0.2,
+        "input": prompt(city,country) + "\nOverride the requested quantity: return exactly " + str(count) +
+        " new reserve candidates only. Exclude these previously researched dishes and their aliases: " +
+        json.dumps(excluded,ensure_ascii=False)})
+    data=output_json(response)
+    if data.get("recognized") is not True:
+        return []
+    known=consulted(response)
+    used={loose(n) for n in excluded}
+    result=[]
+    for raw in data.get("dishes",[]):
+        name=str(raw.get("name") or "").strip()
+        english=str(raw.get("english_name") or name).strip()
+        keys={loose(name),loose(english)}
+        bound,unbound=bind(raw.get("sources") or [],known)
+        if not name or keys & used or not bound or raw.get("category") not in CATEGORIES:
+            continue
+        used.update(keys)
+        result.append({"name":name,"english_name":english,"category":raw["category"],"origin":raw.get("origin","unknown"),"presence":raw.get("presence",""),"selection_sources":bound,"selection_sources_unbound":unbound})
+        if len(result)==count:
+            break
+    return result
