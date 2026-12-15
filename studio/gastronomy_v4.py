@@ -284,7 +284,10 @@ def main(argv=None):
     p.add_argument("--live", action="store_true", help="Make paid API calls (without it, only a preview is printed)")
     p.add_argument("--photos", action="store_true", help="Discover photo candidates after descriptions")
     p.add_argument("--visual-budget", type=int, default=0, help="Opt-in paid visual checks; zero disables")
+    p.add_argument('--ai-image-budget', type=int, default=0)
     a = p.parse_args(argv)
+    if a.ai_image_budget < 0 or (a.ai_image_budget and not a.photos):
+        p.error('AI image budget must be nonnegative and requires --photos')
     if a.visual_budget < 0 or (a.visual_budget and not a.photos):
         p.error("Visual budget must be nonnegative and requires --photos")
     slug = re.sub(r"[\W_]+", "-", loose(f"{a.city} {a.country}")).strip("-") or "destination"
@@ -306,6 +309,9 @@ def main(argv=None):
     if a.photos:
         from gastronomy_v4_licenses import audit
         report = audit(path)
+    if a.ai_image_budget:
+        from gastronomy_v4_generate import generate
+        report = generate(path,budget=a.ai_image_budget)
     print(f"{report['city']}, {report['country']}: {len(report['dishes'])} dishes saved to {path}")
     for w in report.get("warnings", []):
         print("warning:", w)
