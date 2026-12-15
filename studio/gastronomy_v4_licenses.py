@@ -1,7 +1,7 @@
 """License evidence gate; candidates are not publication approvals."""
 import argparse,json,re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 from gastronomy_v4 import save
 from commons_license import inspect as commons_inspect
 from photo_license import inspect as flickr_inspect, license_scope
@@ -10,8 +10,13 @@ def inspect_candidate(c):
     page=c["page"]
     host=urlsplit(page).hostname
     row={"source":page,"preview":c["image_url"],"license_url":c["license_url"],"author":c.get("author"),"id":c.get("id")}
-    if host=="commons.wikimedia.org" and re.fullmatch(r"commons-\d+",str(c.get("id",""))):
-        row["source"]="https://commons.wikimedia.org/?curid="+c["id"].split("-")[1]
+    if host=="commons.wikimedia.org":
+        curid=parse_qs(urlsplit(page).query).get("curid",[""])[0]
+        if not curid and re.fullmatch(r"commons-\d+",str(c.get("id",""))):
+            curid=c["id"].split("-")[1]
+        if curid.isdigit():
+            row["source"]="https://commons.wikimedia.org/?curid="+curid
+            row["id"]="commons-"+curid
         row["provider"]="wikimedia"
         return commons_inspect(row)
     if host in ("flickr.com","www.flickr.com"):
