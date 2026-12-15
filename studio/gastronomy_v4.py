@@ -17,6 +17,7 @@ from pathlib import Path
 from gastronomy_v3 import clean_description
 from gastronomy_v4_api import model, paid_request
 from gastronomy_v4_select import CATEGORIES, TITULARS, select_dishes
+from gastronomy_v4_geography import geographic_status, replenish
 from gastronomy_v4_sources import bind, consulted, host, independent_hosts, loose, output_json, weak_source
 from gastronomy_v4_verify import check_keywords, derive_keywords, fetch_page
 
@@ -307,12 +308,20 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         finally:
             save(path, report)
 
+    # Reuse independently approved saved candidates without new research.
+    report["geographic_audit"] = {n: geographic_status(report["entries"][n], report["city"], report["country"]) for n in report["active"] + report["reserves"]}
+    replenish(report, report.get("approved_reserve_candidates", []))
+    report["geographic_audit"] = {n: geographic_status(report["entries"][n], report["city"], report["country"]) for n in report["active"] + report["reserves"]}
+    report["selection_complete"] = len(report["active"]) == TITULARS and report["reserve_deficit"] == 0 and all(report["entries"][n].get("geographic_approval") == "approved" and report["entries"][n].get("geographic_evidence") in report["entries"][n].get("selection_sources", []) and status != "excluded" for n, status in report["geographic_audit"].items())
     order = {n: i + 1 for i, n in enumerate(report["active"])}
     for d in report["dishes"]:
         d["rank"] = order[d["name"]]
     report["dishes"].sort(key=lambda d: d["rank"])
     report["warnings"] = report_warnings(report)
     report["status"] = "descriptions_complete_pending_photos"
+    if not report["selection_complete"]:
+        report["warnings"].append("selection_pending_geographic_or_reserve_review")
+        report["publication_allowed"] = False
     save(path, report)
     return report
 
