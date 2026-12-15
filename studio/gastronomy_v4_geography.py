@@ -49,3 +49,28 @@ def replenish(report, candidates):
         used.update(keys)
     report["reserve_deficit"] = max(0, 2-len(report["reserves"]))
     return report
+
+
+def discover_reserves(report, search, budget=0):
+    """Search only the deficit; discovered candidates require independent approval."""
+    if budget not in (0, 1):
+        raise ValueError("Reserve search budget must be zero or one")
+    replenish(report, report.get("approved_reserve_candidates", []))
+    report["reserve_search_calls_last_run"] = 0
+    if not budget or not report["reserve_deficit"]:
+        return report
+    if report.get("pending_reserve_candidates"):
+        return report
+    excluded = list(dict.fromkeys(report["active"] + report["reserves"] + list(report.get("archived_dishes", {}))))
+    report["reserve_search_calls_last_run"] = 1
+    candidates = search(report["city"], report["country"], report["reserve_deficit"], excluded)
+    used = {loose(n) for n in excluded}
+    pending = []
+    for entry in candidates:
+        name = loose(entry.get("name", ""))
+        if not name or name in used or geographic_status(entry, report["city"], report["country"]) in ("excluded", "pending_evidence"):
+            continue
+        used.add(name)
+        pending.append(entry)
+    report["pending_reserve_candidates"] = pending
+    return report
