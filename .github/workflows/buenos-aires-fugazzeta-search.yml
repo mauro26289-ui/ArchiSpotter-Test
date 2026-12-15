@@ -1,0 +1,52 @@
+name: Buenos Aires fugazzeta search
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/buenos-aires-fugazzeta-search.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: buenos-aires-visual
+          run-id: 49576824815
+          github-token: ${{ github.token }}
+          path: studio-output-v4
+      - run: pip install Pillow
+      - run: |
+          unset OPENAI_API_KEY
+          PYTHONPATH=studio python - <<'PY'
+          import json
+          from pathlib import Path
+          from gastronomy_v4_images import discover
+          from gastronomy_v3 import image_candidates, commons_candidates
+          p=Path('studio-output-v4/report.json')
+          r=json.loads(p.read_text().replace('Fugazzetta rellena','Fugazzeta rellena').replace('fugazzetta rellena','fugazzeta rellena'))
+          d=next(d for d in r['dishes'] if d['name']=='Fugazzeta rellena')
+          assert not d.get('image')
+          def provider(fn):
+              def search(name):
+                  for query in ('fugazzeta rellena','fugazzeta','fugazzetta','fugazza con queso'):
+                      try:
+                          yield from fn(query)
+                      except (OSError,ValueError,RuntimeError) as e:
+                          print('SEARCH ERROR:',query,str(e))
+              return search
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          discover(p,providers=(provider(image_candidates),provider(commons_candidates)),retry=True)
+          r=json.loads(p.read_text())
+          d=next(d for d in r['dishes'] if d['name']=='Fugazzeta rellena')
+          print('FUGAZZETA:',json.dumps(d.get('image_candidates',[]),ensure_ascii=False))
+          PY
+      - if: always()
+        run: python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/buenos-aires.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buenos-aires-fugazzeta-search
+          path: studio-output-v4/
