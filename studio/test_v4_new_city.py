@@ -236,3 +236,25 @@ class ExplicitRetryPolicyTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "positive integer"):
                     paid_request({}, send=send, max_attempts=budget)
                 send.assert_not_called()
+
+
+class StrictResearchBudgetTests(unittest.TestCase):
+    def test_malformed_research_budget_never_calls_provider(self):
+        from gastronomy_v4 import run
+        from unittest.mock import Mock
+        for budget in (True, False, 1.5, "3", float("nan"), None):
+            with self.subTest(budget=budget):
+                provider = Mock()
+                with self.assertRaisesRegex(ValueError, "Request budget"):
+                    run("Vienna", "Austria", "unused.json", transport=provider, max_calls=budget)
+                provider.assert_not_called()
+
+    def test_malformed_reserve_budget_never_calls_provider(self):
+        from gastronomy_v4 import run
+        from unittest.mock import Mock
+        for budget in (True, False, 1.0, "1", None):
+            with self.subTest(budget=budget):
+                provider = Mock()
+                with self.assertRaisesRegex(ValueError, "Reserve budget"):
+                    run("Vienna", "Austria", "unused.json", transport=provider, reserve_budget=budget)
+                provider.assert_not_called()
