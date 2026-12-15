@@ -1,7 +1,7 @@
 """V4.1: give it a city and a country, get five dishes, each with descriptions and a sourced story.
 
-Every dish must have a history, legend or folk custom backed by its own source page.
-A dish for which none is found is replaced by a reserve dish at once; format problems get one retry.
+Historical content is optional and must be backed by evidence.
+Preserve valid descriptions when historical evidence is missing.
 Paid calls per city: 1 selection + 2 description batches, plus a batch per replacement round.
 Progress is saved after every call, so a rerun continues without repeating paid work.
 Photos are the next stage and are not part of this module yet.
@@ -57,13 +57,13 @@ def prompt(city, country, entries):
         "covering ingredients, preparation and how it is eaten, as plain text without links; Spanish uses ti, not vos. "
         "category: street_food is eaten on the go (bakery and pastry items count), restaurant is a seated meal. "
         "Run a separate web search for each dish about its history or legend (for example \"<dish> history origin\"); "
-        "only cite URLs that those searches returned. Every dish needs a story. Find a documented history, a traditional legend or a folk custom for it and cite the one "
+        "only cite URLs that those searches returned. A story is optional. If supported, find a documented history, a traditional legend or a folk custom for it and cite the one "
         "page that tells it in story_source: an exact URL you consulted, never a restaurant, menu, recipe, booking or review "
         "page, never Wikipedia or tasteatlas.com. "
         "story_type: history only for documented facts; legend for a traditional tale or a disputed origin (the Spanish text "
         "must start with 'Cuenta la leyenda'); folklore for customs or beliefs. "
         "If you cannot find any reliable story set story_type to none and leave story_es, story_en, story_it, story_source "
-        "empty: the dish will be replaced. Never invent a story, dates, people or places. "
+        "empty: retain the dish description. Never invent a story, dates, people or places. "
         "Write each story in 20-45 words in es, en and it. "
         "Each story must contain at least two concrete, checkable facts (a person, a place, a year or a decade) written "
         "exactly as the story page writes them, because the page will be checked for them. "
@@ -164,8 +164,24 @@ def verify_stories(outcomes, fetch):
             result["story_keywords_found"], result["story_keywords_missing"] = found, missing
             if not passed:
                 result["warnings"].append("story_evidence_manual_review")
+            flags = historical_context_flags(result, pages[url])
+            if flags:
+                result["warnings"].extend(flags)
+                result["story_check"] = "manual_review_required"
         verified.append((result, None))
     return verified, checked
+
+
+def historical_context_flags(result, page):
+    """Conservative screening, not semantic verification."""
+    story = result.get("languages", {}).get("en", {}).get("history", "")
+    years = set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", story))
+    flags = []
+    if years - set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", page)):
+        flags.append("historical_year_missing")
+    if result.get("story_type") == "history" and re.search(r"\b(?:legend|myth|disputed|unproven|allegedly)\b", page, re.I):
+        flags.append("historical_uncertainty_in_source")
+    return flags
 
 
 def quarantine_unverified_history(report):
