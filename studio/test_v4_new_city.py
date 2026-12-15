@@ -214,3 +214,25 @@ class ExplicitRetryPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "positive"):
             paid_request({}, send=send, max_attempts=0)
         send.assert_not_called()
+
+
+    def test_wrapped_timeout_never_retries_even_with_explicit_budget(self):
+        import urllib.error
+        from unittest.mock import Mock
+        from gastronomy_v4_api import paid_request
+        send = Mock(side_effect=urllib.error.URLError(TimeoutError("timeout")))
+        sleep = Mock()
+        with self.assertRaisesRegex(RuntimeError, "TimeoutError"):
+            paid_request({}, send=send, sleep=sleep, max_attempts=3)
+        send.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_noninteger_retry_budgets_fail_before_request(self):
+        from unittest.mock import Mock
+        from gastronomy_v4_api import paid_request
+        for budget in (True, False, 1.5, "3", -1):
+            with self.subTest(budget=budget):
+                send = Mock()
+                with self.assertRaisesRegex(ValueError, "positive integer"):
+                    paid_request({}, send=send, max_attempts=budget)
+                send.assert_not_called()
