@@ -70,3 +70,20 @@ class GeographyTests(unittest.TestCase):
         def offline(url):
             raise OSError("offline")
         self.assertEqual(audit_geography({"name":"Cocido","origin":"Madrid","selection_sources":["https://example.org"]},"Madrid","España",offline)["status"],"manual_review_required")
+
+
+    def test_audit_selection_reuses_sources(self):
+        from gastronomy_v4_geography import audit_selection
+        a={"name":"Cocido","origin":"Madrid","selection_sources":["https://example.org/a"]}
+        b={"name":"Callos","origin":"Madrid","selection_sources":["https://example.org/b"]}
+        report={"city":"Madrid","country":"España","active":["Cocido"],"reserves":[],"entries":{"Cocido":a},"pending_reserve_candidates":[b],"dishes":[{"name":"Cocido","image":"approved"}]}
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            return "Cocido es típico de Madrid. Callos es típico de Madrid."
+        audit_selection(report,fetch)
+        audit_selection(report,fetch)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(set(report["geographic_source_audit"]),{"Cocido","Callos"})
+        self.assertEqual(report["dishes"],[{"name":"Cocido","image":"approved"}])
+        self.assertNotIn("geographic_approval",b)
