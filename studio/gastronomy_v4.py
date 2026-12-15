@@ -20,7 +20,7 @@ from gastronomy_v4_select import CATEGORIES, TITULARS, select_dishes
 from gastronomy_v4_sources import bind, consulted, host, independent_hosts, loose, output_json, weak_source
 from gastronomy_v4_verify import check_keywords, derive_keywords, fetch_page
 
-VERSION = "4.3"
+VERSION = "4.12"
 LANGS = ("es", "en", "it")
 STORY_TYPES = ["none", "history", "legend", "folklore"]
 STORY_KINDS = ("history", "legend", "folklore")
@@ -245,6 +245,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
     while True:
         done = {d["name"] for d in report["dishes"]}
         pending = [n for n in report["active"] if n not in done]
+        pending.sort(key=lambda n: report["failures"].get(n, 0))
         if not pending:
             break
         if calls >= max_calls:
@@ -265,7 +266,11 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
                 report["failures"][name] = report["failures"].get(name, 0) + 1
                 report["failure_reasons"].setdefault(name, []).append(reason)
                 if reason in CONTENT_REASONS or report["failures"][name] >= MAX_FAILURES:
-                    replace_dish(report, name, reason)
+                    if report["reserves"]:
+                        replace_dish(report, name, reason)
+                    else:
+                        report["status"] = "pending_editorial_review"
+                        raise ValueError("Reserve pool exhausted; saved research requires editorial review")
         finally:
             save(path, report)
 
