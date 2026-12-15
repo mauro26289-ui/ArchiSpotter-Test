@@ -1,0 +1,55 @@
+name: Buenos Aires visual audit
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/buenos-aires-visual.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: buenos-aires-photo-recovery
+          run-id: 49576438508
+          github-token: ${{ github.token }}
+          path: studio-output-v4
+      - run: pip install Pillow
+      - env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          PYTHONPATH=studio python - <<'PY'
+          import json
+          from pathlib import Path
+          from gastronomy_v4_images import discover
+          from gastronomy_v4_visual import review
+          from gastronomy_v4_licenses import audit
+          p=Path('studio-output-v4/report.json')
+          discover(p,retry=True)
+          r=json.loads(p.read_text())
+          for d in r['dishes']:
+              q=p.parent/'single-photo.json'
+              q.write_text(json.dumps({**r,'dishes':[d]},ensure_ascii=False))
+              review(q,budget=2)
+              audit(q)
+              t=json.loads(q.read_text())
+              d.update(t['dishes'][0])
+              r['visual_review_cache']=t.get('visual_review_cache',{})
+              p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+              print('PHOTO:',d['name'],json.dumps(d.get('image_candidates',[]),ensure_ascii=False))
+          q.unlink(missing_ok=True)
+          PY
+      - if: always()
+        run: python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/buenos-aires.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buenos-aires-visual
+          path: studio-output-v4/
