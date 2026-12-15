@@ -107,3 +107,17 @@ class HistoryPublicationTests(unittest.TestCase):
         d={"story_check":"keywords_found","languages":{"es":{"history":"Story"}}}
         quarantine_unverified_history({"dishes":[d]})
         self.assertEqual(d["languages"]["es"]["history"],"Story")
+
+
+class HistoricalContextTests(unittest.TestCase):
+    def test_missing_year(self):
+        from gastronomy_v4 import historical_context_flags
+        r={"story_type":"history","languages":{"en":{"history":"Created in 1832."}}}
+        self.assertIn("historical_year_missing",historical_context_flags(r,"Created in 1833."))
+        self.assertEqual(historical_context_flags(r,"Created in 1832."),[])
+    def test_uncertain_history(self):
+        from gastronomy_v4 import historical_context_flags
+        r={"story_type":"history","languages":{"en":{"history":"Created in 1832."}}}
+        self.assertIn("historical_uncertainty_in_source",historical_context_flags(r,"Legend says it was created in 1832."))
+        r["story_type"]="legend"
+        self.assertEqual(historical_context_flags(r,"Legend says it was created in 1832."),[])
