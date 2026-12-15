@@ -1,4 +1,4 @@
-name: London V4.23 license review HTML
+name: London V4.24 user supplied license evidence
 on:
   push:
     branches: [gastronomy-v2]
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: london-v4-recovered
-          run-id: 49571974309
+          run-id: 49572125200
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
@@ -27,21 +27,21 @@ jobs:
           from pathlib import Path
           p=Path("studio-output-v4/report.json")
           r=json.loads(p.read_text())
-          verified={"Sunday Roast":("Jeremy Keith","CC BY 2.0"),"Shepherd's Pie":("Andy Li","CC0 1.0"),"Scotch Egg":("Natus","CC BY-SA 3.0")}
+          evidence={"Fish and Chips":"2011-08-14","Full English Breakfast":"2010-07-06"}
           for d in r["dishes"]:
               im=d["image"]
-              if d["name"] in verified:
-                  im["author"],im["license"]=verified[d["name"]]
-                  im["status"]=d["image_status"]="license_verified"
-                  im["license_review_date"]="2026-12-15"
-              else:
-                  im["status"]=d["image_status"]="source_access_pending"
-              im["credit"]=im["author"]+" — "+im["license"]
-          r["photo_summary"]={"visual_approved":5,"license_verified":3,"license_pending":2}
+              if d["name"] in evidence:
+                  im["license"]="CC BY 2.0"
+                  im["license_url"]="https://creativecommons.org/licenses/by/2.0/"
+                  im["license_evidence"]={"type":"user_supplied_flickr_license_history_screenshot","original_license_date":evidence[d["name"]],"review_date":"2026-12-15","photo_mapping":"assumed supplied in requested link order; screenshot does not display photo identifier"}
+                  im["status"]=d["image_status"]="license_user_evidence"
+                  im["credit"]=im["author"]+" — "+im["license"]
+          r["photo_summary"]={"visual_approved":5,"license_verified":3,"license_user_evidence":2}
           r["publication_allowed"]=False
-          r["status"]="license_review_pending"
+          r["status"]="editorial_review_pending"
           p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
           assert len(r["dishes"])==5
+          assert all(d["image"].get("license_url") for d in r["dishes"])
           PY
           python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/review.html
       - uses: actions/upload-artifact@v4
