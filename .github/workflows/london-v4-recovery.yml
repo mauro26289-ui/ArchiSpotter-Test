@@ -1,4 +1,4 @@
-name: London V4.14 offline evidence diagnostics
+name: London V4.15 unique sourced draft recovery
 on:
   push:
     branches: [gastronomy-v2]
@@ -16,8 +16,8 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: london-v4-recovered
-          run-id: 49567877000
+          name: gastronomy-v4
+          run-id: 49556931091
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
