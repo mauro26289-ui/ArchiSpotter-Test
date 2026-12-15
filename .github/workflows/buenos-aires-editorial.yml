@@ -1,0 +1,52 @@
+name: Buenos Aires editorial audit
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/buenos-aires-editorial.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: buenos-aires-final-review
+          run-id: 49580834576
+          github-token: ${{ github.token }}
+          path: studio-output-v4
+      - run: |
+          PYTHONPATH=studio python - <<'PY'
+          import json
+          from pathlib import Path
+          from gastronomy_v4_html import render
+          p=Path('studio-output-v4/report.json')
+          r=json.loads(p.read_text())
+          for d in r['dishes']:
+              im=d['image']
+              n=d['name']
+              if n=='Asado':
+                  im.update(author='Thesaintar',license='CC BY-SA 2.5',license_url='https://creativecommons.org/licenses/by-sa/2.5/')
+              elif n=='Provoleta':
+                  im.update(author='Javier Lastras',license='CC BY 2.0',license_url='https://creativecommons.org/licenses/by/2.0/')
+              elif n=='Milanesa':
+                  im.update(author='Marcelo Teson',license='CC BY 2.0',license_url='https://creativecommons.org/licenses/by/2.0/')
+              elif n=='Fugazzeta rellena':
+                  im.update(author='Horacio Cambeiro',license='CC BY 3.0',license_url='https://creativecommons.org/licenses/by/3.0/')
+              im['credit']=im['author']+' · '+im['license']+' · resized / WebP'
+              assert (p.parent/im['asset']).is_file()
+              print('EDITORIAL',json.dumps({'name':n,'category':d.get('category'),'languages':d['languages'],'sources':d.get('sources'),'photo':{k:im.get(k) for k in ('author','license','page','license_url')}},ensure_ascii=False))
+          r['publication_allowed']=False
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          render(p,p.parent/'buenos-aires.html')
+          h=(p.parent/'buenos-aires.html').read_text()
+          assert h.count('data:image/webp;base64,')==15
+          assert 'Javier Lastras' in h and 'Thesaintar' in h
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buenos-aires-editorial
+          path: studio-output-v4/
