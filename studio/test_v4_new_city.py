@@ -280,3 +280,30 @@ class StrictImageBudgetTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Image budget"):
                     generate("unused.json", transport=provider, budget=budget)
                 provider.assert_not_called()
+
+
+class FreeVisualRecoveryTests(unittest.TestCase):
+    def test_zero_budget_recovers_cached_candidate_after_uncached_candidate(self):
+        import hashlib
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock
+        from gastronomy_v4_visual import review
+        url = "https://example.org/cached.jpg"
+        key = hashlib.sha256(json.dumps(["Dish", {}, url], sort_keys=True).encode()).hexdigest()
+        cached = {"verdict": "match", "reason": "Verified", "quality": 90}
+        report = {"dishes": [{"name": "Dish", "image_candidates": [
+            {"image_url": "https://example.org/new.jpg"}, {"image_url": url}]}],
+            "visual_review_cache": {key: cached}}
+        provider = Mock()
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "report.json"
+            path.write_text(json.dumps(report), encoding="utf-8")
+            result = review(path, transport=provider, budget=0)
+            candidates = result["dishes"][0]["image_candidates"]
+            self.assertNotIn("visual_review", candidates[0])
+            self.assertEqual(candidates[1]["visual_review"], cached)
+            self.assertEqual(result["visual_calls_last_run"], 0)
+            self.assertEqual(json.loads(path.read_text()), result)
+        provider.assert_not_called()
