@@ -1,0 +1,65 @@
+name: Madrid final editorial HTML
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/madrid-v4-final-html.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: madrid-photo-review
+          run-id: 49588557489
+          github-token: ${{ github.token }}
+          path: saved
+      - run: |
+          python - <<'PY'
+          import json,html,base64,io,urllib.request
+          from pathlib import Path
+          from PIL import Image
+          p=Path('saved/report.json')
+          r=json.loads(p.read_text())
+          edits={
+          'Callos a la madrileña': ['Los callos a la madrileña son un guiso de tripa de vacuno, a menudo acompañado de morro y pata. Se cocinan lentamente con chorizo, morcilla y pimentón hasta obtener una salsa espesa y sabrosa. Se sirven calientes, normalmente con pan.', 'Madrid-style tripe is a slow-cooked stew of beef tripe, often with snout and trotters, chorizo, blood sausage and paprika. Its rich, thick sauce is traditionally enjoyed hot with bread.', 'I callos a la madrileña sono uno stufato di trippa bovina, spesso con muso e zampa, chorizo, sanguinaccio e paprica. La lunga cottura produce un sugo denso e saporito, da gustare caldo con pane.'],
+          'Bocadillo de calamares':['El bocadillo de calamares es un clásico madrileño: anillas de calamar rebozadas y fritas dentro de un pan crujiente. Es especialmente popular en los bares de los alrededores de la Plaza Mayor, donde se disfruta como comida rápida.', 'This Madrid classic consists of battered, fried squid rings tucked into a crusty bread roll. It is especially popular in bars around Plaza Mayor, where it is enjoyed as a quick meal.', 'Il bocadillo de calamares è un classico madrileno: anelli di calamaro passati in pastella e fritti, racchiusi in un panino croccante. È particolarmente popolare nei bar intorno a Plaza Mayor.'],
+          'Churros con chocolate':['Los churros con chocolate son una tradición de los desayunos y meriendas madrileños. La masa de harina, agua y sal se fríe hasta quedar dorada y crujiente. Los churros se sirven calientes, a menudo con azúcar, para mojarlos en chocolate espeso.', 'Churros with chocolate are a Madrid breakfast and afternoon snack tradition. A dough of flour, water and salt is fried until golden and crisp. The hot churros, often dusted with sugar, are dipped in thick drinking chocolate.', 'I churros con cioccolata sono una tradizione delle colazioni e merende madrilene. Un impasto di farina, acqua e sale viene fritto fino a diventare dorato e croccante. Si gustano caldi, spesso con zucchero, intinti nella cioccolata densa.'],
+          'Huevos rotos':['Los huevos rotos combinan patatas fritas y huevos de yema tierna. Al romper los huevos, la yema impregna las patatas. En Madrid es habitual acompañarlos con jamón, aunque también existen versiones con chorizo o morcilla.', 'Huevos rotos combines fried potatoes with eggs whose yolks remain runny. Breaking the eggs coats the potatoes with yolk. In Madrid cured ham is a common accompaniment, with chorizo or blood sausage among the variations.', 'Gli huevos rotos uniscono patate fritte e uova dal tuorlo morbido. Rompendo le uova, il tuorlo avvolge le patate. A Madrid si accompagnano spesso con prosciutto stagionato, ma esistono varianti con chorizo o sanguinaccio.']}
+          esc=lambda x:html.escape(str(x),quote=True)
+          out=['<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Madrid | ArchiSpotter</title><style>body{font:17px system-ui;background:#faf8f4;color:#252525;max-width:850px;margin:auto;padding:24px}article{margin:30px 0;border-bottom:1px solid #bbb;padding-bottom:24px}img{width:100%;max-height:480px;object-fit:contain}small{color:#555}</style><h1>Madrid · Gastronomía</h1><p>Revisión final — fotografías pendientes de aprobación humana</p>']
+          assert len(r['dishes'])==5
+          for d in r['dishes']:
+              name=d['name']
+              for i,lang in enumerate(('es','en','it')):
+                  v=d['languages'][lang]
+                  if name in edits: v['description']=edits[name][i]
+                  v['history']=''
+              c=d['automatic_photo_proposal']; l=c['license_check']
+              assert c['visual_review']['verdict']=='match' and l['status']=='license_candidate'
+              req=urllib.request.Request(c['image_url'],headers={'User-Agent':'ArchiSpotter editorial review/1.0'})
+              with urllib.request.urlopen(req,timeout=40) as response: raw=response.read(20000000)
+              im=Image.open(io.BytesIO(raw)).convert('RGB'); im.thumbnail((1200,1200))
+              b=io.BytesIO(); im.save(b,format='WEBP',quality=88)
+              encoded=base64.b64encode(b.getvalue()).decode()
+              out.append('<article><h2>'+esc(name)+'</h2><img alt="'+esc(name)+'" src="data:image/webp;base64,'+encoded+'"><p><small>'+esc(l['author'])+' · <a href="'+esc(l['license_url'])+'">Licencia</a> · <a href="'+esc(l['evidence'])+'">Original</a> · Redimensionada y convertida a WebP</small></p>')
+              for lang in ('es','en','it'):
+                  out.append('<h3>'+lang.upper()+'</h3><p>'+esc(d['languages'][lang]['description'])+'</p>')
+              out.append('</article>')
+              print('EMBEDDED',name,len(b.getvalue()))
+          out.append('<p><a href="https://www.esmadrid.com/sites/default/files/guia_madrid.pdf">Guía oficial de Madrid — referencia editorial</a></p></html>')
+          r['publication_allowed']=False
+          Path('saved/madrid-final.html').write_text(''.join(out),encoding='utf-8')
+          p.write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf-8')
+          assert ''.join(out).count('data:image/webp;base64,')==5
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: madrid-final-editorial
+          path: saved/
