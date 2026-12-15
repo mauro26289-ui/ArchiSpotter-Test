@@ -18,6 +18,12 @@ def objects(x):
         for v in x.values():yield from objects(v)
     elif isinstance(x,list):
         for v in x:yield from objects(v)
+def author_name(value):
+    if isinstance(value,str):return value.strip()
+    if isinstance(value,dict):return author_name(value.get("name"))
+    if isinstance(value,list):return "; ".join(dict.fromkeys(filter(None,map(author_name,value))))
+    return ""
+
 def photo_id(url):
     p=urlsplit(url)
     m=re.fullmatch(r"/photos/[^/]+/(\d+)/?",p.path)
@@ -64,8 +70,9 @@ def inspect(row):
             license=obj.get("license")
             if not isinstance(license,str):continue
             p=urlsplit(license)
-            reusable=p.hostname=="creativecommons.org" and bool(re.fullmatch(r"/(?:licenses/(?:by|by-sa)/[234]\.0|publicdomain/(?:zero|mark)/1\.0)/?",p.path))
-            return {"status":"license_candidate" if reusable else "restricted_or_unknown","license_url":license,"author":obj.get("creator") or obj.get("author"),"evidence":row["source"]}
+            reusable=p.scheme in ("http","https") and p.hostname=="creativecommons.org" and bool(re.fullmatch(r"/(?:licenses/(?:by|by-sa)/[234]\.0|publicdomain/(?:zero|mark)/1\.0)/?",p.path))
+            author=author_name(obj.get("creator") or obj.get("author"))
+            return {"status":"license_candidate" if reusable and author else "restricted_or_unknown","license_url":license,"author":author,"evidence":row["source"]}
     return {"status":"no_exact_license_metadata"}
 def license_scope(row):
     return hashlib.sha256(json.dumps([row.get(k) for k in ("provider","id","source","preview","author","license_url")],ensure_ascii=False).encode()).hexdigest()
