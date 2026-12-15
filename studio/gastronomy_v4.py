@@ -282,7 +282,11 @@ def main(argv=None):
     p.add_argument("--country", required=True)
     p.add_argument("--output")
     p.add_argument("--live", action="store_true", help="Make paid API calls (without it, only a preview is printed)")
+    p.add_argument("--photos", action="store_true", help="Discover photo candidates after descriptions")
+    p.add_argument("--visual-budget", type=int, default=0, help="Opt-in paid visual checks; zero disables")
     a = p.parse_args(argv)
+    if a.visual_budget < 0 or (a.visual_budget and not a.photos):
+        p.error("Visual budget must be nonnegative and requires --photos")
     slug = re.sub(r"[\W_]+", "-", loose(f"{a.city} {a.country}")).strip("-") or "destination"
     path = Path(a.output or f"studio-output-v4/{slug}.json")
     if not a.live:
@@ -293,6 +297,12 @@ def main(argv=None):
         print("OPENAI_API_KEY is not set in this terminal window; export it first, then run again.", file=sys.stderr)
         return 2
     report = run(a.city, a.country, path)
+    if a.photos:
+        from gastronomy_v4_images import discover
+        report = discover(path)
+    if a.visual_budget:
+        from gastronomy_v4_visual import review
+        report = review(path, budget=a.visual_budget)
     print(f"{report['city']}, {report['country']}: {len(report['dishes'])} dishes saved to {path}")
     for w in report.get("warnings", []):
         print("warning:", w)
