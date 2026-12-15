@@ -387,7 +387,10 @@ def main(argv=None):
     p.add_argument("--visual-budget", type=int, default=0, help="Opt-in paid visual checks; zero disables")
     p.add_argument('--ai-image-budget', type=int, default=0)
     p.add_argument("--reserve-budget", type=int, choices=(0,1), default=0, help="Opt-in one targeted reserve research request")
+    p.add_argument("--total-budget", type=int, default=None, help="Shared logical paid-call ceiling across research and images")
     a = p.parse_args(argv)
+    if a.total_budget is not None and a.total_budget < 0:
+        p.error("Total budget must be nonnegative")
     if a.ai_image_budget < 0 or (a.ai_image_budget and not a.photos):
         p.error('AI image budget must be nonnegative and requires --photos')
     if a.visual_budget < 0 or (a.visual_budget and not a.photos):
@@ -401,13 +404,24 @@ def main(argv=None):
     if not os.environ.get("OPENAI_API_KEY"):
         print("OPENAI_API_KEY is not set in this terminal window; export it first, then run again.", file=sys.stderr)
         return 2
-    report = run(a.city, a.country, path, reserve_budget=a.reserve_budget)
+    remaining_total = a.total_budget
+    def consume(fn):
+        def guarded(payload):
+            nonlocal remaining_total
+            if remaining_total is not None:
+                if remaining_total <= 0:
+                    raise ValueError("Total paid budget reached")
+                remaining_total -= 1
+            return fn(payload)
+        return guarded
+    report = run(a.city, a.country, path, reserve_budget=a.reserve_budget,
+                 transport=consume(paid_request), max_calls=MAX_PAID_CALLS if remaining_total is None else min(MAX_PAID_CALLS, remaining_total))
     if a.photos:
         from gastronomy_v4_images import discover
         report = discover(path)
     if a.visual_budget:
         from gastronomy_v4_visual import review
-        report = review(path, budget=a.visual_budget)
+        report = review(path, transport=consume(paid_request), budget=a.visual_budget if remaining_total is None else min(a.visual_budget, remaining_total))
     if a.photos:
         from gastronomy_v4_licenses import audit
         report = audit(path)
@@ -415,13 +429,13 @@ def main(argv=None):
         remaining=max(0,a.visual_budget-report.get("visual_calls_last_run",0)) if a.visual_budget else 0
         report = recover_photos(path)
         if remaining:
-            report = review(path,budget=remaining)
+            report = review(path,transport=consume(paid_request),budget=remaining if remaining_total is None else min(remaining,remaining_total))
             report = audit(path)
         from gastronomy_v4_photo_selection import propose
         report = propose(path)
     if a.ai_image_budget:
-        from gastronomy_v4_generate import generate
-        report = generate(path,budget=a.ai_image_budget)
+        from gastronomy_v4_generate import generate, request
+        report = generate(path,transport=consume(request),budget=a.ai_image_budget if remaining_total is None else min(a.ai_image_budget,remaining_total))
     print(f"{report['city']}, {report['country']}: {len(report['dishes'])} dishes saved to {path}")
     for w in report.get("warnings", []):
         print("warning:", w)
