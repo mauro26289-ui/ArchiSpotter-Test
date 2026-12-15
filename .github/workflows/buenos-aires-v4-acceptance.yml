@@ -1,0 +1,44 @@
+name: Buenos Aires V4 acceptance
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/buenos-aires-v4-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python -m unittest discover -s studio -p 'test_*.py'
+      - name: Run new destination
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python studio/gastronomy_v4.py --city "Buenos Aires" --country "Argentina" --output studio-output-v4/report.json --live --photos --visual-budget 5
+      - name: Export HTML
+        if: always()
+        run: |
+          if [ -f studio-output-v4/report.json ]; then
+            python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/buenos-aires.html
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('studio-output-v4/report.json').read_text())
+          print('ACCEPTANCE:',json.dumps({k:r.get(k) for k in ('status','active','reserves','economy_usage','warnings')},ensure_ascii=False))
+          for d in r['dishes']:
+              print('DISH:',d['name'],d.get('image_status'),bool(d.get('image')))
+          assert len(r['dishes'])==5
+          assert all(set(d['languages'])=={'es','en','it'} for d in r['dishes'])
+          PY
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buenos-aires-v4
+          path: studio-output-v4/
+          if-no-files-found: warn
