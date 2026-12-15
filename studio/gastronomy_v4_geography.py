@@ -113,3 +113,36 @@ def audit_selection(report, fetch):
         results[entry["name"]] = cache[key]
     report["geographic_source_audit"] = results
     return report
+
+
+def auto_approve_selection(report, fetch):
+    """Conservative exact affirmative statements from two distinct hosts.
+    This is heuristic corroboration, not a guarantee of historical origin.
+    """
+    import re
+    from gastronomy_v4_sources import host
+    entries = [report["entries"][n] for n in report["active"] + report["reserves"]]
+    entries += report.get("pending_reserve_candidates", [])
+    for entry in entries:
+        if entry.get("geographic_approval") or geographic_status(entry, report["city"], report["country"]) != "local_claim":
+            continue
+        name = loose(entry["name"])
+        city = loose(report["city"])
+        patterns = [name+" is a traditional dish of "+city, name+" originated in "+city,
+                    name+" es un plato tipico de "+city, name+" es originario de "+city]
+        matches = {}
+        for url in entry.get("selection_sources", []):
+            try:
+                page = fetch(url)
+            except (OSError, ValueError):
+                continue
+            for sentence in re.split(r"[.!?\n]+", page):
+                if loose(sentence) in patterns:
+                    matches[host(url)] = url
+        if len(matches) >= 2:
+            entry["geographic_approval"] = "approved"
+            entry["geographic_evidence"] = next(iter(matches.values()))
+            entry["geographic_corroboration"] = list(matches.values())
+    replenish(report, report.get("pending_reserve_candidates", []))
+    report["pending_reserve_candidates"] = [e for e in report.get("pending_reserve_candidates", []) if e["name"] not in report["reserves"]]
+    return report
