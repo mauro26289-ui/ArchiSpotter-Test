@@ -350,6 +350,8 @@ def main(argv=None):
     if a.photos:
         from gastronomy_v4_licenses import audit
         report = audit(path)
+        from gastronomy_v4_photo_selection import recover_photos
+        report = recover_photos(path)
     if a.ai_image_budget:
         from gastronomy_v4_generate import generate
         report = generate(path,budget=a.ai_image_budget)
