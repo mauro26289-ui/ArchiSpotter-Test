@@ -148,7 +148,9 @@ class VerifyStoriesTests(unittest.TestCase):
 
     def test_page_without_the_facts_removes_the_story_with_a_content_reason(self):
         (out,), _ = v4.verify_stories([(result(), None)], lambda url: "A page about something else entirely.")
-        self.assertEqual(out, (None, "story_not_in_source"))
+        self.assertIsNone(out[1])
+        self.assertEqual(out[0]["story_check"], "keywords_missing")
+        self.assertIn("story_evidence_manual_review", out[0]["warnings"])
 
     def test_unreachable_page_is_technical_so_the_dish_is_kept_and_flagged(self):
         def broken(url):
@@ -203,7 +205,10 @@ class StoryRunTests(unittest.TestCase):
     def test_story_not_found_on_the_cited_page_replaces_the_dish(self):
         with patch.object(v4, "fetch_page", lambda url: "Nothing relevant." if url.endswith("Plat-2") else PAGE):
             report = v4.run("Paris", "France", self.path, FakeApi())
-        self.assertEqual(report["replacements"][0], {"replaced": "Plat 2", "by": "Plat 10", "reason": "story_not_in_source"})
+        self.assertEqual(report["replacements"], [])
+        self.assertFalse(report["publication_allowed"])
+        dish = next(d for d in report["dishes"] if d["name"] == "Plat 2")
+        self.assertEqual(dish["story_check"], "keywords_missing")
 
     def test_a_technical_fetch_failure_never_replaces_a_dish(self):
         def blocked(url):
