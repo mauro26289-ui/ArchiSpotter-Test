@@ -250,7 +250,7 @@ class StoryRunTests(unittest.TestCase):
 
     def test_report_carries_version_and_evidence_fields(self):
         report = v4.run("Paris", "France", self.path, FakeApi())
-        self.assertEqual(report["version"], "4.3")
+        self.assertEqual(report["version"], v4.VERSION)
         dish = report["dishes"][0]
         self.assertEqual(dish["story_check"], "keywords_found")
         self.assertEqual(dish["story_keywords_found"], ["1738", "Alpha Duke"])
