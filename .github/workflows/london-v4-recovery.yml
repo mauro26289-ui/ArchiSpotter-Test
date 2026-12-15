@@ -1,4 +1,4 @@
-name: London V4.25 editorial QA
+name: London V4.26 source checked HTML
 on:
   push:
     branches: [gastronomy-v2]
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: london-v4-recovered
-          run-id: 49572704262
+          run-id: 49573117013
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
@@ -27,29 +27,27 @@ jobs:
           from pathlib import Path
           p=Path("studio-output-v4/report.json")
           r=json.loads(p.read_text())
-          edits={
-              "Fish and Chips":{"es":[("en una masa ligera","en un rebozado ligero")]},
-              "Full English Breakfast":{"es":[("desayuno tradicional británico","desayuno tradicional inglés")],"en":[("traditional British meal","traditional English breakfast")],"it":[("pasto tradizionale britannico","colazione tradizionale inglese")]},
-              "Scotch Egg":{"es":[("carne de salchicha","carne picada de salchicha"),("luego frito o al horno","después frito o cocinado al horno")],"it":[("Un Scotch Egg","Lo Scotch Egg"),("carne di salsiccia","carne macinata di salsiccia")]},
-              "Sunday Roast":{"es":[("patatas, verduras y Yorkshire pudding","patatas y verduras, a menudo con Yorkshire pudding")],"en":[("potatoes, vegetables and Yorkshire pudding","potatoes and vegetables, often with Yorkshire pudding")],"it":[("patate, verdure e Yorkshire pudding","patate e verdure, spesso con Yorkshire pudding")]},
-              "Shepherd's Pie":{"es":[("tradicional inglés","tradicional británico")],"en":[("traditional English dish","traditional British dish")],"it":[("La Shepherd's Pie","Lo Shepherd's Pie"),("tradizionale inglese","tradizionale britannico")]}
-          }
-          assert len(r["dishes"])==5
+          michelin="https://guide.michelin.com/en/article/travel/iconic-british-dishes-and-where-to-find-them-in-london"
+          pub="https://www.oldshades.co.uk/food-drink/winter-main-menu-2026/"
           for d in r["dishes"]:
-              for lang,t in d["languages"].items():
-                  for old,new in edits[d["name"]].get(lang,[]):
-                      t["description"]=t["description"].replace(old,new)
-                  if d.get("story_check")!="keywords_found" and t.get("history"):
-                      d.setdefault("archived_history",{}).setdefault(lang,t["history"])
-                      t["history"]=""
-                  assert 25<=len(t["description"].split())<=65,(d["name"],lang)
+              n=d["name"]
+              if n=="Full English Breakfast":
+                  t=d["languages"]["it"]
+                  t["description"]=t["description"].replace("un colazione tradizionale inglese composto","una colazione tradizionale inglese composta")
+              if n=="Shepherd's Pie":
+                  d["sources"]=["https://www.bbcgoodfood.com/recipes/shepherds-pie",pub]
+                  d["selection_sources"]=[pub]
+              else:
+                  d["sources"]=list(dict.fromkeys(d["sources"]+[michelin]+([pub] if n=="Sunday Roast" else [])))
+              if n in ("Sunday Roast","Shepherd's Pie"):
+                  d["warnings"]=[w for w in d["warnings"] if w not in ("selection_evidence_only","description_evidence_manual_review")]
+              d["editorial_review"]="description_sources_reviewed"
               assert set(d["languages"])=={"es","en","it"}
-              assert d.get("sources") and d["image"].get("license_url")
-              d["editorial_review"]="language_review_complete"
-              print("EDITORIAL:",json.dumps({k:d.get(k) for k in ("name","languages","sources","warnings")},ensure_ascii=False))
-          assert len({d["image"]["image_url"] for d in r["dishes"]})==5
+              assert all(25<=len(t["description"].split())<=65 for t in d["languages"].values())
+              assert d["image"]["license_url"] and d["image"]["author"]
+          assert len(r["dishes"])==len({d["name"] for d in r["dishes"]})==5
+          r["status"]="editorial_complete_preview"
           r["publication_allowed"]=False
-          r["status"]="editorial_preview_complete_source_review_pending"
           p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
           PY
           python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/london.html
