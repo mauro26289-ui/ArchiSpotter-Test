@@ -22,7 +22,7 @@ jobs:
           path: saved
       - run: |
           python - <<'PY'
-          import json,html,base64,io,urllib.request
+          import json,html,base64,io,urllib.request,urllib.error,time,hashlib
           from pathlib import Path
           from PIL import Image
           p=Path('saved/report.json')
@@ -34,6 +34,32 @@ jobs:
           'Huevos rotos':['Los huevos rotos combinan patatas fritas y huevos de yema tierna. Al romper los huevos, la yema impregna las patatas. En Madrid es habitual acompañarlos con jamón, aunque también existen versiones con chorizo o morcilla.', 'Huevos rotos combines fried potatoes with eggs whose yolks remain runny. Breaking the eggs coats the potatoes with yolk. In Madrid cured ham is a common accompaniment, with chorizo or blood sausage among the variations.', 'Gli huevos rotos uniscono patate fritte e uova dal tuorlo morbido. Rompendo le uova, il tuorlo avvolge le patate. A Madrid si accompagnano spesso con prosciutto stagionato, ma esistono varianti con chorizo o sanguinaccio.']}
           esc=lambda x:html.escape(str(x),quote=True)
           out=['<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Madrid | ArchiSpotter</title><style>body{font:17px system-ui;background:#faf8f4;color:#252525;max-width:850px;margin:auto;padding:24px}article{margin:30px 0;border-bottom:1px solid #bbb;padding-bottom:24px}img{width:100%;max-height:480px;object-fit:contain}small{color:#555}</style><h1>Madrid · Gastronomía</h1><p>Revisión final — fotografías pendientes de aprobación humana</p>']
+          cache=Path('saved/export-images')
+          cache.mkdir(exist_ok=True)
+          def download(c):
+              target=cache/(hashlib.sha256(c['image_url'].encode()).hexdigest()+'.webp')
+              if target.exists():
+                  with Image.open(target) as im: im.verify()
+                  return target.read_bytes()
+              urls=list(dict.fromkeys([c['image_url'],c['license_check'].get('official_image_url') or c['image_url']]))
+              last=None
+              for attempt in range(6):
+                  time.sleep(5 if attempt==0 else min(120,15*2**(attempt-1)))
+                  try:
+                      req=urllib.request.Request(urls[attempt%len(urls)],headers={'User-Agent':'ArchiSpotter/1.0 (https://github.com/mauro26289-ui/ArchiSpotter-Test; editorial image review)'})
+                      with urllib.request.urlopen(req,timeout=45) as response: raw=response.read(20000000)
+                      im=Image.open(io.BytesIO(raw)).convert('RGB')
+                      im.thumbnail((1200,1200))
+                      b=io.BytesIO(); im.save(b,format='WEBP',quality=88)
+                      target.write_bytes(b.getvalue())
+                      return b.getvalue()
+                  except (OSError,ValueError) as exc:
+                      last=exc
+                      print('DOWNLOAD_RETRY',attempt+1,type(exc).__name__,str(exc),flush=True)
+                      if isinstance(exc,urllib.error.HTTPError) and exc.code==429:
+                          delay=exc.headers.get('Retry-After','')
+                          if delay.isdigit(): time.sleep(min(300,int(delay)))
+              raise RuntimeError('Image download exhausted: '+c['image_url']) from last
           assert len(r['dishes'])==5
           for d in r['dishes']:
               name=d['name']
@@ -43,16 +69,13 @@ jobs:
                   v['history']=''
               c=d['automatic_photo_proposal']; l=c['license_check']
               assert c['visual_review']['verdict']=='match' and l['status']=='license_candidate'
-              req=urllib.request.Request(c['image_url'],headers={'User-Agent':'ArchiSpotter editorial review/1.0'})
-              with urllib.request.urlopen(req,timeout=40) as response: raw=response.read(20000000)
-              im=Image.open(io.BytesIO(raw)).convert('RGB'); im.thumbnail((1200,1200))
-              b=io.BytesIO(); im.save(b,format='WEBP',quality=88)
-              encoded=base64.b64encode(b.getvalue()).decode()
+              image_bytes=download(c)
+              encoded=base64.b64encode(image_bytes).decode()
               out.append('<article><h2>'+esc(name)+'</h2><img alt="'+esc(name)+'" src="data:image/webp;base64,'+encoded+'"><p><small>'+esc(l['author'])+' · <a href="'+esc(l['license_url'])+'">Licencia</a> · <a href="'+esc(l['evidence'])+'">Original</a> · Redimensionada y convertida a WebP</small></p>')
               for lang in ('es','en','it'):
                   out.append('<h3>'+lang.upper()+'</h3><p>'+esc(d['languages'][lang]['description'])+'</p>')
               out.append('</article>')
-              print('EMBEDDED',name,len(b.getvalue()))
+              print('EMBEDDED',name,len(image_bytes))
           out.append('<p><a href="https://www.esmadrid.com/sites/default/files/guia_madrid.pdf">Guía oficial de Madrid — referencia editorial</a></p></html>')
           r['publication_allowed']=False
           Path('saved/madrid-final.html').write_text(''.join(out),encoding='utf-8')
@@ -60,6 +83,7 @@ jobs:
           assert ''.join(out).count('data:image/webp;base64,')==5
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: madrid-final-editorial
           path: saved/
