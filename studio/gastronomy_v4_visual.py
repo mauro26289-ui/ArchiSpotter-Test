@@ -30,8 +30,8 @@ def review(path, transport=paid_request, budget=10):
             key=hashlib.sha256(json.dumps([dish["name"],dish.get("languages",{}),url],sort_keys=True).encode()).hexdigest()
             if key not in cache:
                 if calls>=budget:
-                    save(path,report)
-                    return report
+                    # Uncached candidates must not block free recovery of later cached reviews.
+                    continue
                 prompt="Assess the actual photograph against this dish identity. Reject unrelated food, ingredients alone, packaging, collages and ambiguous images. For matching photos, assess sharpness, lighting and composition together on a 0–100 scale. Do not infer licensing. Dish data: "+json.dumps({"name":dish["name"],"description":dish.get("languages",{}).get("en")},ensure_ascii=False)
                 schema={"type":"object","properties":{"verdict":{"type":"string","enum":["match","mismatch","uncertain"]},"reason":{"type":"string"},"quality":{"type":"integer","minimum":0,"maximum":100}},"required":["verdict","reason","quality"],"additionalProperties":False}
                 calls+=1
