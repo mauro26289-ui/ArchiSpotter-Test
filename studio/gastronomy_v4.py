@@ -262,6 +262,19 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
     path = Path(path)
     from functools import lru_cache
     fetch = lru_cache(maxsize=128)(fetch or fetch_page)
+    if max_calls < 0:
+        raise ValueError("Request budget cannot be negative")
+    if reserve_budget not in (0, 1):
+        raise ValueError("Reserve budget must be zero or one")
+    original_transport = transport
+    actual_calls = 0
+    def bounded_transport(payload):
+        nonlocal actual_calls
+        if actual_calls >= max_calls:
+            raise ValueError("Request budget reached; no paid request sent")
+        actual_calls += 1
+        return original_transport(payload)
+    transport = bounded_transport
     calls = 0
     if path.exists():
         report = json.loads(path.read_text(encoding="utf-8"))
