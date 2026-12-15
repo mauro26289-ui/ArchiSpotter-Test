@@ -1,0 +1,76 @@
+name: Vienna V4 live acceptance
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/vienna-v4-live.yml']
+permissions:
+  contents: read
+jobs:
+  vienna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Bounded research and photo review
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          mkdir -p saved
+          PYTHONPATH=studio python - <<'PY'
+          import os,json
+          from pathlib import Path
+          from gastronomy_v4 import run
+          from gastronomy_v4_api import paid_request
+          from gastronomy_v4_images import discover
+          from gastronomy_v4_visual import review
+          from gastronomy_v4_licenses import audit
+          from gastronomy_v4_photo_selection import propose
+          assert os.environ.get("OPENAI_API_KEY"), "Missing API key"
+          p=Path("saved/report.json")
+          count=0
+          def bounded(payload):
+              global count
+              if count>=9: raise RuntimeError("Research budget exhausted")
+              count+=1
+              return paid_request(payload)
+          try:
+              run("Vienna","Austria",p,transport=bounded,max_calls=9,reserve_budget=1)
+              discover(p)
+              review(p,budget=10)
+              audit(p)
+              propose(p)
+          finally:
+              print("Research logical requests:",count)
+          PY
+      - name: Export review HTML
+        if: always()
+        run: |
+          PYTHONPATH=studio python - <<'PY'
+          import json,html
+          from pathlib import Path
+          from gastronomy_v4_html import render
+          p=Path("saved/report.json")
+          if p.exists():
+              r=json.loads(p.read_text())
+              render(p,Path("saved/vienna.html"))
+              out=Path("saved/vienna.html")
+              s=out.read_text()
+              cards=[]
+              for d in r["dishes"]:
+                  c=d.get("automatic_photo_proposal") or {}
+                  if c:
+                      u=c.get("image_url","")
+                      if u.startswith("https://"):
+                          cards.append('<article><h2>'+html.escape(d["name"])+'</h2><img src="'+html.escape(u,quote=True)+'"><p>Proposed photo — pending editorial approval</p><p>'+html.escape(str(c.get("license_check",{}).get("author","")))+'</p><a href="'+html.escape(c["page"],quote=True)+'">Original</a> · <a href="'+html.escape(c["license_check"]["license_url"],quote=True)+'">License</a></article>')
+              out.write_text(s+'<h2>Photo proposals</h2>'+''.join(cards))
+              print("Dishes:",len(r["dishes"]),"Reserves:",len(r["reserves"]),"Photo proposals:",len(cards))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vienna-v4-review
+          path: saved/
