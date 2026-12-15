@@ -258,3 +258,25 @@ class StrictResearchBudgetTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Reserve budget"):
                     run("Vienna", "Austria", "unused.json", transport=provider, reserve_budget=budget)
                 provider.assert_not_called()
+
+
+class StrictImageBudgetTests(unittest.TestCase):
+    def test_visual_review_rejects_malformed_budgets(self):
+        from gastronomy_v4_visual import review
+        from unittest.mock import Mock
+        for budget in (True, False, -1, 1.5, float("nan"), "2", None):
+            with self.subTest(budget=budget):
+                provider = Mock()
+                with self.assertRaisesRegex(ValueError, "Image budget"):
+                    review("unused.json", transport=provider, budget=budget)
+                provider.assert_not_called()
+
+    def test_image_generation_rejects_malformed_budgets(self):
+        from gastronomy_v4_generate import generate
+        from unittest.mock import Mock
+        for budget in (True, False, -1, 1.5, float("nan"), "2", None):
+            with self.subTest(budget=budget):
+                provider = Mock()
+                with self.assertRaisesRegex(ValueError, "Image budget"):
+                    generate("unused.json", transport=provider, budget=budget)
+                provider.assert_not_called()
