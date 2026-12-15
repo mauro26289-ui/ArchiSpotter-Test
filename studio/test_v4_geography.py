@@ -87,3 +87,20 @@ class GeographyTests(unittest.TestCase):
         self.assertEqual(set(report["geographic_source_audit"]),{"Cocido","Callos"})
         self.assertEqual(report["dishes"],[{"name":"Cocido","image":"approved"}])
         self.assertNotIn("geographic_approval",b)
+
+
+    def test_search_to_approved_reserve(self):
+        from gastronomy_v4_geography import discover_reserves, auto_approve_selection
+        r={"city":"Madrid","country":"España","active":["A"],"reserves":[],"entries":{"A":{"name":"A"}}}
+        candidate={"name":"Cocido","origin":"Madrid","selection_sources":["https://one.example/a","https://two.example/b"]}
+        discover_reserves(r,lambda *args:[candidate],1)
+        auto_approve_selection(r,lambda url:"Cocido es un plato típico de Madrid.")
+        self.assertEqual(r["reserves"],["Cocido"])
+        self.assertEqual(r["reserve_deficit"],1)
+        self.assertEqual(r["pending_reserve_candidates"],[])
+    def test_negative_claim_not_approved(self):
+        from gastronomy_v4_geography import auto_approve_selection
+        candidate={"name":"Cocido","origin":"Madrid","selection_sources":["https://one.example/a","https://two.example/b"]}
+        r={"city":"Madrid","country":"España","active":[],"reserves":[],"entries":{},"pending_reserve_candidates":[candidate]}
+        auto_approve_selection(r,lambda url:"Cocido no es un plato típico de Madrid.")
+        self.assertEqual(r["reserves"],[])
