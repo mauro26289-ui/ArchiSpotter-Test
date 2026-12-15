@@ -13,10 +13,13 @@ def review(path, transport=paid_request, budget=10):
     cache=report.setdefault("visual_review_cache",{})
     calls=0
     report["visual_calls_last_run"]=0
-    for dish in report["dishes"]:
-        if dish.get("image"):
-            continue
-        for candidate in dish.get("image_candidates",[]):
+    dishes=[d for d in report["dishes"] if not d.get("image")]
+    queues=[d.get("image_candidates",[]) for d in dishes]
+    for index in range(max(map(len,queues),default=0)):
+        for dish,queue in zip(dishes,queues):
+            if index>=len(queue):
+                continue
+            candidate=queue[index]
             url=candidate.get("image_url","")
             if not url.startswith("https://"):
                 continue
