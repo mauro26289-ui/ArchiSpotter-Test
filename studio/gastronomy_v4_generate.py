@@ -13,6 +13,8 @@ def request(prompt):
         return base64.b64decode(json.load(response)["data"][0]["b64_json"],validate=True)
 
 def generate(path,budget=0,transport=request):
+    if type(budget) is not int or budget < 0:
+        raise ValueError("Image budget must be a nonnegative integer")
     path=Path(path)
     report=json.loads(path.read_text())
     ledger=report.setdefault("ai_image_attempts",{})
