@@ -1,0 +1,32 @@
+name: Madrid V4 saved audit
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/madrid-v4-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: madrid-v4-acceptance
+          run-id: 49586077209
+          github-token: ${{ github.token }}
+          path: saved
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('saved/report.json').read_text())
+          print('RESERVES',json.dumps(r.get('reserves'),ensure_ascii=False))
+          print('USAGE',json.dumps(r.get('economy_usage'),ensure_ascii=False))
+          print('VISUAL_CACHE',len(r.get('visual_review_cache',{})))
+          print('VISUAL_LAST',r.get('visual_calls_last_run'))
+          for d in r['dishes']:
+              print('DISH',json.dumps({k:d.get(k) for k in ('name','origin','presence','languages','sources','story_check','warnings','automatic_photo_proposal','image','review_ready_candidates')},ensure_ascii=False))
+              for c in d.get('image_candidates',[]):
+                  print('PHOTO',d['name'],json.dumps({k:c.get(k) for k in ('page','image_url','visual_review','license_check','visual_error')},ensure_ascii=False))
+          PY
