@@ -3,7 +3,9 @@
 var selectedCountry='',selectedCity='',backAction=null;
 var words={es:['Elige un país','Elige una ciudad','Volver a países','Volver a ciudades','Sabores de','Comer al paso','Pequeños placeres para disfrutar mientras recorres la ciudad.','A la mesa','Platos tradicionales para disfrutar sin prisa.','Contenido en preparación','Fotografías en preparación.'],en:['Choose a country','Choose a city','Back to countries','Back to cities','Flavours of','On the go','Small bites to enjoy as you explore the city.','At the table','Traditional dishes to enjoy at your leisure.','Content coming soon','Photos coming soon.'],it:['Scegli un paese','Scegli una città','Torna ai paesi','Torna alle città','Sapori di','Da mangiare al volo','Piccole delizie da gustare mentre esplori la città.','A tavola','Piatti tradizionali da gustare con calma.','Contenuti in preparazione','Foto in preparazione.']};
 function render(host,lang,reveal){
- var catalog=window.ArchiSpotterData,data=catalog.countryCitySamples,names=catalog.countryNames,w=words[lang]||words.es,i={es:0,en:1,it:2}[lang]||0;
+ var catalog=window.ArchiSpotterData,data=Object.assign({},catalog.countryCitySamples),names=Object.assign({},catalog.countryNames),w=words[lang]||words.es,i={es:0,en:1,it:2}[lang]||0;
+ names.at=names.at||['Austria','Austria','Austria'];
+ if((window.ArchiSpotterFoodCatalog||{})['at|Viena'] && !(data.at||[]).some(function(c){return c[0]==='Viena';}))data.at=(data.at||[]).concat([['Viena','Vienna','Vienna']]);
  var root=document.createElement('section');root.className='food-guide';host.replaceChildren(root);
  function add(tag,value,parent,cls){var el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;(parent||root).append(el);return el;}
  function refresh(){render(host,lang,reveal);}
