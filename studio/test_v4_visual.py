@@ -20,3 +20,24 @@ class Visual(unittest.TestCase):
                 review(p,transport,budget=1)
                 self.assertEqual(len(calls),2)
                 self.assertIsNone(json.loads(p.read_text())["dishes"][1]["image"])
+
+    def test_shared_budget_after_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"report.json"
+            p.write_text(json.dumps({"dishes":[{"name":"dish","image_candidates":[{"image_url":"https://example.org/first.jpg"}]}]}))
+            calls=[]
+            def transport(payload):
+                calls.append(payload)
+                return {}
+            with patch("gastronomy_v4_visual.output_json",return_value={"verdict":"match","reason":"fixture","quality":85}):
+                r=review(p,transport,budget=2)
+                remaining=2-r["visual_calls_last_run"]
+                self.assertEqual(remaining,1)
+                r["dishes"][0]["image_candidates"] += [{"image_url":"https://example.org/"+str(i)+".jpg"} for i in range(3)]
+                p.write_text(json.dumps(r))
+                r=review(p,transport,budget=remaining)
+                self.assertEqual(len(calls),2)
+                self.assertEqual(r["visual_calls_last_run"],1)
+                self.assertEqual(r["dishes"][0]["image_candidates"][0]["visual_review"]["quality"],85)
+                review(p,transport,budget=0)
+                self.assertEqual(len(calls),2)
