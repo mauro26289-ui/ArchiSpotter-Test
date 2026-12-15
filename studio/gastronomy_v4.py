@@ -303,6 +303,9 @@ def main(argv=None):
     if a.visual_budget:
         from gastronomy_v4_visual import review
         report = review(path, budget=a.visual_budget)
+    if a.photos:
+        from gastronomy_v4_licenses import audit
+        report = audit(path)
     print(f"{report['city']}, {report['country']}: {len(report['dishes'])} dishes saved to {path}")
     for w in report.get("warnings", []):
         print("warning:", w)
