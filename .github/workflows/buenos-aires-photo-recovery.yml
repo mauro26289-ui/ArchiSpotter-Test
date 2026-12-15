@@ -13,8 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: buenos-aires-v4
-          run-id: 49574399763
+          name: buenos-aires-photo-recovery
+          run-id: 49575512724
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: pip install Pillow
@@ -24,7 +24,7 @@ jobs:
           PYTHONPATH=studio python - <<'PY'
           import json
           from pathlib import Path
-          from gastronomy_v4 import describe
+          from gastronomy_v4 import describe, prompt, CATEGORIES
           from gastronomy_v4_images import discover
           from gastronomy_v4_licenses import audit
           p=Path('studio-output-v4/report.json')
@@ -33,7 +33,9 @@ jobs:
           r['editorial_exceptions']=[{'name':'Mate','scope':'Buenos Aires, Argentina only','reason':'User approved culturally representative national beverage; no general beverage selection policy change'}]
           r['publication_allowed']=False
           p.write_text(json.dumps(r,ensure_ascii=False,indent=2))
-          entry={'name':'Fugazzetta rellena','english_name':'Stuffed onion pizza','origin':'Buenos Aires, Argentina','presence':'Buenos Aires pizzerias','selection_sources':[]}
+          entry={'name':'Fugazzetta rellena','english_name':'Stuffed onion pizza','category':'restaurant','origin':'Buenos Aires, Argentina','presence':'Buenos Aires pizzerias','selection_sources':[]}
+          assert entry['category'] in CATEGORIES
+          prompt('Buenos Aires','Argentina',[entry])
           outcomes,usage=describe('Buenos Aires','Argentina',[entry],raw_path=p.parent/'raw-fugazzetta.json')
           result,reason=outcomes[0]
           if result is None:
