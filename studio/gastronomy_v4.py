@@ -1,4 +1,4 @@
-"""V4.1: give it a city and a country, get ten dishes, each with descriptions and a sourced story.
+"""V4.1: give it a city and a country, get five dishes, each with descriptions and a sourced story.
 
 Every dish must have a history, legend or folk custom backed by its own source page.
 A dish for which none is found is replaced by a reserve dish at once; format problems get one retry.
@@ -20,7 +20,7 @@ from gastronomy_v4_select import CATEGORIES, TITULARS, select_dishes
 from gastronomy_v4_sources import bind, consulted, host, independent_hosts, loose, output_json, weak_source
 from gastronomy_v4_verify import check_keywords, derive_keywords, fetch_page
 
-VERSION = "4.12"
+VERSION = "4.20"
 LANGS = ("es", "en", "it")
 STORY_TYPES = ["none", "history", "legend", "folklore"]
 STORY_KINDS = ("history", "legend", "folklore")
@@ -318,7 +318,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Ten dishes with descriptions and sourced stories from only a city and a country.")
+    p = argparse.ArgumentParser(description="Five dishes with descriptions and sourced stories from only a city and a country.")
     p.add_argument("--city", required=True)
     p.add_argument("--country", required=True)
     p.add_argument("--output")
