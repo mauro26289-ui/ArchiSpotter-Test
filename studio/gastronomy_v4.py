@@ -17,7 +17,7 @@ from pathlib import Path
 from gastronomy_v3 import clean_description
 from gastronomy_v4_api import model, paid_request
 from gastronomy_v4_select import CATEGORIES, TITULARS, select_dishes
-from gastronomy_v4_geography import geographic_status, replenish, discover_reserves, audit_selection
+from gastronomy_v4_geography import geographic_status, replenish, discover_reserves, audit_selection, auto_approve_selection
 from gastronomy_v4_select import search_reserves
 from gastronomy_v4_sources import bind, consulted, host, independent_hosts, loose, output_json, weak_source
 from gastronomy_v4_verify import check_keywords, derive_keywords, fetch_page
@@ -313,6 +313,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
     report["geographic_audit"] = {n: geographic_status(report["entries"][n], report["city"], report["country"]) for n in report["active"] + report["reserves"]}
     discover_reserves(report, lambda c, k, n, excluded: search_reserves(c, k, n, excluded, transport=transport), budget=reserve_budget)
     audit_selection(report, fetch)
+    auto_approve_selection(report, fetch)
     save(path, report)
     report["geographic_audit"] = {n: geographic_status(report["entries"][n], report["city"], report["country"]) for n in report["active"] + report["reserves"]}
     report["selection_complete"] = len(report["active"]) == TITULARS and report["reserve_deficit"] == 0 and all(report["entries"][n].get("geographic_approval") == "approved" and report["entries"][n].get("geographic_evidence") in report["entries"][n].get("selection_sources", []) and status != "excluded" for n, status in report["geographic_audit"].items())
