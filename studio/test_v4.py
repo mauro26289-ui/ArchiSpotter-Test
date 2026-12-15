@@ -212,10 +212,10 @@ class PaidRequestTests(unittest.TestCase):
 
 
 class SelectionTests(unittest.TestCase):
-    def test_ten_titulars_and_four_reserves_in_order_with_canonical_names(self):
+    def test_five_titulars_and_two_reserves_in_order_with_canonical_names(self):
         result = sel.parse(selection_response(), "paris", "france")
-        self.assertEqual([e["name"] for e in result["titulars"]], [f"Plat {i}" for i in range(10)])
-        self.assertEqual([e["name"] for e in result["reserves"]], [f"Plat {i}" for i in range(10, 16)])
+        self.assertEqual([e["name"] for e in result["titulars"]], [f"Plat {i}" for i in range(5)])
+        self.assertEqual([e["name"] for e in result["reserves"]], [f"Plat {i}" for i in range(5, 7)])
         self.assertEqual((result["city"], result["country"]), ("Paris", "France"))
 
     def test_unrecognized_destination_stops_before_any_more_spending(self):
@@ -244,12 +244,12 @@ class SelectionTests(unittest.TestCase):
         result = sel.parse(response(payload, sources=consulted_urls), "Paris", "France")
         self.assertIn("Plat 0", result["unsupported"])
         self.assertNotIn("Plat 0", [e["name"] for e in result["titulars"] + result["reserves"]])
-        self.assertEqual(len(result["titulars"]), 10)
+        self.assertEqual(len(result["titulars"]), 5)
 
     def test_too_few_supported_dishes_is_an_error(self):
         with self.assertRaises(ValueError) as ctx:
-            sel.parse(selection_response(count=9), "Paris", "France")
-        self.assertIn("9/10", str(ctx.exception))
+            sel.parse(selection_response(count=4), "Paris", "France")
+        self.assertIn("4/5", str(ctx.exception))
 
     def test_tasteatlas_sources_do_not_count_as_evidence(self):
         payload = selection_payload()
@@ -385,17 +385,17 @@ class RunTests(unittest.TestCase):
         self.addCleanup(self.folder.cleanup)
         self.path = Path(self.folder.name) / "out" / "report.json"
 
-    def test_city_and_country_only_gives_ten_ranked_described_dishes(self):
+    def test_city_and_country_only_gives_five_ranked_described_dishes(self):
         api = FakeApi()
         report = v4.run("paris", "france", self.path, api)
-        self.assertEqual(len(api.calls), 11)  # 1 selection + 10 single-dish descriptions
-        self.assertEqual([d["rank"] for d in report["dishes"]], list(range(1, 11)))
-        self.assertEqual([d["name"] for d in report["dishes"]], [f"Plat {i}" for i in range(10)])
+        self.assertEqual(len(api.calls), 6)  # 1 selection + 5 single-dish descriptions
+        self.assertEqual([d["rank"] for d in report["dishes"]], list(range(1, 6)))
+        self.assertEqual([d["name"] for d in report["dishes"]], [f"Plat {i}" for i in range(5)])
         self.assertEqual((report["city"], report["country"]), ("Paris", "France"))
         self.assertFalse(report["publication_allowed"])
         self.assertEqual(report["status"], "descriptions_complete_pending_photos")
         self.assertNotIn("tasteatlas", json.dumps({k: v for k, v in report.items() if k != "dishes"}).lower())
-        self.assertEqual(len(report["economy_usage"]), 11)
+        self.assertEqual(len(report["economy_usage"]), 6)
         self.assertTrue(all(d["image"] is None and d["image_status"] == "pending_photo_selection" for d in report["dishes"]))
         self.assertTrue(all(d["languages"]["en"]["history"] for d in report["dishes"]))
         self.assertEqual(list(self.path.parent.glob("*.tmp")), [])
@@ -403,7 +403,7 @@ class RunTests(unittest.TestCase):
     def test_finished_report_costs_nothing_to_rerun_even_with_different_capitalisation(self):
         v4.run("Paris", "France", self.path, FakeApi())
         report = v4.run("PARIS", "france", self.path, lambda p: self.fail("paid call"))
-        self.assertEqual(len(report["dishes"]), 10)
+        self.assertEqual(len(report["dishes"]), 5)
 
     def test_interrupted_run_resumes_with_only_the_missing_dishes(self):
         api = FakeApi(fail_on_call=3)  # selection and first batch succeed, second batch fails
@@ -412,9 +412,9 @@ class RunTests(unittest.TestCase):
         self.assertEqual(len(json.loads(self.path.read_text())["dishes"]), 1)
         api2 = FakeApi()
         report = v4.run("Paris", "France", self.path, api2)
-        self.assertEqual(api2.described, [[f"Plat {i}"] for i in range(1, 10)])
-        self.assertEqual(len(api2.calls), 9)  # nine single-dish calls, no new selection
-        self.assertEqual(len(report["dishes"]), 10)
+        self.assertEqual(api2.described, [[f"Plat {i}"] for i in range(1, 5)])
+        self.assertEqual(len(api2.calls), 4)  # four single-dish calls, no new selection
+        self.assertEqual(len(report["dishes"]), 5)
 
     def test_selection_is_not_paid_twice_after_a_crash_before_saving(self):
         api = FakeApi()
@@ -430,14 +430,14 @@ class RunTests(unittest.TestCase):
         report = v4.run("Paris", "France", self.path, api)
         names = [d["name"] for d in report["dishes"]]
         self.assertNotIn("Plat 3", names)
-        self.assertEqual(names[3], "Plat 10")
-        self.assertEqual(len(names), 10)
+        self.assertEqual(names[3], "Plat 5")
+        self.assertEqual(len(names), 5)
         self.assertIn("Plat 3", report["archived_dishes"])
         self.assertEqual(report["failures"]["Plat 3"], 2)
-        self.assertEqual([d["rank"] for d in report["dishes"]], list(range(1, 11)))
+        self.assertEqual([d["rank"] for d in report["dishes"]], list(range(1, 6)))
 
     def test_no_reserve_left_stops_with_a_clear_error_and_keeps_progress(self):
-        api = FakeApi(bad={"Plat 3"}, selection=selection_response(count=10))
+        api = FakeApi(bad={"Plat 3"}, selection=selection_response(count=5))
         with self.assertRaises(ValueError) as ctx:
             v4.run("Paris", "France", self.path, api)
         self.assertIn("no reserve", str(ctx.exception))
@@ -450,7 +450,7 @@ class RunTests(unittest.TestCase):
         self.assertIn("budget", str(ctx.exception))
         self.assertEqual(len(api.calls), 2)
         report = v4.run("Paris", "France", self.path, FakeApi())
-        self.assertEqual(len(report["dishes"]), 10)
+        self.assertEqual(len(report["dishes"]), 5)
 
     def test_a_different_destination_cannot_reuse_the_report(self):
         v4.run("Paris", "France", self.path, FakeApi())
