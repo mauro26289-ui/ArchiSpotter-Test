@@ -1,0 +1,46 @@
+name: Buenos Aires real license regression
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/buenos-aires-license-regression.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: buenos-aires-editorial
+          run-id: 49581476842
+          github-token: ${{ github.token }}
+          path: input-report
+      - run: |
+          PYTHONPATH=studio python - <<'PY'
+          import json
+          from pathlib import Path
+          from gastronomy_v4_licenses import inspect_candidate
+          from photo_license import author_name
+          assert author_name({'name':'Javier Lastras'})=='Javier Lastras'
+          assert author_name({'url':'https://example.com'})==''
+          assert author_name([{'name':'A'},'B','A'])=='A; B'
+          r=json.loads(Path('input-report/report.json').read_text())
+          results=[]
+          for d in r['dishes']:
+              c=d['image']
+              try: result=inspect_candidate(c)
+              except Exception as e: result={'status':'error','error':str(e)}
+              results.append({'dish':d['name'],'expected_author':c['author'],'result':result})
+              print('REAL_LICENSE',json.dumps(results[-1],ensure_ascii=False))
+          Path('license-regression.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+          count=sum(x['result'].get('status')=='license_candidate' for x in results)
+          print(f'VERIFIED {count}/5')
+          assert count==5,'Real license recovery incomplete; inspect evidence, do not bypass gate'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buenos-aires-license-regression
+          path: license-regression.json
