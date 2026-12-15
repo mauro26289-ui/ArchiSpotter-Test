@@ -141,3 +141,29 @@ class HardBudgetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Reserve budget"):
             run("Vienna","Austria","unused.json",transport=provider,reserve_budget=2)
         provider.assert_not_called()
+
+
+class SharedBudgetTests(unittest.TestCase):
+    def test_shared_budget_across_stages(self):
+        import os
+        from unittest.mock import patch
+        import gastronomy_v4 as v4
+        calls=[]
+        report={"city":"Vienna","country":"Austria","dishes":[]}
+        def research(city,country,path,transport,max_calls,reserve_budget):
+            self.assertEqual(max_calls,3)
+            transport({"stage":"research"})
+            return report
+        def visual(path,transport,budget):
+            self.assertLessEqual(budget,2)
+            transport({"stage":"visual"})
+            return dict(report,visual_calls_last_run=1)
+        def generate(path,transport,budget):
+            self.assertEqual(budget,1)
+            transport("image")
+            with self.assertRaisesRegex(ValueError,"budget"):
+                transport("extra")
+            return report
+        with patch.dict(os.environ,{"OPENAI_API_KEY":"fake"}), patch.object(v4,"run",side_effect=research), patch.object(v4,"paid_request",side_effect=lambda p:calls.append(p)), patch("gastronomy_v4_images.discover",return_value=report), patch("gastronomy_v4_visual.review",side_effect=visual), patch("gastronomy_v4_licenses.audit",return_value=dict(report,visual_calls_last_run=1)), patch("gastronomy_v4_photo_selection.recover_photos",return_value=report), patch("gastronomy_v4_photo_selection.propose",return_value=report), patch("gastronomy_v4_generate.generate",side_effect=generate), patch("gastronomy_v4_generate.request",side_effect=lambda p:calls.append(p)):
+            self.assertEqual(v4.main(["--city","Vienna","--country","Austria","--live","--photos","--visual-budget","1","--ai-image-budget","5","--total-budget","3"]),0)
+        self.assertEqual(calls,[{"stage":"research"},{"stage":"visual"},"image"])
