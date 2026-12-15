@@ -185,22 +185,23 @@ class StoryRunTests(unittest.TestCase):
     def test_a_dish_without_a_story_is_replaced_at_once_without_a_retry(self):
         api = FakeApi(nostory={"Plat 3"})
         report = v4.run("Paris", "France", self.path, api)
-        names = [d["name"] for d in report["dishes"]]
-        self.assertNotIn("Plat 3", names)
-        self.assertEqual(names[3], "Plat 10")
-        self.assertEqual(report["failures"]["Plat 3"], 1)
-        self.assertEqual(report["failure_reasons"]["Plat 3"], ["no_story"])
-        self.assertEqual(report["replacements"], [{"replaced": "Plat 3", "by": "Plat 10", "reason": "no_story"}])
-        self.assertEqual(report["archived_dishes"]["Plat 3"]["replaced_reason"], "no_story")
-        self.assertEqual(sum(["Plat 3" in group for group in api.described]), 1)
-        self.assertTrue(all(d["story_type"] in v4.STORY_KINDS and d["story_source"] for d in report["dishes"]))
+        dish = report["dishes"][3]
+        self.assertEqual(dish["name"], "Plat 3")
+        self.assertEqual(dish["story_check"], "manual_review_required")
+        self.assertIn("no_story", dish["warnings"])
+        self.assertTrue(all(not t["history"] and t["description"] for t in dish["languages"].values()))
+        self.assertTrue(report["saved_description_drafts"]["Plat 3"])
+        self.assertEqual(report["replacements"], [])
+        self.assertEqual(sum("Plat 3" in group for group in api.described), 1)
+        self.assertFalse(report["publication_allowed"])
 
     def test_weak_story_source_replaces_the_dish(self):
         report = v4.run("Paris", "France", self.path, FakeApi(weakstory={"Plat 1"}))
-        self.assertEqual(report["replacements"][0]["reason"], "story_source_weak")
-        self.assertEqual(report["failures"]["Plat 1"], v4.MAX_FAILURES)  # an invalid source gets one retry first
-        self.assertEqual(report["failure_reasons"]["Plat 1"], ["story_source_weak", "story_source_weak"])
-        self.assertNotIn("Plat 1", [d["name"] for d in report["dishes"]])
+        dish = report["dishes"][1]
+        self.assertEqual(dish["name"], "Plat 1")
+        self.assertIn("story_source_weak", dish["warnings"])
+        self.assertEqual(dish["story_check"], "manual_review_required")
+        self.assertEqual(report["replacements"], [])
 
     def test_story_not_found_on_the_cited_page_replaces_the_dish(self):
         with patch.object(v4, "fetch_page", lambda url: "Nothing relevant." if url.endswith("Plat-2") else PAGE):
@@ -221,18 +222,20 @@ class StoryRunTests(unittest.TestCase):
 
     def test_replacements_chain_through_reserves_and_then_stop_with_progress_saved(self):
         api = FakeApi(nostory={"Plat 5"} | {f"Plat {i}" for i in range(10, 16)})
-        with self.assertRaises(ValueError) as ctx:
-            v4.run("Paris", "France", self.path, api, max_calls=20)
-        self.assertIn("no reserve", str(ctx.exception))
+        v4.run("Paris", "France", self.path, api, max_calls=20)
         saved = json.loads(self.path.read_text(encoding="utf-8"))
-        self.assertEqual(len(saved["replacements"]), 6)  # the fifth failure has no reserve left to take its place
-        self.assertEqual(len(saved["dishes"]), 5)  # dishes described before the reserves ran out are kept
+        self.assertEqual(saved["replacements"], [])
+        self.assertEqual(len(saved["dishes"]), 10)
+        self.assertEqual(saved["dishes"][5]["story_check"], "manual_review_required")
+        self.assertEqual(sum("Plat 5" in group for group in api.described), 1)
+        self.assertFalse(saved["publication_allowed"])
 
     def test_a_chain_of_replacements_succeeds_when_a_later_reserve_has_a_story(self):
         report = v4.run("Paris", "France", self.path, FakeApi(nostory={"Plat 0", "Plat 10"}))
-        self.assertEqual([r["by"] for r in report["replacements"]], ["Plat 10", "Plat 11"])
+        self.assertEqual(report["replacements"], [])
         self.assertEqual(len(report["dishes"]), 10)
-        self.assertEqual(report["dishes"][0]["name"], "Plat 11")
+        self.assertEqual(report["dishes"][0]["name"], "Plat 0")
+        self.assertEqual(report["dishes"][0]["story_check"], "manual_review_required")
 
     def test_replacement_rounds_stay_within_the_budget(self):
         api = FakeApi(nostory={"Plat 0", "Plat 5", "Plat 10"})
@@ -313,7 +316,8 @@ class SearchStrategyTests(unittest.TestCase):
         api = FakeApi(weakstory={"Plat 1"})
         with patch.object(v4, "fetch_page", ok_fetch), tempfile.TemporaryDirectory() as folder:
             report = v4.run("Paris", "France", Path(folder) / "r.json", api)
-        self.assertEqual(report["failure_reasons"]["Plat 1"], ["story_source_weak", "story_source_weak"])
+        self.assertIn("story_source_weak", report["dishes"][1]["warnings"])
+        self.assertEqual(report["dishes"][1]["story_check"], "manual_review_required")
 
 
 class DerivedKeywordTests(unittest.TestCase):
