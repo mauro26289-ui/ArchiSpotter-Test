@@ -104,3 +104,26 @@ class GeographyTests(unittest.TestCase):
         r={"city":"Madrid","country":"España","active":[],"reserves":[],"entries":{},"pending_reserve_candidates":[candidate]}
         auto_approve_selection(r,lambda url:"Cocido no es un plato típico de Madrid.")
         self.assertEqual(r["reserves"],[])
+
+    def test_vienna_rejected_reserve_recovery(self):
+        from gastronomy_v4_geography import discover_reserves
+        r={"city":"Vienna","country":"Austria","active":["A"],"reserves":["F"],"entries":{},"dishes":[{"name":"A","image":"approved"}],"pending_reserve_candidates":[{"name":"Bosna","origin":"Vienna","selection_sources":["https://example.org"]}]}
+        calls=[]
+        def search(city,country,count,excluded):
+            calls.append((count,excluded))
+            return [{"name":"Tafelspitz","origin":"Vienna","selection_sources":["https://example.org"]}]
+        discover_reserves(r,search,1)
+        self.assertEqual(calls,[(1,["A","F","Bosna"])])
+        self.assertEqual(r["rejected_reserve_candidates"][0]["name"],"Bosna")
+        self.assertEqual(r["dishes"],[{"name":"A","image":"approved"}])
+        discover_reserves(r,search,1)
+        self.assertEqual(len(calls),1)
+
+    def test_local_tradition_without_birthplace_claim(self):
+        from gastronomy_v4_geography import auto_approve_selection
+        e={"name":"Leberkäse-Semmel","origin":"Austria","selection_sources":["https://one.example/a","https://two.example/b"]}
+        r={"city":"Vienna","country":"Austria","active":[],"reserves":[],"entries":{},"pending_reserve_candidates":[e]}
+        auto_approve_selection(r,lambda url:"Leberkäse-Semmel is a traditional street food in Vienna.")
+        self.assertEqual(r["reserves"],["Leberkäse-Semmel"])
+        self.assertEqual(e["origin"],"Austria")
+        self.assertIn("birthplace not certified",e["geographic_approval_basis"])
