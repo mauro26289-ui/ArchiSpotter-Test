@@ -22,7 +22,11 @@ def recover(path):
             if name in done: continue
             e=r["entries"][name]
             result,reason=parse(response,[e])[0]
-            if result is None: continue
+            if result is None:
+                if reason not in {"no_story", "story_source_unconsulted", "story_source_weak", "story_length"}: continue
+                draft=next((d for d in reversed(drafts.get(name,[])) if d["raw_file"]==raw.name and d["sources"]),None)
+                if not draft: continue
+                result={"category":draft["category"],"languages":{k:{"description":draft["descriptions"][k],"history":""} for k in LANGS},"sources":draft["sources"],"sources_unbound":draft["unbound_sources"],"story_type":None,"story_source":"","story_keywords":[],"warnings":[reason,"description_evidence_manual_review"]}
             result["story_check"]="manual_review_required"
             result["warnings"].append("recovered_from_saved_response")
             done[name]={"name":name,"english_name":e["english_name"],"origin":e["origin"],"presence":e["presence"],"selection_sources":e["selection_sources"],**result,"image":None,"image_status":"pending_photo_selection"}
