@@ -1,4 +1,4 @@
-name: London V4.15 unique sourced draft recovery
+name: London V4.16 offline editorial inventory
 on:
   push:
     branches: [gastronomy-v2]
@@ -16,8 +16,8 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: gastronomy-v4
-          run-id: 49556931091
+          name: london-v4-recovered
+          run-id: 49568348713
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
@@ -31,7 +31,16 @@ jobs:
           print("RECOVERED:",[d["name"] for d in r["dishes"]])
           for name,drafts in r["saved_description_drafts"].items():
               print("DRAFT EVIDENCE:",name,[(d["raw_file"],len(d["sources"]),len(d["unbound_sources"])) for d in drafts])
-          print("FAILURE REASONS:",r.get("failure_reasons"))
+          from collections import Counter
+          done={d["name"] for d in r["dishes"]}
+          print("CATEGORY COUNTS:",dict(Counter(d["category"] for d in r["dishes"])))
+          for d in r["dishes"]:
+              print("EDITORIAL:",json.dumps({k:d.get(k) for k in ("name","category","languages","sources","warnings")},ensure_ascii=False))
+          for n in r["active"]:
+              if n not in done: print("PENDING ENTRY:",json.dumps(r["entries"][n],ensure_ascii=False))
+          print("RESERVE ENTRIES:",json.dumps([r["entries"][n] for n in r["reserves"]],ensure_ascii=False))
+          assert len(done)==len(r["dishes"])
+          assert not r["publication_allowed"]
           PY
           python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/review.html
       - uses: actions/upload-artifact@v4
