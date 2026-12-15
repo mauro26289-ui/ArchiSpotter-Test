@@ -351,7 +351,13 @@ def main(argv=None):
         from gastronomy_v4_licenses import audit
         report = audit(path)
         from gastronomy_v4_photo_selection import recover_photos
+        remaining=max(0,a.visual_budget-report.get("visual_calls_last_run",0)) if a.visual_budget else 0
         report = recover_photos(path)
+        if remaining:
+            report = review(path,budget=remaining)
+            report = audit(path)
+        from gastronomy_v4_photo_selection import propose
+        report = propose(path)
     if a.ai_image_budget:
         from gastronomy_v4_generate import generate
         report = generate(path,budget=a.ai_image_budget)
