@@ -1,4 +1,4 @@
-name: London V4.16 offline editorial inventory
+name: London V4.17 editorial corrections
 on:
   push:
     branches: [gastronomy-v2]
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: london-v4-recovered
-          run-id: 49568348713
+          run-id: 49569300565
           github-token: ${{ github.token }}
           path: studio-output-v4
       - run: |
@@ -41,6 +41,7 @@ jobs:
           print("RESERVE ENTRIES:",json.dumps([r["entries"][n] for n in r["reserves"]],ensure_ascii=False))
           assert len(done)==len(r["dishes"])
           assert not r["publication_allowed"]
+          assert all(not t.get("history") for d in r["dishes"] if d.get("story_check")!="keywords_found" for t in d["languages"].values())
           PY
           python studio/gastronomy_v4_html.py studio-output-v4/report.json studio-output-v4/review.html
       - uses: actions/upload-artifact@v4
