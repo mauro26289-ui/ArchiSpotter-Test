@@ -51,6 +51,16 @@ def recover(path):
     assert len(r["active"])==len(set(r["active"]))
     assert len(r["dishes"])==len({d["name"] for d in r["dishes"]})
     r["reserves"]=[n for n in r["entries"] if n not in r["active"]]
+    for d in r["dishes"]:
+        if d.get("story_check") != "keywords_found":
+            d.setdefault("archived_history", {k:d["languages"][k].get("history","") for k in LANGS})
+            for k in LANGS: d["languages"][k]["history"]=""
+        if d["name"]=="Eton Mess":
+            for k,old,new in [("es","una textura suave","una mezcla de texturas cremosas y crujientes"),("en","until smooth","to combine creamy and crunchy textures"),("it","una consistenza liscia","un contrasto tra consistenze cremose e croccanti")]:
+                d["languages"][k]["description"]=d["languages"][k]["description"].replace(old,new)
+        if d["name"]=="Spotted Dick":
+            d["languages"]["it"]["description"]=d["languages"]["it"]["description"].replace("suet","grasso di rognone").replace("uvetta o ribes","uvetta o uva di Corinto")
+            d["languages"]["es"]["description"]=d["languages"]["es"]["description"].replace("pasas o grosellas","pasas o pasas de Corinto")
     r["status"]="recovered_pending_editorial_review"
     r["publication_allowed"]=False
     r["warnings"]=report_warnings(r)
