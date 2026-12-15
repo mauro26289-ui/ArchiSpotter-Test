@@ -2,8 +2,13 @@
 import argparse
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 from gastronomy_v3 import image_candidates, commons_candidates
 from gastronomy_v4 import save
+
+def photo_key(url):
+    p=urlsplit(url)
+    return (p.hostname,p.path)
 
 def discover(path, providers=(image_candidates, commons_candidates), retry=False):
     path=Path(path)
@@ -18,15 +23,15 @@ def discover(path, providers=(image_candidates, commons_candidates), retry=False
             continue
         candidates=[]
         errors=[]
-        seen=set()
+        seen={photo_key(c["image_url"]) for c in dish.get("rejected_photo_candidates",[]) if c.get("image_url")}
         for provider in providers:
             try:
                 for c in provider(dish["name"]):
                     if not all(c.get(k) for k in ("page","image_url","license","license_url")):
                         continue
-                    if c["image_url"] in seen:
+                    if photo_key(c["image_url"]) in seen:
                         continue
-                    seen.add(c["image_url"])
+                    seen.add(photo_key(c["image_url"]))
                     candidates.append({**c,"status":"pending_visual_and_license_review"})
             except (OSError, ValueError, RuntimeError) as exc:
                 errors.append(type(exc).__name__+": "+str(exc))
