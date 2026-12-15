@@ -1,0 +1,58 @@
+name: Madrid V4 selective correction
+on:
+  push:
+    branches: [gastronomy-v2]
+    paths: ['.github/workflows/madrid-v4-correction.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  correction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: madrid-v4-acceptance
+          run-id: 49586077209
+          github-token: ${{ github.token }}
+          path: saved
+      - name: Archive rejected dishes and research only replacements
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          PYTHONPATH=studio python - <<'PY'
+          import json
+          from pathlib import Path
+          from gastronomy_v4 import run,save
+          p=Path('saved/report.json')
+          r=json.loads(p.read_text())
+          replacements={'Tarta de Santiago':('Bocadillo de calamares','Fried squid sandwich','street_food'),'Cochinillo asado':('Huevos rotos','Broken eggs','restaurant')}
+          for old,(name,en,cat) in replacements.items():
+              d=next(d for d in r['dishes'] if d['name']==old)
+              r.setdefault('archived_dishes',{})[old]=d
+              r['dishes'].remove(d)
+              r['active'][r['active'].index(old)]=name
+              r['entries'][name]={'name':name,'english_name':en,'category':cat,'origin':'Madrid culinary tradition (editorial candidate)','presence':'Local tradition requires source confirmation','selection_sources':[]}
+              r.setdefault('replacements',[]).append({'replaced':old,'by':name,'reason':'editorial_local_identity'})
+          for d in r['dishes']:
+              if d.get('story_check')!='keywords_found':
+                  d.setdefault('archived_history',{k:v.get('history','') for k,v in d['languages'].items()})
+                  for v in d['languages'].values(): v['history']=''
+          save(p,r)
+          run('Madrid','España',p,max_calls=4)
+          from gastronomy_v4_images import discover
+          discover(p)
+          PY
+      - name: Export saved report
+        if: always()
+        run: python studio/gastronomy_v4_html.py saved/report.json saved/review.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: madrid-v4-corrected
+          path: saved/
