@@ -29,3 +29,5 @@ jobs:
         with:
           name: london-v4-recovered
           path: studio-output-v4/
+
+# V4.12: offline independent draft recovery
