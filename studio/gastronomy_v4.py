@@ -199,6 +199,15 @@ def historical_context_flags(result, page):
             if re.search(uncertainty, normalized) and any(re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", normalized) for k in anchors):
                 flags.append("historical_uncertainty_in_source")
                 break
+    # A source's claim of invention is not independent confirmation.
+    attribution = r"\b(?:claims? to have|claimed to have|claims? (?:that|it)|according to (?:the company|the restaurant)|reivindica|afirma haber|rivendica|sostiene di aver)\b"
+    if result.get("story_type") == "history" and re.search(creation, loose(story)):
+        if not re.search(r"\b(?:claims?|claimed|according to|attributed|reportedly|said to have)\b", loose(story)):
+            for sentence in re.split(r"[.!?\n]+", page):
+                normalized = loose(sentence)
+                if re.search(attribution, normalized) and any(re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", normalized) for k in anchors):
+                    flags.append("historical_attribution_requires_qualification")
+                    break
     # A denial near a cited fact warrants review, not automatic rejection.
     for sentence in re.split(r"[.!?\n]+", page):
         normalized = loose(sentence)
