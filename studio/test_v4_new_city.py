@@ -322,3 +322,51 @@ class FreePhotoPipelineTests(unittest.TestCase):
             self.assertEqual(v4.main(["--city", "Vienna", "--country", "Austria", "--live", "--photos", "--total-budget", "0"]), 0)
             self.assertEqual([c.kwargs["budget"] for c in review.call_args_list], [0, 0])
         provider.assert_not_called()
+
+
+class ResearchIsolationTests(unittest.TestCase):
+    def test_destination_paths_and_legacy_selection(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock, patch
+        import gastronomy_v4 as v4
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            legacy = {"input": {"city": "London", "country": "UK"}, "response": {"example": True}}
+            original = json.dumps(legacy)
+            (root / "raw-select.json").write_text(original)
+            provider = Mock()
+            for city, country in (("London", "UK"), ("Vienna", "Austria")):
+                report = root / (city + ".json")
+                expected = root / (report.name + ".research") / "raw-select.json"
+                with patch.object(v4, "select_dishes", side_effect=ValueError("stop after path check")) as select:
+                    with self.assertRaisesRegex(ValueError, "stop after path check"):
+                        v4.run(city, country, report, transport=provider, max_calls=0)
+                    self.assertEqual(select.call_args.args[3], expected)
+                if city == "London":
+                    self.assertEqual(json.loads(expected.read_text()), legacy)
+                else:
+                    self.assertFalse(expected.exists())
+            self.assertEqual((root / "raw-select.json").read_text(), original)
+            provider.assert_not_called()
+
+    def test_existing_scoped_selection_is_not_overwritten(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock, patch
+        import gastronomy_v4 as v4
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            report = root / "london.json"
+            scoped = root / "london.json.research" / "raw-select.json"
+            scoped.parent.mkdir()
+            scoped.write_text('{"preserved": true}')
+            (root / "raw-select.json").write_text(json.dumps({"input": {"city": "London", "country": "UK"}, "response": {}}))
+            provider = Mock()
+            with patch.object(v4, "select_dishes", side_effect=ValueError("stop")):
+                with self.assertRaisesRegex(ValueError, "stop"):
+                    v4.run("London", "UK", report, transport=provider, max_calls=0)
+            self.assertEqual(json.loads(scoped.read_text()), {"preserved": True})
+            provider.assert_not_called()
