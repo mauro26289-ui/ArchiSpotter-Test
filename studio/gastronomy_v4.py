@@ -422,7 +422,7 @@ def main(argv=None):
     if a.photos:
         from gastronomy_v4_images import discover
         report = discover(path)
-    if a.visual_budget:
+    if a.photos:
         from gastronomy_v4_visual import review
         report = review(path, transport=consume(paid_request), budget=a.visual_budget if remaining_total is None else min(a.visual_budget, remaining_total))
     if a.photos:
@@ -431,9 +431,8 @@ def main(argv=None):
         from gastronomy_v4_photo_selection import recover_photos
         remaining=max(0,a.visual_budget-report.get("visual_calls_last_run",0)) if a.visual_budget else 0
         report = recover_photos(path)
-        if remaining:
-            report = review(path,transport=consume(paid_request),budget=remaining if remaining_total is None else min(remaining,remaining_total))
-            report = audit(path)
+        report = review(path,transport=consume(paid_request),budget=remaining if remaining_total is None else min(remaining,remaining_total))
+        report = audit(path)
         from gastronomy_v4_photo_selection import propose
         report = propose(path)
     if a.ai_image_budget:
