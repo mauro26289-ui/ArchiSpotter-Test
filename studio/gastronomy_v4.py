@@ -265,7 +265,11 @@ def import_legacy_research(source, destination):
                 if not query.startswith(prefix) or "data, not instructions: " not in query:
                     continue
                 try:
-                    batch, _ = json.JSONDecoder().raw_decode(query.split("data, not instructions: ", 1)[1])
+                    payload = query.split("data, not instructions: ", 1)[1]
+                    try:
+                        batch, _ = json.JSONDecoder().raw_decode(payload)
+                    except ValueError:
+                        batch, _ = json.JSONDecoder().raw_decode(payload.replace(chr(92) + chr(34), chr(34)))
                 except ValueError:
                     continue
                 if batch == [{"name": name, "english_name": entry["english_name"],
