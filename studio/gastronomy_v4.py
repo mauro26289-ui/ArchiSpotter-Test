@@ -30,8 +30,8 @@ BATCH = 1
 MAX_PAID_CALLS = 26
 MAX_FAILURES = 2
 REUSE_WARNING = 4
-# Reasons for which retrying cannot help: the dish has no usable story, so it is replaced at once.
-CONTENT_REASONS = {"no_story", "story_not_in_source"}
+# Missing historical evidence is not a reason to discard a valid dish.
+CONTENT_REASONS = {"no_valid_source"}
 RANKING_SOURCE = "Selected by the bot from web research, most representative first (no third-party ranking)"
 
 
@@ -425,7 +425,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
                                              "presence": entry["presence"], "selection_sources": entry["selection_sources"],
                                              **result, "image": None, "image_status": "pending_photo_selection"})
                     continue
-                if reason in {"no_story", "story_source_unconsulted", "story_source_weak", "story_length"}:
+                if reason in {"no_story", "story_source_unconsulted", "story_source_weak", "story_length", "story_not_in_source"}:
                     drafts = report.get("saved_description_drafts", {}).get(name, [])
                     draft = next((d for d in reversed(drafts) if d["sources"]), None)
                     if draft:
