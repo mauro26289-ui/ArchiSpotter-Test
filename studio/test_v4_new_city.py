@@ -563,3 +563,30 @@ class HistoricalAttributionTests(unittest.TestCase):
         result = {"story_type": "history", "languages": {"en": {"history": "The shop invented it in 1738."}}}
         for page in ("La tienda reivindica su creación en 1738.", "Il negozio rivendica la creazione nel 1738."):
             self.assertIn("historical_attribution_requires_qualification", v4.historical_context_flags(result, page))
+
+
+class HistoricalTranslationQualificationTests(unittest.TestCase):
+    def flags(self, es, en, it):
+        result = {"story_type": "history", "languages": {
+            "es": {"history": es}, "en": {"history": en}, "it": {"history": it}}}
+        return v4.historical_context_flags(result, "Recorded in 1738.")
+
+    def test_missing_english_qualification(self):
+        self.assertIn("historical_translation_qualification_mismatch", self.flags(
+            "Según la leyenda, en 1738.", "Created in 1738.", "Secondo la leggenda, nel 1738."))
+
+    def test_missing_spanish_qualification(self):
+        self.assertIn("historical_translation_qualification_mismatch", self.flags(
+            "Creado en 1738.", "According to legend, in 1738.", "Secondo la leggenda, nel 1738."))
+
+    def test_missing_italian_qualification(self):
+        self.assertIn("historical_translation_qualification_mismatch", self.flags(
+            "Según la leyenda, en 1738.", "According to legend, in 1738.", "Creato nel 1738."))
+
+    def test_consistent_qualification(self):
+        self.assertNotIn("historical_translation_qualification_mismatch", self.flags(
+            "Según la leyenda, en 1738.", "According to legend, in 1738.", "Secondo la leggenda, nel 1738."))
+
+    def test_consistent_documented_fact(self):
+        self.assertNotIn("historical_translation_qualification_mismatch", self.flags(
+            "Documentado en 1738.", "Recorded in 1738.", "Documentato nel 1738."))
