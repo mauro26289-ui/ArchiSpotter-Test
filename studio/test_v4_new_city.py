@@ -468,3 +468,24 @@ class MultilingualGeographyTests(unittest.TestCase):
 
     def test_single_source_not_enough(self):
         self.assertIsNone(self.audit(["Example is a classic dish in London.", "Unrelated text."]))
+
+
+class HistoricalFalsePositiveTests(unittest.TestCase):
+    def test_scattered_names_do_not_match(self):
+        from gastronomy_v4_verify import check_keywords
+        passed, found, missing = check_keywords(["Joseph Malin", "1860"], "Joseph Smith met John Malin in 1860.")
+        self.assertFalse(passed)
+        self.assertEqual(found, ["1860"])
+        self.assertEqual(missing, ["Joseph Malin"])
+
+    def test_reversed_names_do_not_match(self):
+        from gastronomy_v4_verify import check_keywords
+        self.assertFalse(check_keywords(["Joseph Malin", "1860"], "Malin Joseph was mentioned in 1860.")[0])
+
+    def test_exact_name_and_year_match(self):
+        from gastronomy_v4_verify import check_keywords
+        self.assertTrue(check_keywords(["Joseph Malin", "1860"], "Joseph Malin was mentioned in 1860.")[0])
+
+    def test_year_substring_does_not_match(self):
+        from gastronomy_v4_verify import check_keywords
+        self.assertFalse(check_keywords(["Joseph Malin", "1860"], "Joseph Malin appears in reference 18601.")[0])
