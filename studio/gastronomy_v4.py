@@ -266,6 +266,8 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         raise ValueError("Request budget must be a nonnegative integer")
     if type(reserve_budget) is not int or reserve_budget not in (0, 1):
         raise ValueError("Reserve budget must be zero or one")
+    # Isolate raw research by report; leave legacy files untouched.
+    research_dir = path.parent / (path.name + ".research")
     original_transport = transport
     actual_calls = 0
     def bounded_transport(payload):
@@ -284,7 +286,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         report.setdefault("replacements", [])
         report.setdefault("failure_reasons", {})
     else:
-        selection, usage = select_dishes(city, country, transport, path.parent / "raw-select.json")
+        selection, usage = select_dishes(city, country, transport, research_dir / "raw-select.json")
         calls += 0 if usage.get("reused_raw_response") else 1
         report = new_report(city, country, selection)
         report["economy_usage"].append(usage)
@@ -300,11 +302,11 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
             raise ValueError("Request budget reached; progress saved, rerun to continue")
         batch = [report["entries"][n] for n in pending[:BATCH]]
         outcomes, usage = describe(report["city"], report["country"], batch, transport,
-                                   path.parent / f"raw-describe-{len(report['economy_usage'])}.json", fetch)
+                                   research_dir / f"raw-describe-{len(report['economy_usage'])}.json", fetch)
         calls += 1
         report["economy_usage"].append(usage)
         # Preserve independent drafts even when historical validation rejects the response.
-        raw_path = path.parent / f"raw-describe-{len(report['economy_usage'])-1}.json"
+        raw_path = research_dir / f"raw-describe-{len(report['economy_usage'])-1}.json"
         if raw_path.exists():
             raw = json.loads(raw_path.read_text(encoding="utf-8"))
             drafts = report.setdefault("saved_description_drafts", {})
