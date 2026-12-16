@@ -489,3 +489,20 @@ class HistoricalFalsePositiveTests(unittest.TestCase):
     def test_year_substring_does_not_match(self):
         from gastronomy_v4_verify import check_keywords
         self.assertFalse(check_keywords(["Joseph Malin", "1860"], "Joseph Malin appears in reference 18601.")[0])
+
+
+class HistoricalContradictionTests(unittest.TestCase):
+    def flags(self, page):
+        return v4.historical_context_flags({"story_type": "history", "story_keywords": ["Joseph Malin"], "languages": {"en": {"history": "Joseph Malin invented the dish."}}}, page)
+
+    def test_english_denial(self):
+        self.assertIn("historical_possible_contradiction", self.flags("Joseph Malin did not invent the dish."))
+
+    def test_spanish_denial(self):
+        self.assertIn("historical_possible_contradiction", self.flags("No fue Joseph Malin quien inventó el plato."))
+
+    def test_italian_denial(self):
+        self.assertIn("historical_possible_contradiction", self.flags("Non fu Joseph Malin a inventare il piatto."))
+
+    def test_affirmative_and_unrelated_denial(self):
+        self.assertNotIn("historical_possible_contradiction", self.flags("Joseph Malin invented the dish. John never visited Paris."))
