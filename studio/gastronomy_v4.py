@@ -206,9 +206,17 @@ def describe(city, country, entries, transport=paid_request, raw_path=None, fetc
     cached = None
     if raw_path and Path(raw_path).exists():
         saved = json.loads(Path(raw_path).read_text(encoding="utf-8"))
-        if saved.get("research_identity") != identity:
-            raise ValueError("Saved description identity mismatch; review required")
-        cached = saved["response"]
+        if "research_identity" in saved:
+            if saved["research_identity"] != identity:
+                raise ValueError("Saved description identity mismatch; review required")
+            cached = saved["response"]
+        else:
+            # Earlier scoped files contain the raw response without an identity envelope.
+            # Require the original request text to establish the exact destination and batch.
+            if saved.get("input") != prompt(city, country, entries):
+                raise ValueError("Legacy description requires verified request identity")
+            cached = saved
+            save(raw_path, {"research_identity": identity, "response": cached})
     response = cached if cached is not None else transport({
         "model": model(), "tools": [{"type": "web_search", "search_context_size": "medium"}],
         "tool_choice": "required", "include": ["web_search_call.action.sources"],
