@@ -201,7 +201,15 @@ def quarantine_unverified_history(report):
 
 
 def describe(city, country, entries, transport=paid_request, raw_path=None, fetch=fetch_page):
-    response = transport({
+    # A scoped response is reusable only when its request identity matches.
+    identity = {"city": city, "country": country, "entries": entries}
+    cached = None
+    if raw_path and Path(raw_path).exists():
+        saved = json.loads(Path(raw_path).read_text(encoding="utf-8"))
+        if saved.get("research_identity") != identity:
+            raise ValueError("Saved description identity mismatch; review required")
+        cached = saved["response"]
+    response = cached if cached is not None else transport({
         "model": model(), "tools": [{"type": "web_search", "search_context_size": "medium"}],
         "tool_choice": "required", "include": ["web_search_call.action.sources"],
         "text": {"format": {"type": "json_schema", "name": "gastronomy_descriptions", "strict": True, "schema": schema()}},
@@ -210,11 +218,13 @@ def describe(city, country, entries, transport=paid_request, raw_path=None, fetc
     if raw_path:
         raw_path = Path(raw_path)
         raw_path.parent.mkdir(parents=True, exist_ok=True)
-        raw_path.write_text(json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8")
+        if cached is None:
+            save(raw_path, {"research_identity": identity, "response": response})
     outcomes, pages = verify_stories(parse(response, entries), fetch)
     usage = {"stage": "describe", "usage": response.get("usage", {}), "names": [e["name"] for e in entries],
              "web_search_calls": sum(i.get("type") == "web_search_call" for i in response.get("output", [])),
              "story_pages_fetched": pages}
+    usage["reused_raw_response"] = cached is not None
     return outcomes, usage
 
 
@@ -309,17 +319,15 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         pending.sort(key=lambda n: report["failures"].get(n, 0))
         if not pending:
             break
-        if calls >= max_calls:
-            raise ValueError("Request budget reached; progress saved, rerun to continue")
         batch = [report["entries"][n] for n in pending[:BATCH]]
         outcomes, usage = describe(report["city"], report["country"], batch, transport,
                                    research_dir / f"raw-describe-{len(report['economy_usage'])}.json", fetch)
-        calls += 1
+        calls += 0 if usage.get("reused_raw_response") else 1
         report["economy_usage"].append(usage)
         # Preserve independent drafts even when historical validation rejects the response.
         raw_path = research_dir / f"raw-describe-{len(report['economy_usage'])-1}.json"
         if raw_path.exists():
-            raw = json.loads(raw_path.read_text(encoding="utf-8"))
+            raw = json.loads(raw_path.read_text(encoding="utf-8"))["response"]
             drafts = report.setdefault("saved_description_drafts", {})
             for item in output_json(raw).get("dishes", []):
                 if not isinstance(item, dict) or item.get("name") not in pending[:BATCH]:
