@@ -181,7 +181,7 @@ def historical_context_flags(result, page):
     if years - set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", page)):
         flags.append("historical_year_missing")
     uncertainty = r"\b(?:legend|myth|disputed|unproven|allegedly|leyenda|mito|supuestamente|leggenda|presumibilmente|controverso)\b"
-    anchors = [loose(k) for k in result.get("story_keywords", []) if loose(k)]
+    anchors = sorted(set(loose(k) for k in result.get("story_keywords", []) if loose(k)) | years)
     if result.get("story_type") == "history":
         for sentence in re.split(r"[.!?\n]+", page):
             normalized = loose(sentence)
