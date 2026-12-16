@@ -370,3 +370,44 @@ class ResearchIsolationTests(unittest.TestCase):
                     v4.run("London", "UK", report, transport=provider, max_calls=0)
             self.assertEqual(json.loads(scoped.read_text()), {"preserved": True})
             provider.assert_not_called()
+
+
+class SavedDescriptionRecoveryTests(unittest.TestCase):
+    def test_recover_current_and_verified_legacy_formats(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock, patch
+        import gastronomy_v4 as v4
+        entries = [{"name": "Example", "english_name": "Example", "category": "restaurant", "origin": "London"}]
+        identity = {"city": "London", "country": "UK", "entries": entries}
+        response = {"input": v4.prompt("London", "UK", entries), "output": []}
+        for saved in (response, {"research_identity": identity, "response": response}):
+            with self.subTest(saved=saved), TemporaryDirectory() as folder:
+                path = Path(folder) / "raw.json"
+                path.write_text(json.dumps(saved))
+                provider = Mock()
+                with patch.object(v4, "parse", return_value=[]), patch.object(v4, "verify_stories", return_value=([], 0)):
+                    outcomes, usage = v4.describe("London", "UK", entries, transport=provider, raw_path=path)
+                self.assertEqual(outcomes, [])
+                self.assertTrue(usage["reused_raw_response"])
+                self.assertEqual(json.loads(path.read_text()), {"research_identity": identity, "response": response})
+                provider.assert_not_called()
+
+    def test_unverified_legacy_and_mismatched_identity_preserved(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock
+        import gastronomy_v4 as v4
+        entries = [{"name": "Example", "english_name": "Example", "category": "restaurant", "origin": "London"}]
+        for saved in ({"output": []}, {"research_identity": {"city": "Vienna"}, "response": {}}):
+            with self.subTest(saved=saved), TemporaryDirectory() as folder:
+                path = Path(folder) / "raw.json"
+                original = json.dumps(saved)
+                path.write_text(original)
+                provider = Mock()
+                with self.assertRaises(ValueError):
+                    v4.describe("London", "UK", entries, transport=provider, raw_path=path)
+                self.assertEqual(path.read_text(), original)
+                provider.assert_not_called()
