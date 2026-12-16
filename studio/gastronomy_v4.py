@@ -289,6 +289,24 @@ def import_legacy_research(source, destination):
     return imported
 
 
+def recover_imported_description(research_dir, target, city, country, entries):
+    """Reuse imported evidence once per report, without replacing existing responses."""
+    if target.exists():
+        return False
+    identity = {"city": city, "country": country, "entries": entries}
+    used = []
+    for existing in research_dir.glob("raw-describe-*.json"):
+        saved = json.loads(existing.read_text(encoding="utf-8"))
+        if "response" in saved and saved.get("research_identity") == identity:
+            used.append(saved["response"])
+    for candidate in sorted(research_dir.glob("legacy-raw-describe-*.json")):
+        saved = json.loads(candidate.read_text(encoding="utf-8"))
+        if saved.get("research_identity") == identity and saved["response"] not in used:
+            save(target, saved)
+            return True
+    return False
+
+
 def new_report(city, country, selection):
     entries = {e["name"]: e for e in selection["titulars"] + selection["reserves"]}
     return {"city": selection["city"], "country": selection["country"], "input": {"city": city, "country": country},
@@ -374,8 +392,9 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         if not pending:
             break
         batch = [report["entries"][n] for n in pending[:BATCH]]
-        outcomes, usage = describe(report["city"], report["country"], batch, transport,
-                                   research_dir / f"raw-describe-{len(report['economy_usage'])}.json", fetch)
+        raw_target = research_dir / f"raw-describe-{len(report['economy_usage'])}.json"
+        recover_imported_description(research_dir, raw_target, report["city"], report["country"], batch)
+        outcomes, usage = describe(report["city"], report["country"], batch, transport, raw_target, fetch)
         calls += 0 if usage.get("reused_raw_response") else 1
         report["economy_usage"].append(usage)
         # Preserve independent drafts even when historical validation rejects the response.
