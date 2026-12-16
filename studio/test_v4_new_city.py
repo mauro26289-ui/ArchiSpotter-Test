@@ -506,3 +506,23 @@ class HistoricalContradictionTests(unittest.TestCase):
 
     def test_affirmative_and_unrelated_denial(self):
         self.assertNotIn("historical_possible_contradiction", self.flags("Joseph Malin invented the dish. John never visited Paris."))
+
+
+class HistoricalUncertaintyIsolationTests(unittest.TestCase):
+    def flags(self, page, kind="history"):
+        return v4.historical_context_flags({"story_type": kind, "story_keywords": ["Joseph Malin"], "languages": {"en": {"history": "Joseph Malin invented the dish in 1860."}}}, page)
+
+    def test_unrelated_legend(self):
+        self.assertNotIn("historical_uncertainty_in_source", self.flags("Joseph Malin invented the dish in 1860. A legend concerns another town."))
+
+    def test_related_uncertainty_multilingual(self):
+        for sentence in ["Legend links Joseph Malin to the dish in 1860.", "La leyenda menciona a Joseph Malin en 1860.", "La leggenda cita Joseph Malin nel 1860."]:
+            with self.subTest(sentence=sentence):
+                self.assertIn("historical_uncertainty_in_source", self.flags(sentence))
+
+    def test_documented_legend_not_treated_as_history(self):
+        self.assertNotIn("historical_uncertainty_in_source", self.flags("Legend links Joseph Malin to the dish in 1860.", "legend"))
+
+    def test_year_anchor_without_keywords(self):
+        result = {"story_type": "history", "languages": {"en": {"history": "Created in 1860."}}}
+        self.assertIn("historical_uncertainty_in_source", v4.historical_context_flags(result, "Legend dates its creation to 1860."))
