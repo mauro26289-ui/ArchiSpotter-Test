@@ -184,6 +184,17 @@ def historical_context_flags(result, page):
                         for item in result.get("languages", {}).values() if item.get("history")]
     if translated_years and any(y != translated_years[0] for y in translated_years):
         flags.append("historical_translation_year_mismatch")
+    # Preserve explicit uncertainty across translations, not just dates.
+    qualifiers = {
+        "en": r"\b(?:legend|allegedly|reportedly|according to|claims?|claimed|attributed|said to have)\b",
+        "es": r"\b(?:leyenda|supuestamente|segun|reivindica|afirma|atribuye|se dice)\b",
+        "it": r"\b(?:leggenda|presumibilmente|secondo|rivendica|sostiene|attribuisce|si dice)\b",
+    }
+    qualification = [bool(re.search(qualifiers[lang], loose(item.get("history", ""))))
+                     for lang, item in result.get("languages", {}).items()
+                     if lang in qualifiers and item.get("history")]
+    if qualification and any(qualification) and not all(qualification):
+        flags.append("historical_translation_qualification_mismatch")
     creation = r"\b(?:invented|created|originated|first made)\b"
     attestation = r"\b(?:first mention|first mentioned|first recorded|first written|earliest reference|first record)\b"
     for year in years:
