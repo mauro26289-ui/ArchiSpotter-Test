@@ -60,9 +60,9 @@ def description_item(name, bad=False, story="legend", hosts=("a.example", "b.exa
     has_story = story != "none"
     item = {"name": name, "es": words(5) if bad else words(40), "en": words(40, "word"), "it": words(40, "testo"),
             "category": "restaurant", "story_type": story,
-            "story_es": words(30) if has_story else "",
+            "story_es": ("En 1738 Alpha Duke lo creó " + words(25)) if has_story else "",
             "story_en": ("Then Alpha Duke created it in 1738 " + words(25, "story")) if has_story else "",
-            "story_it": words(30, "storia") if has_story else "",
+            "story_it": ("Nel 1738 Alpha Duke lo creò " + words(25, "storia")) if has_story else "",
             "story_source": (story_source or f"https://history.example/{slug(name)}") if has_story else "",
             "sources": [f"https://{h}/{slug(name)}" for h in hosts]}
     item.update(extra)
