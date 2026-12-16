@@ -180,8 +180,14 @@ def historical_context_flags(result, page):
     flags = []
     if years - set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", page)):
         flags.append("historical_year_missing")
-    if result.get("story_type") == "history" and re.search(r"\b(?:legend|myth|disputed|unproven|allegedly|leyenda|mito|supuestamente|leggenda|mito|presumibilmente|controverso)\b", page, re.I):
-        flags.append("historical_uncertainty_in_source")
+    uncertainty = r"\b(?:legend|myth|disputed|unproven|allegedly|leyenda|mito|supuestamente|leggenda|presumibilmente|controverso)\b"
+    anchors = [loose(k) for k in result.get("story_keywords", []) if loose(k)]
+    if result.get("story_type") == "history":
+        for sentence in re.split(r"[.!?\n]+", page):
+            normalized = loose(sentence)
+            if re.search(uncertainty, normalized) and any(re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", normalized) for k in anchors):
+                flags.append("historical_uncertainty_in_source")
+                break
     # A denial near a cited fact warrants review, not automatic rejection.
     for sentence in re.split(r"[.!?\n]+", page):
         normalized = loose(sentence)
