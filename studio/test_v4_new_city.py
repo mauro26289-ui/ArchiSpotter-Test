@@ -526,3 +526,21 @@ class HistoricalUncertaintyIsolationTests(unittest.TestCase):
     def test_year_anchor_without_keywords(self):
         result = {"story_type": "history", "languages": {"en": {"history": "Created in 1860."}}}
         self.assertIn("historical_uncertainty_in_source", v4.historical_context_flags(result, "Legend dates its creation to 1860."))
+
+
+class HistoricalAttestationTests(unittest.TestCase):
+    def test_first_mention_is_not_creation(self):
+        result = {"story_type": "history", "languages": {"en": {"history": "Eton Mess was invented in 1893."}}}
+        self.assertIn("historical_attestation_not_creation", v4.historical_context_flags(result, "Eton Mess was first mentioned in 1893."))
+
+    def test_first_mention_correctly_described(self):
+        result = {"story_type": "history", "languages": {"en": {"history": "Eton Mess was first mentioned in 1893."}}}
+        self.assertNotIn("historical_attestation_not_creation", v4.historical_context_flags(result, "Eton Mess was first mentioned in 1893."))
+
+    def test_translation_year_mismatch(self):
+        result = {"languages": {"en": {"history": "Recorded in 1893."}, "es": {"history": "Documentado en 1894."}, "it": {"history": "Documentato nel 1893."}}}
+        self.assertIn("historical_translation_year_mismatch", v4.historical_context_flags(result, "Recorded in 1893."))
+
+    def test_translation_year_agreement(self):
+        result = {"languages": {"en": {"history": "Recorded in 1893."}, "es": {"history": "Documentado en 1893."}, "it": {"history": "Documentato nel 1893."}}}
+        self.assertNotIn("historical_translation_year_mismatch", v4.historical_context_flags(result, "Recorded in 1893."))
