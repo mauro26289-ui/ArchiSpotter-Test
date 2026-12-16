@@ -286,7 +286,18 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         report.setdefault("replacements", [])
         report.setdefault("failure_reasons", {})
     else:
-        selection, usage = select_dishes(city, country, transport, research_dir / "raw-select.json")
+        selection_path = research_dir / "raw-select.json"
+        legacy_selection = path.parent / "raw-select.json"
+        # Import only legacy selection evidence explicitly bound to this destination.
+        if not selection_path.exists() and legacy_selection.exists():
+            try:
+                legacy = json.loads(legacy_selection.read_text(encoding="utf-8"))
+                saved_input = legacy["input"]
+                if (loose(saved_input["city"]), loose(saved_input["country"])) == (loose(city), loose(country)):
+                    save(selection_path, legacy)
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+        selection, usage = select_dishes(city, country, transport, selection_path)
         calls += 0 if usage.get("reused_raw_response") else 1
         report = new_report(city, country, selection)
         report["economy_usage"].append(usage)
@@ -317,7 +328,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
                 if item.get("category") not in CATEGORIES or not all(25 <= words(t) <= 65 for t in texts.values()):
                     continue
                 bound, unbound = bind(item.get("sources") or [], consulted(raw))
-                draft = {"raw_file": raw_path.name, "descriptions": texts, "category": item["category"],
+                draft = {"raw_file": str(raw_path.relative_to(path.parent)), "descriptions": texts, "category": item["category"],
                          "sources": bound, "unbound_sources": unbound,
                          "story": {k: item.get("story_" + k, "") for k in LANGS},
                          "story_source": item.get("story_source"), "publication_allowed": False}
