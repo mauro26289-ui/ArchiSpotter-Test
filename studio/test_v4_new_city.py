@@ -544,3 +544,22 @@ class HistoricalAttestationTests(unittest.TestCase):
     def test_translation_year_agreement(self):
         result = {"languages": {"en": {"history": "Recorded in 1893."}, "es": {"history": "Documentado en 1893."}, "it": {"history": "Documentato nel 1893."}}}
         self.assertNotIn("historical_translation_year_mismatch", v4.historical_context_flags(result, "Recorded in 1893."))
+
+
+class HistoricalAttributionTests(unittest.TestCase):
+    def test_unqualified_claim(self):
+        result = {"story_type": "history", "languages": {"en": {"history": "The shop invented it in 1738."}}}
+        self.assertIn("historical_attribution_requires_qualification", v4.historical_context_flags(result, "The shop claims to have invented it in 1738."))
+
+    def test_qualified_claim(self):
+        result = {"story_type": "history", "languages": {"en": {"history": "The shop claims to have invented it in 1738."}}}
+        self.assertNotIn("historical_attribution_requires_qualification", v4.historical_context_flags(result, "The shop claims to have invented it in 1738."))
+
+    def test_unrelated_claim(self):
+        result = {"story_type": "history", "languages": {"en": {"history": "The shop invented it in 1738."}}}
+        self.assertNotIn("historical_attribution_requires_qualification", v4.historical_context_flags(result, "The shop invented it in 1738. Another shop claims to have invented a cake."))
+
+    def test_multilingual_source_claim(self):
+        result = {"story_type": "history", "languages": {"en": {"history": "The shop invented it in 1738."}}}
+        for page in ("La tienda reivindica su creación en 1738.", "Il negozio rivendica la creazione nel 1738."):
+            self.assertIn("historical_attribution_requires_qualification", v4.historical_context_flags(result, page))
