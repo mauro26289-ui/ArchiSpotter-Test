@@ -140,6 +140,14 @@ def auto_approve_selection(report, fetch):
         patterns = [name+" is a traditional dish of "+city, name+" originated in "+city,
                     name+" es un plato tipico de "+city, name+" es originario de "+city]
         patterns += [name+" is a traditional specialty of "+city, name+" is a traditional street food in "+city, name+" es una especialidad tradicional de "+city]
+        # Exact affirmative alternatives: tradition does not imply birthplace.
+        patterns += [name+" is a traditional dish in "+city,
+                     name+" is a traditional specialty in "+city,
+                     name+" is a classic dish in "+city,
+                     name+" es un plato tradicional de "+city,
+                     name+" es un plato tradicional en "+city,
+                     name+" e un piatto tradizionale di "+city,
+                     name+" e un piatto tipico di "+city]
         if geographic_status(entry, report["city"], report["country"]) != "local_claim":
             patterns = [p for p in patterns if "originated in" not in p and "originario de" not in p]
         key = hashlib.sha256(json.dumps([report["city"], report["country"], name, entry.get("origin"), entry.get("selection_sources", [])], ensure_ascii=False).encode()).hexdigest()
