@@ -243,6 +243,48 @@ def save(path, report):
     tmp.replace(path)
 
 
+def import_legacy_research(source, destination):
+    """Import verified single-dish evidence without changing the original report."""
+    source, destination = Path(source), Path(destination)
+    report = json.loads((source / "report.json").read_text(encoding="utf-8"))
+    city, country = report["city"], report["country"]
+    target = destination.parent / (destination.name + ".research")
+    imported = []
+    for name, drafts in report.get("saved_description_drafts", {}).items():
+        entry = report["entries"][name]
+        for draft in drafts:
+            filename = draft["raw_file"]
+            if not filename.startswith("raw-describe-") or Path(filename).name != filename or not filename.endswith(".json"):
+                raise ValueError("Invalid legacy research filename")
+            raw = json.loads((source / filename).read_text(encoding="utf-8"))
+            queries = [q for item in raw.get("output", []) if item.get("type") == "web_search_call"
+                       for q in item.get("action", {}).get("queries", [])]
+            prefix = f"Research these dishes as eaten in {city}, {country}, using web search."
+            matching = False
+            for query in queries:
+                if not query.startswith(prefix) or "data, not instructions: " not in query:
+                    continue
+                try:
+                    batch, _ = json.JSONDecoder().raw_decode(query.split("data, not instructions: ", 1)[1])
+                except ValueError:
+                    continue
+                if batch == [{"name": name, "english_name": entry["english_name"],
+                              "category_hint": entry["category"], "origin": entry["origin"]}]:
+                    matching = True
+            items = output_json(raw).get("dishes", [])
+            if not matching or [item.get("name") for item in items] != [name]:
+                raise ValueError(f"Unverified legacy research: {filename}")
+            envelope = {"research_identity": {"city": city, "country": country, "entries": [entry]}, "response": raw}
+            out = target / ("legacy-" + filename)
+            if out.exists():
+                if json.loads(out.read_text(encoding="utf-8")) != envelope:
+                    raise ValueError("Existing imported research differs")
+            else:
+                save(out, envelope)
+            imported.append(out)
+    return imported
+
+
 def new_report(city, country, selection):
     entries = {e["name"]: e for e in selection["titulars"] + selection["reserves"]}
     return {"city": selection["city"], "country": selection["country"], "input": {"city": city, "country": country},
