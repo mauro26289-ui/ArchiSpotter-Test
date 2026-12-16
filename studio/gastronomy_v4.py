@@ -144,6 +144,8 @@ def verify_stories(outcomes, fetch):
         if result is None:
             verified.append((None, reason))
             continue
+        internal_flags = historical_translation_flags(result)
+        result["warnings"].extend(flag for flag in internal_flags if flag not in result["warnings"])
         if not result["story_keywords"]:
             result["story_check"] = "manual_review_required"
             verified.append((result, None))
@@ -166,20 +168,15 @@ def verify_stories(outcomes, fetch):
                 result["warnings"].append("story_evidence_manual_review")
             flags = historical_context_flags(result, pages[url])
             if flags:
-                result["warnings"].extend(flags)
+                result["warnings"].extend(flag for flag in flags if flag not in result["warnings"])
                 if passed:
                     result["story_check"] = "manual_review_required"
         verified.append((result, None))
     return verified, checked
 
 
-def historical_context_flags(result, page):
-    """Conservative screening, not semantic verification."""
-    story = result.get("languages", {}).get("en", {}).get("history", "")
-    years = set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", story))
+def historical_translation_flags(result):
     flags = []
-    if years - set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", page)):
-        flags.append("historical_year_missing")
     translated_years = [set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", item.get("history", "")))
                         for item in result.get("languages", {}).values() if item.get("history")]
     if translated_years and any(y != translated_years[0] for y in translated_years):
@@ -195,6 +192,16 @@ def historical_context_flags(result, page):
                      if lang in qualifiers and item.get("history")]
     if qualification and any(qualification) and not all(qualification):
         flags.append("historical_translation_qualification_mismatch")
+    return flags
+
+
+def historical_context_flags(result, page):
+    """Conservative screening, not semantic verification."""
+    story = result.get("languages", {}).get("en", {}).get("history", "")
+    years = set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", story))
+    flags = historical_translation_flags(result)
+    if years - set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", page)):
+        flags.append("historical_year_missing")
     creation = r"\b(?:invented|created|originated|first made)\b"
     attestation = r"\b(?:first mention|first mentioned|first recorded|first written|earliest reference|first record)\b"
     for year in years:
