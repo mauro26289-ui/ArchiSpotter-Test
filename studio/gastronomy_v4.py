@@ -182,6 +182,14 @@ def historical_context_flags(result, page):
         flags.append("historical_year_missing")
     if result.get("story_type") == "history" and re.search(r"\b(?:legend|myth|disputed|unproven|allegedly)\b", page, re.I):
         flags.append("historical_uncertainty_in_source")
+    # A denial near a cited fact warrants review, not automatic rejection.
+    for sentence in re.split(r"[.!?\n]+", page):
+        normalized = loose(sentence)
+        denial = re.search(r"\b(?:never|did not|was not|were not|no evidence|not invented|not originated|no fue|no hay pruebas|non fu|non ci sono prove)\b", normalized)
+        if denial and any(re.search(r"(?<!\w)" + re.escape(loose(k)) + r"(?!\w)", normalized)
+                          for k in result.get("story_keywords", []) if loose(k)):
+            flags.append("historical_possible_contradiction")
+            break
     return flags
 
 
