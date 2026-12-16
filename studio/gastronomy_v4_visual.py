@@ -29,6 +29,9 @@ def review(path, transport=paid_request, budget=10):
                 continue
             key=hashlib.sha256(json.dumps([dish["name"],dish.get("languages",{}),url],sort_keys=True).encode()).hexdigest()
             if key not in cache:
+                # Preserve ambiguous failed attempts across runs; do not pay twice automatically.
+                if candidate.get("visual_error"):
+                    continue
                 if calls>=budget:
                     # Uncached candidates must not block free recovery of later cached reviews.
                     continue
