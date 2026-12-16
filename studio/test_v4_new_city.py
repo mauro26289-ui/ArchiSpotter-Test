@@ -411,3 +411,39 @@ class SavedDescriptionRecoveryTests(unittest.TestCase):
                     v4.describe("London", "UK", entries, transport=provider, raw_path=path)
                 self.assertEqual(path.read_text(), original)
                 provider.assert_not_called()
+
+
+class ImportedResearchIntegrationTests(unittest.TestCase):
+    def test_imported_response_recovered_without_provider(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import Mock, patch
+        import gastronomy_v4 as v4
+        entries = [{"name": "Example"}]
+        identity = {"city": "London", "country": "UK", "entries": entries}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            target = root / "raw-describe-1.json"
+            v4.save(root / "legacy-raw-describe-1.json", {"research_identity": identity, "response": {"output": []}})
+            self.assertTrue(v4.recover_imported_description(root, target, "London", "UK", entries))
+            provider = Mock()
+            with patch.object(v4, "parse", return_value=[]), patch.object(v4, "verify_stories", return_value=([], 0)):
+                _, usage = v4.describe("London", "UK", entries, transport=provider, raw_path=target)
+            self.assertTrue(usage["reused_raw_response"])
+            provider.assert_not_called()
+            self.assertFalse(v4.recover_imported_description(root, root / "raw-describe-2.json", "London", "UK", entries))
+
+    def test_imported_response_cannot_cross_destinations_or_replace_target(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import gastronomy_v4 as v4
+        entries = [{"name": "Example"}]
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            target = root / "raw-describe-1.json"
+            v4.save(root / "legacy-raw-describe-1.json", {"research_identity": {"city": "London", "country": "UK", "entries": entries}, "response": {"output": []}})
+            self.assertFalse(v4.recover_imported_description(root, target, "Vienna", "Austria", entries))
+            self.assertFalse(target.exists())
+            target.write_text("original")
+            self.assertFalse(v4.recover_imported_description(root, target, "London", "UK", entries))
+            self.assertEqual(target.read_text(), "original")
