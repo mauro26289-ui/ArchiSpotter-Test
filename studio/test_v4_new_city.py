@@ -156,6 +156,8 @@ class SharedBudgetTests(unittest.TestCase):
             return report
         def visual(path,transport,budget):
             self.assertLessEqual(budget,2)
+            if budget == 0:
+                return dict(report,visual_calls_last_run=0)
             transport({"stage":"visual"})
             return dict(report,visual_calls_last_run=1)
         def generate(path,transport,budget):
@@ -306,4 +308,17 @@ class FreeVisualRecoveryTests(unittest.TestCase):
             self.assertEqual(candidates[1]["visual_review"], cached)
             self.assertEqual(result["visual_calls_last_run"], 0)
             self.assertEqual(json.loads(path.read_text()), result)
+        provider.assert_not_called()
+
+
+class FreePhotoPipelineTests(unittest.TestCase):
+    def test_photo_pipeline_recovers_visual_cache_without_paid_budget(self):
+        import os
+        from unittest.mock import patch, Mock
+        import gastronomy_v4 as v4
+        report = {"city": "Vienna", "country": "Austria", "dishes": []}
+        provider = Mock(side_effect=AssertionError("Paid call forbidden"))
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "fake"}), patch.object(v4, "run", return_value=report), patch.object(v4, "paid_request", provider), patch("gastronomy_v4_images.discover", return_value=report), patch("gastronomy_v4_visual.review", return_value=report) as review, patch("gastronomy_v4_licenses.audit", return_value=report), patch("gastronomy_v4_photo_selection.recover_photos", return_value=report), patch("gastronomy_v4_photo_selection.propose", return_value=report):
+            self.assertEqual(v4.main(["--city", "Vienna", "--country", "Austria", "--live", "--photos", "--total-budget", "0"]), 0)
+            self.assertEqual([c.kwargs["budget"] for c in review.call_args_list], [0, 0])
         provider.assert_not_called()
