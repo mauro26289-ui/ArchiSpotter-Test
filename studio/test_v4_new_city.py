@@ -447,3 +447,24 @@ class ImportedResearchIntegrationTests(unittest.TestCase):
             target.write_text("original")
             self.assertFalse(v4.recover_imported_description(root, target, "London", "UK", entries))
             self.assertEqual(target.read_text(), "original")
+
+
+class MultilingualGeographyTests(unittest.TestCase):
+    def audit(self, sentences):
+        from gastronomy_v4_geography import auto_approve_selection
+        urls = ["https://one.example/a", "https://two.example/b"]
+        entry = {"name": "Example", "origin": "UK", "selection_sources": urls}
+        report = {"city": "London", "country": "UK", "active": ["Example"], "reserves": [], "entries": {"Example": entry}}
+        auto_approve_selection(report, dict(zip(urls, sentences)).__getitem__)
+        return entry.get("geographic_approval")
+
+    def test_multilingual_tradition(self):
+        self.assertEqual(self.audit(["Example es un plato tradicional de London.", "Example è un piatto tradizionale di London."]), "approved")
+
+    def test_negation_and_origin_not_approved(self):
+        for sentence in ["Example is not a classic dish in London.", "Example originated in London.", "Example is a classic dish in London but not traditionally eaten there."]:
+            with self.subTest(sentence=sentence):
+                self.assertIsNone(self.audit([sentence, sentence]))
+
+    def test_single_source_not_enough(self):
+        self.assertIsNone(self.audit(["Example is a classic dish in London.", "Unrelated text."]))
