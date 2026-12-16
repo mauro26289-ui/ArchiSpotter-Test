@@ -107,7 +107,8 @@ def derive_keywords(story, dish_name="", limit=5):
 def check_keywords(keywords, text):
     """Returns (passed, found, missing) for keywords searched in a page's text."""
     words = set(tokens(text))
-    found = [k for k in keywords if (t := tokens(k)) and set(t) <= words]
+    normalized = " " + " ".join(tokens(text)) + " "
+    found = [k for k in keywords if (t := tokens(k)) and (" " + " ".join(t) + " ") in normalized]
     missing = [k for k in keywords if k not in found]
     passed = len(found) >= MIN_FOUND and len(found) / len(keywords) >= PASS_RATIO
     return passed, found, missing
