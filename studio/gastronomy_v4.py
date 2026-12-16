@@ -180,6 +180,17 @@ def historical_context_flags(result, page):
     flags = []
     if years - set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", page)):
         flags.append("historical_year_missing")
+    translated_years = [set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", item.get("history", "")))
+                        for item in result.get("languages", {}).values() if item.get("history")]
+    if translated_years and any(y != translated_years[0] for y in translated_years):
+        flags.append("historical_translation_year_mismatch")
+    creation = r"\b(?:invented|created|originated|first made)\b"
+    attestation = r"\b(?:first mention|first mentioned|first recorded|first written|earliest reference|first record)\b"
+    for year in years:
+        if any(year in sentence and re.search(creation, loose(sentence)) for sentence in re.split(r"[.!?\n]+", story)):
+            if any(year in sentence and re.search(attestation, loose(sentence)) for sentence in re.split(r"[.!?\n]+", page)):
+                flags.append("historical_attestation_not_creation")
+                break
     uncertainty = r"\b(?:legend|myth|disputed|unproven|allegedly|leyenda|mito|supuestamente|leggenda|presumibilmente|controverso)\b"
     anchors = sorted(set(loose(k) for k in result.get("story_keywords", []) if loose(k)) | years)
     if result.get("story_type") == "history":
