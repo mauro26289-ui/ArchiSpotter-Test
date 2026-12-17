@@ -629,3 +629,33 @@ class HistoricalPrecisionTests(unittest.TestCase):
     def test_translation_precision_mismatch(self):
         result = {"languages": {"es": {"history": "Hacia 1860."}, "en": {"history": "In 1860."}, "it": {"history": "Circa 1860."}}}
         self.assertIn("historical_translation_year_mismatch", v4.historical_translation_flags(result))
+
+
+class HistoricalDateRelationTests(unittest.TestCase):
+    def relation(self, a, b):
+        return v4.historical_date_relation(v4.historical_date_tokens(a), v4.historical_date_tokens(b))
+
+    def test_equivalent(self):
+        self.assertEqual(self.relation("siglo XIX", "19th century"), "equivalent")
+
+    def test_decade_overlap(self):
+        self.assertEqual(self.relation("1864", "1860s"), "precision_difference")
+
+    def test_century_overlap(self):
+        self.assertEqual(self.relation("1860", "19th century"), "precision_difference")
+
+    def test_approximate_overlap(self):
+        self.assertEqual(self.relation("1860", "around 1860"), "precision_difference")
+
+    def test_disjoint_years(self):
+        self.assertEqual(self.relation("1860", "1870"), "possible_contradiction")
+
+    def test_disjoint_century(self):
+        self.assertEqual(self.relation("1860", "18th century"), "possible_contradiction")
+
+    def test_century_boundary(self):
+        self.assertEqual(self.relation("1900", "19th century"), "precision_difference")
+        self.assertEqual(self.relation("1901", "19th century"), "possible_contradiction")
+
+    def test_missing_date(self):
+        self.assertEqual(self.relation("1860", ""), "precision_difference")
