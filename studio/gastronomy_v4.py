@@ -225,6 +225,47 @@ def historical_date_relation(left, right):
     return "precision_difference"
 
 
+def historical_identity_flags(result):
+    """Conservative lexical screening; never infer identity from capitalization alone."""
+    aliases = {
+        "london": ("london", "londres", "londra"),
+        "paris": ("paris", "parigi"),
+        "rome": ("rome", "roma"),
+        "florence": ("florence", "florencia", "firenze"),
+        "milan": ("milan", "milano"),
+        "england": ("england", "inglaterra", "inghilterra"),
+        "scotland": ("scotland", "escocia", "scozia"),
+    }
+    roles = {
+        "en": {"creation": r"invented by|created by", "attribution": r"attributed to|credited to", "documentation": r"documented by|recorded by"},
+        "es": {"creation": r"inventad[oa] por|cread[oa] por", "attribution": r"atribuid[oa] a|se atribuye a", "documentation": r"documentad[oa] por|registrad[oa] por"},
+        "it": {"creation": r"inventat[oa] da|creat[oa] da", "attribution": r"attribuit[oa] a|si attribuisce a", "documentation": r"documentat[oa] da|registrat[oa] da"},
+    }
+    places, author_roles, names = [], [], []
+    for lang, item in result.get("languages", {}).items():
+        story = item.get("history", "")
+        if not story or lang not in roles:
+            continue
+        normalized = loose(story)
+        places.append({key for key, variants in aliases.items()
+                       if any(re.search(r"(?<!\w)" + re.escape(v) + r"(?!\w)", normalized) for v in variants)})
+        author_roles.append({role for role, pattern in roles[lang].items()
+                             if re.search(r"\b(?:" + pattern + r")\b", normalized)})
+        # Only compare explicit two-part capitalized names following an attribution cue.
+        candidates = set()
+        for pattern in roles[lang].values():
+            for match in re.finditer(r"\b(?:" + pattern + r")\s+([A-ZÀ-ÖØ-Þ][\w’'-]+\s+[A-ZÀ-ÖØ-Þ][\w’'-]+)", story):
+                candidates.add(loose(match.group(1)))
+        names.append(candidates)
+    flags = []
+    for values, flag in ((places, "historical_translation_place_review"),
+                         (author_roles, "historical_translation_author_role_review"),
+                         (names, "historical_translation_person_review")):
+        if any(values) and any(value != values[0] for value in values):
+            flags.append(flag)
+    return flags
+
+
 def historical_translation_flags(result):
     flags = []
     translated_years = [historical_date_tokens(item.get("history", ""))
@@ -249,6 +290,7 @@ def historical_translation_flags(result):
                      if lang in qualifiers and item.get("history")]
     if qualification and any(qualification) and not all(qualification):
         flags.append("historical_translation_qualification_mismatch")
+    flags.extend(historical_identity_flags(result))
     return flags
 
 
