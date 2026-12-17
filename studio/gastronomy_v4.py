@@ -177,7 +177,7 @@ def verify_stories(outcomes, fetch):
 
 def historical_date_tokens(text):
     """Distinguish exact years from explicitly expressed decades."""
-    normalized = loose(text)
+    normalized = loose(re.sub(r"[\u002d\u2010-\u2015\u2212]", " ", text))
     tokens = set()
     for match in re.finditer(r"\b(1[0-9]{3}|20[0-9]{2})(s\b|\b)", normalized):
         year, suffix = match.groups()
