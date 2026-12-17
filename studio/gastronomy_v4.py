@@ -254,7 +254,7 @@ def historical_identity_flags(result):
         # Only compare explicit two-part capitalized names following an attribution cue.
         candidates = set()
         for pattern in roles[lang].values():
-            for match in re.finditer(r"\b(?:" + pattern + r")\s+([A-ZÀ-ÖØ-Þ][\w’'-]+\s+[A-ZÀ-ÖØ-Þ][\w’'-]+)", story):
+            for match in re.finditer(r"\b(?i:" + pattern + r")\s+([A-ZÀ-ÖØ-Þ][\w’'-]+\s+[A-ZÀ-ÖØ-Þ][\w’'-]+)", story):
                 candidates.add(loose(match.group(1)))
         names.append(candidates)
     flags = []
