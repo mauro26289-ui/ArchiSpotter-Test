@@ -177,7 +177,7 @@ def verify_stories(outcomes, fetch):
 
 def historical_translation_flags(result):
     flags = []
-    translated_years = [set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", item.get("history", "")))
+    translated_years = [set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})(?=s\b|\b)", item.get("history", "")))
                         for item in result.get("languages", {}).values() if item.get("history")]
     if translated_years and any(y != translated_years[0] for y in translated_years):
         flags.append("historical_translation_year_mismatch")
@@ -198,9 +198,9 @@ def historical_translation_flags(result):
 def historical_context_flags(result, page):
     """Conservative screening, not semantic verification."""
     story = result.get("languages", {}).get("en", {}).get("history", "")
-    years = set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", story))
+    years = set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})(?=s\b|\b)", story))
     flags = historical_translation_flags(result)
-    if years - set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", page)):
+    if years - set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})(?=s\b|\b)", page)):
         flags.append("historical_year_missing")
     creation = r"\b(?:invented|created|originated|first made)\b"
     attestation = r"\b(?:first mention|first mentioned|first recorded|first written|earliest reference|first record)\b"
