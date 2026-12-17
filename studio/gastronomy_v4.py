@@ -175,9 +175,21 @@ def verify_stories(outcomes, fetch):
     return verified, checked
 
 
+def historical_date_tokens(text):
+    """Distinguish exact years from explicitly expressed decades."""
+    normalized = loose(text)
+    tokens = set()
+    for match in re.finditer(r"\b(1[0-9]{3}|20[0-9]{2})(s\b|\b)", normalized):
+        year, suffix = match.groups()
+        prefix = normalized[:match.start()]
+        decade = bool(suffix) or bool(re.search(r"\b(?:decada de(?: los)?|anos|anni|decennio del|decade of(?: the)?)\s*$", prefix))
+        tokens.add(("decade" if decade else "year", year))
+    return tokens
+
+
 def historical_translation_flags(result):
     flags = []
-    translated_years = [set(re.findall(r"\b(?:1[0-9]{3}|20[0-9]{2})(?=s\b|\b)", item.get("history", "")))
+    translated_years = [historical_date_tokens(item.get("history", ""))
                         for item in result.get("languages", {}).values() if item.get("history")]
     if translated_years and any(y != translated_years[0] for y in translated_years):
         flags.append("historical_translation_year_mismatch")
