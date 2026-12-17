@@ -706,3 +706,27 @@ class HistoricalIdentityTests(unittest.TestCase):
 
     def test_no_identity_claim(self):
         self.assertEqual(self.flags("Plato tradicional.", "Traditional dish.", "Piatto tradizionale."), [])
+
+
+class HistoricalGeographicAliasTests(unittest.TestCase):
+    def flags(self, es, en, it):
+        return v4.historical_identity_flags({"languages": {lang: {"history": story}
+            for lang, story in zip(("es", "en", "it"), (es, en, it))}})
+
+    def test_southern_europe_aliases(self):
+        self.assertEqual(self.flags("Nápoles, Venecia y Atenas.", "Naples, Venice and Athens.", "Napoli, Venezia e Atene."), [])
+
+    def test_country_aliases(self):
+        self.assertEqual(self.flags("España, Alemania y Francia.", "Spain, Germany and France.", "Spagna, Germania e Francia."), [])
+
+    def test_british_isles_aliases(self):
+        self.assertEqual(self.flags("Gales, Irlanda y Reino Unido.", "Wales, Ireland and United Kingdom.", "Galles, Irlanda e Regno Unito."), [])
+
+    def test_capital_aliases(self):
+        self.assertEqual(self.flags("Lisboa, Viena y Bruselas.", "Lisbon, Vienna and Brussels.", "Lisbona, Vienna e Bruxelles."), [])
+
+    def test_different_geography(self):
+        self.assertIn("historical_translation_place_review", self.flags("En Nápoles.", "In Venice.", "A Napoli."))
+
+    def test_word_boundaries(self):
+        self.assertEqual(self.flags("Una milanesa.", "A traditional dish.", "Un piatto tradizionale."), [])
