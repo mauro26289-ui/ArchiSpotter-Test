@@ -679,3 +679,30 @@ class HistoricalCenturyHyphenTests(unittest.TestCase):
 
     def test_exact_year_range_preserved(self):
         self.assertEqual(v4.historical_date_tokens("1860–1870"), {("year", "1860"), ("year", "1870")})
+
+
+class HistoricalIdentityTests(unittest.TestCase):
+    def flags(self, es, en, it):
+        return v4.historical_identity_flags({"languages": {lang: {"history": story}
+            for lang, story in zip(("es", "en", "it"), (es, en, it))}})
+
+    def test_place_aliases(self):
+        self.assertEqual(self.flags("En Londres.", "In London.", "A Londra."), [])
+
+    def test_place_difference(self):
+        self.assertIn("historical_translation_place_review", self.flags("En Londres.", "In Paris.", "A Londra."))
+
+    def test_same_person(self):
+        self.assertEqual(self.flags("Creado por John Smith.", "Created by John Smith.", "Creato da John Smith."), [])
+
+    def test_different_person(self):
+        self.assertIn("historical_translation_person_review", self.flags("Creado por John Smith.", "Created by William Smith.", "Creato da John Smith."))
+
+    def test_attribution_not_creation(self):
+        self.assertIn("historical_translation_author_role_review", self.flags("Atribuido a John Smith.", "Created by John Smith.", "Attribuito a John Smith."))
+
+    def test_documentation_not_creation(self):
+        self.assertIn("historical_translation_author_role_review", self.flags("Documentado por John Smith.", "Created by John Smith.", "Documentato da John Smith."))
+
+    def test_no_identity_claim(self):
+        self.assertEqual(self.flags("Plato tradicional.", "Traditional dish.", "Piatto tradizionale."), [])
