@@ -183,7 +183,17 @@ def historical_date_tokens(text):
         year, suffix = match.groups()
         prefix = normalized[:match.start()]
         decade = bool(suffix) or bool(re.search(r"\b(?:decada de(?: los)?|anos|anni|decennio del|decade of(?: the)?)\s*$", prefix))
-        tokens.add(("decade" if decade else "year", year))
+        approximate = bool(re.search(r"\b(?:circa|around|about|approximately|hacia|aproximadamente|alrededor de|verso|intorno al|circa il)\s*$", prefix))
+        tokens.add(("decade" if decade else "approximate_year" if approximate else "year", year))
+    roman = {"x": 10, "xi": 11, "xii": 12, "xiii": 13, "xiv": 14, "xv": 15, "xvi": 16, "xvii": 17, "xviii": 18, "xix": 19, "xx": 20, "xxi": 21}
+    ordinal = r"(?:[0-9]{1,2}(?:st|nd|rd|th)?|[xiv]+)"
+    patterns = [r"\b(?:siglo|secolo)\s+(" + ordinal + r")\b", r"\b(" + ordinal + r")\s+(?:century|secolo)\b"]
+    for pattern in patterns:
+        for match in re.finditer(pattern, normalized):
+            value = match.group(1)
+            number = roman.get(value) if value.isalpha() else int(re.match(r"\d+", value).group())
+            if number and 1 <= number <= 21:
+                tokens.add(("century", str(number)))
     return tokens
 
 
