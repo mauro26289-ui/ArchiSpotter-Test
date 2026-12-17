@@ -659,3 +659,23 @@ class HistoricalDateRelationTests(unittest.TestCase):
 
     def test_missing_date(self):
         self.assertEqual(self.relation("1860", ""), "precision_difference")
+
+
+class HistoricalCenturyHyphenTests(unittest.TestCase):
+    def test_ascii_hyphen(self):
+        self.assertEqual(v4.historical_date_tokens("19th-century"), {("century", "19")})
+
+    def test_unicode_hyphens(self):
+        for separator in ("\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u2015", "\u2212"):
+            with self.subTest(separator=separator):
+                self.assertEqual(v4.historical_date_tokens("19th" + separator + "century"), {("century", "19")})
+
+    def test_translation_equivalence(self):
+        result = {"languages": {"es": {"history": "Siglo XIX."}, "en": {"history": "19th-century dish."}, "it": {"history": "XIX secolo."}}}
+        self.assertNotIn("historical_translation_year_mismatch", v4.historical_translation_flags(result))
+
+    def test_hyphen_does_not_hide_contradiction(self):
+        self.assertEqual(v4.historical_date_relation(v4.historical_date_tokens("18th-century"), v4.historical_date_tokens("siglo XIX")), "possible_contradiction")
+
+    def test_exact_year_range_preserved(self):
+        self.assertEqual(v4.historical_date_tokens("1860–1870"), {("year", "1860"), ("year", "1870")})
