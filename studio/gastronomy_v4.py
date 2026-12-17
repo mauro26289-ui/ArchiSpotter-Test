@@ -197,12 +197,47 @@ def historical_date_tokens(text):
     return tokens
 
 
+def historical_date_interval(token):
+    kind, value = token
+    year = int(value)
+    if kind == "century":
+        return (year - 1) * 100 + 1, year * 100
+    if kind == "decade":
+        return year, year + 9
+    if kind == "approximate_year":
+        return year - 5, year + 5
+    return year, year
+
+
+def historical_date_relation(left, right):
+    """Conservative screening: overlapping intervals are not proof of equivalence."""
+    if left == right:
+        return "equivalent"
+    if not left or not right:
+        return "precision_difference"
+    def overlaps(a, b):
+        lo, hi = historical_date_interval(a)
+        other_lo, other_hi = historical_date_interval(b)
+        return lo <= other_hi and other_lo <= hi
+    if any(not any(overlaps(a, b) for b in right) for a in left) or any(
+            not any(overlaps(a, b) for a in left) for b in right):
+        return "possible_contradiction"
+    return "precision_difference"
+
+
 def historical_translation_flags(result):
     flags = []
     translated_years = [historical_date_tokens(item.get("history", ""))
                         for item in result.get("languages", {}).values() if item.get("history")]
     if translated_years and any(y != translated_years[0] for y in translated_years):
         flags.append("historical_translation_year_mismatch")
+        relations = {historical_date_relation(a, b)
+                     for i, a in enumerate(translated_years)
+                     for b in translated_years[i + 1:]}
+        if "possible_contradiction" in relations:
+            flags.append("historical_translation_date_contradiction")
+        if "precision_difference" in relations:
+            flags.append("historical_translation_date_precision_difference")
     # Preserve explicit uncertainty across translations, not just dates.
     qualifiers = {
         "en": r"\b(?:legend|allegedly|reportedly|according to|claims?|claimed|attributed|said to have)\b",
