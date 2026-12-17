@@ -590,3 +590,19 @@ class HistoricalTranslationQualificationTests(unittest.TestCase):
     def test_consistent_documented_fact(self):
         self.assertNotIn("historical_translation_qualification_mismatch", self.flags(
             "Documentado en 1738.", "Recorded in 1738.", "Documentato nel 1738."))
+
+
+class HistoricalDecadeTests(unittest.TestCase):
+    def test_equivalent_decades(self):
+        for value in ("década de 1860", "1860s", "anni 1860"):
+            self.assertEqual(v4.historical_date_tokens(value), {("decade", "1860")})
+
+    def test_equivalent_exact_years(self):
+        for value in ("año 1860", "in 1860", "nel 1860"):
+            self.assertEqual(v4.historical_date_tokens(value), {("year", "1860")})
+
+    def test_decade_is_not_exact_year(self):
+        self.assertNotEqual(v4.historical_date_tokens("1860s"), v4.historical_date_tokens("in 1860"))
+
+    def test_different_decades(self):
+        self.assertNotEqual(v4.historical_date_tokens("década de 1860"), v4.historical_date_tokens("1870s"))
