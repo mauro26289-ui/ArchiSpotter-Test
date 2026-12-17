@@ -606,3 +606,26 @@ class HistoricalDecadeTests(unittest.TestCase):
 
     def test_different_decades(self):
         self.assertNotEqual(v4.historical_date_tokens("década de 1860"), v4.historical_date_tokens("1870s"))
+
+
+class HistoricalPrecisionTests(unittest.TestCase):
+    def test_equivalent_centuries(self):
+        for value in ("siglo XIX", "19th century", "XIX secolo"):
+            self.assertEqual(v4.historical_date_tokens(value), {("century", "19")})
+
+    def test_different_centuries(self):
+        self.assertNotEqual(v4.historical_date_tokens("siglo XIX"), v4.historical_date_tokens("18th century"))
+
+    def test_equivalent_approximate_years(self):
+        for value in ("hacia 1860", "around 1860", "circa 1860"):
+            self.assertEqual(v4.historical_date_tokens(value), {("approximate_year", "1860")})
+
+    def test_approximate_is_not_exact(self):
+        self.assertNotEqual(v4.historical_date_tokens("around 1860"), v4.historical_date_tokens("in 1860"))
+
+    def test_century_is_not_exact_year(self):
+        self.assertNotEqual(v4.historical_date_tokens("19th century"), v4.historical_date_tokens("in 1860"))
+
+    def test_translation_precision_mismatch(self):
+        result = {"languages": {"es": {"history": "Hacia 1860."}, "en": {"history": "In 1860."}, "it": {"history": "Circa 1860."}}}
+        self.assertIn("historical_translation_year_mismatch", v4.historical_translation_flags(result))
