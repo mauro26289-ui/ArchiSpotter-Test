@@ -93,6 +93,14 @@ def queries(item, city):
     return out
 
 
+def second_queries(item, city):
+    """Narrower searches used once, when every first-round candidate failed: files titled with the dish."""
+    out = []
+    for name in dict.fromkeys([item["name"], item.get("english_name") or item["name"]]):
+        out += [f'intitle:"{name}"', f'"{name}" {city}', f"{name} food"]
+    return out
+
+
 def relevance(candidate, item):
     """Cheap pre-ranking before any paid check: name match in the title, then size."""
     text = loose(candidate["title"] + " " + candidate.get("description", ""))
@@ -107,9 +115,9 @@ def relevance(candidate, item):
     return (hits, bool(candidate.get("community_quality")), landscape, min(candidate["width"], 4000))
 
 
-def find_candidates(item, city, search=commons_search):
-    found, seen, errors = [], set(), []
-    for q in queries(item, city):
+def find_candidates(item, city, search=commons_search, query_list=None, exclude=()):
+    found, seen, errors = [], set(exclude), []
+    for q in (query_list or queries(item, city)):
         try:
             results = search(q)
         except (OSError, ValueError, RuntimeError) as exc:
@@ -235,6 +243,16 @@ def choose_photo(item, city, transport=None, per_item_budget=4, search=commons_s
         if c.get("visual", {}).get("verdict") == "match" and c["visual"].get("quality", 0) >= GOOD_QUALITY:
             break
     matches = [c for c in candidates if c.get("visual", {}).get("verdict") == "match"]
+    exhausted = not matches and all("visual" in c or c.get("visual_error") for c in candidates)
+    if exhausted and transport is not None and item.get("photo_search_round", 1) < 2:
+        item["photo_search_round"] = 2
+        more, errors = find_candidates(item, city, search, second_queries(item, city),
+                                       exclude={c["id"] for c in item["photo_candidates"]})
+        item["photo_candidates"].extend(more)
+        item["photo_search_errors"] = item.get("photo_search_errors", []) + errors
+        save()
+        if more:
+            return choose_photo(item, city, transport, per_item_budget, search, save)
     best = max(matches, key=lambda c: (c["visual"]["quality"], relevance(c, item))) if matches else None
     if best and best["visual"]["quality"] >= MIN_QUALITY:
         item.update(photo=best, photo_status="verified")

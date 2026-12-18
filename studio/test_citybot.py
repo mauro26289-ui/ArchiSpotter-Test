@@ -211,6 +211,23 @@ class PhotoTests(unittest.TestCase):
         photos.choose_photo(item, "Lisboa", api, 4)
         self.assertEqual((item["photo"]["id"], api.count("photo_check")), ("g1", 1))
 
+    def test_second_search_by_title_runs_once_when_all_candidates_fail(self):
+        api = CityApi()
+        asked = []
+
+        def search(q):
+            asked.append(q)
+            return [candidate("good-bifana", True)] if q.startswith('intitle:"Bifana"') else [candidate("bad1", False)]
+        item = {"name": "Bifana", "english_name": "Pork sandwich"}
+        photos.choose_photo(item, "Lisboa", api, 4, search=search)
+        self.assertEqual((item["photo_status"], item["photo"]["id"]), ("verified", "good-bifana"))
+        self.assertIn('intitle:"Bifana"', asked)
+        rounds = len(asked)
+        photos.reject_photo(item)
+        photos.choose_photo(item, "Lisboa", api, 4, search=search)
+        self.assertEqual(len(asked), rounds)  # the second search happens only once
+        self.assertEqual(item["photo_status"], "none")
+
     def test_all_rejected_means_no_photo(self):
         api = CityApi()
         item = {"name": "Gulasch", "english_name": "Goulash"}
