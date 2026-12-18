@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from citybot.common import Budget, BudgetExhausted, load_json, save_json, slugify  # noqa: E402
 
 DEFAULT_BUDGET = 45
-DEFAULT_VISUAL_PER_ITEM = 3
+DEFAULT_VISUAL_PER_ITEM = 4
 STAGES = ("city", "gastronomy", "local", "stories", "photos", "export")
 MAX_LOCAL_ROUNDS = 2
 
@@ -62,10 +62,32 @@ def stage_stories(state, out, transport, io):
     save_json(path, report)
 
 
-def stage_photos(state, out, transport, visual_per_item, io):
+def apply_photo_edits(report, redo=(), use=()):
+    """Editor decisions from the command line: reject a photo, or pick a listed candidate."""
+    from citybot.photos import reject_photo, use_photo
+    from gastronomy_v4_sources import loose
+    dishes = {loose(d["name"]): d for d in report.get("dishes", [])}
+
+    def dish(name):
+        if loose(name) not in dishes:
+            raise ValueError(f"No dish called {name!r}; dishes: {', '.join(d['name'] for d in dishes.values())}")
+        return dishes[loose(name)]
+    for name in redo:
+        reject_photo(dish(name))
+    for pair in use:
+        name, _, candidate = pair.rpartition("=")
+        if not name or not candidate:
+            raise ValueError(f"Use DISH=CANDIDATE_ID, got {pair!r}")
+        use_photo(dish(name.strip()), candidate.strip())
+
+
+def stage_photos(state, out, transport, visual_per_item, io, edits=None):
     from citybot.photos import choose_photo
     path = out / "gastronomy.json"
     report = load_json(path)
+    edits = edits or {}
+    apply_photo_edits(report, edits.get("redo", ()), edits.get("use", ()))
+    save_json(path, report)
     paid = transport("photos") if visual_per_item > 0 else None
     for dish in report.get("dishes", []):
         dish["kind"] = "dish"
@@ -82,8 +104,10 @@ def stage_export(state, out, io):
     save_json(out / "gastronomy.json", report)
 
 
-def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_item=DEFAULT_VISUAL_PER_ITEM, io=None):
-    """io: optional network functions (fetch, search, download, convert), replaced in tests."""
+def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_item=DEFAULT_VISUAL_PER_ITEM, io=None,
+        photo_edits=None):
+    """io: optional network functions (fetch, search, download, convert), replaced in tests.
+    photo_edits: {"redo": [dish names], "use": ["dish=candidate id"]} decided by an editor."""
     io = io or {}
     out = Path(out)
     state = load_json(out / "state.json") or {"input": {"city": city, "country": country}, "stages": {}}
@@ -103,7 +127,7 @@ def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_i
              "gastronomy": lambda: stage_gastronomy(state, out, paid, budget, io),
              "local": lambda: stage_local(state, out, paid, budget, io),
              "stories": lambda: stage_stories(state, out, paid, io),
-             "photos": lambda: stage_photos(state, out, paid, visual_per_item, io),
+             "photos": lambda: stage_photos(state, out, paid, visual_per_item, io, photo_edits),
              "export": lambda: stage_export(state, out, io)}
     for name in STAGES:
         if name == "city" and state["stages"].get("city", {}).get("status") == "done":
@@ -134,6 +158,10 @@ def main(argv=None):
     p.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="Total paid requests for this city, across runs")
     p.add_argument("--visual-per-item", type=int, default=DEFAULT_VISUAL_PER_ITEM,
                    help="Paid photo checks per dish in one run (0 = propose unverified photos)")
+    p.add_argument("--redo-photo", action="append", default=[], metavar="DISH",
+                   help="Reject the current photo of DISH and pick the next best (repeatable)")
+    p.add_argument("--use-photo", action="append", default=[], metavar="DISH=ID",
+                   help="Use a specific candidate listed in review.html (repeatable)")
     a = p.parse_args(argv)
     city, country = a.city.strip(), a.country.strip()
     if not city or not country or a.budget < 0 or a.visual_per_item < 0:
@@ -151,7 +179,8 @@ def main(argv=None):
     def transport(payload):  # retry transient server errors; the budget counts one logical request
         return paid_request(payload, max_attempts=3)
 
-    state = run(city, country, out, transport, a.budget, a.visual_per_item)
+    state = run(city, country, out, transport, a.budget, a.visual_per_item,
+                photo_edits={"redo": a.redo_photo, "use": a.use_photo})
     for name in STAGES:
         info = state["stages"].get(name, {"status": "not_run"})
         print(f"{name:11} {info['status']}" + (f"  {info['error']}" if info.get("error") else ""))

@@ -29,10 +29,10 @@ def commons_page(pageid, title, license_url="https://creativecommons.org/license
                         "ImageDescription": {"value": ""}}}]}
 
 
-def candidate(cid, good, title=None):
+def candidate(cid, good, title=None, kind=None):
     return {"provider": "Wikimedia Commons", "id": cid, "title": title or f"File:{cid}.jpg",
             "page": f"https://commons.wikimedia.org/wiki/File:{cid}.jpg",
-            "image_url": f"https://upload.wikimedia.org/t/{'good' if good else 'bad'}-{cid}.jpg",
+            "image_url": f"https://upload.wikimedia.org/t/{kind or ('good' if good else 'bad')}-{cid}.jpg",
             "width": 2000, "height": 1500, "author": "Ana Foto", "license": "CC BY 4.0",
             "license_url": "https://creativecommons.org/licenses/by/4.0", "description": ""}
 
@@ -73,8 +73,9 @@ class CityApi(FakeApi):
         if name == "photo_check":
             self.calls.append(payload)
             url = payload["input"][0]["content"][1]["image_url"]
-            good = "/good-" in url
-            return response({"verdict": "match" if good else "mismatch", "reason": "r", "quality": 80 if good else 10})
+            good, mid = "/good-" in url, "/mid-" in url
+            return response({"verdict": "match" if good or mid else "mismatch", "reason": "r",
+                             "quality": 80 if good else 55 if mid else 10})
         return super().__call__(payload)
 
     def count(self, name):
@@ -143,6 +144,59 @@ class PhotoTests(unittest.TestCase):
         self.assertEqual((item["photo_status"], item["photo"]["id"], api.count("photo_check")), ("verified", "x2", 2))
         photos.choose_photo(item, "Wien", api, 3, search=fake_search)
         self.assertEqual(api.count("photo_check"), 2)
+
+    def test_mediocre_match_is_proposed_but_not_verified(self):
+        api = CityApi()
+        item = {"name": "Pastel de nata", "english_name": "Custard tart"}
+        photos.choose_photo(item, "Lisboa", api, 4, search=lambda q: [candidate("m1", False, kind="mid")])
+        self.assertEqual((item["photo_status"], item["photo"]["id"]), ("low_quality", "m1"))
+
+    def test_best_quality_wins_when_no_photo_is_excellent(self):
+        api = CityApi()
+        item = {"name": "Pastel de nata", "english_name": "Custard tart"}
+        search = lambda q: [candidate("m1", False, kind="mid"), candidate("g1", True), candidate("m2", False, kind="mid")]
+        photos.choose_photo(item, "Lisboa", api, 4, search=search)
+        self.assertEqual((item["photo_status"], item["photo"]["id"], api.count("photo_check")), ("verified", "g1", 2))
+
+    def test_editor_can_reject_a_photo_or_pick_a_candidate(self):
+        api = CityApi()
+        item = {"name": "Pastel de nata", "english_name": "Custard tart"}
+        search = lambda q: [candidate("g1", True), candidate("g2", True), candidate("g3", True)]
+        photos.choose_photo(item, "Lisboa", api, 4, search=search)
+        self.assertEqual(item["photo"]["id"], "g1")
+        photos.reject_photo(item)
+        photos.choose_photo(item, "Lisboa", api, 4, search=search)
+        self.assertEqual(item["photo"]["id"], "g2")
+        self.assertEqual([c["id"] for c in photos.alternatives(item)], ["g3"])
+        photos.use_photo(item, "g3")
+        photos.choose_photo(item, "Lisboa", api, 4, search=search)
+        self.assertEqual((item["photo"]["id"], item["photo_status"]), ("g3", "chosen_by_editor"))
+        with self.assertRaises(ValueError):
+            photos.use_photo(item, "nope")
+
+    def test_commons_quality_category_ranks_first_and_review_uses_high_detail(self):
+        plain = photos.commons_candidate(commons_page(1, "File:Pastel de nata.jpg"))
+        page = commons_page(2, "File:Pastel de nata 2.jpg")
+        page["categories"] = [{"title": "Category:Quality images"}]
+        starred = photos.commons_candidate(page)
+        item = {"name": "Pastel de nata", "english_name": "Pastel de nata"}
+        self.assertGreater(photos.relevance(starred, item), photos.relevance(plain, item))
+        sent = []
+        photos.visual_check(plain, item, lambda payload: sent.append(payload) or response(
+            {"verdict": "match", "reason": "r", "quality": 90}))
+        self.assertEqual(sent[0]["input"][0]["content"][1]["detail"], "high")
+
+    def test_reviews_from_an_older_rubric_are_redone_once(self):
+        api = CityApi()
+        old = candidate("g1", True)
+        old["visual"] = {"verdict": "match", "reason": "old", "quality": 61}
+        item = {"name": "Pastel de nata", "english_name": "Custard tart", "photo": old, "photo_status": "verified",
+                "photo_candidates": [old, candidate("g2", True)]}
+        photos.choose_photo(item, "Lisboa", api, 4)
+        self.assertEqual((item["photo_status"], api.count("photo_check")), ("verified", 1))
+        self.assertEqual(item["photo"]["visual"]["rubric"], photos.RUBRIC)
+        photos.choose_photo(item, "Lisboa", api, 4)
+        self.assertEqual(api.count("photo_check"), 1)
 
     def test_all_rejected_means_no_photo(self):
         api = CityApi()
@@ -284,6 +338,47 @@ class LocalIdentityTests(unittest.TestCase):
             self.assertEqual(state["replaced_not_local"], ["Plat 2"])
             self.assertTrue(state["summary"]["ready_to_publish"], state["summary"]["issues"])
             self.assertEqual(api.count("local_identity"), 2)
+
+    def test_unclear_verdict_is_checked_once_more_then_left_for_review(self):
+        api = CityApi(unclear={"Plat 1"})
+        with tempfile.TemporaryDirectory() as tmp:
+            self.run_bot(tmp, api)
+            self.run_bot(tmp, api)
+            self.run_bot(tmp, api)
+            self.assertEqual(api.count("local_identity"), 2)
+            self.assertEqual(self.report(tmp)["local_identity"]["Plat 1"]["attempts"], 2)
+
+    def test_selection_sources_count_as_evidence(self):
+        api = CityApi(unbound={"Plat 3"})
+        original = api.__call__
+
+        def cite_selection_page(payload):
+            result = original(payload)
+            if payload["text"]["format"]["name"] == "local_identity":
+                data = json.loads(result["output"][1]["content"][0]["text"])
+                for row in data["dishes"]:
+                    if row["name"] == "Plat 3":
+                        row["evidence_url"] = "https://tourism.example/dish-3"
+                result["output"][1]["content"][0]["text"] = json.dumps(data)
+            return result
+        with tempfile.TemporaryDirectory() as tmp:
+            state = city_bot.run("Viena", "Austria", Path(tmp) / "out", cite_selection_page, io=IO)
+            self.assertEqual(self.report(tmp)["local_identity"]["Plat 3"]["verdict"], "local_specialty")
+            self.assertTrue(state["summary"]["ready_to_publish"], state["summary"]["issues"])
+
+    def test_redo_photo_from_the_command_line(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.run_bot(tmp, api)
+            first = next(d for d in self.report(tmp)["dishes"] if d["name"] == "Plat 0")["photo"]["id"]
+            self.run_bot(tmp, api, photo_edits={"redo": ["plat 0"]})
+            dish = next(d for d in self.report(tmp)["dishes"] if d["name"] == "Plat 0")
+            self.assertNotEqual(dish["photo"]["id"], first)
+            self.assertIn(first, dish["photo_rejected"])
+            html = (Path(tmp) / "out" / "package" / "review.html").read_text()
+            self.assertIn("Otras fotos posibles", html)
+            state = self.run_bot(tmp, api, photo_edits={"redo": ["Plato inexistente"]})
+            self.assertEqual(state["stages"]["photos"]["status"], "error")
 
     def test_unclear_or_unsourced_confirmation_blocks_publication(self):
         with tempfile.TemporaryDirectory() as tmp:
