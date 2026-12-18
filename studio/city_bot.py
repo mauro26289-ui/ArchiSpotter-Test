@@ -1,0 +1,168 @@
+"""ArchiSpotter city bot. Give it a city and a country; get a package ready for review.
+
+    python studio/city_bot.py --city Viena --country Austria            # preview, no paid call
+    python studio/city_bot.py --city Viena --country Austria --live     # full run
+
+Every stage saves its progress in the output folder. Running the same command
+again resumes where it stopped and never pays twice for the same work. The
+paid-request budget is cumulative per city across all runs.
+"""
+import argparse
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from citybot.common import Budget, BudgetExhausted, load_json, save_json, slugify  # noqa: E402
+
+DEFAULT_BUDGET = 45
+DEFAULT_VISUAL_PER_ITEM = 3
+STAGES = ("city", "gastronomy", "local", "stories", "photos", "export")
+MAX_LOCAL_ROUNDS = 2
+
+
+def stage_city(state, out, transport):
+    from citybot.city import resolve
+    state["city"] = resolve(state["input"]["city"], state["input"]["country"], transport("city"),
+                            out / "research" / "city.json")
+
+
+def stage_gastronomy(state, out, transport, budget, io):
+    import gastronomy_v4
+    gastronomy_v4.run(state["input"]["city"], state["input"]["country"], out / "gastronomy.json",
+                      transport=transport("gastronomy"), max_calls=min(gastronomy_v4.MAX_PAID_CALLS, budget.remaining),
+                      fetch=io.get("fetch"), allow_partial=True)
+
+
+def stage_local(state, out, transport, budget, io):
+    """Confirm local identity; a dish judged not local is replaced and the new one researched."""
+    from citybot.local import check
+    path = out / "gastronomy.json"
+    for _ in range(MAX_LOCAL_ROUNDS):
+        report = load_json(path)
+        replaced = check(report, transport("local"), save=lambda: save_json(path, report))
+        save_json(path, report)
+        if not replaced:
+            return
+        state.setdefault("replaced_not_local", []).extend(replaced)
+        stage_gastronomy(state, out, transport, budget, io)
+
+
+def stage_stories(state, out, transport, io):
+    from citybot.stories import review_withheld
+    path = out / "gastronomy.json"
+    report = load_json(path)
+    for dish in report.get("dishes", []):
+        dish["city"] = state["city"]["names"]["en"]
+    state["stories_restored"] = review_withheld(report, transport("stories"), save=lambda: save_json(path, report),
+                                                **({"fetch": io["fetch"]} if io.get("fetch") else {}))
+    save_json(path, report)
+
+
+def stage_photos(state, out, transport, visual_per_item, io):
+    from citybot.photos import choose_photo
+    path = out / "gastronomy.json"
+    report = load_json(path)
+    paid = transport("photos") if visual_per_item > 0 else None
+    for dish in report.get("dishes", []):
+        dish["kind"] = "dish"
+        choose_photo(dish, state["city"]["names"]["local"], paid, visual_per_item,
+                     save=lambda: save_json(path, report), **({"search": io["search"]} if io.get("search") else {}))
+    state["photos"] = {d["name"]: d.get("photo_status") for d in report.get("dishes", [])}
+
+
+def stage_export(state, out, io):
+    from citybot.export import export
+    report = load_json(out / "gastronomy.json")
+    state["summary"] = export(state, report, out / "package",
+                              **{k: io[k] for k in ("download", "convert") if io.get(k)})
+    save_json(out / "gastronomy.json", report)
+
+
+def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_item=DEFAULT_VISUAL_PER_ITEM, io=None):
+    """io: optional network functions (fetch, search, download, convert), replaced in tests."""
+    io = io or {}
+    out = Path(out)
+    state = load_json(out / "state.json") or {"input": {"city": city, "country": country}, "stages": {}}
+    if state["input"] != {"city": city, "country": country}:
+        raise ValueError("This output folder belongs to another destination: "
+                         f"{state['input']['city']}, {state['input']['country']}")
+    budget = Budget(out / "research" / "budget.json", budget_limit)
+
+    def paid(stage):
+        return budget.wrap(transport, stage)
+
+    def persist():
+        state["paid_requests"] = {"spent": budget.spent, "limit": budget_limit, "by_stage": budget.data["by_stage"]}
+        save_json(out / "state.json", state)
+
+    steps = {"city": lambda: stage_city(state, out, paid),
+             "gastronomy": lambda: stage_gastronomy(state, out, paid, budget, io),
+             "local": lambda: stage_local(state, out, paid, budget, io),
+             "stories": lambda: stage_stories(state, out, paid, io),
+             "photos": lambda: stage_photos(state, out, paid, visual_per_item, io),
+             "export": lambda: stage_export(state, out, io)}
+    for name in STAGES:
+        if name == "city" and state["stages"].get("city", {}).get("status") == "done":
+            continue  # the destination never changes once recognised
+        if name != "city" and not state.get("city"):
+            break
+        try:
+            steps[name]()
+            state["stages"][name] = {"status": "done"}
+        except BudgetExhausted as exc:
+            state["stages"][name] = {"status": "budget_exhausted", "error": str(exc)}
+        except Exception as exc:  # keep going: a later stage may still produce a useful partial package
+            state["stages"][name] = {"status": "error", "error": f"{type(exc).__name__}: {exc}",
+                                     "trace": traceback.format_exc(limit=4)}
+            if name == "city":
+                persist()
+                raise
+        persist()
+    return state
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="Complete ArchiSpotter city package from a city and a country.")
+    p.add_argument("--city", required=True)
+    p.add_argument("--country", required=True)
+    p.add_argument("--output", help="Output folder (default studio-output/<city>-<country>)")
+    p.add_argument("--live", action="store_true", help="Make paid API calls; without it nothing is spent")
+    p.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="Total paid requests for this city, across runs")
+    p.add_argument("--visual-per-item", type=int, default=DEFAULT_VISUAL_PER_ITEM,
+                   help="Paid photo checks per dish in one run (0 = propose unverified photos)")
+    a = p.parse_args(argv)
+    city, country = a.city.strip(), a.country.strip()
+    if not city or not country or a.budget < 0 or a.visual_per_item < 0:
+        p.error("City and country are required; budgets must be nonnegative")
+    out = Path(a.output or f"studio-output/{slugify(city, country)}")
+    if not a.live:
+        print(f"Preview only, no paid request. Destination: {city}, {country}")
+        print(f"Output folder: {out}. At most {a.budget} paid requests for this city. Add --live to run.")
+        return 0
+    if not os.environ.get("OPENAI_API_KEY"):
+        print("OPENAI_API_KEY is not set.", file=sys.stderr)
+        return 2
+    from gastronomy_v4_api import paid_request
+
+    def transport(payload):  # retry transient server errors; the budget counts one logical request
+        return paid_request(payload, max_attempts=3)
+
+    state = run(city, country, out, transport, a.budget, a.visual_per_item)
+    for name in STAGES:
+        info = state["stages"].get(name, {"status": "not_run"})
+        print(f"{name:11} {info['status']}" + (f"  {info['error']}" if info.get("error") else ""))
+    summary = state.get("summary") or {}
+    print(f"Paid requests: {state.get('paid_requests', {}).get('spent')} of {a.budget}")
+    if summary:
+        print("READY TO PUBLISH" if summary["ready_to_publish"] else "NEEDS REVIEW")
+        for issue in summary["issues"]:
+            print(" -", issue)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

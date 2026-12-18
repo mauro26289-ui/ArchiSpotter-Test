@@ -1,0 +1,311 @@
+"""Offline tests for the city bot: no network, no paid request."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import city_bot
+from citybot import city as city_stage
+from citybot import photos
+from citybot import stories
+from citybot.common import Budget, BudgetExhausted
+from citybot.export import build_entry
+from test_v4 import FakeApi, ok_fetch, response, selection_response
+
+VIENNA = {"recognized": True, "ambiguous": False,
+          "city": {"local": "Wien", "es": "Viena", "en": "Vienna", "it": "Vienna"},
+          "country": {"local": "Österreich", "es": "Austria", "en": "Austria", "it": "Austria"},
+          "country_code": "AT", "region": "Wien", "latitude": 48.2082, "longitude": 16.3738}
+
+
+def commons_page(pageid, title, license_url="https://creativecommons.org/licenses/by-sa/4.0/", author="Ana Foto",
+                 width=2000, height=1500, mime="image/jpeg", restrictions=""):
+    return {"pageid": pageid, "title": title, "index": pageid, "imageinfo": [{
+        "mime": mime, "width": width, "height": height, "url": f"https://upload.wikimedia.org/o/{pageid}.jpg",
+        "thumburl": f"https://upload.wikimedia.org/t/{pageid}.jpg",
+        "descriptionurl": f"https://commons.wikimedia.org/wiki/{title.replace(' ', '_')}",
+        "extmetadata": {"LicenseShortName": {"value": "CC BY-SA 4.0"}, "LicenseUrl": {"value": license_url},
+                        "Artist": {"value": f"<a href='x'>{author}</a>"}, "Restrictions": {"value": restrictions},
+                        "ImageDescription": {"value": ""}}}]}
+
+
+def candidate(cid, good, title=None):
+    return {"provider": "Wikimedia Commons", "id": cid, "title": title or f"File:{cid}.jpg",
+            "page": f"https://commons.wikimedia.org/wiki/File:{cid}.jpg",
+            "image_url": f"https://upload.wikimedia.org/t/{'good' if good else 'bad'}-{cid}.jpg",
+            "width": 2000, "height": 1500, "author": "Ana Foto", "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0", "description": ""}
+
+
+def fake_search(query):
+    key = "".join(ch for ch in query if ch.isalnum())[:20]
+    return [candidate(f"bad-{key}", False), candidate(f"good-{key}", True)]
+
+
+class CityApi(FakeApi):
+    """FakeApi plus the city, story-check and photo-check endpoints."""
+
+    def __init__(self, city=VIENNA, story_supported=True, not_local=(), unclear=(), unbound=(), **kw):
+        super().__init__(selection=selection_response(city="Viena", country="Austria"), **kw)
+        self.city, self.story_supported = city, story_supported
+        self.not_local, self.unclear, self.unbound = set(not_local), set(unclear), set(unbound)
+
+    def kind(self, payload):
+        return payload["text"]["format"]["name"]
+
+    def __call__(self, payload):
+        name = self.kind(payload)
+        if name == "destination":
+            self.calls.append(payload)
+            return response(self.city, sources=["https://www.wien.info/en"])
+        if name == "local_identity":
+            self.calls.append(payload)
+            names = [d["name"] for d in json.loads(payload["input"].split("instructions: ", 1)[1].rsplit("]. ", 1)[0] + "]")]
+            rows = [{"name": n, "verdict": "not_local" if n in self.not_local else "unclear" if n in self.unclear
+                     else "local_specialty", "evidence_url": f"https://www.wien.info/{n.replace(' ', '-')}",
+                     "explanation": "e"} for n in names]
+            return response({"dishes": rows}, sources=[r["evidence_url"] for r in rows if r["name"] not in self.unbound])
+        if name == "story_check":
+            self.calls.append(payload)
+            ok = self.story_supported
+            return response({"page_is_about_dish": True, "supported": ok, "translations_consistent": True,
+                             "unsupported_claims": [] if ok else ["year"], "explanation": "checked"})
+        if name == "photo_check":
+            self.calls.append(payload)
+            url = payload["input"][0]["content"][1]["image_url"]
+            good = "/good-" in url
+            return response({"verdict": "match" if good else "mismatch", "reason": "r", "quality": 80 if good else 10})
+        return super().__call__(payload)
+
+    def count(self, name):
+        return sum(self.kind(c) == name for c in self.calls)
+
+
+IO = {"fetch": ok_fetch, "search": fake_search, "download": lambda url: b"jpeg", "convert": lambda data: b"RIFF0000WEBP"}
+
+
+class CityStageTests(unittest.TestCase):
+    def test_accepts_any_language_spelling_and_normalises(self):
+        result = city_stage.validate(VIENNA, "viena", "austria")
+        self.assertEqual(result["catalog_key"], "at|Viena")
+        self.assertEqual(result["names"]["local"], "Wien")
+
+    def test_rejects_unrecognised_ambiguous_or_different_places(self):
+        for data, city in (({**VIENNA, "recognized": False}, "Viena"), ({**VIENNA, "ambiguous": True}, "Viena"),
+                           (VIENNA, "Salzburgo"), ({**VIENNA, "country_code": "AUT"}, "Viena"),
+                           ({**VIENNA, "latitude": 0, "longitude": 0}, "Viena")):
+            with self.assertRaises(ValueError):
+                city_stage.validate(data, city, "Austria")
+
+    def test_saved_answer_is_reused_for_free(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "city.json"
+            city_stage.resolve("Viena", "Austria", api, raw)
+            city_stage.resolve("Viena", "Austria", api, raw)
+        self.assertEqual(api.count("destination"), 1)
+
+
+class PhotoTests(unittest.TestCase):
+    def test_commons_metadata_decides_license(self):
+        ok = photos.commons_candidate(commons_page(1, "File:Wiener Schnitzel.jpg"))
+        self.assertEqual((ok["author"], ok["license_url"]), ("Ana Foto", "https://creativecommons.org/licenses/by-sa/4.0"))
+        rejected = [commons_page(2, "File:a.jpg", license_url="https://creativecommons.org/licenses/by-nc/2.0/"),
+                    commons_page(3, "File:b.jpg", author="Unknown"),
+                    commons_page(4, "File:c.jpg", width=640),
+                    commons_page(5, "File:Restaurant menu.jpg"),
+                    commons_page(6, "File:d.svg", mime="image/svg+xml"),
+                    commons_page(7, "File:e.jpg", restrictions="trademarked")]
+        self.assertEqual([photos.commons_candidate(p) for p in rejected], [None] * len(rejected))
+
+    def test_search_parses_api_response_in_rank_order(self):
+        data = {"query": {"pages": {"9": commons_page(9, "File:Second.jpg"), "1": commons_page(1, "File:First.jpg")}}}
+        self.assertEqual([c["title"] for c in photos.commons_search("x", fetch=lambda url: data)],
+                         ["File:First.jpg", "File:Second.jpg"])
+
+    def test_queries_cover_local_english_and_city_names_without_duplicates(self):
+        q = photos.queries({"name": "Käsekrainer", "english_name": "Kasekrainer"}, "Wien")
+        self.assertEqual(q, ["Käsekrainer", "Käsekrainer Wien", "Käsekrainer dish"])
+        self.assertEqual(photos.queries({"name": "Tafelspitz", "english_name": "Boiled beef"}, "Wien"),
+                         ["Tafelspitz", "Boiled beef", "Tafelspitz Wien", "Boiled beef dish"])
+
+    def test_without_paid_checks_a_photo_is_proposed_as_unverified(self):
+        item = {"name": "Sachertorte", "english_name": "Sacher cake"}
+        photos.choose_photo(item, "Wien", transport=None, search=fake_search)
+        self.assertEqual(item["photo_status"], "unverified")
+        self.assertIsNotNone(item["photo"])
+
+    def test_visual_check_stops_at_first_good_match_and_resume_is_free(self):
+        api = CityApi()
+        item = {"name": "Sachertorte", "english_name": "Sachertorte"}
+        photos.choose_photo(item, "Wien", api, 3, search=lambda q: [candidate("x1", False), candidate("x2", True),
+                                                                      candidate("x3", True)])
+        self.assertEqual((item["photo_status"], item["photo"]["id"], api.count("photo_check")), ("verified", "x2", 2))
+        photos.choose_photo(item, "Wien", api, 3, search=fake_search)
+        self.assertEqual(api.count("photo_check"), 2)
+
+    def test_all_rejected_means_no_photo(self):
+        api = CityApi()
+        item = {"name": "Gulasch", "english_name": "Goulash"}
+        photos.choose_photo(item, "Wien", api, 5, search=lambda q: [candidate("y1", False)])
+        self.assertEqual((item["photo_status"], item["photo"]), ("none", None))
+
+
+def withheld_dish():
+    return {"name": "Plat 1", "story_source": "https://history.example/p1", "story_type": "legend",
+            "history_publication_status": "withheld_pending_evidence",
+            "editorial_archived_history": {"es": "Cuenta la leyenda...", "en": "Legend says...", "it": "La leggenda..."},
+            "languages": {k: {"description": "d", "history": ""} for k in ("es", "en", "it")}}
+
+
+class StoryTests(unittest.TestCase):
+    def test_supported_story_is_restored_and_stays_restored_for_free(self):
+        api, report = CityApi(), {"dishes": [withheld_dish()]}
+        self.assertEqual(stories.review_withheld(report, api, fetch=ok_fetch), 1)
+        dish = report["dishes"][0]
+        self.assertEqual((dish["languages"]["en"]["history"], dish["story_check"]), ("Legend says...", "model_verified"))
+        # gastronomy_v4 withholds it again on its next run; restoring costs nothing.
+        dish["history_publication_status"] = "withheld_pending_evidence"
+        for item in dish["languages"].values():
+            item["history"] = ""
+        self.assertEqual(stories.review_withheld(report, api, fetch=ok_fetch), 1)
+        self.assertEqual(api.count("story_check"), 1)
+
+    def test_unsupported_story_stays_withheld_and_is_not_paid_again(self):
+        api, report = CityApi(story_supported=False), {"dishes": [withheld_dish()]}
+        stories.review_withheld(report, api, fetch=ok_fetch)
+        stories.review_withheld(report, api, fetch=ok_fetch)
+        self.assertEqual(report["dishes"][0]["languages"]["en"]["history"], "")
+        self.assertEqual(api.count("story_check"), 1)
+
+    def test_download_failure_is_retried_on_the_next_run(self):
+        api, report = CityApi(), {"dishes": [withheld_dish()]}
+
+        def broken(url):
+            raise OSError("down")
+        stories.review_withheld(report, api, fetch=broken)
+        self.assertEqual(report["dishes"][0]["story_model_check"]["status"], "fetch_failed")
+        self.assertEqual(stories.review_withheld(report, api, fetch=ok_fetch), 1)
+
+
+class BudgetTests(unittest.TestCase):
+    def test_budget_is_cumulative_across_runs_and_counts_before_sending(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sent = []
+            Budget(Path(tmp) / "b.json", 2).wrap(sent.append, "x")({})
+            again = Budget(Path(tmp) / "b.json", 2)
+            again.wrap(sent.append, "x")({})
+            with self.assertRaises(BudgetExhausted):
+                again.wrap(sent.append, "x")({})
+            self.assertEqual((len(sent), again.spent), (2, 2))
+
+
+class EndToEndTests(unittest.TestCase):
+    def run_bot(self, tmp, api, **kw):
+        return city_bot.run("Viena", "Austria", Path(tmp) / "out", api, io=IO, **kw)
+
+    def test_full_run_builds_an_aligned_package(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, api)
+            self.assertEqual({k: v["status"] for k, v in state["stages"].items()},
+                             {s: "done" for s in city_bot.STAGES}, state["stages"])
+            package = Path(tmp) / "out" / "package"
+            entry = json.loads((package / "catalog-entry.json").read_text())
+            self.assertEqual(entry["key"], "at|Viena")
+            e = entry["entry"]
+            flat = e["groups"][0] + e["groups"][1]
+            self.assertEqual(len(flat), 5)
+            self.assertEqual(len(e["descriptions"]), 5)
+            self.assertEqual(len(e["photos"]), 5)
+            self.assertTrue(all(p and "good-" in p["original"] for p in e["photos"]))
+            self.assertEqual(e["names"], ["Viena", "Vienna", "Vienna"])
+            for n, p in enumerate(e["photos"], 1):
+                self.assertTrue((package / "images" / "vienna" / f"{n}.webp").exists())
+                self.assertEqual(p["src"], f"./assets/images/food/vienna/{n}.webp")
+            self.assertTrue((package / "review.html").read_text().startswith("<!DOCTYPE html>"))
+            self.assertTrue(all(v == "verified" for v in state["photos"].values()))
+
+    def test_rerun_spends_nothing(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.run_bot(tmp, api)
+            before = len(api.calls)
+            state = self.run_bot(tmp, api)
+            self.assertEqual(len(api.calls), before)
+            self.assertEqual(state["stages"]["export"]["status"], "done")
+
+    def test_budget_stops_cleanly_and_resume_continues(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, api, budget_limit=2)
+            self.assertEqual(state["paid_requests"]["spent"], 2)
+            self.assertNotEqual(state["stages"]["gastronomy"]["status"], "done")
+            state = self.run_bot(tmp, api, budget_limit=45)
+            self.assertEqual(state["stages"]["export"]["status"], "done")
+            self.assertEqual(len(json.loads((Path(tmp) / "out" / "package" / "catalog-entry.json").read_text())
+                                 ["entry"]["descriptions"]), 5)
+
+    def test_unknown_city_stops_before_any_other_paid_work(self):
+        api = CityApi(city={**VIENNA, "recognized": False})
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                self.run_bot(tmp, api)
+        self.assertEqual(len(api.calls), 1)
+
+    def test_output_folder_cannot_be_reused_for_another_city(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.run_bot(tmp, CityApi())
+            with self.assertRaises(ValueError):
+                city_bot.run("Roma", "Italia", Path(tmp) / "out", CityApi(), io=IO)
+
+
+class LocalIdentityTests(unittest.TestCase):
+    def run_bot(self, tmp, api, **kw):
+        return city_bot.run("Viena", "Austria", Path(tmp) / "out", api, io=IO, **kw)
+
+    def report(self, tmp):
+        return json.loads((Path(tmp) / "out" / "gastronomy.json").read_text())
+
+    def test_full_run_is_ready_when_every_dish_is_confirmed_local(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, CityApi())
+            self.assertTrue(state["summary"]["ready_to_publish"], state["summary"]["issues"])
+
+    def test_dish_judged_not_local_is_replaced_by_a_reserve_and_researched(self):
+        api = CityApi(not_local={"Plat 2"})
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, api)
+            report = self.report(tmp)
+            names = [d["name"] for d in report["dishes"]]
+            self.assertNotIn("Plat 2", names)
+            self.assertIn("Plat 5", names)
+            self.assertEqual(len(names), 5)
+            self.assertEqual(state["replaced_not_local"], ["Plat 2"])
+            self.assertTrue(state["summary"]["ready_to_publish"], state["summary"]["issues"])
+            self.assertEqual(api.count("local_identity"), 2)
+
+    def test_unclear_or_unsourced_confirmation_blocks_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, CityApi(unclear={"Plat 1"}, unbound={"Plat 3"}))
+            self.assertFalse(state["summary"]["ready_to_publish"])
+            self.assertEqual(sorted(i for i in state["summary"]["issues"] if "local identity" in i),
+                             ["Plat 1: local identity unclear", "Plat 3: local identity unclear"])
+
+
+class ExportTests(unittest.TestCase):
+    def test_entry_keeps_descriptions_and_photos_aligned_with_groups(self):
+        city = city_stage.validate(VIENNA, "Viena", "Austria")
+        lang = lambda t: {k: {"description": f"{t}-{k}", "history": ""} for k in ("es", "en", "it")}
+        report = {"dishes": [{"name": "A", "rank": 1, "category": "restaurant", "languages": lang("A"),
+                              "photo": candidate("a", True)},
+                             {"name": "B", "rank": 2, "category": "street_food", "languages": lang("B"), "photo": None}]}
+        e = build_entry(city, report, "vienna", {"A": "2.webp"})
+        self.assertEqual(e["groups"], [["B"], ["A"]])
+        self.assertEqual([d[0] for d in e["descriptions"]], ["B-es", "A-es"])
+        self.assertIsNone(e["photos"][0])
+        self.assertEqual(e["photos"][1]["src"], "./assets/images/food/vienna/2.webp")
+
+
+if __name__ == "__main__":
+    unittest.main()

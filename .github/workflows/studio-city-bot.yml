@@ -1,0 +1,103 @@
+name: Studio City Bot
+# Give it a city and a country; get a reviewable package (dishes, stories, photos).
+# To continue an earlier run without paying twice, paste its run ID in reuse_run_id.
+on:
+  push:
+    paths:
+      - 'studio/city_bot.py'
+      - 'studio/citybot/**'
+      - 'studio/gastronomy_v4*.py'
+      - 'studio/test_citybot.py'
+      - '.github/workflows/studio-city-bot.yml'
+  workflow_dispatch:
+    inputs:
+      city:
+        description: City (any language, e.g. Viena / Vienna / Wien)
+        required: true
+        type: string
+      country:
+        description: Country
+        required: true
+        type: string
+      execution:
+        description: preview makes no paid call; live runs the whole bot
+        type: choice
+        options: [preview, live]
+        default: preview
+      budget:
+        description: Maximum paid requests for this city, across all resumed runs
+        type: number
+        default: 45
+      visual_per_dish:
+        description: Paid photo checks per dish (0 = propose unverified photos)
+        type: number
+        default: 3
+      model:
+        description: OpenAI model (empty = gpt-4.1-mini)
+        required: false
+        type: string
+      reuse_run_id:
+        description: Optional earlier run ID of this workflow, same city, to resume
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python -m compileall -q studio
+      - run: python -m unittest discover -s studio -p 'test_*.py'
+  run:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - if: inputs.reuse_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: city-bot
+          path: studio-output/run
+          run-id: ${{ inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
+      - name: Run the bot
+        env:
+          CITY: ${{ inputs.city }}
+          COUNTRY: ${{ inputs.country }}
+          EXECUTION: ${{ inputs.execution }}
+          BUDGET: ${{ inputs.budget }}
+          VISUAL: ${{ inputs.visual_per_dish }}
+          OPENAI_MODEL: ${{ inputs.model }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -o pipefail
+          mkdir -p studio-output
+          args=(--city "$CITY" --country "$COUNTRY" --output studio-output/run --budget "$BUDGET" --visual-per-item "$VISUAL")
+          if [ "$EXECUTION" = live ]; then args+=(--live); fi
+          python studio/city_bot.py "${args[@]}" | tee studio-output/console.txt
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '```'
+            cat studio-output/console.txt 2>/dev/null || echo "No output"
+            echo '```'
+            echo "Download the **city-bot** artifact and open package/review.html to review the city."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: city-bot
+          path: studio-output/run/
+          if-no-files-found: ignore
