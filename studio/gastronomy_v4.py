@@ -577,6 +577,45 @@ def persistent_research_transport(transport, ledger_path, city, country, ceiling
     return guarded
 
 
+def bounded_history_fetch(fetch, ledger_path, name):
+    """Limit historical source checks per candidate across resumed research."""
+    def guarded(url):
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else {}
+        count = ledger.get(name, 0)
+        if type(count) is not int or count < 0:
+            raise ValueError("Invalid history check count")
+        if count >= MAX_HISTORY_PAGE_CHECKS:
+            return None
+        ledger[name] = count + 1
+        save(ledger_path, ledger)
+        return fetch(url)
+    return guarded
+
+
+def replace_exhausted_photos(report):
+    """Archive only unapproved candidates with exhausted discovery and no usable leads."""
+    changed = []
+    for dish in list(report.get("dishes", [])):
+        name = dish["name"]
+        if (dish.get("image") or dish.get("approved") or dish.get("publication_allowed")
+                or dish.get("editorial_status") == "approved"
+                or dish.get("image_candidates") or dish.get("automatic_photo_proposal")
+                or dish.get("image_status") != "search_exhausted"
+                or name not in report.get("active", [])):
+            continue
+        if not replacement_available(report, name):
+            continue
+        replace_dish(report, name, "image_search_exhausted")
+        report["archived_dishes"][name]["saved_dish"] = dish
+        report["dishes"].remove(dish)
+        changed.append(name)
+    if changed:
+        report["status"] = "selected_pending_descriptions"
+        report["publication_allowed"] = False
+        report["selection_complete"] = False
+    return changed
+
+
 def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, fetch=None, reserve_budget=0, cumulative_budget=MAX_PAID_CALLS):
     path = Path(path)
     from functools import lru_cache
@@ -631,7 +670,8 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         batch = [report["entries"][n] for n in pending[:BATCH]]
         raw_target = research_dir / f"raw-describe-{len(report['economy_usage'])}.json"
         recover_imported_description(research_dir, raw_target, report["city"], report["country"], batch)
-        outcomes, usage = describe(report["city"], report["country"], batch, transport, raw_target, fetch)
+        history_fetch = bounded_history_fetch(fetch, research_dir / "history-checks.json", batch[0]["name"])
+        outcomes, usage = describe(report["city"], report["country"], batch, transport, raw_target, history_fetch)
         calls += 0 if usage.get("reused_raw_response") else 1
         report["economy_usage"].append(usage)
         # Preserve independent drafts even when historical validation rejects the response.
@@ -785,6 +825,8 @@ def main(argv=None):
     if a.ai_image_budget:
         from gastronomy_v4_generate import generate, request
         report = generate(path,transport=consume(request),budget=a.ai_image_budget if remaining_total is None else min(a.ai_image_budget,remaining_total))
+    if a.photos and replace_exhausted_photos(report):
+        save(path, report)
     print(f"{report['city']}, {report['country']}: {len(report['dishes'])} dishes saved to {path}")
     for w in report.get("warnings", []):
         print("warning:", w)
