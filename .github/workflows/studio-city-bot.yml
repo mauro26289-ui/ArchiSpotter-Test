@@ -31,13 +31,21 @@ on:
       visual_per_dish:
         description: Paid photo checks per dish (0 = propose unverified photos)
         type: number
-        default: 3
+        default: 4
       model:
         description: OpenAI model (empty = gpt-4.1-mini)
         required: false
         type: string
       reuse_run_id:
         description: Optional earlier run ID of this workflow, same city, to resume
+        required: false
+        type: string
+      redo_photos:
+        description: Dishes whose photo you reject, separated by ; (needs reuse_run_id)
+        required: false
+        type: string
+      use_photos:
+        description: Pick photos from review.html as Dish=ID, separated by ; (needs reuse_run_id)
         required: false
         type: string
 permissions:
@@ -80,11 +88,15 @@ jobs:
           VISUAL: ${{ inputs.visual_per_dish }}
           OPENAI_MODEL: ${{ inputs.model }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          REDO: ${{ inputs.redo_photos }}
+          USE: ${{ inputs.use_photos }}
         run: |
           set -o pipefail
           mkdir -p studio-output
           args=(--city "$CITY" --country "$COUNTRY" --output studio-output/run --budget "$BUDGET" --visual-per-item "$VISUAL")
           if [ "$EXECUTION" = live ]; then args+=(--live); fi
+          IFS=';' read -ra items <<< "$REDO"; for x in "${items[@]}"; do x="${x#"${x%%[![:space:]]*}"}"; x="${x%"${x##*[![:space:]]}"}"; [ -n "$x" ] && args+=(--redo-photo "$x"); done
+          IFS=';' read -ra items <<< "$USE"; for x in "${items[@]}"; do x="${x#"${x%%[![:space:]]*}"}"; x="${x%"${x##*[![:space:]]}"}"; [ -n "$x" ] && args+=(--use-photo "$x"); done
           python studio/city_bot.py "${args[@]}" | tee studio-output/console.txt
       - name: Summary
         if: always()
