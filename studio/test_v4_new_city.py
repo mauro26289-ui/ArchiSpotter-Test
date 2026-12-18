@@ -781,3 +781,27 @@ class HistoricalAuthorRoleTests(unittest.TestCase):
 
     def test_first_documentation_not_generic_documentation(self):
         self.assertIn("historical_translation_author_role_review", self.flags("Documentado por primera vez por John Smith.", "Recorded by John Smith.", "Documentato per la prima volta da John Smith."))
+
+
+class HistoricalClaimPolarityTests(unittest.TestCase):
+    def flags(self, es, en, it):
+        return v4.historical_identity_flags({"languages": {lang: {"history": story}
+            for lang, story in zip(("es", "en", "it"), (es, en, it))}})
+
+    def test_consistent_denial(self):
+        self.assertEqual(self.flags("No fue creado por John Smith.", "Was not created by John Smith.", "Non fu creato da John Smith."), [])
+
+    def test_denial_versus_assertion(self):
+        self.assertIn("historical_translation_polarity_review", self.flags("No fue creado por John Smith.", "Created by John Smith.", "Non fu creato da John Smith."))
+
+    def test_role_swap(self):
+        self.assertIn("historical_translation_claim_review", self.flags("Creado por John Smith. Popularizado por William Smith.", "Created by William Smith. Popularized by John Smith.", "Creato da John Smith. Reso popolare da William Smith."))
+
+    def test_multiple_claims_consistent(self):
+        self.assertEqual(self.flags("Creado por John Smith. Popularizado por William Smith.", "Popularized by William Smith. Created by John Smith.", "Creato da John Smith. Reso popolare da William Smith."), [])
+
+    def test_negation_does_not_cross_sentence(self):
+        self.assertEqual(self.flags("No. Creado por John Smith.", "No. Created by John Smith.", "No. Creato da John Smith."), [])
+
+    def test_internal_contradiction(self):
+        self.assertIn("historical_translation_polarity_review", self.flags("Creado por John Smith. No fue creado por John Smith.", "Created by John Smith.", "Creato da John Smith."))
