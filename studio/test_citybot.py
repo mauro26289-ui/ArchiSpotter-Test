@@ -29,8 +29,12 @@ def commons_page(pageid, title, license_url="https://creativecommons.org/license
                         "ImageDescription": {"value": ""}}}]}
 
 
+TEST_DISHES = ("Sachertorte", "Pastel de nata", "Bifana", "Gulasch")
+
+
 def candidate(cid, good, title=None, kind=None):
-    return {"provider": "Wikimedia Commons", "id": cid, "title": title or f"File:{cid}.jpg",
+    # Default titles name the test dishes, as real Commons files name what they show.
+    return {"provider": "Wikimedia Commons", "id": cid, "title": title or f"File:{cid} {' '.join(TEST_DISHES)}.jpg",
             "page": f"https://commons.wikimedia.org/wiki/File:{cid}.jpg",
             "image_url": f"https://upload.wikimedia.org/t/{kind or ('good' if good else 'bad')}-{cid}.jpg",
             "width": 2000, "height": 1500, "author": "Ana Foto", "license": "CC BY 4.0",
@@ -81,6 +85,15 @@ class CityApi(FakeApi):
     def count(self, name):
         return sum(self.kind(c) == name for c in self.calls)
 
+
+def _no_network(query, *a, **k):
+    raise AssertionError(f"test reached the real Commons search: {query}")
+
+
+photos.choose_photo.__defaults__ = tuple(_no_network if d is photos.commons_search else d
+                                         for d in photos.choose_photo.__defaults__)
+photos.find_candidates.__defaults__ = tuple(_no_network if d is photos.commons_search else d
+                                            for d in photos.find_candidates.__defaults__)
 
 IO = {"fetch": ok_fetch, "search": fake_search, "download": lambda url: b"jpeg", "convert": lambda data: b"RIFF0000WEBP"}
 
@@ -227,6 +240,43 @@ class PhotoTests(unittest.TestCase):
         photos.choose_photo(item, "Lisboa", api, 4, search=search)
         self.assertEqual(len(asked), rounds)  # the second search happens only once
         self.assertEqual(item["photo_status"], "none")
+
+    def test_busy_commons_is_paced_and_retried(self):
+        answers = [{"error": {"info": "Search is currently too busy. Please try again later."}}] * 2 + [
+            {"query": {"pages": {"1": commons_page(1, "File:Currywurst.jpg")}}}]
+        slept = []
+        result = photos.commons_search("Currywurst", fetch=lambda url: answers.pop(0), sleep=slept.append,
+                                       clock=lambda: 10**9)
+        self.assertEqual([c["title"] for c in result], ["File:Currywurst.jpg"])
+        self.assertEqual([x for x in slept if x != photos.SEARCH_PAUSE], [5, 15])
+        slept.clear()
+        with self.assertRaises(RuntimeError):
+            photos.commons_search("x", fetch=lambda url: {"error": {"info": "Invalid parameter"}}, sleep=slept.append,
+                                  clock=lambda: 10**9)
+        self.assertEqual([x for x in slept if x != photos.SEARCH_PAUSE], [])
+
+    def test_city_words_do_not_make_a_photo_relevant(self):
+        self.assertEqual(photos.name_tokens("Berliner Döner", "Berlin"), ["doner"])
+        self.assertEqual(photos.name_tokens("Berliner", "Berlin"), ["berliner"])
+        item = {"name": "Berliner Döner", "english_name": "Berlin doner kebab", "photo_city": "Berlin"}
+        dom = candidate("dom", False, title="File:Berlin, Berliner Dom -- 2013.jpg")
+        doner = candidate("doner", True, title="File:Döner kebab Kreuzberg.jpg")
+        found, _ = photos.find_candidates(item, "Berlin", search=lambda q: [dom, doner])
+        self.assertEqual([c["id"] for c in found], ["doner"])
+
+    def test_searches_refused_as_busy_are_retried_on_the_next_run(self):
+        api, calls = CityApi(), []
+
+        def flaky(q):
+            calls.append(q)
+            if len(calls) <= 3:
+                raise RuntimeError("Search is currently too busy. Please try again later.")
+            return [candidate("g1", True, title="File:Currywurst Berlin.jpg")]
+        item = {"name": "Currywurst", "english_name": "Currywurst"}
+        photos.choose_photo(item, "Berlin", api, 4, search=flaky)
+        self.assertEqual(item["photo_status"], "none")
+        photos.choose_photo(item, "Berlin", api, 4, search=flaky)
+        self.assertEqual((item["photo_status"], item["photo"]["id"]), ("verified", "g1"))
 
     def test_all_rejected_means_no_photo(self):
         api = CityApi()
