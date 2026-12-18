@@ -75,7 +75,8 @@ def validate(data, city, country):
 def resolve(city, country, transport, raw_path):
     """One paid request, reused for free when a saved answer exists for the same input."""
     saved = load_json(raw_path)
-    if saved and saved.get("input") == {"city": city, "country": country}:
+    same = saved and [loose(v) for v in saved.get("input", {}).values()] == [loose(city), loose(country)]
+    if same:
         return validate(output_json(saved["response"]), city, country)
     response = transport({
         "model": model(), "tools": [{"type": "web_search", "search_context_size": "low"}],

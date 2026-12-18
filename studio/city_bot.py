@@ -111,7 +111,9 @@ def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_i
     io = io or {}
     out = Path(out)
     state = load_json(out / "state.json") or {"input": {"city": city, "country": country}, "stages": {}}
-    if state["input"] != {"city": city, "country": country}:
+    from gastronomy_v4_sources import loose
+    # "lisbon" and "Lisbon" are the same destination: compare loosely, keep the first spelling.
+    if (loose(state["input"]["city"]), loose(state["input"]["country"])) != (loose(city), loose(country)):
         raise ValueError("This output folder belongs to another destination: "
                          f"{state['input']['city']}, {state['input']['country']}")
     budget = Budget(out / "research" / "budget.json", budget_limit)
