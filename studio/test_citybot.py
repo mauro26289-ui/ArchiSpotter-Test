@@ -75,7 +75,7 @@ class CityApi(FakeApi):
             url = payload["input"][0]["content"][1]["image_url"]
             good, mid = "/good-" in url, "/mid-" in url
             return response({"verdict": "match" if good or mid else "mismatch", "reason": "r",
-                             "quality": 80 if good else 55 if mid else 10})
+                             "quality": 90 if good else 55 if mid else 10})
         return super().__call__(payload)
 
     def count(self, name):
@@ -197,6 +197,19 @@ class PhotoTests(unittest.TestCase):
         self.assertEqual(item["photo"]["visual"]["rubric"], photos.RUBRIC)
         photos.choose_photo(item, "Lisboa", api, 4)
         self.assertEqual(api.count("photo_check"), 1)
+
+    def test_file_title_reaches_the_visual_review_and_old_rejections_stay(self):
+        sent = []
+        torta = candidate("t1", True, title="File:Torta ahogada.jpg")
+        photos.visual_check(torta, {"name": "Bifana", "english_name": "Bifana"}, lambda payload: sent.append(payload)
+                            or response({"verdict": "mismatch", "reason": "Mexican", "quality": 70}))
+        self.assertIn("Torta ahogada", sent[0]["input"][0]["content"][0]["text"])
+        api = CityApi()
+        rejected = candidate("r1", False)
+        rejected["visual"] = {"verdict": "mismatch", "reason": "old", "quality": 0, "rubric": 2}
+        item = {"name": "Bifana", "english_name": "Bifana", "photo_candidates": [rejected, candidate("g1", True)]}
+        photos.choose_photo(item, "Lisboa", api, 4)
+        self.assertEqual((item["photo"]["id"], api.count("photo_check")), ("g1", 1))
 
     def test_all_rejected_means_no_photo(self):
         api = CityApi()
