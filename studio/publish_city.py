@@ -3,9 +3,11 @@
     python studio/publish_city.py <package-folder> [--preview preview] [--replace] [--allow-unverified]
 
 Copies the photos to preview/assets/images/food/<slug>/ and writes the catalog entry
-as one line in preview/assets/data/food-catalog.js. Refuses a package the bot did not
-mark ready unless --allow-unverified is given, and never overwrites a city that was
-not written by this script.
+as one line in preview/assets/data/food-catalog.js. When the package has monuments
+(monument-entry.json), their photos go to preview/assets/images/monuments/<slug>/ and the
+city, its monuments and its guide become one line in preview/assets/data/monument-catalog.js.
+Refuses a package the bot did not mark ready unless --allow-unverified is given, and never
+overwrites a city that was not written by this script.
 """
 import argparse
 import json
@@ -47,40 +49,116 @@ def validate(package, allow_unverified):
     return key, slug, entry
 
 
-def apply(package, preview, replace=False, allow_unverified=False):
-    package, preview = Path(package), Path(preview)
-    key, slug, entry = validate(package, allow_unverified)
-    catalog = preview / "assets" / "data" / "food-catalog.js"
-    text = catalog.read_text(encoding="utf-8")
-    marker = LINE_PREFIX + json.dumps(key, ensure_ascii=False).replace('"', "'") + "]="
+LANGS = ("es", "en", "it")
+MONUMENT_PREFIX = "window.ArchiSpotterMonumentCatalog["
+HAND_WRITTEN = ("editorial.js", "restored-monuments.js")
+
+
+def texts(value, count=None):
+    return (isinstance(value, list) and (count is None or len(value) == count)
+            and all(isinstance(t, str) and t.strip() for t in value))
+
+
+def validate_monuments(package, key, slug, preview):
+    """Check monument-entry.json; returns the entry or None when the package has no monuments."""
+    path = package / "monument-entry.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entry = data["entry"]
+    if data["key"] != key or data["slug"] != slug:
+        raise ValueError("Monument entry belongs to another city")
+    if not texts(entry.get("city"), 3) or not texts(entry.get("countryNames"), 3) or not entry.get("monuments"):
+        raise ValueError("Monument entry lacks city names or monuments")
+    guide = entry.get("guide")
+    if guide is not None and not all(isinstance(guide.get(k), list) and len(guide[k]) == 2 and isinstance(guide[k][0], str)
+                                     and guide[k][0].strip() and texts(guide[k][1]) for k in LANGS):
+        raise ValueError("City guide needs a text and facts in es, en and it")
+    hand = "".join((preview / "assets" / "data" / f).read_text(encoding="utf-8")
+                   for f in HAND_WRITTEN if (preview / "assets" / "data" / f).exists())
+    for m in entry["monuments"]:
+        name = m["names"][0] if texts(m.get("names"), 3) else None
+        if not name:
+            raise ValueError("Every monument needs es, en and it names")
+        if json.dumps(name, ensure_ascii=False) + ":" in hand or "'" + name + "':" in hand:
+            raise ValueError(f"{name} already has a hand-written card; the bot must not replace it")
+        ed = m.get("editorial") or {}
+        if not all(isinstance(ed.get(f, {}).get(k), str) and ed[f][k].strip() for f in ("history", "curiosity") for k in LANGS):
+            raise ValueError(f"{name}: history and curiosity are needed in es, en and it")
+        if not all(texts(ed.get("architecture", {}).get(k), 3) for k in LANGS):
+            raise ValueError(f"{name}: three architectural details are needed in es, en and it")
+        if not ed.get("sources") or not all(re.fullmatch(r"https?://\S+", s) for s in ed["sources"]):
+            raise ValueError(f"{name}: sources are missing")
+        if not texts(m.get("meta"), 3):
+            raise ValueError(f"{name}: type and period are missing")
+        c = m.get("coordinates")
+        if not (isinstance(c, list) and len(c) == 2 and -90 <= c[0] <= 90 and -180 <= c[1] <= 180):
+            raise ValueError(f"{name}: invalid coordinates")
+        for photo in m.get("photos") or []:
+            file = photo["url"].rsplit("/", 1)[-1]
+            if photo["url"] != f"./assets/images/monuments/{slug}/{file}" or not re.fullmatch(r"\d+-\d+\.webp", file):
+                raise ValueError("Unexpected monument photo path")
+            if (package / "images" / slug / "monuments" / file).read_bytes()[:4] != b"RIFF":
+                raise ValueError(f"Monument photo {file} is not a WebP file")
+            if not all(photo.get(k) for k in ("source", "artist", "license", "licenseUrl")):
+                raise ValueError(f"Monument photo {file} lacks attribution")
+    return entry
+
+
+def write_line(path, prefix, key, entry, replace, footer=None):
+    """Insert or replace the bot's one-line entry for `key` in a catalog file."""
+    text = path.read_text(encoding="utf-8")
+    marker = prefix + json.dumps(key, ensure_ascii=False).replace('"', "'") + "]="
     line = BOT_MARK + marker + json.dumps(entry, ensure_ascii=False) + ";"
     lines = text.rstrip().split("\n")
     existing = [i for i, l in enumerate(lines) if marker in l]
     if existing:
         if not replace:
-            raise ValueError(f"{key} is already in the catalog; use --replace to update it")
+            raise ValueError(f"{key} is already in {path.name}; use --replace to update it")
         if len(existing) != 1 or not lines[existing[0]].startswith(BOT_MARK):
             raise ValueError(f"{key} was not written by the city bot; edit it by hand")
         lines[existing[0]] = line
-    else:
-        if lines[-1].strip() != FOOTER:
-            raise ValueError("Unexpected end of food-catalog.js")
+    elif footer:
+        if lines[-1].strip() != footer:
+            raise ValueError(f"Unexpected end of {path.name}")
         lines.insert(len(lines) - 1, line)
+    else:
+        lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
+def apply(package, preview, replace=False, allow_unverified=False):
+    package, preview = Path(package), Path(preview)
+    key, slug, entry = validate(package, allow_unverified)
+    monuments = validate_monuments(package, key, slug, preview)
+    monument_file = preview / "assets" / "data" / "monument-catalog.js"
+    monument_text = write_line(monument_file, MONUMENT_PREFIX, key, monuments, replace) if monuments else None
+    catalog = preview / "assets" / "data" / "food-catalog.js"
+    text = write_line(catalog, LINE_PREFIX, key, entry, replace, FOOTER)
     target = preview / "assets" / "images" / "food" / slug
     if target.exists():
         shutil.rmtree(target)
-    shutil.copytree(package / "images" / slug, target)
-    catalog.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    bump_cache(preview / "index.html")
+    shutil.copytree(package / "images" / slug, target, ignore=shutil.ignore_patterns("monuments"))
+    catalog.write_text(text, encoding="utf-8")
+    bump_cache(preview / "index.html", "food-catalog.js")
+    if monuments:
+        target = preview / "assets" / "images" / "monuments" / slug
+        if target.exists():
+            shutil.rmtree(target)
+        if (package / "images" / slug / "monuments").exists():
+            shutil.copytree(package / "images" / slug / "monuments", target)
+        monument_file.write_text(monument_text, encoding="utf-8")
+        bump_cache(preview / "index.html", "monument-catalog.js")
     return key
 
 
-def bump_cache(index):
-    """Raise the ?v= of food-catalog.js so installed phones fetch the new catalog."""
+def bump_cache(index, name="food-catalog.js"):
+    """Raise the ?v= of a data file so installed phones fetch the new version."""
     if not index.exists():
         return
     html = index.read_text(encoding="utf-8")
-    html, n = re.subn(r"food-catalog\.js\?v=(\d+)", lambda m: f"food-catalog.js?v={int(m.group(1)) + 1}", html)
+    pattern = r"(assets/data/" + re.escape(name) + r"\?v=)(\d+)"
+    html, n = re.subn(pattern, lambda m: f"{m.group(1)}{int(m.group(2)) + 1}", html)
     if n:
         index.write_text(html, encoding="utf-8")
 

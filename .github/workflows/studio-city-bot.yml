@@ -1,5 +1,5 @@
 name: Studio City Bot
-# Give it a city and a country; get a reviewable package (dishes, stories, photos).
+# Give it a city and a country; get a reviewable package (dishes, stories, photos, monuments, city guide).
 # To continue an earlier run without paying twice, paste its run ID in reuse_run_id.
 on:
   push:
@@ -27,9 +27,9 @@ on:
       budget:
         description: Maximum paid requests for this city, across all resumed runs
         type: number
-        default: 45
+        default: 100
       visual_per_dish:
-        description: Paid photo checks per dish (0 = propose unverified photos)
+        description: Paid photo checks per dish, two more per monument (0 = propose unverified photos)
         type: number
         default: 4
       model:
@@ -41,11 +41,15 @@ on:
         required: false
         type: string
       redo_photos:
-        description: Dishes whose photo you reject, separated by ; (needs reuse_run_id)
+        description: Dishes or monuments whose photo you reject, separated by ; (needs reuse_run_id)
         required: false
         type: string
       use_photos:
-        description: Pick photos from review.html as Dish=ID, separated by ; (needs reuse_run_id)
+        description: Pick photos from review.html as Name=ID, separated by ; (needs reuse_run_id)
+        required: false
+        type: string
+      drop_monuments:
+        description: Monuments to leave out of the package, separated by ; (needs reuse_run_id)
         required: false
         type: string
 permissions:
@@ -90,6 +94,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           REDO: ${{ inputs.redo_photos }}
           USE: ${{ inputs.use_photos }}
+          DROP: ${{ inputs.drop_monuments }}
         run: |
           set -o pipefail
           mkdir -p studio-output
@@ -97,6 +102,7 @@ jobs:
           if [ "$EXECUTION" = live ]; then args+=(--live); fi
           IFS=';' read -ra items <<< "$REDO"; for x in "${items[@]}"; do x="${x#"${x%%[![:space:]]*}"}"; x="${x%"${x##*[![:space:]]}"}"; [ -n "$x" ] && args+=(--redo-photo "$x"); done
           IFS=';' read -ra items <<< "$USE"; for x in "${items[@]}"; do x="${x#"${x%%[![:space:]]*}"}"; x="${x%"${x##*[![:space:]]}"}"; [ -n "$x" ] && args+=(--use-photo "$x"); done
+          IFS=';' read -ra items <<< "$DROP"; for x in "${items[@]}"; do x="${x#"${x%%[![:space:]]*}"}"; x="${x%"${x##*[![:space:]]}"}"; [ -n "$x" ] && args+=(--drop-monument "$x"); done
           python studio/city_bot.py "${args[@]}" | tee studio-output/console.txt
       - name: Summary
         if: always()
