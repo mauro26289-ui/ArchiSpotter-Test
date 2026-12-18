@@ -411,7 +411,7 @@ def describe(city, country, entries, transport=paid_request, raw_path=None, fetc
         "model": model(), "tools": [{"type": "web_search", "search_context_size": "medium"}],
         "tool_choice": "required", "include": ["web_search_call.action.sources"],
         "text": {"format": {"type": "json_schema", "name": "gastronomy_descriptions", "strict": True, "schema": schema()}},
-        "max_tool_calls": 3 * len(entries), "max_output_tokens": 7000, "temperature": 0.2,
+        "max_tool_calls": MAX_DESCRIPTION_SEARCHES * len(entries), "max_output_tokens": 7000, "temperature": 0.2,
         "input": prompt(city, country, entries)})
     if raw_path:
         raw_path = Path(raw_path)
@@ -552,7 +552,31 @@ def replace_dish(report, name, reason):
     report["replacements"].append({"replaced": name, "by": new, "reason": reason})
 
 
-def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, fetch=None, reserve_budget=0):
+MAX_DESCRIPTION_SEARCHES = 3
+MAX_HISTORY_PAGE_CHECKS = 2
+
+
+def persistent_research_transport(transport, ledger_path, city, country, ceiling=MAX_PAID_CALLS):
+    """Reserve a logical paid request on disk before dispatch, including failures."""
+    if type(ceiling) is not int or ceiling < 0:
+        raise ValueError("Cumulative budget must be a nonnegative integer")
+    identity = [loose(city), loose(country)]
+    def guarded(payload):
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else {"destination": identity, "attempts": 0}
+        if ledger.get("destination") != identity:
+            raise ValueError("Budget ledger destination mismatch")
+        count = ledger.get("attempts")
+        if type(count) is not int or count < 0:
+            raise ValueError("Invalid budget ledger")
+        if count >= ceiling:
+            raise ValueError("Cumulative research budget reached")
+        ledger["attempts"] = count + 1
+        save(ledger_path, ledger)
+        return transport(payload)
+    return guarded
+
+
+def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, fetch=None, reserve_budget=0, cumulative_budget=MAX_PAID_CALLS):
     path = Path(path)
     from functools import lru_cache
     fetch = lru_cache(maxsize=128)(fetch or fetch_page)
@@ -562,7 +586,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         raise ValueError("Reserve budget must be zero or one")
     # Isolate raw research by report; leave legacy files untouched.
     research_dir = path.parent / (path.name + ".research")
-    original_transport = transport
+    original_transport = persistent_research_transport(transport, research_dir / "paid-budget.json", city, country, cumulative_budget)
     actual_calls = 0
     def bounded_transport(payload):
         nonlocal actual_calls
