@@ -192,7 +192,29 @@ def main(argv=None):
         print("READY TO PUBLISH" if summary["ready_to_publish"] else "NEEDS REVIEW")
         for issue in summary["issues"]:
             print(" -", issue)
+    print_details(out)
     return 0
+
+
+def print_details(out):
+    """Explain each dish in the log, so a run can be diagnosed without downloading the artifact."""
+    report = load_json(Path(out) / "gastronomy.json") or {}
+    print("\nDetails:")
+    for d in report.get("dishes", []):
+        local = d.get("local_identity") or {}
+        photo = d.get("photo") or {}
+        visual = photo.get("visual") or {}
+        story = d.get("story_model_check") or {}
+        print(f"* {d['name']} ({d.get('category')})")
+        print(f"    local: {local.get('verdict')} (model said {local.get('model_verdict')}, attempts {local.get('attempts')})"
+              f" evidence={local.get('evidence') or local.get('model_evidence') or '-'}")
+        if local.get("explanation"):
+            print(f"    local reason: {local['explanation']}")
+        print(f"    photo: {d.get('photo_status')} quality={visual.get('quality')} id={photo.get('id')} {photo.get('page', '')}")
+        if visual.get("reason"):
+            print(f"    photo reason: {visual['reason']}")
+        print(f"    story: {d.get('story_type')} / {d.get('history_publication_status') or d.get('story_check')}"
+              + (f" / check: {story.get('status')}: {story.get('explanation', '')}" if story else ""))
 
 
 if __name__ == "__main__":
