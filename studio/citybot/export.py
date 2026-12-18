@@ -3,6 +3,9 @@
 package/
   catalog-entry.json   {"key": "at|Viena", "entry": {...}} in the food-catalog format
   images/<slug>/N.webp the photos, resized and converted, in the entry's dish order
+  monument-entry.json  {"key", "slug", "entry"} the city's monuments and guide, in the
+                       format of preview/assets/data/monument-catalog.js
+  images/<slug>/monuments/N-K.webp  photo K of monument N
   review.html          everything a person needs to approve or reject the city
   summary.json         readiness and the list of open issues
 Nothing here publishes: publish.py applies an approved package to preview/.
@@ -90,11 +93,91 @@ def issues(city, report, photo_files):
     return out
 
 
+MIN_MONUMENTS = 3
+
+
+def active_monuments(monuments):
+    return [m for m in (monuments or {}).get("monuments", []) if not m.get("dropped")]
+
+
+def monument_photos(m):
+    return [p for p in [m.get("photo")] + list(m.get("extra_photos") or []) if p]
+
+
+def build_monument_entry(city, monuments, slug, files):
+    g = (monuments or {}).get("guide") or {}
+    items = []
+    for n, m in enumerate(active_monuments(monuments), 1):
+        text = m.get("text") or {}
+        photos = [{"url": f"./assets/images/monuments/{slug}/{f}", "source": p["page"], "artist": p["author"],
+                   "license": p["license"], "licenseUrl": p["license_url"], "modifications": "Resized and converted to WebP"}
+                  for p, f in files.get(n, [])]
+        items.append({"names": [m["names"][k] for k in LANGS], "meta": [m["meta"][k] for k in LANGS],
+                      "coordinates": m["coordinates"], "official": m.get("official", ""),
+                      "editorial": {"history": text.get("history"), "curiosity": text.get("curiosity"),
+                                    "architecture": text.get("architecture"), "sources": m.get("sources", [])},
+                      "photos": photos})
+    return {"country": city["country_code"], "countryNames": [city["country_names"][k] for k in LANGS],
+            "city": [city["names"][k] for k in LANGS], "center": [city["latitude"], city["longitude"]],
+            "guide": g.get("guide") if g.get("status") != "kept_hand_written" else None, "monuments": items}
+
+
+def monument_issues(monuments, files, errors):
+    out = []
+    if monuments is None:
+        return out
+    active = active_monuments(monuments)
+    if len(active) < MIN_MONUMENTS:
+        out.append(f"only {len(active)} monuments, at least {MIN_MONUMENTS} needed")
+    elif len(active) < 5:
+        out.append(f"{len(active)} of 5 monuments (optional)")
+    for n, m in enumerate(active, 1):
+        name = m["names"]["es"]
+        status = m.get("text_status")
+        if status != "checked":
+            out.append(f"{name}: text " + {"needs_sources": f"has sources from fewer than 2 websites",
+                                            "check_failed": "fact check failed",
+                                            "failed": "could not be written"}.get(status, status or "not written"))
+        if m.get("photo_status") not in FINAL:
+            label = {"low_quality": "only a low-quality match found (see alternatives)"}.get(m.get("photo_status"),
+                                                                                       m.get("photo_status") or "not searched")
+            out.append(f"{name}: photo {label}")
+        elif not files.get(n) or files[n][0][0] is not m["photo"]:
+            out.append(f"{name}: photo download failed")
+        if len(monument_photos(m)) < 2:
+            out.append(f"{name}: only one photo (optional)")
+    status = (monuments.get("guide") or {}).get("status")
+    if status not in ("checked", "kept_hand_written"):
+        out.append("city guide " + {"needs_sources": "has sources from fewer than 2 websites",
+                                    "check_failed": "fact check failed", "failed": "could not be written"}
+                   .get(status, status or "not written"))
+    return out
+
+
+def download_monument_photos(monuments, folder, download, convert):
+    """{monument number: [(photo, file name)] for the photos on disk, primary first}, {name: error}."""
+    folder.mkdir(parents=True, exist_ok=True)
+    files, errors = {}, {}
+    for n, m in enumerate(active_monuments(monuments), 1):
+        names = files[n] = []
+        for k, p in enumerate(monument_photos(m), 1):
+            target = folder / f"{n}-{k}.webp"
+            done = m.setdefault("photo_files", {})
+            try:
+                if not target.exists() or done.get(target.name) != p["image_url"]:
+                    target.write_bytes(convert(download(p["image_url"])))
+                    done[target.name] = p["image_url"]
+                names.append((p, target.name))
+            except (OSError, ValueError) as exc:
+                errors[f"{m['names']['es']} {k}"] = type(exc).__name__
+    return files, errors
+
+
 def blocking(problem):
     return not problem.endswith("(optional)")
 
 
-def export(state, report, out_dir, download=fetch_bytes, convert=to_webp):
+def export(state, report, out_dir, download=fetch_bytes, convert=to_webp, monuments=None):
     city = state["city"]
     slug = slugify(city["names"]["en"])
     out_dir = Path(out_dir)
@@ -118,16 +201,24 @@ def export(state, report, out_dir, download=fetch_bytes, convert=to_webp):
             photo_errors[dish["name"]] = type(exc).__name__
     entry = build_entry(city, report, slug, photo_files)
     problems = issues(city, report, photo_files)
+    monument_files, monument_errors = ({}, {})
+    if monuments is not None:
+        monument_files, monument_errors = download_monument_photos(monuments, images / "monuments", download, convert)
+        problems += monument_issues(monuments, monument_files, monument_errors)
+        save_json(out_dir / "monument-entry.json", {"key": city["catalog_key"], "slug": slug,
+                                                     "entry": build_monument_entry(city, monuments, slug, monument_files)})
+    photo_errors.update(monument_errors)
     summary = {"city": city["names"]["en"], "key": city["catalog_key"], "slug": slug,
                "ready_to_publish": not any(blocking(p) for p in problems), "issues": problems,
                "photo_errors": photo_errors, "paid_requests": state.get("paid_requests")}
     save_json(out_dir / "catalog-entry.json", {"key": city["catalog_key"], "slug": slug, "entry": entry})
     save_json(out_dir / "summary.json", summary)
-    (out_dir / "review.html").write_text(review_html(city, report, entry, summary, slug), encoding="utf-8")
+    (out_dir / "review.html").write_text(review_html(city, report, entry, summary, slug, monuments, monument_files),
+                                         encoding="utf-8")
     return summary
 
 
-def review_html(city, report, entry, summary, slug):
+def review_html(city, report, entry, summary, slug, monuments=None, monument_files=None):
     e = lambda v: html.escape(str(v or ""))
     street, seated = ordered_dishes(report)
     cards = []
@@ -167,10 +258,10 @@ def review_html(city, report, entry, summary, slug):
             f"<p class={'ok' if summary['ready_to_publish'] else 'warn'}><b>{status}</b></p>"
             + ("<ul>" + "".join(f"<li>{e(p)}</li>" for p in summary["issues"]) + "</ul>" if summary["issues"] else "")
             + f"<p class=meta>Llamadas pagas usadas: {e(summary.get('paid_requests'))}</p>"
-            + "".join(cards) + "</html>")
+            + "<h2>Platos</h2>" + "".join(cards) + monuments_html(monuments, monument_files or {}, slug, e) + "</html>")
 
 
-def alternatives_html(dish, e):
+def alternatives_html(dish, e, label=None):
     alts = alternatives(dish)
     if not alts:
         return ""
@@ -181,5 +272,55 @@ def alternatives_html(dish, e):
         + ("<br>★ calidad Commons" if c.get("community_quality") else "") + "</figcaption></figure>" for c in alts)
     return ("<details open><summary>Otras fotos posibles</summary><div class=alts>" + figures + "</div>"
             "<p class=meta>Para usar una, volvé a correr el bot con use_photos: <code>"
-            + e(dish["name"]) + "=ID</code>. Para pedir otra automáticamente: redo_photos: <code>" + e(dish["name"])
+            + e(label or dish["name"]) + "=ID</code>. Para pedir otra automáticamente: redo_photos: <code>" + e(label or dish["name"])
             + "</code></p></details>")
+
+
+def monuments_html(monuments, files, slug, e):
+    if monuments is None:
+        return ""
+    out = ["<h2>Monumentos</h2>"]
+    preview = monuments.get("preview") or {}
+    if preview.get("here"):
+        out.append("<p class=meta>Ya en la app (no se repiten): " + e(", ".join(preview["here"])) + "</p>")
+    for n, m in enumerate(active_monuments(monuments), 1):
+        text = m.get("text") or {}
+        pics = "".join(f"<img src=\"images/{e(slug)}/monuments/{e(f)}\" alt=\"\">" for _, f in files.get(n, []))
+        shown = monument_photos(m)
+        credits = " · ".join(f"<a href=\"{e(p['page'])}\">{e(p['author'])}</a> {e(p['license'])}"
+                             + (f" calidad {e(p['visual'].get('quality'))}/100" if p.get("visual") else "")
+                             + f" <code>{e(p['id'])}</code>" for p in shown)
+        lat, lon = m["coordinates"]
+        out.append(
+            "<article><h2>" + e(m["names"]["es"]) + " <small>" + e(m["names"]["local"]) + " · " + e(m["meta"]["es"]) +
+            "</small></h2>" + (pics or f"<p class=warn>Sin foto ({e(m.get('photo_status'))})</p>") +
+            f"<p class=meta>Foto: {e(m.get('photo_status'))} · {credits}</p>" +
+            f"<p class=meta>Ubicación: <a href=\"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=17/{lat}/{lon}\">"
+            f"{lat}, {lon}</a>" + (f" · sitio oficial: <a href=\"{e(m['official'])}\">{e(m['official'])}</a>" if m.get("official") else "")
+            + "</p>" +
+            "".join(f"<h3>{k.upper()} · {e(m['meta'][k])}</h3><p>{e((text.get('history') or {}).get(k))}</p>"
+                    f"<p class=story>{e((text.get('curiosity') or {}).get(k))}</p><ul>"
+                    + "".join(f"<li>{e(d)}</li>" for d in (text.get('architecture') or {}).get(k, [])) + "</ul>"
+                    for k in LANGS) +
+            f"<p class=meta>Texto: {e(m.get('text_status'))}</p>" +
+            ("<p class=meta>Corregido por la verificación: " + e(" | ".join(m["check_changes"])) + "</p>"
+             if m.get("check_changes") else "") +
+            "<p class=meta>Fuentes: " + " · ".join(f"<a href=\"{e(u)}\">{e(u)}</a>" for u in m.get("sources", [])) + "</p>"
+            + alternatives_html(m, e, label=m["names"]["es"]) + "</article>")
+    rejected = monuments.get("rejected_monuments") or []
+    if rejected:
+        out.append("<p class=meta>Descartados: " + e("; ".join(f"{r['name']} ({r['reason']})" for r in rejected)) + "</p>")
+    g = monuments.get("guide") or {}
+    out.append("<h2>Guía de la ciudad</h2>")
+    if g.get("status") == "kept_hand_written":
+        out.append("<p class=meta>La app ya tiene una guía escrita a mano para esta ciudad; se mantiene.</p>")
+    elif g.get("guide"):
+        out.append("<article>" + "".join(f"<h3>{k.upper()}</h3><p>{e(g['guide'][k][0])}</p><ul>"
+                                         + "".join(f"<li>{e(f)}</li>" for f in g["guide"][k][1]) + "</ul>" for k in LANGS)
+                   + f"<p class=meta>Estado: {e(g.get('status'))}</p>"
+                   + ("<p class=meta>Corregido por la verificación: " + e(" | ".join(g["changes"])) + "</p>" if g.get("changes") else "")
+                   + "<p class=meta>Fuentes: " + " · ".join(f"<a href=\"{e(u)}\">{e(u)}</a>" for u in g.get("sources", []))
+                   + "</p></article>")
+    else:
+        out.append(f"<p class=warn>Sin guía ({e(g.get('status'))})</p>")
+    return "".join(out)
