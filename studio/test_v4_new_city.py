@@ -984,3 +984,36 @@ class FullReplacementPipelineSimulation(unittest.TestCase):
             self.assertEqual(report["active"], ["B"])
             self.assertEqual(report["dishes"][0]["name"], "B")
             self.assertEqual(json.loads((path.parent / (path.name + ".research") / "global-paid-budget.json").read_text())["attempts"], 2)
+
+
+class PartialAndReserveSimulation(unittest.TestCase):
+    def test_exhausted_reserves_return_partial_and_resume_without_calls(self):
+        from test_v4 import selection_response
+        with tempfile.TemporaryDirectory() as folder, patch("gastronomy_v4_select.model", return_value="fake"), patch("gastronomy_v4.model", return_value="fake"):
+            path = Path(folder) / "report.json"
+            api = FakeApi(bad={"Plat 3"}, selection=selection_response(count=5))
+            report = v4.run("Paris", "France", path, api, fetch=lambda url: PAGE, allow_partial=True)
+            self.assertEqual(len(report["dishes"]), 4)
+            self.assertIn("Plat 3", report["exhausted_candidates"])
+            self.assertFalse(report["publication_allowed"])
+            self.assertEqual(report["status"], "pending_editorial_review")
+            resumed = v4.run("Paris", "France", path, lambda p: self.fail("repeated research"), fetch=lambda url: PAGE, allow_partial=True)
+            self.assertEqual(resumed["dishes"], report["dishes"])
+
+    def test_photo_exhaustion_without_reserves_keeps_saved_dish(self):
+        dish = {"name": "A", "image_status": "search_exhausted"}
+        report = {"active": ["A"], "reserves": [], "entries": {"A": {}}, "archived_dishes": {}, "replacements": [], "dishes": [dish]}
+        self.assertEqual(v4.replace_exhausted_photos(report), [])
+        self.assertEqual(report["dishes"], [dish])
+        self.assertEqual(report["active"], ["A"])
+
+    def test_recover_approved_reserve_before_photo_replacement(self):
+        source = "https://example.org/b"
+        entry = {"name": "B", "english_name": "B", "origin": "Vienna", "presence": "local",
+                 "selection_sources": [source], "geographic_approval": "approved", "geographic_evidence": source}
+        report = {"city": "Vienna", "country": "Austria", "active": ["A"], "reserves": [],
+                  "entries": {"A": {}}, "archived_dishes": {}, "replacements": [],
+                  "approved_reserve_candidates": [entry], "dishes": [{"name": "A", "image_status": "search_exhausted"}]}
+        self.assertEqual(v4.replace_exhausted_photos(report), ["A"])
+        self.assertEqual(report["active"], ["B"])
+        self.assertEqual(report["entries"]["B"], entry)
