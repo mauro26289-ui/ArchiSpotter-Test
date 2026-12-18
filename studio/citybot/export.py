@@ -15,10 +15,10 @@ import urllib.request
 from pathlib import Path
 
 from .common import save_json, slugify
-from .photos import USER_AGENT
+from .photos import FINAL, USER_AGENT, alternatives
 
 LANGS = ("es", "en", "it")
-MAX_SIDE = 1000
+MAX_SIDE = 1400
 EXPECTED_DISHES = 5
 
 
@@ -34,7 +34,7 @@ def to_webp(data):
     image.load()
     image.thumbnail((MAX_SIDE, MAX_SIDE))
     out = io.BytesIO()
-    image.convert("RGB").save(out, "WEBP", quality=82)
+    image.convert("RGB").save(out, "WEBP", quality=86)
     return out.getvalue()
 
 
@@ -76,8 +76,9 @@ def issues(city, report, photo_files):
         if not all(d.get("languages", {}).get(k, {}).get("description") for k in LANGS):
             out.append(f"{d['name']}: missing description")
         status = d.get("photo_status")
-        if status != "verified":
-            out.append(f"{d['name']}: photo {status or 'not searched'}")
+        if status not in FINAL:
+            label = {"low_quality": "only a low-quality match found (see alternatives)"}.get(status, status or "not searched")
+            out.append(f"{d['name']}: photo {label}")
         elif d["name"] not in photo_files:
             out.append(f"{d['name']}: photo download failed")
         if d.get("history_publication_status") == "withheld_pending_evidence":
@@ -134,12 +135,14 @@ def review_html(city, report, entry, summary, slug):
         photo = entry["photos"][n]
         langs = dish.get("languages", {})
         check = dish.get("story_model_check", {})
+        quality = ((dish.get("photo") or {}).get("visual") or {}).get("quality")
         cards.append(
             "<article><h2>" + e(dish["name"]) + " <small>" + e(dish.get("english_name")) + " · " + e(dish.get("category")) +
             "</small></h2>" +
             (f"<img src=\"images/{e(slug)}/{e(photo['src'].rsplit('/', 1)[-1])}\" alt=\"{e(dish['name'])}\">"
              f"<p class=meta>Foto: {e(dish.get('photo_status'))} · <a href=\"{e(photo['original'])}\">{e(photo['author'])}</a>"
-             f" · {e(photo['license'])}" +
+             f" · {e(photo['license'])}" + (f" · calidad {quality}/100" if quality is not None else "") +
+             f" · ID <code>{e(dish['photo']['id'])}</code>" +
              (f" · revisión visual: {e(dish['photo']['visual']['reason'])}" if (dish.get("photo") or {}).get("visual") else "") +
              "</p>" if photo else f"<p class=warn>Sin foto ({e(dish.get('photo_status'))})</p>") +
             "".join(f"<h3>{k.upper()}</h3><p>{e(langs.get(k, {}).get('description'))}</p>"
@@ -150,6 +153,7 @@ def review_html(city, report, entry, summary, slug):
             + (f" · verificación: {e(check.get('explanation'))}" if check.get("explanation") else "") + "</p>"
             "<p class=meta>Fuentes: " + " · ".join(f"<a href=\"{e(u)}\">{e(u)}</a>" for u in dish.get("sources", [])) + "</p>"
             + ("<p class=warn>Avisos: " + e(", ".join(dish.get("warnings", []))) + "</p>" if dish.get("warnings") else "")
+            + alternatives_html(dish, e)
             + "</article>")
     status = "Lista para publicar" if summary["ready_to_publish"] else "Necesita revisión"
     return ("<!DOCTYPE html><html lang=es><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\">"
@@ -157,9 +161,25 @@ def review_html(city, report, entry, summary, slug):
             "body{font:16px/1.5 system-ui,sans-serif;max-width:920px;margin:auto;padding:1rem;color:#222}"
             "article{border:1px solid #ddd;border-radius:12px;padding:1rem;margin:1rem 0}img{max-width:100%;border-radius:8px}"
             "small{color:#777;font-weight:normal}.meta{color:#555;font-size:.85em;word-break:break-all}.story{font-style:italic}"
-            ".warn{color:#a40}.ok{color:#070}</style>"
+            ".warn{color:#a40}.ok{color:#070}.alts{display:flex;gap:.5rem;overflow-x:auto}"
+            ".alts figure{margin:0;flex:0 0 200px;font-size:.75em}.alts img{height:140px;object-fit:cover;width:200px}</style>"
             f"<h1>{e(city['names']['es'])} <small>{e(city['names']['local'])} · {e(city['country_names']['es'])} · {e(city['catalog_key'])}</small></h1>"
             f"<p class={'ok' if summary['ready_to_publish'] else 'warn'}><b>{status}</b></p>"
             + ("<ul>" + "".join(f"<li>{e(p)}</li>" for p in summary["issues"]) + "</ul>" if summary["issues"] else "")
             + f"<p class=meta>Llamadas pagas usadas: {e(summary.get('paid_requests'))}</p>"
             + "".join(cards) + "</html>")
+
+
+def alternatives_html(dish, e):
+    alts = alternatives(dish)
+    if not alts:
+        return ""
+    figures = "".join(
+        f"<figure><a href=\"{e(c['page'])}\"><img src=\"{e(c['image_url'])}\" loading=lazy alt=\"\"></a>"
+        f"<figcaption><code>{e(c['id'])}</code><br>"
+        + (f"calidad {e(c['visual'].get('quality'))}/100 · {e(c['visual'].get('verdict'))}" if c.get("visual") else "sin revisar")
+        + ("<br>★ calidad Commons" if c.get("community_quality") else "") + "</figcaption></figure>" for c in alts)
+    return ("<details open><summary>Otras fotos posibles</summary><div class=alts>" + figures + "</div>"
+            "<p class=meta>Para usar una, volvé a correr el bot con use_photos: <code>"
+            + e(dish["name"]) + "=ID</code>. Para pedir otra automáticamente: redo_photos: <code>" + e(dish["name"])
+            + "</code></p></details>")
