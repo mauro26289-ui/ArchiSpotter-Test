@@ -952,3 +952,35 @@ class RejectedPhotoReplacementTests(unittest.TestCase):
     def test_rejection_before_ceiling_preserves_candidate(self):
         report = self.report([{"visual_review": {"verdict": "mismatch"}}], 2)
         self.assertEqual(v4.replace_exhausted_photos(report), [])
+
+
+class FullReplacementPipelineSimulation(unittest.TestCase):
+    def test_cli_replaces_and_resumes_with_shared_budget(self):
+        import os
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "report.json"
+            report = {"city": "Vienna", "country": "Austria", "active": ["A"], "reserves": ["B"],
+                      "entries": {"A": {}, "B": {}}, "archived_dishes": {}, "replacements": [],
+                      "dishes": [{"name": "A", "image_status": "search_exhausted"}]}
+            budgets = []
+            calls = []
+            def research(city, country, path, transport, max_calls, reserve_budget):
+                budgets.append(max_calls)
+                transport({"fixture": "research"})
+                if len(budgets) == 2:
+                    saved = json.loads(path.read_text())
+                    self.assertEqual(saved["active"], ["B"])
+                    self.assertEqual(saved["dishes"], [])
+                    report.update(saved)
+                    report["dishes"] = [{"name": "B", "image": {"asset": "fixture.webp"}}]
+                v4.save(path, report)
+                return report
+            def stage(path, **kwargs):
+                return report
+            with patch.dict(os.environ, {"OPENAI_API_KEY": "fake"}), patch.object(v4, "run", side_effect=research), patch.object(v4, "paid_request", side_effect=lambda p: calls.append(p)), patch("gastronomy_v4_images.discover", side_effect=stage), patch("gastronomy_v4_visual.review", side_effect=stage), patch("gastronomy_v4_licenses.audit", side_effect=stage), patch("gastronomy_v4_photo_selection.recover_photos", side_effect=stage), patch("gastronomy_v4_photo_selection.propose", side_effect=stage):
+                self.assertEqual(v4.main(["--city", "Vienna", "--country", "Austria", "--live", "--photos", "--output", str(path), "--total-budget", "2"]), 0)
+            self.assertEqual(budgets, [2, 1])
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(report["active"], ["B"])
+            self.assertEqual(report["dishes"][0]["name"], "B")
+            self.assertEqual(json.loads((path.parent / (path.name + ".research") / "global-paid-budget.json").read_text())["attempts"], 2)
