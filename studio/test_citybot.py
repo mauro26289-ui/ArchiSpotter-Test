@@ -307,6 +307,16 @@ class EndToEndTests(unittest.TestCase):
                 self.run_bot(tmp, api)
         self.assertEqual(len(api.calls), 1)
 
+    def test_resume_ignores_case_accents_and_spaces(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.run_bot(tmp, api)
+            before = len(api.calls)
+            state = city_bot.run(" viena ", "AUSTRIA", Path(tmp) / "out", api, io=IO)
+            self.assertEqual(len(api.calls), before)
+            self.assertEqual(state["input"], {"city": "Viena", "country": "Austria"})
+            self.assertEqual(state["stages"]["export"]["status"], "done")
+
     def test_output_folder_cannot_be_reused_for_another_city(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.run_bot(tmp, CityApi())
