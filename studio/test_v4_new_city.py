@@ -805,3 +805,28 @@ class HistoricalClaimPolarityTests(unittest.TestCase):
 
     def test_internal_contradiction(self):
         self.assertIn("historical_translation_polarity_review", self.flags("Creado por John Smith. No fue creado por John Smith.", "Created by John Smith.", "Creato da John Smith."))
+
+
+class UniversalReplacementPolicyTests(unittest.TestCase):
+    def test_fresh_slot_has_zero_depth(self):
+        self.assertEqual(v4.replacement_depth({}, "A"), 0)
+
+    def test_saved_chain_has_two_replacements(self):
+        report = {"replacements": [{"replaced": "A", "by": "B"}, {"replaced": "B", "by": "C"}], "reserves": ["D"]}
+        self.assertEqual(v4.replacement_depth(report, "C"), 2)
+        self.assertFalse(v4.replacement_available(report, "C"))
+        self.assertTrue(v4.replacement_available(report, "X"))
+
+    def test_no_reserves(self):
+        self.assertFalse(v4.replacement_available({"reserves": []}, "A"))
+
+    def test_cyclic_history_rejected(self):
+        with self.assertRaisesRegex(ValueError, "cyclic"):
+            v4.replacement_depth({"replacements": [{"replaced": "A", "by": "B"}, {"replaced": "B", "by": "A"}]}, "A")
+
+    def test_replacement_limit_does_not_mutate_report(self):
+        report = {"entries": {"C": {}}, "reserves": ["D"], "replacements": [{"replaced": "A", "by": "B"}, {"replaced": "B", "by": "C"}]}
+        before = json.dumps(report)
+        with self.assertRaisesRegex(ValueError, "limit"):
+            v4.replace_dish(report, "C", "insufficient evidence")
+        self.assertEqual(json.dumps(report), before)
