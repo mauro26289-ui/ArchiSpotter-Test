@@ -563,16 +563,20 @@ def persistent_research_transport(transport, ledger_path, city, country, ceiling
         raise ValueError("Cumulative budget must be a nonnegative integer")
     identity = [loose(city), loose(country)]
     def guarded(payload):
-        ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else {"destination": identity, "attempts": 0}
-        if ledger.get("destination") != identity:
-            raise ValueError("Budget ledger destination mismatch")
-        count = ledger.get("attempts")
-        if type(count) is not int or count < 0:
-            raise ValueError("Invalid budget ledger")
-        if count >= ceiling:
-            raise ValueError("Cumulative research budget reached")
-        ledger["attempts"] = count + 1
-        save(ledger_path, ledger)
+        import fcntl
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        with ledger_path.with_suffix(ledger_path.suffix + ".lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else {"destination": identity, "attempts": 0}
+            if ledger.get("destination") != identity:
+                raise ValueError("Budget ledger destination mismatch")
+            count = ledger.get("attempts")
+            if type(count) is not int or count < 0:
+                raise ValueError("Invalid budget ledger")
+            if count >= ceiling:
+                raise ValueError("Cumulative research budget reached")
+            ledger["attempts"] = count + 1
+            save(ledger_path, ledger)
         return transport(payload)
     return guarded
 
@@ -819,9 +823,11 @@ def main(argv=None):
             return persistent(payload)
         return guarded
     report = run(a.city, a.country, path, reserve_budget=a.reserve_budget,
-                 transport=consume(paid_request), max_calls=min(MAX_PAID_CALLS, remaining_total))
+                 transport=consume(paid_request), max_calls=min(MAX_PAID_CALLS, remaining_total), allow_partial=True)
     visual_left, ai_left = a.visual_budget, a.ai_image_budget
     while True:
+        if report.get("exhausted_candidates"):
+            break
         if a.photos:
             from gastronomy_v4_images import discover
             report = discover(path)
