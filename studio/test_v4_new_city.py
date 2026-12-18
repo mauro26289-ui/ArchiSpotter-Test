@@ -150,7 +150,8 @@ class SharedBudgetTests(unittest.TestCase):
         import gastronomy_v4 as v4
         calls=[]
         report={"city":"Vienna","country":"Austria","dishes":[]}
-        def research(city,country,path,transport,max_calls,reserve_budget):
+        def research(city,country,path,transport,max_calls,reserve_budget,allow_partial=False):
+            self.assertTrue(allow_partial)
             self.assertEqual(max_calls,3)
             transport({"stage":"research"})
             return report
