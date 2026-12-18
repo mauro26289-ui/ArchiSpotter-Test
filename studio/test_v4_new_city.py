@@ -895,3 +895,36 @@ class UniversalImageSearchBudgetTests(unittest.TestCase):
             path.write_text(json.dumps({"dishes": dishes}))
             report = discover(path, providers=(lambda n: self.fail("approved image searched"),), retry=True)
             self.assertEqual(report["dishes"], dishes)
+
+
+class UniversalExhaustionTests(unittest.TestCase):
+    def test_history_checks_persist_per_candidate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "history.json"
+            calls = []
+            def fetch(url):
+                calls.append(url)
+                return "evidence"
+            for _ in range(2):
+                self.assertEqual(v4.bounded_history_fetch(fetch, path, "A")("url"), "evidence")
+            self.assertIsNone(v4.bounded_history_fetch(fetch, path, "A")("other"))
+            self.assertEqual(v4.bounded_history_fetch(fetch, path, "B")("url"), "evidence")
+            self.assertEqual(len(calls), 3)
+
+    def test_photo_exhaustion_archives_and_queues_reserve(self):
+        dish = {"name": "A", "image_status": "search_exhausted", "languages": {"es": {"description": "saved"}}}
+        report = {"active": ["A", "B"], "reserves": ["C"], "entries": {"A": {}, "B": {}, "C": {}}, "archived_dishes": {}, "replacements": [], "dishes": [dish, {"name": "B", "image": {"asset": "approved.webp"}}]}
+        self.assertEqual(v4.replace_exhausted_photos(report), ["A"])
+        self.assertEqual(report["active"], ["C", "B"])
+        self.assertEqual(report["archived_dishes"]["A"]["saved_dish"], dish)
+        self.assertEqual(report["dishes"], [{"name": "B", "image": {"asset": "approved.webp"}}])
+        self.assertFalse(report["publication_allowed"])
+        self.assertEqual(v4.replace_exhausted_photos(report), [])
+
+    def test_photo_exhaustion_preserves_approved_and_pending_leads(self):
+        dishes = [{"name": "A", "image_status": "search_exhausted", "editorial_status": "approved"},
+                  {"name": "B", "image_status": "search_exhausted", "image_candidates": [{"id": "lead"}]}]
+        report = {"active": ["A", "B"], "reserves": ["C"], "dishes": dishes}
+        before = json.dumps(report)
+        self.assertEqual(v4.replace_exhausted_photos(report), [])
+        self.assertEqual(json.dumps(report), before)
