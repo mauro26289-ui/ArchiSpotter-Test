@@ -742,21 +742,30 @@ def main(argv=None):
     if not os.environ.get("OPENAI_API_KEY"):
         print("OPENAI_API_KEY is not set in this terminal window; export it first, then run again.", file=sys.stderr)
         return 2
-    remaining_total = a.total_budget
+    total_ceiling = a.total_budget if a.total_budget is not None else MAX_PAID_CALLS
+    global_ledger = path.parent / (path.name + ".research") / "global-paid-budget.json"
+    if global_ledger.exists():
+        previous = json.loads(global_ledger.read_text(encoding="utf-8"))
+        if previous.get("destination") != [loose(a.city), loose(a.country)]:
+            raise ValueError("Global budget destination mismatch")
+        spent = previous.get("attempts")
+        if type(spent) is not int or spent < 0:
+            raise ValueError("Invalid global budget ledger")
+    else:
+        spent = 0
+    remaining_total = max(0, total_ceiling - spent)
     def consume(fn):
+        persistent = persistent_research_transport(fn, global_ledger, a.city, a.country, total_ceiling)
         def guarded(payload):
             nonlocal remaining_total
             if remaining_total is not None:
                 if remaining_total <= 0:
                     raise ValueError("Total paid budget reached")
                 remaining_total -= 1
-            return fn(payload)
+            return persistent(payload)
         return guarded
-    if remaining_total is None:
-        report = run(a.city, a.country, path, reserve_budget=a.reserve_budget)
-    else:
-        report = run(a.city, a.country, path, reserve_budget=a.reserve_budget,
-                     transport=consume(paid_request), max_calls=min(MAX_PAID_CALLS, remaining_total))
+    report = run(a.city, a.country, path, reserve_budget=a.reserve_budget,
+                 transport=consume(paid_request), max_calls=min(MAX_PAID_CALLS, remaining_total))
     if a.photos:
         from gastronomy_v4_images import discover
         report = discover(path)
