@@ -928,3 +928,27 @@ class UniversalExhaustionTests(unittest.TestCase):
         before = json.dumps(report)
         self.assertEqual(v4.replace_exhausted_photos(report), [])
         self.assertEqual(json.dumps(report), before)
+
+
+class RejectedPhotoReplacementTests(unittest.TestCase):
+    def report(self, candidates, attempts=3):
+        return {"active": ["A"], "reserves": ["B"], "entries": {"A": {}, "B": {}},
+                "archived_dishes": {}, "replacements": [], "dishes": [
+                    {"name": "A", "image_search_attempts": attempts, "image_candidates": candidates}]}
+
+    def test_identity_rejection_at_ceiling(self):
+        report = self.report([{"visual_review": {"verdict": "mismatch"}}])
+        self.assertEqual(v4.replace_exhausted_photos(report), ["A"])
+        self.assertEqual(report["active"], ["B"])
+
+    def test_license_rejection_at_ceiling(self):
+        report = self.report([{"license_check": {"status": "restricted_or_unknown"}}])
+        self.assertEqual(v4.replace_exhausted_photos(report), ["A"])
+
+    def test_pending_candidate_prevents_replacement(self):
+        report = self.report([{"visual_review": {"verdict": "mismatch"}}, {}])
+        self.assertEqual(v4.replace_exhausted_photos(report), [])
+
+    def test_rejection_before_ceiling_preserves_candidate(self):
+        report = self.report([{"visual_review": {"verdict": "mismatch"}}], 2)
+        self.assertEqual(v4.replace_exhausted_photos(report), [])
