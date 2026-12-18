@@ -1,0 +1,59 @@
+name: Publish city to preview
+# After reviewing package/review.html from a Studio City Bot run, publish that run here.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run ID of the Studio City Bot run to publish
+        required: true
+        type: string
+      replace:
+        description: Replace this city if the bot already published it
+        type: boolean
+        default: false
+      allow_unverified:
+        description: Publish even if the bot marked the package as needing review
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: city-bot
+          path: city-bot
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Test the publisher against the current preview
+        run: python -m unittest discover -s studio -p 'test_publish_city.py' -v
+      - name: Apply the package
+        env:
+          REPLACE: ${{ inputs.replace }}
+          ALLOW: ${{ inputs.allow_unverified }}
+        run: |
+          set -o pipefail
+          args=(city-bot/package)
+          if [ "$REPLACE" = true ]; then args+=(--replace); fi
+          if [ "$ALLOW" = true ]; then args+=(--allow-unverified); fi
+          python studio/publish_city.py "${args[@]}" | tee published.txt
+      - name: Check the catalog still loads
+        run: |
+          node --check preview/assets/data/food-catalog.js
+          node -e "global.window={};require('./preview/assets/data/food-catalog.js');const c=window.ArchiSpotterFoodCatalog;for(const k of ['it|Roma','at|Viena'])if(!c[k])throw Error('Missing '+k);console.log(Object.keys(c).length+' cities in catalog')"
+      - name: Commit
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/assets/data/food-catalog.js preview/assets/images/food preview/index.html
+          git commit -m "$(cat published.txt) to mobile preview (city bot run $RUN_ID)"
+          git push
