@@ -964,7 +964,7 @@ class FullReplacementPipelineSimulation(unittest.TestCase):
                       "dishes": [{"name": "A", "image_status": "search_exhausted"}]}
             budgets = []
             calls = []
-            def research(city, country, path, transport, max_calls, reserve_budget):
+            def research(city, country, path, transport, max_calls, reserve_budget, allow_partial=False):
                 budgets.append(max_calls)
                 transport({"fixture": "research"})
                 if len(budgets) == 2:
@@ -1017,3 +1017,25 @@ class PartialAndReserveSimulation(unittest.TestCase):
         self.assertEqual(v4.replace_exhausted_photos(report), ["A"])
         self.assertEqual(report["active"], ["B"])
         self.assertEqual(report["entries"]["B"], entry)
+
+
+class ConcurrentBudgetTests(unittest.TestCase):
+    def test_parallel_reservations_never_exceed_ceiling(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "budget.json"
+            barrier = Barrier(12)
+            def worker(i):
+                guarded = v4.persistent_research_transport(lambda payload: payload, path, "Vienna", "Austria", 3)
+                barrier.wait()
+                try:
+                    guarded(i)
+                    return True
+                except ValueError as exc:
+                    self.assertIn("budget reached", str(exc))
+                    return False
+            with ThreadPoolExecutor(max_workers=12) as pool:
+                results = list(pool.map(worker, range(12)))
+            self.assertEqual(sum(results), 3)
+            self.assertEqual(json.loads(path.read_text())["attempts"], 3)
