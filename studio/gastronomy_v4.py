@@ -597,10 +597,17 @@ def replace_exhausted_photos(report):
     changed = []
     for dish in list(report.get("dishes", [])):
         name = dish["name"]
+        candidates = dish.get("image_candidates", [])
+        rejected = bool(candidates) and all(
+            c.get("visual_review", {}).get("verdict") == "mismatch"
+            or c.get("license_check", {}).get("status") == "restricted_or_unknown"
+            for c in candidates)
+        exhausted = dish.get("image_status") == "search_exhausted" or (
+            dish.get("image_search_attempts", 0) >= 3 and rejected)
         if (dish.get("image") or dish.get("approved") or dish.get("publication_allowed")
                 or dish.get("editorial_status") == "approved"
-                or dish.get("image_candidates") or dish.get("automatic_photo_proposal")
-                or dish.get("image_status") != "search_exhausted"
+                or (candidates and not rejected) or dish.get("automatic_photo_proposal")
+                or not exhausted
                 or name not in report.get("active", [])):
             continue
         if not replacement_available(report, name):
@@ -806,27 +813,38 @@ def main(argv=None):
         return guarded
     report = run(a.city, a.country, path, reserve_budget=a.reserve_budget,
                  transport=consume(paid_request), max_calls=min(MAX_PAID_CALLS, remaining_total))
-    if a.photos:
-        from gastronomy_v4_images import discover
-        report = discover(path)
-    if a.photos:
-        from gastronomy_v4_visual import review
-        report = review(path, transport=consume(paid_request), budget=a.visual_budget if remaining_total is None else min(a.visual_budget, remaining_total))
-    if a.photos:
-        from gastronomy_v4_licenses import audit
-        report = audit(path)
-        from gastronomy_v4_photo_selection import recover_photos
-        remaining=max(0,a.visual_budget-report.get("visual_calls_last_run",0)) if a.visual_budget else 0
-        report = recover_photos(path)
-        report = review(path,transport=consume(paid_request),budget=remaining if remaining_total is None else min(remaining,remaining_total))
-        report = audit(path)
-        from gastronomy_v4_photo_selection import propose
-        report = propose(path)
-    if a.ai_image_budget:
-        from gastronomy_v4_generate import generate, request
-        report = generate(path,transport=consume(request),budget=a.ai_image_budget if remaining_total is None else min(a.ai_image_budget,remaining_total))
-    if a.photos and replace_exhausted_photos(report):
+    visual_left, ai_left = a.visual_budget, a.ai_image_budget
+    while True:
+        if a.photos:
+            from gastronomy_v4_images import discover
+            report = discover(path)
+        if a.photos:
+            from gastronomy_v4_visual import review
+            report = review(path, transport=consume(paid_request), budget=min(visual_left, remaining_total))
+        if a.photos:
+            from gastronomy_v4_licenses import audit
+            report = audit(path)
+            from gastronomy_v4_photo_selection import recover_photos
+            visual_left=max(0,visual_left-report.get("visual_calls_last_run",0))
+            remaining=visual_left
+            report = recover_photos(path)
+            report = review(path,transport=consume(paid_request),budget=remaining if remaining_total is None else min(remaining,remaining_total))
+            visual_left=max(0,visual_left-report.get("visual_calls_last_run",0))
+            report = audit(path)
+            from gastronomy_v4_photo_selection import propose
+            report = propose(path)
+        if ai_left:
+            from gastronomy_v4_generate import generate, request
+            before = remaining_total
+            report = generate(path,transport=consume(request),budget=min(ai_left,remaining_total))
+            ai_left = max(0, ai_left - (before - remaining_total))
+        if not a.photos or not replace_exhausted_photos(report):
+            break
         save(path, report)
+        if remaining_total <= 0:
+            break
+        report = run(a.city, a.country, path, reserve_budget=0,
+                     transport=consume(paid_request), max_calls=min(MAX_PAID_CALLS, remaining_total))
     print(f"{report['city']}, {report['country']}: {len(report['dishes'])} dishes saved to {path}")
     for w in report.get("warnings", []):
         print("warning:", w)
