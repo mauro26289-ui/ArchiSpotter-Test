@@ -6,6 +6,8 @@ function render(host,lang,reveal){
  var catalog=window.ArchiSpotterData,data=Object.assign({},catalog.countryCitySamples),names=Object.assign({},catalog.countryNames),w=words[lang]||words.es,i={es:0,en:1,it:2}[lang]||0;
  names.at=names.at||['Austria','Austria','Austria'];
  if((window.ArchiSpotterFoodCatalog||{})['at|Viena'] && !(data.at||[]).some(function(c){return c[0]==='Viena';}))data.at=(data.at||[]).concat([['Viena','Vienna','Vienna']]);
+ /* City-bot entries carry their own names, so a new city appears without editing this file. */
+ Object.keys(window.ArchiSpotterFoodCatalog||{}).forEach(function(key){var e=window.ArchiSpotterFoodCatalog[key],code=key.split('|')[0],city=key.slice(code.length+1);if(!Array.isArray(e.names)||e.names.length!==3)return;if(Array.isArray(e.countryNames)&&e.countryNames.length===3)names[code]=names[code]||e.countryNames;if(!(data[code]||[]).some(function(c){return c[0]===city;}))data[code]=(data[code]||[]).concat([[city,e.names[1],e.names[2]]]);});
  var root=document.createElement('section');root.className='food-guide';host.replaceChildren(root);
  function add(tag,value,parent,cls){var el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;(parent||root).append(el);return el;}
  function refresh(){render(host,lang,reveal);}
