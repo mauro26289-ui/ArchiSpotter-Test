@@ -830,3 +830,43 @@ class UniversalReplacementPolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "limit"):
             v4.replace_dish(report, "C", "insufficient evidence")
         self.assertEqual(json.dumps(report), before)
+
+
+class PersistentResearchBudgetTests(unittest.TestCase):
+    def test_resume_cannot_reset_ceiling(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "budget.json"
+            calls = []
+            for _ in range(2):
+                v4.persistent_research_transport(calls.append, path, "City", "Country", 2)({})
+            with self.assertRaisesRegex(ValueError, "Cumulative"):
+                v4.persistent_research_transport(calls.append, path, "City", "Country", 2)({})
+            self.assertEqual(len(calls), 2)
+
+    def test_failed_dispatch_counts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "budget.json"
+            def fail(payload):
+                raise RuntimeError("network")
+            with self.assertRaises(RuntimeError):
+                v4.persistent_research_transport(fail, path, "City", "Country", 1)({})
+            with self.assertRaisesRegex(ValueError, "Cumulative"):
+                v4.persistent_research_transport(lambda p: self.fail("paid"), path, "City", "Country", 1)({})
+
+    def test_destination_mismatch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "budget.json"
+            v4.persistent_research_transport(lambda p: None, path, "City", "Country", 2)({})
+            with self.assertRaisesRegex(ValueError, "destination"):
+                v4.persistent_research_transport(lambda p: self.fail("paid"), path, "Other", "Country", 2)({})
+
+    def test_zero_ceiling(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "budget.json"
+            with self.assertRaisesRegex(ValueError, "Cumulative"):
+                v4.persistent_research_transport(lambda p: self.fail("paid"), path, "City", "Country", 0)({})
+
+    def test_invalid_ceiling(self):
+        for value in (-1, True, 1.5):
+            with self.assertRaisesRegex(ValueError, "Cumulative"):
+                v4.persistent_research_transport(lambda p: self.fail("paid"), Path("unused"), "City", "Country", value)
