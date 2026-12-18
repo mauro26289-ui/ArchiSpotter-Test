@@ -30,11 +30,39 @@ def commons_page(pageid, title, license_url="https://creativecommons.org/license
 
 
 TEST_DISHES = ("Sachertorte", "Pastel de nata", "Bifana", "Gulasch")
+TEST_MONUMENTS = (("Stephansdom", "Catedral de San Esteban", "St. Stephen's Cathedral", "Duomo di Santo Stefano", 48.2085, 16.3731),
+                  ("Schloss Schönbrunn", "Palacio de Schönbrunn", "Schönbrunn Palace", "Castello di Schönbrunn", 48.1845, 16.3122),
+                  ("Hofburg", "Palacio Imperial de Hofburg", "Hofburg", "Palazzo dell'Hofburg", 48.2066, 16.3655),
+                  ("Festung Hohensalzburg", "Fortaleza de Hohensalzburg", "Hohensalzburg Fortress", "Fortezza di Hohensalzburg", 47.795, 13.047),
+                  ("Kolosseum", "Coliseo", "Colosseum", "Colosseo", 48.2, 16.37),
+                  ("Karlskirche", "Iglesia de San Carlos Borromeo", "Karlskirche", "Chiesa di San Carlo", 48.1982, 16.3718),
+                  ("Belvedere", "Palacio Belvedere", "Belvedere Palace", "Palazzo del Belvedere", 48.1915, 16.3809))
+
+
+def monument_rows(rows=TEST_MONUMENTS):
+    return [{"local_name": m[0], "es": m[1], "en": m[2], "it": m[3],
+             "type_period": {"es": "Palacio · siglo XVIII", "en": "Palace · 18th century", "it": "Palazzo · XVIII secolo"},
+             "latitude": m[4], "longitude": m[5], "official_url": f"https://official.example/{m[0].split()[-1]}",
+             "evidence_url": f"https://wien.info/{m[0].split()[-1]}"} for m in rows]
+
+
+def card(words=130):
+    langs = ("es", "en", "it")
+    return {"history": {k: " ".join(["palabra"] * words) for k in langs}, "curiosity": {k: "Dato." for k in langs},
+            "architecture": {k: ["uno", "dos", "tres"] for k in langs},
+            "sources": ["https://wien.info/a", "https://history.example/b", "https://invented.example/c"]}
+
+
+def guide_card(words=170):
+    langs = ("es", "en", "it")
+    return {"text": {k: " ".join(["ciudad"] * words) for k in langs}, "facts": {k: ["uno", "dos"] for k in langs},
+            "sources": ["https://wien.info/a", "https://history.example/b"]}
 
 
 def candidate(cid, good, title=None, kind=None):
     # Default titles name the test dishes, as real Commons files name what they show.
-    return {"provider": "Wikimedia Commons", "id": cid, "title": title or f"File:{cid} {' '.join(TEST_DISHES)}.jpg",
+    names = " ".join(TEST_DISHES + tuple(m[0] + " " + m[2] for m in TEST_MONUMENTS))
+    return {"provider": "Wikimedia Commons", "id": cid, "title": title or f"File:{cid} {names}.jpg",
             "page": f"https://commons.wikimedia.org/wiki/File:{cid}.jpg",
             "image_url": f"https://upload.wikimedia.org/t/{kind or ('good' if good else 'bad')}-{cid}.jpg",
             "width": 2000, "height": 1500, "author": "Ana Foto", "license": "CC BY 4.0",
@@ -49,8 +77,11 @@ def fake_search(query):
 class CityApi(FakeApi):
     """FakeApi plus the city, story-check and photo-check endpoints."""
 
-    def __init__(self, city=VIENNA, story_supported=True, not_local=(), unclear=(), unbound=(), **kw):
+    def __init__(self, city=VIENNA, story_supported=True, not_local=(), unclear=(), unbound=(), monuments=None,
+                 text_words=130, check_breaks=False, one_source=False, **kw):
         super().__init__(selection=selection_response(city="Viena", country="Austria"), **kw)
+        self.monuments = monument_rows() if monuments is None else monuments
+        self.text_words, self.check_breaks, self.one_source = text_words, check_breaks, one_source
         self.city, self.story_supported = city, story_supported
         self.not_local, self.unclear, self.unbound = set(not_local), set(unclear), set(unbound)
 
@@ -74,6 +105,22 @@ class CityApi(FakeApi):
             ok = self.story_supported
             return response({"page_is_about_dish": True, "supported": ok, "translations_consistent": True,
                              "unsupported_claims": [] if ok else ["year"], "explanation": "checked"})
+        if name == "monument_selection":
+            self.calls.append(payload)
+            return response({"monuments": self.monuments},
+                            sources=[r["evidence_url"] for r in self.monuments] + [r["official_url"] for r in self.monuments])
+        if name in ("monument_text", "monument_check"):
+            self.calls.append(payload)
+            data = card(self.text_words if name == "monument_text" else 5 if self.check_breaks else 125)
+            if name == "monument_check":
+                data["changes"] = ["removed a date"]
+            return response(data, sources=["https://wien.info/a"] + ([] if self.one_source else ["https://history.example/b"]))
+        if name in ("city_guide", "city_guide_check"):
+            self.calls.append(payload)
+            data = guide_card()
+            if name == "city_guide_check":
+                data["changes"] = []
+            return response(data, sources=["https://wien.info/a", "https://history.example/b"])
         if name == "photo_check":
             self.calls.append(payload)
             url = payload["input"][0]["content"][1]["image_url"]
@@ -494,3 +541,95 @@ class ExportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MonumentTests(unittest.TestCase):
+    def run_bot(self, tmp, api, **kw):
+        return city_bot.run("Viena", "Austria", Path(tmp) / "out", api, io=IO, **kw)
+
+    def load(self, tmp, name):
+        return json.loads((Path(tmp) / "out" / name).read_text())
+
+    def test_full_run_adds_checked_monuments_two_photos_and_a_guide(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, api)
+            self.assertEqual({k: v["status"] for k, v in state["stages"].items()}, {s: "done" for s in city_bot.STAGES})
+            self.assertTrue(state["summary"]["ready_to_publish"], state["summary"]["issues"])
+            data = self.load(tmp, "package/monument-entry.json")
+            self.assertEqual((data["key"], data["slug"]), ("at|Viena", "vienna"))
+            e = data["entry"]
+            self.assertEqual([m["names"][0] for m in e["monuments"]],
+                             ["Catedral de San Esteban", "Palacio de Schönbrunn", "Palacio Imperial de Hofburg",
+                              "Iglesia de San Carlos Borromeo", "Palacio Belvedere"])
+            first = e["monuments"][0]
+            self.assertEqual(first["meta"], ["Palacio · siglo XVIII", "Palace · 18th century", "Palazzo · XVIII secolo"])
+            self.assertEqual(first["coordinates"], [48.2085, 16.3731])
+            self.assertEqual(first["official"], "https://official.example/Stephansdom")
+            self.assertNotIn("https://invented.example/c", first["editorial"]["sources"])  # never consulted
+            self.assertEqual(len(first["editorial"]["history"]["es"].split()), 125)  # the checked version
+            self.assertEqual(len(first["editorial"]["architecture"]["it"]), 3)
+            self.assertEqual([p["url"] for p in first["photos"]],
+                             ["./assets/images/monuments/vienna/1-1.webp", "./assets/images/monuments/vienna/1-2.webp"])
+            self.assertTrue(all("good-" in p["source"] for p in first["photos"]))
+            self.assertTrue((Path(tmp) / "out" / "package" / "images" / "vienna" / "monuments" / "5-2.webp").exists())
+            self.assertEqual(e["guide"]["en"][1], ["uno", "dos"])
+            self.assertEqual((e["city"], e["countryNames"]), (["Viena", "Vienna", "Vienna"], ["Austria", "Austria", "Austria"]))
+            rejected = {r["name"]: r["reason"] for r in self.load(tmp, "monuments.json")["rejected_monuments"]}
+            self.assertIn("km from the city centre", rejected["Hohensalzburg Fortress"])
+            self.assertIn("already in the guide", rejected["Colosseum"])  # a hand-written card elsewhere
+            review = (Path(tmp) / "out" / "package" / "review.html").read_text()
+            self.assertIn("Monumentos", review)
+            self.assertIn("removed a date", review)
+            before = len(api.calls)
+            self.run_bot(tmp, api)
+            self.assertEqual(len(api.calls), before)  # resuming pays nothing
+
+    def test_texts_need_two_websites_and_a_working_check(self):
+        for kw, status in (({"one_source": True}, "needs_sources"), ({"check_breaks": True}, "check_failed")):
+            api = CityApi(**kw)
+            with tempfile.TemporaryDirectory() as tmp:
+                state = self.run_bot(tmp, api)
+                items = self.load(tmp, "monuments.json")["monuments"]
+                self.assertEqual({m["text_status"] for m in items}, {status})
+                self.assertFalse(state["summary"]["ready_to_publish"])
+                if status == "check_failed":  # the unchecked draft is kept for the editor, not published as checked
+                    self.assertEqual(len(items[0]["text"]["history"]["es"].split()), 130)
+
+    def test_short_texts_are_rewritten_once_then_reported(self):
+        api = CityApi(text_words=10)
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, api)
+            self.assertEqual(api.count("monument_text"), 2 * 5)
+            self.assertEqual(api.count("monument_check"), 0)
+            self.assertTrue(any("could not be written" in i for i in state["summary"]["issues"]))
+
+    def test_far_or_known_monuments_only_stop_after_two_selections(self):
+        api = CityApi(monuments=monument_rows(TEST_MONUMENTS[3:5]))
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, api)
+            self.assertEqual(api.count("monument_selection"), 2)
+            self.assertIn("only 0 monuments, at least 3 needed", state["summary"]["issues"])
+
+    def test_editor_can_drop_a_monument_and_pick_its_photo(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.run_bot(tmp, api)
+            hofburg = self.load(tmp, "monuments.json")["monuments"][2]
+            other = next(c["id"] for c in hofburg["photo_candidates"] if c["id"] != hofburg["photo"]["id"])
+            self.run_bot(tmp, api, photo_edits={"drop": ["Belvedere Palace"], "use": [f"Palacio Imperial de Hofburg={other}"]})
+            e = self.load(tmp, "package/monument-entry.json")["entry"]
+            self.assertEqual(len(e["monuments"]), 4)
+            self.assertIn(other, e["monuments"][2]["photos"][0]["source"])
+            self.assertNotIn(other, e["monuments"][2]["photos"][1]["source"])
+            state = self.run_bot(tmp, api, photo_edits={"drop": ["Plat 0"]})
+            self.assertIn("not a monument", state["stages"]["photos"]["error"])
+
+    def test_cities_with_a_hand_written_guide_and_monuments_keep_them(self):
+        from citybot.monuments import preview_facts
+        facts = preview_facts({"names": {"local": "Lisboa", "es": "Lisboa", "en": "Lisbon", "it": "Lisbona"}})
+        if not facts["all"]:
+            self.skipTest("node not installed")
+        self.assertTrue(facts["guide"])
+        self.assertIn("Torre de Belém", facts["here"])
+        self.assertIn("Coliseo", facts["all"])

@@ -18,9 +18,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from citybot.common import Budget, BudgetExhausted, load_json, save_json, slugify  # noqa: E402
 
-DEFAULT_BUDGET = 45
+DEFAULT_BUDGET = 100
 DEFAULT_VISUAL_PER_ITEM = 4
-STAGES = ("city", "gastronomy", "local", "stories", "photos", "export")
+STAGES = ("city", "gastronomy", "local", "stories", "photos", "monuments", "monument_texts", "guide",
+          "monument_photos", "export")
+MONUMENT_PHOTOS = 2  # main photo plus one more for the card's gallery
 MAX_LOCAL_ROUNDS = 2
 
 
@@ -62,23 +64,33 @@ def stage_stories(state, out, transport, io):
     save_json(path, report)
 
 
-def apply_photo_edits(report, redo=(), use=()):
-    """Editor decisions from the command line: reject a photo, or pick a listed candidate."""
+def apply_photo_edits(report, redo=(), use=(), monuments=None, drop=()):
+    """Editor decisions from the command line: reject a photo, pick a listed candidate, or leave a
+    monument out of the package. Dishes and monuments are found by any of their names."""
     from citybot.photos import reject_photo, use_photo
     from gastronomy_v4_sources import loose
-    dishes = {loose(d["name"]): d for d in report.get("dishes", [])}
+    items = {loose(d["name"]): d for d in report.get("dishes", [])}
+    for m in (monuments or {}).get("monuments", []):
+        for name in m["names"].values():
+            items.setdefault(loose(name), m)
 
-    def dish(name):
-        if loose(name) not in dishes:
-            raise ValueError(f"No dish called {name!r}; dishes: {', '.join(d['name'] for d in dishes.values())}")
-        return dishes[loose(name)]
+    def item(name):
+        if loose(name) not in items:
+            raise ValueError(f"Nothing called {name!r}; dishes and monuments: "
+                             + ", ".join(dict.fromkeys(i.get("names", {}).get("es") or i["name"] for i in items.values())))
+        return items[loose(name)]
     for name in redo:
-        reject_photo(dish(name))
+        reject_photo(item(name))
     for pair in use:
         name, _, candidate = pair.rpartition("=")
         if not name or not candidate:
-            raise ValueError(f"Use DISH=CANDIDATE_ID, got {pair!r}")
-        use_photo(dish(name.strip()), candidate.strip())
+            raise ValueError(f"Use NAME=CANDIDATE_ID, got {pair!r}")
+        use_photo(item(name.strip()), candidate.strip())
+    for name in drop:
+        found = item(name)
+        if found.get("kind") != "monument":
+            raise ValueError(f"{name!r} is not a monument")
+        found["dropped"] = True
 
 
 def stage_photos(state, out, transport, visual_per_item, io, edits=None):
@@ -86,8 +98,12 @@ def stage_photos(state, out, transport, visual_per_item, io, edits=None):
     path = out / "gastronomy.json"
     report = load_json(path)
     edits = edits or {}
-    apply_photo_edits(report, edits.get("redo", ()), edits.get("use", ()))
+    mpath = out / "monuments.json"
+    monuments = load_json(mpath)
+    apply_photo_edits(report, edits.get("redo", ()), edits.get("use", ()), monuments, edits.get("drop", ()))
     save_json(path, report)
+    if monuments:
+        save_json(mpath, monuments)
     paid = transport("photos") if visual_per_item > 0 else None
     for dish in report.get("dishes", []):
         dish["kind"] = "dish"
@@ -96,18 +112,72 @@ def stage_photos(state, out, transport, visual_per_item, io, edits=None):
     state["photos"] = {d["name"]: d.get("photo_status") for d in report.get("dishes", [])}
 
 
+def monument_state(state, out):
+    data = load_json(out / "monuments.json") or {}
+    data["city"] = state["city"]
+    return data, lambda: save_json(out / "monuments.json", data)
+
+
+def stage_monuments(state, out, transport):
+    from citybot.monuments import preview_facts, select
+    data, save = monument_state(state, out)
+    data.setdefault("preview", preview_facts(state["city"]))
+    select(data, transport("monuments"), save, data["preview"]["here"], data["preview"]["all"])
+    save()
+
+
+def stage_monument_texts(state, out, transport):
+    from citybot.monuments import research
+    data, save = monument_state(state, out)
+    for m in data.get("monuments", []):
+        if m.get("dropped"):
+            continue
+        try:
+            research(m, state["city"], transport("monument_texts"), save)
+        except (ValueError, RuntimeError) as exc:
+            if isinstance(exc, BudgetExhausted):
+                raise
+            m["text_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+            save()
+
+
+def stage_guide(state, out, transport):
+    from citybot.monuments import guide
+    data, save = monument_state(state, out)
+    if (data.get("preview") or {}).get("guide"):
+        data["guide"] = {"status": "kept_hand_written"}
+    else:
+        guide(data, transport("guide"), save)
+    save()
+
+
+def stage_monument_photos(state, out, transport, visual_per_item, io):
+    from citybot.photos import choose_photo
+    data, save = monument_state(state, out)
+    per_item = visual_per_item + 2 if visual_per_item > 0 else 0  # two photos per monument
+    paid = transport("monument_photos") if per_item > 0 else None
+    for m in data.get("monuments", []):
+        if not m.get("dropped"):
+            choose_photo(m, state["city"]["names"]["local"], paid, per_item, save=save, want=MONUMENT_PHOTOS,
+                         **({"search": io["search"]} if io.get("search") else {}))
+    state["monument_photos"] = {m["names"]["es"]: m.get("photo_status") for m in data.get("monuments", [])}
+
+
 def stage_export(state, out, io):
     from citybot.export import export
     report = load_json(out / "gastronomy.json")
-    state["summary"] = export(state, report, out / "package",
+    monuments = load_json(out / "monuments.json")
+    state["summary"] = export(state, report, out / "package", monuments=monuments,
                               **{k: io[k] for k in ("download", "convert") if io.get(k)})
     save_json(out / "gastronomy.json", report)
+    if monuments:
+        save_json(out / "monuments.json", monuments)
 
 
 def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_item=DEFAULT_VISUAL_PER_ITEM, io=None,
         photo_edits=None):
     """io: optional network functions (fetch, search, download, convert), replaced in tests.
-    photo_edits: {"redo": [dish names], "use": ["dish=candidate id"]} decided by an editor."""
+    photo_edits: {"redo": [names], "use": ["name=candidate id"], "drop": [monument names]} decided by an editor."""
     io = io or {}
     out = Path(out)
     state = load_json(out / "state.json") or {"input": {"city": city, "country": country}, "stages": {}}
@@ -130,6 +200,10 @@ def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_i
              "local": lambda: stage_local(state, out, paid, budget, io),
              "stories": lambda: stage_stories(state, out, paid, io),
              "photos": lambda: stage_photos(state, out, paid, visual_per_item, io, photo_edits),
+             "monuments": lambda: stage_monuments(state, out, paid),
+             "monument_texts": lambda: stage_monument_texts(state, out, paid),
+             "guide": lambda: stage_guide(state, out, paid),
+             "monument_photos": lambda: stage_monument_photos(state, out, paid, visual_per_item, io),
              "export": lambda: stage_export(state, out, io)}
     for name in STAGES:
         if name == "city" and state["stages"].get("city", {}).get("status") == "done":
@@ -159,11 +233,13 @@ def main(argv=None):
     p.add_argument("--live", action="store_true", help="Make paid API calls; without it nothing is spent")
     p.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="Total paid requests for this city, across runs")
     p.add_argument("--visual-per-item", type=int, default=DEFAULT_VISUAL_PER_ITEM,
-                   help="Paid photo checks per dish in one run (0 = propose unverified photos)")
+                   help="Paid photo checks per dish in one run, two more per monument (0 = propose unverified photos)")
     p.add_argument("--redo-photo", action="append", default=[], metavar="DISH",
-                   help="Reject the current photo of DISH and pick the next best (repeatable)")
+                   help="Reject the current photo of a dish or monument and pick the next best (repeatable)")
     p.add_argument("--use-photo", action="append", default=[], metavar="DISH=ID",
                    help="Use a specific candidate listed in review.html (repeatable)")
+    p.add_argument("--drop-monument", action="append", default=[], metavar="NAME",
+                   help="Leave a monument out of the package (repeatable)")
     a = p.parse_args(argv)
     city, country = a.city.strip(), a.country.strip()
     if not city or not country or a.budget < 0 or a.visual_per_item < 0:
@@ -182,17 +258,19 @@ def main(argv=None):
         return paid_request(payload, max_attempts=3)
 
     state = run(city, country, out, transport, a.budget, a.visual_per_item,
-                photo_edits={"redo": a.redo_photo, "use": a.use_photo})
+                photo_edits={"redo": a.redo_photo, "use": a.use_photo, "drop": a.drop_monument})
     for name in STAGES:
         info = state["stages"].get(name, {"status": "not_run"})
         print(f"{name:11} {info['status']}" + (f"  {info['error']}" if info.get("error") else ""))
     summary = state.get("summary") or {}
-    print(f"Paid requests: {state.get('paid_requests', {}).get('spent')} of {a.budget}")
+    print(f"Paid requests: {state.get('paid_requests', {}).get('spent')} of {a.budget}"
+          f" {state.get('paid_requests', {}).get('by_stage')}")
     if summary:
         print("READY TO PUBLISH" if summary["ready_to_publish"] else "NEEDS REVIEW")
         for issue in summary["issues"]:
             print(" -", issue)
     print_details(out)
+    print_monuments(out)
     return 0
 
 
@@ -220,6 +298,26 @@ def print_details(out):
               f" verdicts {verdicts}, check errors {errors}, search errors {d.get('photo_search_errors', [])}")
         print(f"    story: {d.get('story_type')} / {d.get('history_publication_status') or d.get('story_check')}"
               + (f" / check: {story.get('status')}: {story.get('explanation', '')}" if story else ""))
+
+
+def print_monuments(out):
+    data = load_json(Path(out) / "monuments.json") or {}
+    if not data:
+        return
+    print("\nMonuments:" + (f" (already in the app: {', '.join(data['preview']['here'])})"
+                            if (data.get("preview") or {}).get("here") else ""))
+    for m in data.get("monuments", []):
+        photo = m.get("photo") or {}
+        print(f"* {m['names']['es']} / {m['names']['local']} · {m['meta']['es']}" + (" [dropped]" if m.get("dropped") else ""))
+        print(f"    text: {m.get('text_status')} sources={len(m.get('sources', []))} changes={len(m.get('check_changes', []))}"
+              + (f" error={m['text_error']}" if m.get("text_error") else ""))
+        print(f"    photo: {m.get('photo_status')} quality={(photo.get('visual') or {}).get('quality')} id={photo.get('id')}"
+              f" extra={[p['id'] for p in m.get('extra_photos', [])]} candidates={len(m.get('photo_candidates', []))}"
+              f" search errors {m.get('photo_search_errors', [])}")
+    for r in data.get("rejected_monuments", []):
+        print(f"  rejected: {r['name']} ({r['reason']})")
+    g = data.get("guide") or {}
+    print(f"Guide: {g.get('status')} sources={len(g.get('sources', []))} changes={len(g.get('changes', []))}")
 
 
 if __name__ == "__main__":
