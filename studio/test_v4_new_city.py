@@ -870,3 +870,28 @@ class PersistentResearchBudgetTests(unittest.TestCase):
         for value in (-1, True, 1.5):
             with self.assertRaisesRegex(ValueError, "Cumulative"):
                 v4.persistent_research_transport(lambda p: self.fail("paid"), Path("unused"), "City", "Country", value)
+
+
+class UniversalImageSearchBudgetTests(unittest.TestCase):
+    def test_failed_searches_are_bounded_across_resumes(self):
+        from gastronomy_v4_images import discover
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "report.json"
+            path.write_text(json.dumps({"dishes": [{"name": str(i)} for i in range(5)]}))
+            calls = []
+            def provider(name):
+                calls.append(name)
+                raise RuntimeError("offline fixture")
+            for _ in range(4):
+                report = discover(path, providers=(provider, provider), retry=True)
+            self.assertEqual(len(calls), 15)
+            self.assertTrue(all(d["image_search_attempts"] == 3 and d["image_status"] == "search_exhausted" for d in report["dishes"]))
+
+    def test_approved_images_are_not_researched(self):
+        from gastronomy_v4_images import discover
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "report.json"
+            dishes = [{"name": str(i), "image": {"asset": str(i)+".webp"}} for i in range(5)]
+            path.write_text(json.dumps({"dishes": dishes}))
+            report = discover(path, providers=(lambda n: self.fail("approved image searched"),), retry=True)
+            self.assertEqual(report["dishes"], dishes)
