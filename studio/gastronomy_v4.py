@@ -554,6 +554,7 @@ def replace_dish(report, name, reason):
 
 MAX_DESCRIPTION_SEARCHES = 3
 MAX_HISTORY_PAGE_CHECKS = 2
+MAX_DESCRIPTION_ATTEMPTS = 2
 
 
 def persistent_research_transport(transport, ledger_path, city, country, ceiling=MAX_PAID_CALLS):
@@ -676,7 +677,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
                         continue
                 report["failures"][name] = report["failures"].get(name, 0) + 1
                 report["failure_reasons"].setdefault(name, []).append(reason)
-                if reason in CONTENT_REASONS or report["failures"][name] >= MAX_FAILURES:
+                if reason in CONTENT_REASONS or report["failures"][name] >= MAX_DESCRIPTION_ATTEMPTS:
                     if replacement_available(report, name):
                         replace_dish(report, name, reason)
                     else:
