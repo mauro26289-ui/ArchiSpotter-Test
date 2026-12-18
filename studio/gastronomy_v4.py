@@ -254,7 +254,7 @@ def historical_identity_flags(result):
         "es": {"creation": r"inventad[oa] por|cread[oa] por", "attribution": r"atribuid[oa] a|se atribuye a", "first_documentation": r"(?:documentad[oa]|registrad[oa]|mencionad[oa]) por primera vez por", "documentation": r"documentad[oa] por(?! primera vez)|registrad[oa] por(?! primera vez)", "popularization": r"popularizad[oa] por|difundid[oa] por"},
         "it": {"creation": r"inventat[oa] (?:da|dal|dalla)|creat[oa] (?:da|dal|dalla)", "attribution": r"attribuit[oa] (?:a|al|alla)|si attribuisce (?:a|al|alla)", "first_documentation": r"(?:documentat[oa]|registrat[oa]|menzionat[oa]) per la prima volta da", "documentation": r"documentat[oa] da|registrat[oa] da", "popularization": r"reso popolare da|resa popolare da|popolarizzat[oa] da|diffus[oa] da"},
     }
-    places, author_roles, names = [], [], []
+    places, author_roles, names, claims = [], [], [], []
     for lang, item in result.get("languages", {}).items():
         story = item.get("history", "")
         if not story or lang not in roles:
@@ -266,7 +266,8 @@ def historical_identity_flags(result):
                              if re.search(r"\b(?:" + pattern + r")\b", normalized)})
         # Only compare explicit two-part capitalized names following an attribution cue.
         candidates = set()
-        for pattern in roles[lang].values():
+        scoped_claims = set()
+        for role, pattern in roles[lang].items():
             title = r"(?:(?i:king|queen|rey|reina|re|regina|duke|duchess|duque|duquesa|duca|duchessa|earl|count|conde|conte|countess|condesa|contessa|sir|lord|lady)\s+)"
             person = r"[A-ZÀ-ÖØ-Þ][\w’'-]+"
             named = r"(?:" + title + r"(?:" + person + r")(?:\s+(?:[IVXLCDM]+\b|" + person + r"))?|" + person + r"\s+" + person + r")"
@@ -278,14 +279,29 @@ def historical_identity_flags(result):
                     "queen victoria": "victoria", "reina victoria": "victoria", "regina vittoria": "victoria",
                     "king louis xiv": "louis xiv", "rey luis xiv": "louis xiv", "re luigi xiv": "louis xiv",
                 }
-                candidates.add(variants.get(name, name))
+                name = variants.get(name, name)
+                candidates.add(name)
+                prefix = loose(re.split(r"[.!?;]", story[:match.start()])[-1])
+                negative = {
+                    "en": r"\b(?:not|never|no evidence that)(?:\s+(?:was|were|been|actually|ever|have|has|had|it)){0,5}$",
+                    "es": r"\b(?:no|nunca|jamas)(?:\s+(?:fue|era|ha|sido|habia|realmente)){0,5}$",
+                    "it": r"\b(?:non|mai)(?:\s+(?:fu|era|e|stato|stata|realmente)){0,5}$",
+                }
+                polarity = "negative" if re.search(negative[lang], prefix) else "positive"
+                scoped_claims.add((role, name, polarity))
         names.append(candidates)
+        claims.append(scoped_claims)
     flags = []
     for values, flag in ((places, "historical_translation_place_review"),
                          (author_roles, "historical_translation_author_role_review"),
                          (names, "historical_translation_person_review")):
         if any(values) and any(value != values[0] for value in values):
             flags.append(flag)
+    if any(claims) and any(value != claims[0] for value in claims):
+        flags.append("historical_translation_claim_review")
+    combined = set().union(*claims)
+    if any((role, name, "negative") in combined for role, name, polarity in combined if polarity == "positive"):
+        flags.append("historical_translation_polarity_review")
     return flags
 
 
