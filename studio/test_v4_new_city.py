@@ -730,3 +730,27 @@ class HistoricalGeographicAliasTests(unittest.TestCase):
 
     def test_word_boundaries(self):
         self.assertEqual(self.flags("Una milanesa.", "A traditional dish.", "Un piatto tradizionale."), [])
+
+
+class HistoricalTitledPersonTests(unittest.TestCase):
+    def flags(self, es, en, it):
+        return v4.historical_identity_flags({"languages": {lang: {"history": story}
+            for lang, story in zip(("es", "en", "it"), (es, en, it))}})
+
+    def test_henry_alias(self):
+        self.assertEqual(self.flags("Creado por el rey Enrique VIII.".replace("por el", "por"), "Created by King Henry VIII.", "Creato da re Enrico VIII."), [])
+
+    def test_victoria_alias(self):
+        self.assertEqual(self.flags("Creado por reina Victoria.", "Created by Queen Victoria.", "Creato da regina Vittoria."), [])
+
+    def test_louis_alias(self):
+        self.assertEqual(self.flags("Creado por rey Luis XIV.", "Created by King Louis XIV.", "Creato da re Luigi XIV."), [])
+
+    def test_different_regnal_number(self):
+        self.assertIn("historical_translation_person_review", self.flags("Creado por rey Enrique VIII.", "Created by King Henry VII.", "Creato da re Enrico VIII."))
+
+    def test_different_titled_person(self):
+        self.assertIn("historical_translation_person_review", self.flags("Creado por reina Victoria.", "Created by Queen Elizabeth.", "Creato da regina Vittoria."))
+
+    def test_ordinary_names_still_distinct(self):
+        self.assertIn("historical_translation_person_review", self.flags("Creado por John Smith.", "Created by William Smith.", "Creato da John Smith."))
