@@ -738,7 +738,7 @@ class HistoricalTitledPersonTests(unittest.TestCase):
             for lang, story in zip(("es", "en", "it"), (es, en, it))}})
 
     def test_henry_alias(self):
-        self.assertEqual(self.flags("Creado por el rey Enrique VIII.".replace("por el", "por"), "Created by King Henry VIII.", "Creato da re Enrico VIII."), [])
+        self.assertEqual(self.flags("Creado por el rey Enrique VIII.", "Created by King Henry VIII.", "Creato da re Enrico VIII."), [])
 
     def test_victoria_alias(self):
         self.assertEqual(self.flags("Creado por reina Victoria.", "Created by Queen Victoria.", "Creato da regina Vittoria."), [])
@@ -754,3 +754,30 @@ class HistoricalTitledPersonTests(unittest.TestCase):
 
     def test_ordinary_names_still_distinct(self):
         self.assertIn("historical_translation_person_review", self.flags("Creado por John Smith.", "Created by William Smith.", "Creato da John Smith."))
+
+
+class HistoricalAuthorRoleTests(unittest.TestCase):
+    def flags(self, es, en, it):
+        return v4.historical_identity_flags({"languages": {lang: {"history": story}
+            for lang, story in zip(("es", "en", "it"), (es, en, it))}})
+
+    def test_articles_and_contractions(self):
+        self.assertEqual(self.flags("Creado por el rey Enrique VIII.", "Created by the King Henry VIII.", "Creato dal re Enrico VIII."), [])
+
+    def test_articles_do_not_hide_person_difference(self):
+        self.assertIn("historical_translation_person_review", self.flags("Creado por el rey Enrique VIII.", "Created by the King Henry VII.", "Creato dal re Enrico VIII."))
+
+    def test_popularization_equivalence(self):
+        self.assertEqual(self.flags("Popularizado por John Smith.", "Popularised by John Smith.", "Reso popolare da John Smith."), [])
+
+    def test_popularization_not_creation(self):
+        self.assertIn("historical_translation_author_role_review", self.flags("Popularizado por John Smith.", "Created by John Smith.", "Reso popolare da John Smith."))
+
+    def test_first_documentation_equivalence(self):
+        self.assertEqual(self.flags("Documentado por primera vez por John Smith.", "First recorded by John Smith.", "Documentato per la prima volta da John Smith."), [])
+
+    def test_first_documentation_not_creation(self):
+        self.assertIn("historical_translation_author_role_review", self.flags("Documentado por primera vez por John Smith.", "Created by John Smith.", "Documentato per la prima volta da John Smith."))
+
+    def test_first_documentation_not_generic_documentation(self):
+        self.assertIn("historical_translation_author_role_review", self.flags("Documentado por primera vez por John Smith.", "Recorded by John Smith.", "Documentato per la prima volta da John Smith."))
