@@ -213,6 +213,11 @@ def print_details(out):
         print(f"    photo: {d.get('photo_status')} quality={visual.get('quality')} id={photo.get('id')} {photo.get('page', '')}")
         if visual.get("reason"):
             print(f"    photo reason: {visual['reason']}")
+        cands = d.get("photo_candidates", [])
+        errors = [c.get("visual_error") for c in cands if c.get("visual_error")]
+        verdicts = [c["visual"]["verdict"] for c in cands if c.get("visual")]
+        print(f"    photo search: {len(cands)} candidates, round {d.get('photo_search_round', 1)},"
+              f" verdicts {verdicts}, check errors {errors}, search errors {d.get('photo_search_errors', [])}")
         print(f"    story: {d.get('story_type')} / {d.get('history_publication_status') or d.get('story_check')}"
               + (f" / check: {story.get('status')}: {story.get('explanation', '')}" if story else ""))
 

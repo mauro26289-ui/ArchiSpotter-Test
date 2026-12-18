@@ -121,7 +121,7 @@ def find_candidates(item, city, search=commons_search, query_list=None, exclude=
         try:
             results = search(q)
         except (OSError, ValueError, RuntimeError) as exc:
-            errors.append(f"{q}: {type(exc).__name__}")
+            errors.append(f"{q}: {type(exc).__name__}: {str(exc)[:200]}")
             continue
         for c in results:
             if c["id"] not in seen:
@@ -238,7 +238,7 @@ def choose_photo(item, city, transport=None, per_item_budget=4, search=commons_s
         except BudgetExhausted:
             break
         except (ValueError, RuntimeError, OSError) as exc:
-            c["visual_error"] = type(exc).__name__
+            c["visual_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
         save()
         if c.get("visual", {}).get("verdict") == "match" and c["visual"].get("quality", 0) >= GOOD_QUALITY:
             break
