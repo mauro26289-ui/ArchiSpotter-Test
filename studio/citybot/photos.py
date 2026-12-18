@@ -12,6 +12,8 @@ Why this is more reliable than the earlier photo stages:
 import html
 import json
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -44,7 +46,34 @@ def clean_html(value):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))).strip()
 
 
-def commons_search(query, fetch=fetch_json):
+SEARCH_PAUSE = 1.5  # seconds between Commons searches: bursts get "Search is currently too busy"
+BUSY_WAITS = (5, 15, 30)
+_last_search = [0.0]
+
+
+def busy(exc):
+    text = str(exc).lower()
+    return "too busy" in text or "ratelimit" in text or "maxlag" in text or (
+        isinstance(exc, urllib.error.HTTPError) and exc.code in (429, 503))
+
+
+def commons_search(query, fetch=fetch_json, sleep=time.sleep, clock=time.monotonic):
+    """One Commons search, paced, retried with growing waits while Commons says it is busy."""
+    for attempt, wait in enumerate((0,) + BUSY_WAITS):
+        if wait:
+            sleep(wait)
+        pause = min(SEARCH_PAUSE, SEARCH_PAUSE - (clock() - _last_search[0]))
+        if pause > 0:
+            sleep(pause)
+        _last_search[0] = clock()
+        try:
+            return _commons_search_once(query, fetch)
+        except (RuntimeError, urllib.error.HTTPError) as exc:
+            if not busy(exc) or attempt == len(BUSY_WAITS):
+                raise
+
+
+def _commons_search_once(query, fetch):
     params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
               "gsrsearch": query + " filetype:bitmap", "gsrlimit": 25, "prop": "imageinfo|categories",
               "iiprop": "url|mime|size|extmetadata", "iiurlwidth": THUMB_WIDTH,
@@ -101,12 +130,21 @@ def second_queries(item, city):
     return out
 
 
+def name_tokens(name, city=""):
+    """Words that identify the dish. City-derived words ("Berliner", "Lisboa") match far too many
+    unrelated photos, so they are left out unless nothing else remains."""
+    tokens = [t for t in loose(name).split() if len(t) > 2]
+    stems = {loose(c)[:5] for c in str(city).split("|") if len(loose(c)) >= 4}
+    specific = [t for t in tokens if not any(t.startswith(stem) for stem in stems)]
+    return specific or tokens
+
+
 def relevance(candidate, item):
     """Cheap pre-ranking before any paid check: name match in the title, then size."""
     text = loose(candidate["title"] + " " + candidate.get("description", ""))
     hits = 0
     for name in (item["name"], item.get("english_name", "")):
-        tokens = [t for t in loose(name).split() if len(t) > 2]
+        tokens = name_tokens(name, item.get("photo_city", ""))
         if tokens and all(t in text for t in tokens):
             hits += 2
         elif any(t in text for t in tokens):
@@ -127,7 +165,9 @@ def find_candidates(item, city, search=commons_search, query_list=None, exclude=
             if c["id"] not in seen:
                 seen.add(c["id"])
                 found.append(c)
+    found = [c for c in found if relevance(c, item)[0] > 0]  # the file must name the dish
     found.sort(key=lambda c: relevance(c, item), reverse=True)
+    item["photo_failed_queries"] = sorted(set(item.get("photo_failed_queries", [])) | {e.split(": ", 1)[0] for e in errors})
     return found[:MAX_CANDIDATES], errors
 
 
@@ -214,6 +254,19 @@ def choose_photo(item, city, transport=None, per_item_budget=4, search=commons_s
             item["photo_status"] = None
     if item.get("photo_status") in FINAL:
         return item
+    item["photo_city"] = city
+    # Drop unreviewed candidates that do not name the dish (left by older, looser ranking).
+    if item.get("photo_candidates"):
+        item["photo_candidates"] = [c for c in item["photo_candidates"] if "visual" in c or relevance(c, item)[0] > 0]
+    # Searches Commons refused as busy are retried once per run.
+    failed = item.pop("photo_failed_queries", None)
+    if failed is None:  # runs saved before failed queries were recorded
+        failed = [e.split(": ", 1)[0] for e in item.get("photo_search_errors", [])]
+    if failed and item.get("photo_candidates") is not None:
+        more, errors = find_candidates(item, city, search, failed, exclude={c["id"] for c in item["photo_candidates"]})
+        item["photo_candidates"].extend(more)
+        item["photo_search_errors"] = errors
+        save()
     if not item.get("photo_candidates"):
         item["photo_candidates"], item["photo_search_errors"] = find_candidates(item, city, search)
         save()
