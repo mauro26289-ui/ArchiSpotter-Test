@@ -267,8 +267,18 @@ def historical_identity_flags(result):
         # Only compare explicit two-part capitalized names following an attribution cue.
         candidates = set()
         for pattern in roles[lang].values():
-            for match in re.finditer(r"\b(?i:" + pattern + r")\s+([A-ZÀ-ÖØ-Þ][\w’'-]+\s+[A-ZÀ-ÖØ-Þ][\w’'-]+)", story):
-                candidates.add(loose(match.group(1)))
+            title = r"(?:(?i:king|queen|rey|reina|re|regina|duke|duchess|duque|duquesa|duca|duchessa|earl|count|conde|conte|countess|condesa|contessa|sir|lord|lady)\s+)"
+            person = r"[A-ZÀ-ÖØ-Þ][\w’'-]+"
+            named = r"(?:" + title + r"(?:" + person + r")(?:\s+(?:[IVXLCDM]+\b|" + person + r"))?|" + person + r"\s+" + person + r")"
+            for match in re.finditer(r"\b(?i:" + pattern + r")\s+(" + named + r")", story):
+                name = loose(match.group(1))
+                # Explicit aliases only; do not equate arbitrary translated given names.
+                variants = {
+                    "king henry viii": "henry viii", "rey enrique viii": "henry viii", "re enrico viii": "henry viii",
+                    "queen victoria": "victoria", "reina victoria": "victoria", "regina vittoria": "victoria",
+                    "king louis xiv": "louis xiv", "rey luis xiv": "louis xiv", "re luigi xiv": "louis xiv",
+                }
+                candidates.add(variants.get(name, name))
         names.append(candidates)
     flags = []
     for values, flag in ((places, "historical_translation_place_review"),
