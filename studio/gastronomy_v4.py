@@ -626,7 +626,7 @@ def replace_exhausted_photos(report):
     return changed
 
 
-def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, fetch=None, reserve_budget=0, cumulative_budget=MAX_PAID_CALLS):
+def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, fetch=None, reserve_budget=0, cumulative_budget=MAX_PAID_CALLS, allow_partial=False):
     path = Path(path)
     from functools import lru_cache
     fetch = lru_cache(maxsize=128)(fetch or fetch_page)
@@ -743,7 +743,8 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         report["status"] = "pending_editorial_review"
         report["publication_allowed"] = False
         save(path, report)
-        # Preserve the existing CLI error contract, but finish all other candidates first.
+        if allow_partial:
+            return report
         raise ValueError("no reserve dish is left or replacement limit reached; partial research saved")
 
     # Reuse independently approved saved candidates without new research.
