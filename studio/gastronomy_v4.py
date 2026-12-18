@@ -250,9 +250,9 @@ def historical_identity_flags(result):
         "united kingdom": ("united kingdom", "reino unido", "regno unito"),
     }
     roles = {
-        "en": {"creation": r"invented by|created by", "attribution": r"attributed to|credited to", "documentation": r"documented by|recorded by"},
-        "es": {"creation": r"inventad[oa] por|cread[oa] por", "attribution": r"atribuid[oa] a|se atribuye a", "documentation": r"documentad[oa] por|registrad[oa] por"},
-        "it": {"creation": r"inventat[oa] da|creat[oa] da", "attribution": r"attribuit[oa] a|si attribuisce a", "documentation": r"documentat[oa] da|registrat[oa] da"},
+        "en": {"creation": r"invented by|created by", "attribution": r"attributed to|credited to", "first_documentation": r"first (?:documented|recorded|mentioned) by", "documentation": r"(?<!first )(?:documented|recorded) by", "popularization": r"popularized by|popularised by|made popular by"},
+        "es": {"creation": r"inventad[oa] por|cread[oa] por", "attribution": r"atribuid[oa] a|se atribuye a", "first_documentation": r"(?:documentad[oa]|registrad[oa]|mencionad[oa]) por primera vez por", "documentation": r"documentad[oa] por(?! primera vez)|registrad[oa] por(?! primera vez)", "popularization": r"popularizad[oa] por|difundid[oa] por"},
+        "it": {"creation": r"inventat[oa] (?:da|dal|dalla)|creat[oa] (?:da|dal|dalla)", "attribution": r"attribuit[oa] (?:a|al|alla)|si attribuisce (?:a|al|alla)", "first_documentation": r"(?:documentat[oa]|registrat[oa]|menzionat[oa]) per la prima volta da", "documentation": r"documentat[oa] da|registrat[oa] da", "popularization": r"reso popolare da|resa popolare da|popolarizzat[oa] da|diffus[oa] da"},
     }
     places, author_roles, names = [], [], []
     for lang, item in result.get("languages", {}).items():
@@ -270,7 +270,7 @@ def historical_identity_flags(result):
             title = r"(?:(?i:king|queen|rey|reina|re|regina|duke|duchess|duque|duquesa|duca|duchessa|earl|count|conde|conte|countess|condesa|contessa|sir|lord|lady)\s+)"
             person = r"[A-ZÀ-ÖØ-Þ][\w’'-]+"
             named = r"(?:" + title + r"(?:" + person + r")(?:\s+(?:[IVXLCDM]+\b|" + person + r"))?|" + person + r"\s+" + person + r")"
-            for match in re.finditer(r"\b(?i:" + pattern + r")\s+(" + named + r")", story):
+            for match in re.finditer(r"\b(?i:" + pattern + r")\s+(?:(?i:the|el|la|los|las|il|lo|i|gli|le)\s+)?(" + named + r")", story):
                 name = loose(match.group(1))
                 # Explicit aliases only; do not equate arbitrary translated given names.
                 variants = {
