@@ -44,6 +44,7 @@ window.ArchiSpotterExplore = (function () {
         var photo=document.getElementById('city-detail-photo');
         photo.src='https://images.unsplash.com/'+city[3]+'?auto=format&fit=crop&w=1100&q=80';
         if(city[0]==='Veytaux'&&window.ArchiSpotterPhotos){var chillon=window.ArchiSpotterPhotos.getImages(['Castillo de Chillon']);if(chillon.length)photo.src=chillon[0];}
+        if(!city[3]&&window.ArchiSpotterPhotos){var cover=city[4].map(function(p){return window.ArchiSpotterPhotos.getImages(p)[0];}).filter(Boolean)[0];photo.src=cover||'';}
         document.getElementById('city-detail-name').textContent=city[idx];
         var guide=window.ArchiSpotterCityGuides&&window.ArchiSpotterCityGuides[city[0]];
         var lang=currentLang();

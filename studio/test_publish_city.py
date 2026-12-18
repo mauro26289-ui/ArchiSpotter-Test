@@ -28,6 +28,49 @@ def make_package(folder, ready=True, key="si|Liubliana", slug="ljubljana", photo
     (folder / "summary.json").write_text(json.dumps({"ready_to_publish": ready, "issues": [] if ready else ["Burek: photo none"]}))
 
 
+def monument(name, n, slug="ljubljana", photos=1):
+    langs = ("es", "en", "it")
+    return {"names": [name, name + " EN", name + " IT"], "meta": ["Castillo · siglo XI", "Castle · 11th century", "Castello · XI secolo"],
+            "coordinates": [46.049, 14.508], "official": "https://www.ljubljanskigrad.si/en/",
+            "editorial": {"history": {k: f"{name} history {k}" for k in langs}, "curiosity": {k: f"{name} curiosity {k}" for k in langs},
+                          "architecture": {k: [f"{name} detail {i} {k}" for i in range(3)] for k in langs},
+                          "sources": ["https://www.visitljubljana.com/en/castle"]},
+            "photos": [{"url": f"./assets/images/monuments/{slug}/{n}-{i}.webp", "source": "https://commons.wikimedia.org/wiki/File:C.jpg",
+                        "artist": "Ana", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+                        "modifications": "Resized and converted to WebP"} for i in range(1, photos + 1)]}
+
+
+def add_monuments(folder, key="si|Liubliana", slug="ljubljana", names=("Castillo de Liubliana", "Puente Triple"),
+                  city=("Liubliana", "Ljubljana", "Lubiana"), country=("Eslovenia", "Slovenia", "Slovenia"), guide=True):
+    entry = {"country": key.split("|")[0], "countryNames": list(country), "city": list(city), "center": [46.05, 14.51],
+             "guide": {k: [f"Guide {k}", [f"Fact 1 {k}", f"Fact 2 {k}"]] for k in ("es", "en", "it")} if guide else None,
+             "monuments": [monument(n, i, slug) for i, n in enumerate(names, 1)]}
+    pics = folder / "images" / slug / "monuments"
+    pics.mkdir(parents=True, exist_ok=True)
+    for i in range(1, len(names) + 1):
+        (pics / f"{i}-1.webp").write_bytes(b"RIFF0000WEBP")
+    (folder / "monument-entry.json").write_text(json.dumps({"key": key, "slug": slug, "entry": entry}))
+
+
+LOADER = r"""
+const fs=require('fs');const dir=process.argv[1];
+global.window=global;const cards=[];
+const html=fs.readFileSync(dir+'/index.html','utf8');
+const grid={querySelector:s=>html.includes(s.slice(1,-1))||cards.some(c=>s.includes('"'+c.attrs['data-country']+'"'))||null,appendChild(c){cards.push(c);}};
+function el(tag){return {tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},appendChild(c){this.children.push(c);}};}
+global.document={createElement:el,querySelector:s=>s==='.countries-grid'?grid:null};
+for(const f of ['countries.js','cities.js','photo-pairs.js','editorial.js','restored-monuments.js','city-guides.js','veytaux-guide.js','monument-catalog.js'])
+  eval(fs.readFileSync(dir+'/assets/data/'+f,'utf8'));
+eval(fs.readFileSync(dir+'/assets/js/monument-catalog.js','utf8'));
+const D=window.ArchiSpotterData;
+console.log(JSON.stringify({si:D.countryCitySamples.si,siNames:D.countryNames.si,lisboa:D.countryCitySamples.pt.find(c=>c[0]==='Lisboa')[4].map(p=>p[0]),
+  cards:cards.map(c=>c.attrs['data-country']),coords:window.ArchiSpotterMonumentCoordinates,meta:window.ArchiSpotterMonumentMeta,
+  guide:window.ArchiSpotterCityGuides.Liubliana,lisboaGuide:window.ArchiSpotterCityGuides.Lisboa.es[0].slice(0,20),
+  photos:window.ArchiSpotterPhotoPairs['Castillo de Liubliana'],editorial:Object.keys(window.ArchiSpotterEditorial).length,
+  belem:window.ArchiSpotterEditorial['Torre de Belém'].sources}));
+"""
+
+
 class PublishTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -76,6 +119,65 @@ class PublishTests(unittest.TestCase):
             publish_city.apply(self.package, self.preview)
         publish_city.apply(self.package, self.preview, replace=True)
         self.assertEqual(self.catalog().count("['si|Liubliana']="), 1)
+
+    def test_publishes_monuments_photos_and_guide(self):
+        make_package(self.package)
+        add_monuments(self.package)
+        publish_city.apply(self.package, self.preview)
+        text = (self.preview / "assets" / "data" / "monument-catalog.js").read_text()
+        self.assertIn("/*city-bot*/window.ArchiSpotterMonumentCatalog['si|Liubliana']=", text)
+        self.assertTrue((self.preview / "assets" / "images" / "monuments" / "ljubljana" / "2-1.webp").exists())
+        self.assertFalse((self.preview / "assets" / "images" / "food" / "ljubljana" / "monuments").exists())
+        self.assertIn("monument-catalog.js?v=2", (self.preview / "index.html").read_text())
+        with self.assertRaises(ValueError):
+            publish_city.apply(self.package, self.preview)
+        publish_city.apply(self.package, self.preview, replace=True)
+        text = (self.preview / "assets" / "data" / "monument-catalog.js").read_text()
+        self.assertEqual(text.count("['si|Liubliana']="), 1)
+
+    def test_refuses_incomplete_monuments_and_hand_written_names(self):
+        make_package(self.package)
+        add_monuments(self.package, names=("Torre de Belém",))
+        with self.assertRaises(ValueError):
+            publish_city.apply(self.package, self.preview)
+        data = json.loads((self.package / "monument-entry.json").read_text())
+        data["entry"]["monuments"][0]["names"][0] = "Castillo de Liubliana"
+        data["entry"]["monuments"][0]["editorial"]["architecture"]["it"] = ["only one"]
+        (self.package / "monument-entry.json").write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            publish_city.apply(self.package, self.preview)
+        self.assertNotIn("Liubliana", (self.preview / "assets" / "data" / "monument-catalog.js").read_text())
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_loader_adds_new_country_and_extends_existing_city_without_overwriting(self):
+        make_package(self.package)
+        add_monuments(self.package)
+        publish_city.apply(self.package, self.preview)
+        lisbon = self.tmp / "lisbon"
+        lisbon.mkdir()
+        make_package(lisbon, key="pt|Lisboa", slug="lisbon")
+        add_monuments(lisbon, key="pt|Lisboa", slug="lisbon", names=("Panteón Nacional", "Castillo de San Jorge"),
+                      city=("Lisboa", "Lisbon", "Lisbona"), country=("Portugal", "Portugal", "Portogallo"))
+        data = json.loads((lisbon / "monument-entry.json").read_text())
+        with self.assertRaises(ValueError):  # Castillo de San Jorge is hand-written
+            publish_city.apply(lisbon, self.preview, replace=True)
+        data["entry"]["monuments"] = data["entry"]["monuments"][:1]
+        (lisbon / "monument-entry.json").write_text(json.dumps(data))
+        publish_city.apply(lisbon, self.preview, replace=True)
+        out = subprocess.run(["node", "-e", LOADER, str(self.preview)], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        r = json.loads(out.stdout)
+        self.assertEqual(r["si"][0][:4], ["Liubliana", "Ljubljana", "Lubiana", ""])
+        self.assertEqual([p[0] for p in r["si"][0][4]], ["Castillo de Liubliana", "Puente Triple"])
+        self.assertEqual(r["siNames"], ["Eslovenia", "Slovenia", "Slovenia"])
+        self.assertEqual(r["cards"], ["si"])  # Portugal already has a card
+        self.assertEqual(r["lisboa"][-1], "Panteón Nacional")
+        self.assertIn("Torre de Belém", r["lisboa"])
+        self.assertEqual(r["coords"]["Puente Triple"], [46.049, 14.508])
+        self.assertEqual(r["meta"]["Castillo de Liubliana"][0][1], "Castle · 11th century")
+        self.assertEqual(r["guide"]["en"][0], "Guide en")
+        self.assertNotEqual(r["lisboaGuide"], "Guide es")  # the hand-written guide stays
+        self.assertEqual(r["photos"][0]["url"], "./assets/images/monuments/ljubljana/1-1.webp")
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_food_guide_lists_and_renders_the_new_city(self):
