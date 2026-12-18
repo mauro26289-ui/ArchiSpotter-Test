@@ -520,10 +520,32 @@ def report_warnings(report):
     return out
 
 
+MAX_REPLACEMENTS_PER_SLOT = 2
+
+
+def replacement_depth(report, name):
+    """Count replacements in this slot across saved runs."""
+    depth, seen = 0, set()
+    previous = {item["by"]: item["replaced"] for item in report.get("replacements", [])}
+    while name in previous:
+        if name in seen:
+            raise ValueError("Invalid cyclic replacement history")
+        seen.add(name)
+        name = previous[name]
+        depth += 1
+    return depth
+
+
+def replacement_available(report, name):
+    return bool(report.get("reserves")) and replacement_depth(report, name) < MAX_REPLACEMENTS_PER_SLOT
+
+
 def replace_dish(report, name, reason):
     entry = report["entries"][name]
     if not report["reserves"]:
         raise ValueError(f"{name} cannot be kept ({reason}) and no reserve dish is left")
+    if not replacement_available(report, name):
+        raise ValueError("Replacement limit reached")
     new = report["reserves"].pop(0)
     report["archived_dishes"][name] = {**entry, "replaced_reason": reason}
     report["active"][report["active"].index(name)] = new
@@ -577,7 +599,7 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
 
     while True:
         done = {d["name"] for d in report["dishes"]}
-        pending = [n for n in report["active"] if n not in done]
+        pending = [n for n in report["active"] if n not in done and n not in report.get("exhausted_candidates", {})]
         pending.sort(key=lambda n: report["failures"].get(n, 0))
         if not pending:
             break
@@ -631,13 +653,20 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
                 report["failures"][name] = report["failures"].get(name, 0) + 1
                 report["failure_reasons"].setdefault(name, []).append(reason)
                 if reason in CONTENT_REASONS or report["failures"][name] >= MAX_FAILURES:
-                    if report["reserves"]:
+                    if replacement_available(report, name):
                         replace_dish(report, name, reason)
                     else:
+                        report.setdefault("exhausted_candidates", {})[name] = reason
                         report["status"] = "pending_editorial_review"
-                        raise ValueError("no reserve dish is left; saved research requires editorial review")
         finally:
             save(path, report)
+
+    if report.get("exhausted_candidates"):
+        report["status"] = "pending_editorial_review"
+        report["publication_allowed"] = False
+        save(path, report)
+        # Preserve the existing CLI error contract, but finish all other candidates first.
+        raise ValueError("no reserve dish is left or replacement limit reached; partial research saved")
 
     # Reuse independently approved saved candidates without new research.
     report["geographic_audit"] = {n: geographic_status(report["entries"][n], report["city"], report["country"]) for n in report["active"] + report["reserves"]}
