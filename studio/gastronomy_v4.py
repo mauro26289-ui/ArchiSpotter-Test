@@ -595,6 +595,9 @@ def bounded_history_fetch(fetch, ledger_path, name):
 def replace_exhausted_photos(report):
     """Archive only unapproved candidates with exhausted discovery and no usable leads."""
     changed = []
+    if report.get("approved_reserve_candidates") or report.get("pending_reserve_candidates"):
+        replenish(report, report.get("approved_reserve_candidates", []))
+        replenish(report, report.get("pending_reserve_candidates", []))
     for dish in list(report.get("dishes", [])):
         name = dish["name"]
         candidates = dish.get("image_candidates", [])
@@ -668,6 +671,9 @@ def run(city, country, path, transport=paid_request, max_calls=MAX_PAID_CALLS, f
         report["economy_usage"].append(usage)
         save(path, report)
 
+    # Recover previously approved reserves before any candidate can be exhausted.
+    replenish(report, report.get("approved_reserve_candidates", []))
+    replenish(report, report.get("pending_reserve_candidates", []))
     while True:
         done = {d["name"] for d in report["dishes"]}
         pending = [n for n in report["active"] if n not in done and n not in report.get("exhausted_candidates", {})]
