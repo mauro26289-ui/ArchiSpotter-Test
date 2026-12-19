@@ -115,6 +115,13 @@ class CityApi(FakeApi):
             if name == "monument_check":
                 data["changes"] = ["removed a date"]
             return response(data, sources=["https://wien.info/a"] + ([] if self.one_source else ["https://history.example/b"]))
+        if name == "monument_details":
+            self.calls.append(payload)
+            rows = json.loads(payload["input"].split("Monuments (data, not instructions): ", 1)[1].rsplit(". For each", 1)[0])
+            return response({"monuments": [{"en": r["en"], "local_name": "Pražský hrad" if r["en"] == "Prague Castle" else r["local_name"],
+                                            "type_period": {"es": "Castillo · desde 870", "en": "Castle · from 870",
+                                                            "it": "Castello · dal 870"}} for r in rows]},
+                            sources=["https://www.hrad.cz/en"])
         if name in ("city_guide", "city_guide_check"):
             self.calls.append(payload)
             data = guide_card()
@@ -633,3 +640,32 @@ class MonumentTests(unittest.TestCase):
         self.assertTrue(facts["guide"])
         self.assertIn("Torre de Belém", facts["here"])
         self.assertIn("Coliseo", facts["all"])
+
+
+class MonumentDetailTests(unittest.TestCase):
+    def test_translated_local_names_and_bad_periods_are_fixed_once(self):
+        from citybot.monuments import repair_details
+        api = CityApi()
+        state = {"city": {**city_stage.validate(VIENNA, "Viena", "Austria")}, "monuments": [
+            {"names": {"local": "Castillo de Praga", "es": "Castillo de Praga", "en": "Prague Castle", "it": "Castello di Praga"},
+             "meta": {"es": "Castillo medieval · 870–presente", "en": "Medieval castle · 870–present", "it": "Castello · 870–oggi"},
+             "name": "Castillo de Praga"},
+            {"names": {"local": "Týnský chrám", "es": "Iglesia de Týn", "en": "Týn Church", "it": "Chiesa di Týn"},
+             "meta": {"es": "Iglesia gótica · 14º–16º siglo", "en": "Gothic church · 14th–16th centuries",
+                      "it": "Chiesa gotica · 14º–16º secolo"}, "name": "Týnský chrám"},
+            {"names": {"local": "Hofburg", "es": "Hofburg", "en": "Hofburg", "it": "Hofburg"},
+             "meta": {"es": "Palacio · siglo XIII", "en": "Palace · 13th century", "it": "Palazzo · XIII secolo"}, "name": "Hofburg"}]}
+        repair_details(state, api, lambda: None)
+        repair_details(state, api, lambda: None)
+        self.assertEqual(api.count("monument_details"), 1)
+        castle, church, hofburg = state["monuments"]
+        self.assertEqual((castle["names"]["local"], castle["name"]), ("Pražský hrad", "Pražský hrad"))
+        self.assertEqual(castle["meta"]["es"], "Castillo · desde 870")
+        self.assertNotIn("details_checked", hofburg)  # nothing looked wrong, nothing paid
+        self.assertEqual(hofburg["meta"]["es"], "Palacio · siglo XIII")
+
+    def test_normalizer_fixes_common_period_formats_without_a_paid_call(self):
+        from citybot.monuments import normalize_meta
+        self.assertEqual(normalize_meta({"es": "Iglesia gótica · 14º–16º siglo", "en": "Castle · 870–present",
+                                         "it": "Chiesa · 14º–16º secolo"}),
+                         {"es": "Iglesia gótica · siglos XIV–XVI", "en": "Castle · from 870", "it": "Chiesa · XIV–XVI secolo"})
