@@ -113,7 +113,7 @@ class CityApi(FakeApi):
             return response({"supported": self.web_story == "supported", "explanation": "e",
                              "unsupported_claims": [] if self.web_story == "supported" else ["year"],
                              "story": story, "sources": two},
-                            sources=two[:1] if self.web_story == "one_site" else two)
+                            sources=[] if self.web_story == "no_site" else two[:1] if self.web_story == "one_site" else two)
         if name == "monument_selection":
             self.calls.append(payload)
             return response({"monuments": self.monuments},
@@ -402,11 +402,23 @@ class StoryTests(unittest.TestCase):
         self.assertTrue(dish["languages"]["it"]["history"].startswith("confirmed-it"))
         self.assertEqual((api.count("story_check"), api.count("story_research")), (1, 1))
 
-    def test_web_check_needs_two_websites_the_search_consulted(self):
-        api, report = CityApi(story_supported=False, web_story="one_site"), {"dishes": [withheld_dish()]}
+    def test_web_check_needs_a_page_the_search_consulted(self):
+        api, report = CityApi(story_supported=False, web_story="no_site"), {"dishes": [withheld_dish()]}
         self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 0)
         self.assertEqual(report["dishes"][0]["story_web_check"]["status"], "not_supported")
         self.assertEqual(report["dishes"][0]["languages"]["en"]["history"], "")
+        api, report = CityApi(story_supported=False, web_story="one_site"), {"dishes": [withheld_dish()]}
+        self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 1)
+
+    def test_checks_saved_before_answers_were_kept_are_asked_again_once(self):
+        api, report = CityApi(story_supported=False), {"dishes": [withheld_dish()]}
+        dish = report["dishes"][0]
+        dish["story_model_check"] = {"status": "not_supported"}
+        dish["story_web_check"] = {"status": "not_supported", "reason": "fewer than two websites confirm it", "sources": []}
+        self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 1)
+        dish["history_publication_status"] = "withheld_pending_evidence"  # as gastronomy_v4 does on every run
+        self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 1)
+        self.assertEqual((api.count("story_check"), api.count("story_research")), (0, 1))
 
 
 class BudgetTests(unittest.TestCase):
