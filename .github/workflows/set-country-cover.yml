@@ -1,4 +1,4 @@
-name: Set country cover from Flickr
+name: Set country cover from Flickr or Commons
 # Checks a Flickr photo's license (only CC BY, CC BY-SA, CC0, Public Domain Mark) and, with publish,
 # makes it the cover of a country published by the city bot.
 run-name: "Country cover ${{ inputs.key }} (${{ inputs.publish && 'publish' || 'check' }})"
@@ -10,7 +10,7 @@ on:
         required: true
         type: string
       flickr:
-        description: Flickr photo page URL
+        description: Flickr photo page or Wikimedia Commons file page URL
         required: true
         type: string
       publish:
