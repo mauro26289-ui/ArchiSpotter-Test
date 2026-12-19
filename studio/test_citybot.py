@@ -347,6 +347,19 @@ class PhotoTests(unittest.TestCase):
         photos.choose_photo(item, "Wien", api, 5, search=lambda q: [candidate("y1", False)])
         self.assertEqual((item["photo_status"], item["photo"]), ("none", None))
 
+    def test_a_resumed_run_does_not_pay_again_for_used_up_checks(self):
+        api = CityApi()
+        item = {"name": "Gulasch", "english_name": "Goulash"}
+        many = lambda q: [candidate(f"z{i}", False) for i in range(12)]
+        photos.choose_photo(item, "Wien", api, 3, search=many)
+        paid = api.count("photo_check")
+        self.assertEqual(paid, 3)
+        photos.choose_photo(item, "Wien", api, 3, search=many)
+        self.assertEqual(api.count("photo_check"), paid)  # resuming pays nothing more
+        photos.reject_photo(item)  # an editor's redo earns one more allowance
+        photos.choose_photo(item, "Wien", api, 3, search=many)
+        self.assertEqual(api.count("photo_check"), paid + 3)
+
 
 def withheld_dish():
     return {"name": "Plat 1", "story_source": "https://history.example/p1", "story_type": "legend",
