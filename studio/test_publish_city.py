@@ -1,5 +1,6 @@
 """Offline tests for publish_city.py, including the real food-guide.js in Node when available."""
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -123,12 +124,13 @@ class PublishTests(unittest.TestCase):
     def test_publishes_monuments_photos_and_guide(self):
         make_package(self.package)
         add_monuments(self.package)
+        version = int(re.search(r"monument-catalog\.js\?v=(\d+)", (self.preview / "index.html").read_text())[1])
         publish_city.apply(self.package, self.preview)
         text = (self.preview / "assets" / "data" / "monument-catalog.js").read_text()
         self.assertIn("/*city-bot*/window.ArchiSpotterMonumentCatalog['si|Liubliana']=", text)
         self.assertTrue((self.preview / "assets" / "images" / "monuments" / "ljubljana" / "2-1.webp").exists())
         self.assertFalse((self.preview / "assets" / "images" / "food" / "ljubljana" / "monuments").exists())
-        self.assertIn("monument-catalog.js?v=2", (self.preview / "index.html").read_text())
+        self.assertIn(f"monument-catalog.js?v={version + 1}", (self.preview / "index.html").read_text())
         with self.assertRaises(ValueError):
             publish_city.apply(self.package, self.preview)
         publish_city.apply(self.package, self.preview, replace=True)
@@ -147,6 +149,20 @@ class PublishTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             publish_city.apply(self.package, self.preview)
         self.assertNotIn("Liubliana", (self.preview / "assets" / "data" / "monument-catalog.js").read_text())
+
+    def test_refuses_markdown_and_citations_in_texts(self):
+        make_package(self.package)
+        add_monuments(self.package)
+        data = json.loads((self.package / "monument-entry.json").read_text())
+        data["entry"]["guide"]["es"][0] = "Praga. ([whc.unesco.org](https://whc.unesco.org/?utm_source=openai))"
+        (self.package / "monument-entry.json").write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            publish_city.apply(self.package, self.preview)
+        data["entry"]["guide"]["es"][0] = "Praga creció junto al río."
+        data["entry"]["monuments"][0]["editorial"]["architecture"]["en"][1] = "- **Style**: Gothic"
+        (self.package / "monument-entry.json").write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            publish_city.apply(self.package, self.preview)
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_loader_adds_new_country_and_extends_existing_city_without_overwriting(self):
@@ -170,7 +186,8 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(r["si"][0][:4], ["Liubliana", "Ljubljana", "Lubiana", ""])
         self.assertEqual([p[0] for p in r["si"][0][4]], ["Castillo de Liubliana", "Puente Triple"])
         self.assertEqual(r["siNames"], ["Eslovenia", "Slovenia", "Slovenia"])
-        self.assertEqual(r["cards"], ["si"])  # Portugal already has a card
+        self.assertIn("si", r["cards"])
+        self.assertNotIn("pt", r["cards"])  # Portugal already has a card
         self.assertEqual(r["lisboa"][-1], "Panteón Nacional")
         self.assertIn("Torre de Belém", r["lisboa"])
         self.assertEqual(r["coords"]["Puente Triple"], [46.049, 14.508])

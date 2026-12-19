@@ -59,6 +59,21 @@ def texts(value, count=None):
             and all(isinstance(t, str) and t.strip() for t in value))
 
 
+MARKUP = re.compile(r"\]\(|\*\*|utm_source|https?://|^\s*(?:[-*•]|\d+\.)\s", re.M)
+
+
+def plain_texts(value, where):
+    """The app shows texts as they are: refuse Markdown, links and citations."""
+    if isinstance(value, dict):
+        for k, v in value.items():
+            plain_texts(v, where)
+    elif isinstance(value, list):
+        for v in value:
+            plain_texts(v, where)
+    elif isinstance(value, str) and MARKUP.search(value):
+        raise ValueError(f"{where}: text contains Markdown, links or citations: {value[:80]!r}")
+
+
 def validate_monuments(package, key, slug, preview):
     """Check monument-entry.json; returns the entry or None when the package has no monuments."""
     path = package / "monument-entry.json"
@@ -74,6 +89,7 @@ def validate_monuments(package, key, slug, preview):
     if guide is not None and not all(isinstance(guide.get(k), list) and len(guide[k]) == 2 and isinstance(guide[k][0], str)
                                      and guide[k][0].strip() and texts(guide[k][1]) for k in LANGS):
         raise ValueError("City guide needs a text and facts in es, en and it")
+    plain_texts(guide, "City guide")
     hand = "".join((preview / "assets" / "data" / f).read_text(encoding="utf-8")
                    for f in HAND_WRITTEN if (preview / "assets" / "data" / f).exists())
     for m in entry["monuments"]:
@@ -89,6 +105,7 @@ def validate_monuments(package, key, slug, preview):
             raise ValueError(f"{name}: three architectural details are needed in es, en and it")
         if not ed.get("sources") or not all(re.fullmatch(r"https?://\S+", s) for s in ed["sources"]):
             raise ValueError(f"{name}: sources are missing")
+        plain_texts({f: ed[f] for f in ("history", "curiosity", "architecture")}, name)
         if not texts(m.get("meta"), 3):
             raise ValueError(f"{name}: type and period are missing")
         c = m.get("coordinates")
