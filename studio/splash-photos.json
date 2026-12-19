@@ -1,0 +1,22 @@
+[
+ {"label": ["Coliseo de Roma", "Colosseum, Rome", "Colosseo, Roma"], "image": "https://images.unsplash.com/photo-1763374046991-632df3a66127?auto=format&fit=crop&w=1400&q=90", "source": "https://unsplash.com/photos/close-up-of-the-ancient-roman-colosseum-arches-M32BbLBXGuc", "artist": "Pablo Fernández", "license": "Unsplash License", "licenseUrl": "https://unsplash.com/license"},
+ {"label": ["Panteón de Agripa, Roma", "Pantheon, Rome", "Pantheon, Roma"], "page": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_porch_column_capitals.jpg", "focus": 0.5},
+ {"label": ["Fontana di Trevi, Roma", "Trevi Fountain, Rome", "Fontana di Trevi, Roma"], "page": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_detail_left.jpg", "focus": 0.45},
+ {"label": ["Catedral de San Vito, Praga", "St. Vitus Cathedral, Prague", "Cattedrale di San Vito, Praga"], "own": "./assets/images/monuments/own/catedral-de-san-vito-1.webp"},
+ {"label": ["Catedral de Florencia", "Florence Cathedral", "Duomo di Firenze"], "page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_del_Fiore_Cathedral_Florence_04_2024_6833.jpg"},
+ {"label": ["Catedral de Milán", "Milan Cathedral", "Duomo di Milano"], "page": "https://commons.wikimedia.org/wiki/File:Milano_-_Duomo_di_Milano_-_Guglie%2C_composizione_-_2026-09-08_20-59-21_001.jpg"},
+ {"label": ["Casa Batlló, Barcelona", "Casa Batlló, Barcelona", "Casa Batlló, Barcellona"], "page": "https://commons.wikimedia.org/wiki/File:Casa_Batll%C3%B3_01.jpg", "focus": 0.3},
+ {"label": ["Sagrada Familia, Barcelona", "Sagrada Família, Barcelona", "Sagrada Família, Barcellona"], "page": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_03.jpg"},
+ {"label": ["Torre Eiffel, París", "Eiffel Tower, Paris", "Torre Eiffel, Parigi"], "page": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_-_20150801_15h30_%2810621%29.jpg", "artist": "William Crochot (Medium69)"},
+ {"label": ["Arco del Triunfo, París", "Arc de Triomphe, Paris", "Arco di Trionfo, Parigi"], "page": "https://commons.wikimedia.org/wiki/File:Le_D%C3%A9part_des_Volontaires_%28La_Marseillaise%29_par_Rude%2C_Arc_de_Triomphe_Etoile_Paris.jpg"},
+ {"label": ["Catedral de Notre-Dame, París", "Notre-Dame Cathedral, Paris", "Cattedrale di Notre-Dame, Parigi"], "page": "https://commons.wikimedia.org/wiki/File:Paris%2C_Notre_Dame_--_2014_--_1466_--_Derivat.jpg"},
+ {"label": ["Basílica del Sacré-Cœur, París", "Sacré-Cœur Basilica, Paris", "Basilica del Sacro Cuore, Parigi"], "page": "https://commons.wikimedia.org/wiki/File:Paris%2C_Sacr%C3%A9-C%C5%93ur_de_Montmartre_--_2014_--_1194.jpg"},
+ {"label": ["Partenón, Atenas", "Parthenon, Athens", "Partenone, Atene"], "page": "https://commons.wikimedia.org/wiki/File:Parthenon_Columns%2C_Acropolis%2C_Athens_%2810045439306%29.jpg", "focus": 0.5},
+ {"label": ["Palacio de Westminster, Londres", "Palace of Westminster, London", "Palazzo di Westminster, Londra"], "page": "https://commons.wikimedia.org/wiki/File:Big_Ben_in_the_June_evening.jpg"},
+ {"label": ["Tower Bridge, Londres", "Tower Bridge, London", "Tower Bridge, Londra"], "own": "./assets/images/monuments/own/tower-bridge-1.webp"},
+ {"label": ["Puerta de Brandeburgo, Berlín", "Brandenburg Gate, Berlin", "Porta di Brandeburgo, Berlino"], "page": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_01.jpg", "focus": 0.47},
+ {"label": ["Torre de Belém, Lisboa", "Belém Tower, Lisbon", "Torre di Belém, Lisbona"], "page": "https://commons.wikimedia.org/wiki/File:Lisbon_Torre_de_Bel%C3%A9m_BW_2018-10-03_16-34-03.jpg", "focus": 0.45},
+ {"label": ["Puente de Carlos, Praga", "Charles Bridge, Prague", "Ponte Carlo, Praga"], "page": "https://commons.wikimedia.org/wiki/File:Prague_Charles_Bridge_2021_04.jpg"},
+ {"label": ["Parlamento de Budapest", "Hungarian Parliament, Budapest", "Parlamento di Budapest"], "page": "https://commons.wikimedia.org/wiki/File:20190502_Budapeszt_parlament_0643_1852_DxO.jpg", "focus": 0.5},
+ {"label": ["Teatro Colón, Buenos Aires", "Teatro Colón, Buenos Aires", "Teatro Colón, Buenos Aires"], "page": "https://commons.wikimedia.org/wiki/File:Fachada_del_Teatro_Col%C3%B3n_en_Buenos_Aires%2C_Argentina.jpg", "focus": 0.5}
+]
