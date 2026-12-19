@@ -120,8 +120,18 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
     <main class="app-content">
       <div class="app-view" id="view-explore">
         <div id="country-overview">
-          <div class="explore-hero" id="explore-hero" role="button" tabindex="0" aria-label="Ampliar fotografía del Coliseo">
-            <img src="https://images.unsplash.com/photo-1763374046991-632df3a66127?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="" decoding="async" fetchpriority="high" />
+          <div class="explore-hero" id="explore-hero" role="button" tabindex="0" aria-label="Ampliar fotografía">
+            <img id="explore-hero-img" alt="" decoding="async" fetchpriority="high" />
+            <script>
+            /* The first in-app screen shows the same photo as the splash. */
+            (function(){
+              var p=window.ArchiSpotterSplashPhoto,img=document.getElementById('explore-hero-img');if(!p)return;
+              var lang='es';try{lang=localStorage.getItem('archispotter_language')||'es';}catch(_){}
+              var label=(p.label||[])[{es:0,en:1,it:2}[lang]||0]||'';
+              img.src=p.url;img.alt=label;
+              document.getElementById('explore-hero').setAttribute('aria-label','Ampliar fotografía: '+label);
+            })();
+            </script>
             <div class="hero-copy"><span class="eyebrow" data-i18n="explore">Explorar</span><h2 data-i18n="discoverTitle">Descubre la arquitectura</h2></div>
           </div>
           <section class="travel-welcome" aria-label="Travel Mate">
@@ -239,8 +249,8 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
     </nav>
   </section>
 
-  <div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Fotografía del Coliseo" hidden>
-    <img class="photo-viewer-image" id="photo-viewer-image" alt="Coliseo de Roma" draggable="false" />
+  <div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Fotografía" hidden>
+    <img class="photo-viewer-image" id="photo-viewer-image" alt="" draggable="false" />
     <button type="button" class="photo-viewer-close" id="photo-viewer-close" aria-label="Cerrar imagen">×</button>
     <div class="photo-viewer-hint" id="photo-viewer-hint">Pellizca para ampliar · Arrastra para explorar</div>
   </div>
