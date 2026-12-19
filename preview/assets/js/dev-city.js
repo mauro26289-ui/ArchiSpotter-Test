@@ -10,6 +10,7 @@ window.ArchiSpotterDevCity = (function () {
   var API = 'https://api.github.com/repos/' + REPO;
   var TOKEN_KEY = 'archispotter_dev_github_token';
   var JOB_KEY = 'archispotter_dev_city_job';
+  var RETRY_KEY = 'archispotter_dev_city_retry';  // the last failed run, to continue it without paying twice
   var POLL_MS = 15000;
   var FIND_TIMEOUT_MS = 3 * 60 * 1000;   // the run must appear within 3 minutes
   var DEPLOY_TIMEOUT_MS = 10 * 60 * 1000; // after that, offer the restart anyway
@@ -87,16 +88,36 @@ window.ArchiSpotterDevCity = (function () {
                         'y tarda entre 10 y 20 minutos. ¿Seguir?')) return;
     var button = el('dev-city-submit');
     button.disabled = true;
+    start(city, country, '').then(function () {
+      el('dev-city-name').value = ''; el('dev-city-country').value = '';
+    }).catch(function (err) { showError(err.message); }).then(function () { button.disabled = false; });
+  }
+
+  /* Starts the pipeline; with reuseRunId it continues that run, so finished research is not paid again. */
+  function start(city, country, reuseRunId) {
     var requestId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-    dataSignature().then(function (signature) {
+    var inputs = {city: city, country: country, request_id: requestId};
+    if (reuseRunId) inputs.reuse_run_id = String(reuseRunId);
+    return dataSignature().then(function (signature) {
       return github('/actions/workflows/' + WORKFLOW + '/dispatches', {method: 'POST', body: JSON.stringify(
-        {ref: 'main', inputs: {city: city, country: country, request_id: requestId}})}).then(function () {
+        {ref: 'main', inputs: inputs})}).then(function () {
+        write(RETRY_KEY, null);
         saveJob({city: city, country: country, requestId: requestId, startedAt: Date.now(), phase: 'starting',
                  signature: signature});
-        el('dev-city-name').value = ''; el('dev-city-country').value = '';
         resume();
       });
-    }).catch(function (err) { showError(err.message); }).then(function () { button.disabled = false; });
+    });
+  }
+
+  function retry() {
+    var r = null;
+    try { r = JSON.parse(read(RETRY_KEY) || 'null'); } catch (_) {}
+    if (!r) return;
+    var button = el('dev-city-retry');
+    button.disabled = true;
+    start(r.city, r.country, r.runId).catch(function (err) {
+      setStatus('No se pudo reintentar: ' + err.message, 'failed');
+    }).then(function () { button.disabled = false; });
   }
 
   /* ------------------------------------------------------------------ lock screen */
@@ -127,6 +148,7 @@ window.ArchiSpotterDevCity = (function () {
     clearInterval(clockTimer);
     setStatus(text, state);
     el('dev-city-restart').hidden = state !== 'done';
+    el('dev-city-retry').hidden = !(state === 'failed' && read(RETRY_KEY));
     el('dev-city-close').hidden = state === 'done';
     el('dev-city-cancel').hidden = true;
     var a = el('dev-city-link');
@@ -174,9 +196,11 @@ window.ArchiSpotterDevCity = (function () {
         }
         var step = failedStep(jobs);
         saveJob(null);
+        // Research is saved by every run: a retry continues it, paying only for what is missing.
+        write(RETRY_KEY, run.conclusion === 'failure' ? JSON.stringify({city: j.city, country: j.country, runId: j.runId}) : null);
         finish('failed', run.conclusion === 'cancelled' ? 'Se canceló el proceso.' :
           step === 'Revisar que la ciudad esté completa'
-            ? j.city + ' no quedó completa y no se publicó. En GitHub está el detalle y el paquete para revisarla.'
+            ? j.city + ' no quedó completa y no se publicó. Podés reintentar: lo ya investigado no se vuelve a pagar.'
             : 'No se pudo completar: ' + (step || run.conclusion) + '.', j.runUrl);
         return 'stop';
       });
@@ -202,6 +226,7 @@ window.ArchiSpotterDevCity = (function () {
     if (!j) return;
     overlay(j);
     el('dev-city-restart').hidden = true;
+    el('dev-city-retry').hidden = true;
     el('dev-city-close').hidden = true;
     el('dev-city-cancel').hidden = false;
     el('dev-city-link').hidden = true;
@@ -219,6 +244,7 @@ window.ArchiSpotterDevCity = (function () {
     var stop = j.runId ? github('/actions/runs/' + j.runId + '/cancel', {method: 'POST'}) : Promise.resolve();
     stop.catch(function () {}).then(function () {
       saveJob(null);
+      write(RETRY_KEY, null);
       finish('failed', 'Se canceló el proceso.', j.runUrl || null);
     });
   }
@@ -242,6 +268,7 @@ window.ArchiSpotterDevCity = (function () {
     el('dev-city-cancel').addEventListener('click', cancel);
     el('dev-city-close').addEventListener('click', unlock);
     el('dev-city-restart').addEventListener('click', restart);
+    el('dev-city-retry').addEventListener('click', retry);
     renderPanel();
     resume();
   }
