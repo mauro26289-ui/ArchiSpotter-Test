@@ -12,6 +12,7 @@ to the portrait screen (0 = left edge, 0.5 = centre, 1 = right edge).
 import argparse
 import io
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -43,6 +44,20 @@ def crop(data, focus=0.5):
     return out.getvalue()
 
 
+STANDARD_WIDTHS = (500, 960, 1280, 1920, 3840)  # Wikimedia serves only these thumbnail sizes to bots
+
+
+def standard_thumb(image, width, height):
+    """Ask Commons for a standard thumbnail tall enough for the screen (other sizes get HTTP 429)."""
+    if "/thumb/" not in image or not width or not height:
+        return image
+    need = HEIGHT * min(width / height, 1 / RATIO) if width > height * RATIO else HEIGHT * width / height
+    size = next((w for w in STANDARD_WIDTHS if w >= need), STANDARD_WIDTHS[-1])
+    if size >= width:
+        return image
+    return re.sub(r"/\d+px-([^/]+)$", lambda m: f"/{size}px-{m.group(1)}", image)
+
+
 def credit(entry, get=fetch):
     if not (isinstance(entry.get("label"), list) and len(entry["label"]) == 3 and all(entry["label"])):
         raise ValueError(f"Entry needs three labels: {entry}")
@@ -50,7 +65,8 @@ def credit(entry, get=fetch):
         return {"image": entry["own"], "source": "", "artist": "ArchiSpotter", "license": "", "licenseUrl": ""}
     if entry.get("page"):
         info = photo_info(entry["page"], get)
-        return {"image": info["image"], "source": info["source"], "artist": info["artist"],
+        return {"image": standard_thumb(info["image"], info["width"], info["height"]), "source": info["source"],
+                "artist": entry.get("artist") or info["artist"],  # an override for authors written as a sentence
                 "license": info["license"], "licenseUrl": info["licenseUrl"]}
     if not all(entry.get(k) for k in ("image", "source", "artist", "license")):
         raise ValueError(f"Entry without page needs image, source, artist and license: {entry['label'][0]}")
