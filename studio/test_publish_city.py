@@ -288,3 +288,23 @@ class FlickrCoverTests(unittest.TestCase):
                 s.apply("pt|Lisboa", info, preview, b"RIFF0000WEBP")
         finally:
             shutil.rmtree(tmp)
+
+
+class CommonsCoverTests(unittest.TestCase):
+    def answer(self, license_url, restrictions=""):
+        meta = {"Artist": {"value": "<a href='x'>Ana Foto</a>"}, "LicenseShortName": {"value": "CC BY 2.0"},
+                "LicenseUrl": {"value": license_url}, "Restrictions": {"value": restrictions}}
+        return lambda url: json.dumps({"query": {"pages": {"1": {"imageinfo": [{
+            "url": "https://upload.wikimedia.org/o.jpg", "thumburl": "https://upload.wikimedia.org/t.jpg",
+            "width": 4000, "height": 2600, "extmetadata": meta}]}}}}).encode()
+
+    def test_commons_license_comes_from_the_file(self):
+        import set_country_cover as s
+        page = "https://commons.wikimedia.org/wiki/File:Prague_%286365119737%29.jpg"
+        info = s.photo_info(page, self.answer("http://creativecommons.org/licenses/by/2.0"))
+        self.assertEqual((info["artist"], info["title"], info["licenseUrl"]),
+                         ("Ana Foto", "File:Prague (6365119737).jpg", "https://creativecommons.org/licenses/by/2.0"))
+        with self.assertRaises(ValueError):
+            s.photo_info(page, self.answer("https://creativecommons.org/licenses/by-nc/2.0"))
+        with self.assertRaises(ValueError):
+            s.photo_info(page, self.answer("https://creativecommons.org/licenses/by/2.0", restrictions="trademarked"))

@@ -1,10 +1,11 @@
-"""Use a free-licensed Flickr photo as the cover of a country published by the city bot.
+"""Use a free-licensed Flickr or Wikimedia Commons photo as the cover of a country published by the city bot.
 
     python studio/set_country_cover.py --key "cz|Praga" --flickr https://www.flickr.com/photos/USER/ID            # check only
     python studio/set_country_cover.py --key "cz|Praga" --flickr https://www.flickr.com/photos/USER/ID --publish  # apply
 
-Title, author, license and image come from Flickr's public oEmbed answer for the photo. Only
-CC BY, CC BY-SA, CC0 and Public Domain Mark photos are accepted; anything else is refused.
+Title, author, license and image come from Flickr's public oEmbed answer or from the Commons
+file's own metadata (--flickr accepts both kinds of page). Only CC BY, CC BY-SA, CC0 and Public
+Domain Mark photos are accepted; anything else is refused.
 """
 import argparse
 import io
@@ -17,7 +18,8 @@ from pathlib import Path
 
 import publish_city
 
-FREE = re.compile(r"https?://creativecommons\.org/(?:licenses/(?:by|by-sa)/\d\.\d|publicdomain/(?:zero/1\.0|mark/1\.0))/?$")
+FREE = re.compile(r"https?://creativecommons\.org/(?:licenses/(?:by|by-sa)/\d\.\d|publicdomain/(?:zero/1\.0|mark/1\.0))(?:/(?:deed\.\w+)?)?$")
+COMMONS = re.compile(r"https://commons\.wikimedia\.org/wiki/(File:[^?#]+)$")
 PHOTO = re.compile(r"https://(?:www\.)?flickr\.com/photos/[\w@-]+/\d+/?$")
 USER_AGENT = "ArchiSpotterCityBot/1.0 (travel guide prototype)"
 MAX_SIDE = 1400
@@ -27,6 +29,30 @@ def fetch(url, limit=15_000_000):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read(limit)
+
+
+def commons_info(page, get=fetch):
+    title = urllib.parse.unquote(COMMONS.fullmatch(page)[1]).replace("_", " ")
+    query = urllib.parse.urlencode({"action": "query", "format": "json", "titles": title, "prop": "imageinfo",
+                                    "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 2048})
+    pages = json.loads(get("https://commons.wikimedia.org/w/api.php?" + query))["query"]["pages"]
+    info = next(iter(pages.values()))["imageinfo"][0]
+    meta = {k: re.sub(r"<[^>]+>", "", str(v.get("value", ""))).strip() for k, v in info.get("extmetadata", {}).items()}
+    out = {"title": title, "artist": re.sub(r"\s+", " ", meta.get("Artist", "")), "license": meta.get("LicenseShortName", ""),
+           "licenseUrl": meta.get("LicenseUrl", "").replace("http://", "https://"), "source": page,
+           "image": info.get("thumburl") or info.get("url", ""), "width": int(info.get("width") or 0),
+           "height": int(info.get("height") or 0)}
+    if meta.get("Restrictions"):
+        raise ValueError(f"The file has restrictions: {meta['Restrictions']}")
+    if not FREE.match(out["licenseUrl"]):
+        raise ValueError(f"License is not free enough to publish: {out['license'] or 'none'} {out['licenseUrl']}")
+    if not out["artist"] or not out["image"].startswith("https://"):
+        raise ValueError("Commons did not return an author or an image")
+    return out
+
+
+def photo_info(page, get=fetch):
+    return commons_info(page, get) if COMMONS.fullmatch(page) else flickr_info(page, get)
 
 
 def flickr_info(page, get=fetch):
@@ -82,7 +108,7 @@ def main(argv=None):
     p.add_argument("--publish", action="store_true")
     a = p.parse_args(argv)
     try:
-        info = flickr_info(a.flickr.strip())
+        info = photo_info(a.flickr.strip())
         print(json.dumps({k: v for k, v in info.items() if k != "image"}, ensure_ascii=False, indent=1))
         if a.publish:
             data = to_webp(fetch(info["image"]))
