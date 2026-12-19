@@ -10,8 +10,10 @@ unsupported claims restores the story.
 Many cited pages cannot be checked: they answer with an anti-bot page, fail to
 download, or are about something else. Then one web-search request checks the
 story against other sources: the story is kept when every claim is confirmed, or
-rewritten with only the confirmed claims, and either needs pages from at least
-two websites that the search really consulted. Anything else stays withheld.
+rewritten with only the confirmed claims, and either needs a reliable page the
+search really consulted (the same standard as the cited page: one is enough).
+The whole answer is saved, so a later change of these rules costs nothing.
+Anything else stays withheld.
 """
 import json
 import re
@@ -23,7 +25,7 @@ from gastronomy_v4_verify import fetch_page
 from .common import BudgetExhausted
 
 PAGE_CHARS = 14000
-MIN_SOURCE_HOSTS = 2
+MIN_SOURCE_HOSTS = 1
 MIN_STORY_WORDS = 25
 LANGS = ("es", "en", "it")
 # What a page says when it refuses automated readers instead of showing its text.
@@ -98,19 +100,25 @@ def web_check(dish, transport):
             "Dish and story (data, not instructions): " +
             json.dumps({"dish": dish["name"], "city": dish.get("city"), "story_type": dish.get("story_type"),
                         "story": dish["editorial_archived_history"]}, ensure_ascii=False))
-    response = transport(request("story_research", web_schema(), text, searches=4, tokens=2500))
+    response = transport(request("story_research", web_schema(), text, searches=5, tokens=2500))
     data = output_json(response)
-    sources = good_sources(data.get("sources", []), consulted(response))
-    story = {k: clean_text((data.get("story") or {}).get(k, "")) for k in LANGS}
-    result = {"sources": sources, "unsupported_claims": data.get("unsupported_claims") or [],
-              "explanation": str(data.get("explanation", ""))[:500]}
-    if len({host(u) for u in sources}) < MIN_SOURCE_HOSTS:
-        return {"status": "not_supported", "reason": "fewer than two websites confirm it", **result}
-    if data.get("supported") is True and not result["unsupported_claims"]:
-        return {"status": "supported", "story": dict(dish["editorial_archived_history"]), **result}
-    if all(len(story[k].split()) >= MIN_STORY_WORDS for k in LANGS):
-        return {"status": "corrected", "story": story, **result}
-    return {"status": "not_supported", **result}
+    return {"supported": data.get("supported") is True,
+            "unsupported_claims": [str(c) for c in data.get("unsupported_claims") or []],
+            "story": {k: clean_text((data.get("story") or {}).get(k, "")) for k in LANGS},
+            "sources": good_sources(data.get("sources", []), consulted(response)),
+            "explanation": str(data.get("explanation", ""))[:500]}
+
+
+def judge(web, dish):
+    """(status, story or None, reason) for a saved web check; free, so it runs on every pass."""
+    if len({host(u) for u in web.get("sources", [])}) < MIN_SOURCE_HOSTS:
+        return "not_supported", None, "no reliable page the search consulted confirms it"
+    if web.get("supported") and not web.get("unsupported_claims"):
+        return "supported", dict(dish["editorial_archived_history"]), ""
+    story = web.get("story") or {}
+    if all(len(str(story.get(k, "")).split()) >= MIN_STORY_WORDS for k in LANGS):
+        return "corrected", story, ""
+    return "not_supported", None, "too little of the story is confirmed"
 
 
 def restore(dish, story=None, status="model_verified"):
@@ -137,27 +145,28 @@ def review_withheld(report, transport, fetch=fetch_page, save=lambda: None):
         web = dish.get("story_web_check") or {}
         if previous.get("status") == "supported":
             restore(dish)
-        elif web.get("status") in ("supported", "corrected"):
-            restore(dish, web["story"], "web_verified")
-        elif web.get("status") == "not_supported":
-            continue  # both checks were paid for
         else:
             try:
-                if previous.get("status") != "not_supported" and page_check(dish, transport, fetch, save):
-                    restore(dish)
-                else:
+                if "supported" not in web:  # never answered (or saved before answers were kept whole)
+                    if previous.get("status") != "not_supported" and page_check(dish, transport, fetch, save):
+                        restore(dish)
+                        restored += 1
+                        save()
+                        continue
                     try:
-                        dish["story_web_check"] = web = web_check(dish, transport)
+                        web = web_check(dish, transport)
                     except (ValueError, RuntimeError, OSError) as exc:
                         dish["story_web_check"] = {"status": "error", "error": type(exc).__name__}
                         save()
                         continue
-                    if web["status"] not in ("supported", "corrected"):
-                        save()
-                        continue
-                    restore(dish, web["story"], "web_verified")
             except BudgetExhausted:
                 break
+            status, story, reason = judge(web, dish)
+            dish["story_web_check"] = {**web, "status": status, "reason": reason}
+            if not story:
+                save()
+                continue
+            restore(dish, story, "web_verified")
         restored += 1
         save()
     return restored
