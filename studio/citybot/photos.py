@@ -256,6 +256,7 @@ def reject_photo(item):
         item.setdefault("photo_rejected", [])
         if photo["id"] not in item["photo_rejected"]:
             item["photo_rejected"].append(photo["id"])
+    item["photo_editor_redos"] = item.get("photo_editor_redos", 0) + 1  # an editor's redo earns new checks
     item.update(photo=None, photo_status=None)
 
 
@@ -311,6 +312,10 @@ def choose_photo(item, city, transport=None, per_item_budget=4, search=commons_s
         save()
         return item
     spent = 0  # new paid checks in this run; earlier reviews are reused for free
+    # Across runs too: a resumed run does not pay again for a subject whose checks were used up. Each
+    # search round and each editor's redo earns one more allowance.
+    allowance = per_item_budget * (item.get("photo_search_round", 1) + item.get("photo_editor_redos", 0))
+    paid_before = sum("visual" in c for c in item["photo_candidates"])
     def enough():
         return sum(c.get("visual", {}).get("verdict") == "match" and c["visual"].get("quality", 0) >= GOOD_QUALITY
                    for c in candidates) >= want
@@ -320,7 +325,7 @@ def choose_photo(item, city, transport=None, per_item_budget=4, search=commons_s
             break
         if "visual" in c or c.get("visual_error"):
             continue
-        if transport is None or spent >= per_item_budget:
+        if transport is None or spent >= per_item_budget or paid_before + spent >= allowance:
             break
         spent += 1
         try:
