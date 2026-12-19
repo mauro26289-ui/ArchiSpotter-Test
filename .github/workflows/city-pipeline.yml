@@ -27,6 +27,11 @@ on:
         required: false
         type: string
         default: ''
+      photo_pages:
+        description: Optional editor photos as Name=Commons file page, separated by ; (needs reuse_run_id)
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: write
   actions: read
@@ -87,11 +92,18 @@ jobs:
           CITY: ${{ inputs.city }}
           COUNTRY: ${{ inputs.country }}
           BUDGET: ${{ inputs.budget }}
+          PAGES: ${{ inputs.photo_pages }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           set -o pipefail
           cd bot
-          python studio/city_bot.py --city "$CITY" --country "$COUNTRY" --output ../run --budget "$BUDGET" --live --leave-out-unready | tee ../console.txt
+          args=()
+          IFS=';' read -ra P <<< "$PAGES"
+          for page in "${P[@]}"; do
+            page="${page#"${page%%[![:space:]]*}"}"; page="${page%"${page##*[![:space:]]}"}"
+            if [ -n "$page" ]; then args+=(--use-page "$page"); fi
+          done
+          python studio/city_bot.py --city "$CITY" --country "$COUNTRY" --output ../run --budget "$BUDGET" --live --leave-out-unready "${args[@]}" | tee ../console.txt
       - name: Revisar que la ciudad esté completa
         run: |
           python3 - <<'PY'
