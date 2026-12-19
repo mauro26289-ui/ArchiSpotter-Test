@@ -29,3 +29,5 @@ html.dev-city-locked,html.dev-city-locked body{overflow:hidden}
 .dev-city-overlay[data-state="failed"] .dev-city-clock{color:#8a7767}
 @media (prefers-reduced-motion:reduce){.dev-city-b,.dev-city-load{animation:none;stroke-dashoffset:0}}
 .dev-city-card [hidden],.dev-city-panel [hidden]{display:none!important}
+.dev-city-unlock{display:grid;gap:8px;margin:4px 0}
+.dev-city-unlock input{font:inherit;padding:11px 13px;border:1px solid #d9c8b2;border-radius:12px;background:#fffaf3;color:#2b211b}
