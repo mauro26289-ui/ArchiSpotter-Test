@@ -19,23 +19,37 @@ THUMB = 360
 COLUMNS = 4
 
 
-def search(query, limit=40, get=fetch):
-    params = urllib.parse.urlencode({
-        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": limit,
-        "gsrsearch": f"{query} filetype:bitmap", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
-        "iiurlwidth": THUMB * 2})
-    pages = json.loads(get("https://commons.wikimedia.org/w/api.php?" + params)).get("query", {}).get("pages", {})
+def api(params, get=fetch):
+    return json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"format": "json", **params})))
+
+
+def search(query, limit=50, get=fetch, skipped=None):
+    """Free, landscape, large files for a search, in Commons' ranking. Image details are asked in small
+    batches: with thumbnails, one big request returns details for only a few files."""
+    skipped = skipped if skipped is not None else {}
+    hits = api({"action": "query", "list": "search", "srnamespace": 6, "srlimit": limit,
+                "srsearch": f"{query} filetype:bitmap"}, get).get("query", {}).get("search", [])
+    titles = [h["title"] for h in hits]
     out = []
-    for page in sorted(pages.values(), key=lambda p: p.get("index", 0)):
-        info = (page.get("imageinfo") or [{}])[0]
-        meta = {k: re.sub(r"<[^>]+>", "", str(v.get("value", ""))).strip() for k, v in info.get("extmetadata", {}).items()}
-        license_url = meta.get("LicenseUrl", "").replace("http://", "https://")
-        width, height = int(info.get("width") or 0), int(info.get("height") or 0)
-        if not FREE.match(license_url) or meta.get("Restrictions") or width < 1600 or width < height * 1.2:
-            continue
-        out.append({"page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_")),
-                    "title": page["title"], "artist": re.sub(r"\s+", " ", meta.get("Artist", ""))[:80],
-                    "license": meta.get("LicenseShortName", ""), "size": [width, height], "thumb": info.get("thumburl", "")})
+    for start in range(0, len(titles), 10):
+        batch = titles[start:start + 10]
+        pages = api({"action": "query", "titles": "|".join(batch), "prop": "imageinfo",
+                     "iiprop": "url|size|extmetadata", "iiurlwidth": THUMB * 2}, get).get("query", {}).get("pages", {})
+        by_title = {p.get("title"): p for p in pages.values()}
+        for title in batch:
+            info = ((by_title.get(title) or {}).get("imageinfo") or [{}])[0]
+            meta = {k: re.sub(r"<[^>]+>", "", str(v.get("value", ""))).strip() for k, v in info.get("extmetadata", {}).items()}
+            license_url = meta.get("LicenseUrl", "").replace("http://", "https://")
+            width, height = int(info.get("width") or 0), int(info.get("height") or 0)
+            reason = ("no details" if not info else "license" if not FREE.match(license_url) or meta.get("Restrictions")
+                      else "small" if width < 1400 else "portrait" if width < height * 1.15 else "")
+            if reason:
+                skipped[reason] = skipped.get(reason, 0) + 1
+                continue
+            out.append({"page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
+                        "title": title, "artist": re.sub(r"\s+", " ", meta.get("Artist", ""))[:80],
+                        "license": meta.get("LicenseShortName", ""), "size": [width, height],
+                        "thumb": info.get("thumburl", "")})
     return out
 
 
@@ -63,9 +77,9 @@ def main(argv=None):
     p.add_argument("query", nargs="+")
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
-    items = []
+    items, skipped = [], {}
     for query in a.query:
-        for item in search(query):
+        for item in search(query, skipped=skipped):
             if item["page"] not in {i["page"] for i in items}:
                 items.append(item)
     items = items[:32]
@@ -74,7 +88,7 @@ def main(argv=None):
     sheet(items).save(out.with_suffix(".jpg"), quality=82)
     out.with_suffix(".json").write_text(json.dumps([{"n": n + 1, **i} for n, i in enumerate(items)],
                                                    ensure_ascii=False, indent=1), encoding="utf-8")
-    print(len(items), "candidates")
+    print(len(items), "candidates; skipped:", skipped)
 
 
 if __name__ == "__main__":
