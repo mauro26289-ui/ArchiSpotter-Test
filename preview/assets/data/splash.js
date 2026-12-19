@@ -40,14 +40,14 @@ window.ArchiSpotterSplash=[
  {
   "url": "./assets/images/splash/04.webp",
   "label": [
-   "Castillo de Sant'Angelo, Roma",
-   "Castel Sant'Angelo, Rome",
-   "Castel Sant'Angelo, Roma"
+   "Catedral de San Vito, Praga",
+   "St. Vitus Cathedral, Prague",
+   "Cattedrale di San Vito, Praga"
   ],
-  "source": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_in_Rome_%289%29.jpg",
-  "artist": "Krzysztof Golik",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "source": "",
+  "artist": "ArchiSpotter",
+  "license": "",
+  "licenseUrl": ""
  },
  {
   "url": "./assets/images/splash/05.webp",

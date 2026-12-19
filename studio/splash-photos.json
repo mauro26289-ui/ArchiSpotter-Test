@@ -2,7 +2,7 @@
  {"label": ["Coliseo de Roma", "Colosseum, Rome", "Colosseo, Roma"], "image": "https://images.unsplash.com/photo-1763374046991-632df3a66127?auto=format&fit=crop&w=1400&q=90", "source": "https://unsplash.com/photos/close-up-of-the-ancient-roman-colosseum-arches-M32BbLBXGuc", "artist": "Pablo Fernández", "license": "Unsplash License", "licenseUrl": "https://unsplash.com/license"},
  {"label": ["Panteón de Agripa, Roma", "Pantheon, Rome", "Pantheon, Roma"], "page": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_porch_column_capitals.jpg", "focus": 0.5},
  {"label": ["Fontana di Trevi, Roma", "Trevi Fountain, Rome", "Fontana di Trevi, Roma"], "page": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_detail_left.jpg", "focus": 0.45},
- {"label": ["Castillo de Sant'Angelo, Roma", "Castel Sant'Angelo, Rome", "Castel Sant'Angelo, Roma"], "page": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_in_Rome_%289%29.jpg"},
+ {"label": ["Catedral de San Vito, Praga", "St. Vitus Cathedral, Prague", "Cattedrale di San Vito, Praga"], "own": "./assets/images/monuments/own/catedral-de-san-vito-1.webp"},
  {"label": ["Catedral de Florencia", "Florence Cathedral", "Duomo di Firenze"], "page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_del_Fiore_Cathedral_Florence_04_2024_6833.jpg"},
  {"label": ["Catedral de Milán", "Milan Cathedral", "Duomo di Milano"], "page": "https://commons.wikimedia.org/wiki/File:Milano_-_Duomo_di_Milano_-_Guglie%2C_composizione_-_2026-09-08_20-59-21_001.jpg"},
  {"label": ["Casa Batlló, Barcelona", "Casa Batlló, Barcelona", "Casa Batlló, Barcellona"], "page": "https://commons.wikimedia.org/wiki/File:Casa_Batll%C3%B3_01.jpg", "focus": 0.3},
