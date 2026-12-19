@@ -73,8 +73,8 @@ def flickr_info(page, get=fetch):
 
 def to_webp(data):
     from PIL import Image
-    image = Image.open(io.BytesIO(data))
-    image.load()
+    from PIL import ImageOps
+    image = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))  # upright; EXIF (GPS included) is not kept
     image.thumbnail((MAX_SIDE, MAX_SIDE))
     out = io.BytesIO()
     image.convert("RGB").save(out, "WEBP", quality=86)

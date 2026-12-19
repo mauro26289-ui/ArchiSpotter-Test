@@ -154,6 +154,7 @@ window.ArchiSpotterMonuments = (function () {
           if(!photo){credit.hidden=true;return;}
           credit.hidden=false;
           var artist=(photo.artist||'Wikimedia Commons').replace(/\s+/g,' ').trim();
+          if(!photo.source){credit.appendChild(document.createTextNode('Foto: '+artist));return;}  // our own photo
           credit.appendChild(document.createTextNode('Foto: '+artist+' · '));
           var link=document.createElement('a');
           link.href=photo.source;
