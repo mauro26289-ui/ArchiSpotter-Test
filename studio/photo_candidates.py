@@ -11,6 +11,8 @@ import argparse
 import io
 import json
 import re
+import sys
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -20,8 +22,19 @@ THUMB = 360
 COLUMNS = 4
 
 
-def api(params, get=fetch):
-    return json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"format": "json", **params})))
+def api(params, get=fetch, tries=4, wait=5):
+    """Commons answers busy or rate-limited clients with an error instead of results: wait and ask again."""
+    url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"format": "json", **params})
+    for attempt in range(tries):
+        try:
+            data = json.loads(get(url))
+        except OSError as exc:  # HTTP 429/5xx and network errors
+            data = {"error": {"info": str(exc)}}
+        if "error" not in data:
+            return data
+        print("Commons:", data["error"].get("info", data["error"]), "- retrying", file=sys.stderr)
+        time.sleep(wait * (attempt + 1))
+    return {}
 
 
 def search(query, limit=50, get=fetch, skipped=None, portrait=False):
