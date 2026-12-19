@@ -199,11 +199,11 @@ def stage_country_photo(state, out, transport, visual_per_item, io):
     save()
 
 
-def stage_export(state, out, io):
+def stage_export(state, out, io, leave_out=False):
     from citybot.export import export
     report = load_json(out / "gastronomy.json")
     monuments = load_json(out / "monuments.json")
-    state["summary"] = export(state, report, out / "package", monuments=monuments,
+    state["summary"] = export(state, report, out / "package", monuments=monuments, leave_out=leave_out,
                               **{k: io[k] for k in ("download", "convert") if io.get(k)})
     save_json(out / "gastronomy.json", report)
     if monuments:
@@ -211,7 +211,7 @@ def stage_export(state, out, io):
 
 
 def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_item=DEFAULT_VISUAL_PER_ITEM, io=None,
-        photo_edits=None):
+        photo_edits=None, leave_out_unready=False):
     """io: optional network functions (fetch, search, download, convert), replaced in tests.
     photo_edits: {"redo": [names], "use": ["name=candidate id"], "drop": [monument names]} decided by an editor."""
     io = io or {}
@@ -241,7 +241,7 @@ def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_i
              "guide": lambda: stage_guide(state, out, paid),
              "monument_photos": lambda: stage_monument_photos(state, out, paid, visual_per_item, io),
              "country_photo": lambda: stage_country_photo(state, out, paid, visual_per_item, io),
-             "export": lambda: stage_export(state, out, io)}
+             "export": lambda: stage_export(state, out, io, leave_out_unready)}
     for name in STAGES:
         if name == "city" and state["stages"].get("city", {}).get("status") == "done":
             continue  # the destination never changes once recognised
@@ -277,6 +277,8 @@ def main(argv=None):
                    help="Use a specific candidate listed in review.html (repeatable)")
     p.add_argument("--drop-monument", action="append", default=[], metavar="NAME",
                    help="Leave a monument out of the package (repeatable)")
+    p.add_argument("--leave-out-unready", action="store_true",
+                   help="Unattended runs: leave out dishes that still need an editor, if at least 3 good ones remain")
     a = p.parse_args(argv)
     city, country = a.city.strip(), a.country.strip()
     if not city or not country or a.budget < 0 or a.visual_per_item < 0:
@@ -295,7 +297,8 @@ def main(argv=None):
         return paid_request(payload, max_attempts=3)
 
     state = run(city, country, out, transport, a.budget, a.visual_per_item,
-                photo_edits={"redo": a.redo_photo, "use": a.use_photo, "drop": a.drop_monument})
+                photo_edits={"redo": a.redo_photo, "use": a.use_photo, "drop": a.drop_monument},
+                leave_out_unready=a.leave_out_unready)
     for name in STAGES:
         info = state["stages"].get(name, {"status": "not_run"})
         print(f"{name:11} {info['status']}" + (f"  {info['error']}" if info.get("error") else ""))

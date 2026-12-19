@@ -532,6 +532,31 @@ class LocalIdentityTests(unittest.TestCase):
                              ["Plat 1: local identity unclear", "Plat 3: local identity unclear"])
 
 
+    def test_unattended_run_leaves_out_dishes_that_need_an_editor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, CityApi(unclear={"Plat 1"}), leave_out_unready=True)
+            summary = state["summary"]
+            self.assertTrue(summary["ready_to_publish"], summary["issues"])
+            self.assertEqual(summary["left_out"], ["Plat 1"])
+            self.assertIn("Plat 1: left out, local identity unclear (optional)", summary["issues"])
+            package = Path(tmp) / "out" / "package"
+            entry = json.loads((package / "catalog-entry.json").read_text())["entry"]
+            names = [n for group in entry["groups"] for n in group]
+            self.assertNotIn("Plat 1", names)
+            self.assertEqual(len(names), 4)
+            self.assertEqual(len(entry["photos"]), 4)
+            files = sorted(f.name for f in (package / "images").rglob("*.webp") if f.parent.name != "monuments"
+                           and f.name != "country.webp")
+            used = sorted(p["src"].rsplit("/", 1)[1] for p in entry["photos"])
+            self.assertEqual(files, used)
+
+    def test_unattended_run_still_stops_when_too_few_dishes_are_good(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, CityApi(unclear={"Plat 0", "Plat 1", "Plat 3"}), leave_out_unready=True)
+            self.assertFalse(state["summary"]["ready_to_publish"])
+            self.assertEqual(state["summary"]["left_out"], [])
+
+
 class ExportTests(unittest.TestCase):
     def test_entry_keeps_descriptions_and_photos_aligned_with_groups(self):
         city = city_stage.validate(VIENNA, "Viena", "Austria")
@@ -669,6 +694,22 @@ class MonumentDetailTests(unittest.TestCase):
         self.assertEqual(normalize_meta({"es": "Iglesia gótica · 14º–16º siglo", "en": "Castle · 870–present",
                                          "it": "Chiesa · 14º–16º secolo"}),
                          {"es": "Iglesia gótica · siglos XIV–XVI", "en": "Castle · from 870", "it": "Chiesa · XIV–XVI secolo"})
+
+
+    def test_control_characters_from_the_model_are_repaired_then_removed(self):
+        from citybot.monuments import normalize_meta, repair_details
+        self.assertEqual(normalize_meta({"es": "Edificio neog\x00tico \x00· 1885\x00 –1904", "en": "Palace · 1885 – 1904",
+                                         "it": "Palazzo · 1885-1904"}),
+                         {"es": "Edificio neogtico · 1885–1904", "en": "Palace · 1885–1904", "it": "Palazzo · 1885-1904"})
+        api = CityApi()
+        state = {"city": {**city_stage.validate(VIENNA, "Viena", "Austria")}, "monuments": [
+            {"names": {"local": "Pražský hrad", "es": "Castillo de Praga", "en": "Prague Castle", "it": "Castello di Praga"},
+             "meta": {"es": "Castillo g\x00tico · siglo IX", "en": "Castle · 9th century", "it": "Castello · IX secolo"},
+             "name": "Pražský hrad", "details_checked": True}]}
+        repair_details(state, api, lambda: None)
+        repair_details(state, api, lambda: None)
+        self.assertEqual(api.count("monument_details"), 1)
+        self.assertFalse(any("\x00" in v for v in state["monuments"][0]["meta"].values()))
 
 
 class PlainTextTests(unittest.TestCase):
