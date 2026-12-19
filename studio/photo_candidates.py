@@ -46,7 +46,7 @@ def search(query, limit=50, get=fetch, skipped=None):
             if reason:
                 skipped[reason] = skipped.get(reason, 0) + 1
                 continue
-            out.append({"page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
+            out.append({"page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe=":"),
                         "title": title, "artist": re.sub(r"\s+", " ", meta.get("Artist", ""))[:80],
                         "license": meta.get("LicenseShortName", ""), "size": [width, height],
                         "thumb": info.get("thumburl", "")})
