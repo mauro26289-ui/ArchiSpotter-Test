@@ -113,6 +113,9 @@ def commons_candidate(page):
 
 
 def queries(item, city):
+    if item.get("kind") == "country":
+        return list(dict.fromkeys([f"{item['english_name']} landscape", f"{item['english_name']} panorama",
+                                   f"{item['name']} landscape", f"Landscapes of {item['english_name']}"]))
     names = [item["name"]] + ([item["english_name"]] if loose(item.get("english_name")) != loose(item["name"]) else [])
     suffix = "dish" if item.get("kind", "dish") == "dish" else "building"
     out = []
@@ -124,6 +127,8 @@ def queries(item, city):
 
 def second_queries(item, city):
     """Narrower searches used once, when every first-round candidate failed: files titled with the dish."""
+    if item.get("kind") == "country":
+        return [f"{item['english_name']} countryside", f"{item['english_name']} scenery", f"{item['english_name']} aerial view"]
     out = []
     extra = "food" if item.get("kind", "dish") == "dish" else "exterior"
     for name in dict.fromkeys([item["name"], item.get("english_name") or item["name"]]):
@@ -154,6 +159,15 @@ def relevance(candidate, item):
     return (hits, bool(candidate.get("community_quality")), landscape, min(candidate["width"], 4000))
 
 
+def usable(candidate, item):
+    """Worth a paid check: a dish or monument file must name its subject; a country cover must be a
+    wide picture and not one already used for the city's dishes or monuments."""
+    if item.get("kind") == "country":
+        return (candidate["width"] >= 1.3 * max(candidate["height"], 1)
+                and candidate["id"] not in set(item.get("photo_exclude", [])))
+    return relevance(candidate, item)[0] > 0
+
+
 def find_candidates(item, city, search=commons_search, query_list=None, exclude=()):
     found, seen, errors = [], set(exclude), []
     for q in (query_list or queries(item, city)):
@@ -166,7 +180,7 @@ def find_candidates(item, city, search=commons_search, query_list=None, exclude=
             if c["id"] not in seen:
                 seen.add(c["id"])
                 found.append(c)
-    found = [c for c in found if relevance(c, item)[0] > 0]  # the file must name the dish
+    found = [c for c in found if usable(c, item)]
     found.sort(key=lambda c: relevance(c, item), reverse=True)
     item["photo_failed_queries"] = sorted(set(item.get("photo_failed_queries", [])) | {e.split(": ", 1)[0] for e in errors})
     return found[:MAX_CANDIDATES], errors
@@ -183,16 +197,25 @@ def visual_schema():
 
 
 def visual_check(candidate, item, transport, city=""):
-    dish = item.get("kind", "dish") == "dish"
-    subject = "dish as it is served or eaten" if dish else "monument (the building or structure itself)"
-    wrong = ("raw ingredients only, packaging, a menu, a collage, people dominating the frame, or text overlays. "
-             if dish else "only an interior detail, a museum object, a plaque, a map, a drawing or old print, a "
-             "collage, a night shot where the building is unreadable, people or traffic dominating the frame, or "
-             "text overlays. ")
-    other = ("dish, product or place-specific variant (for example a Mexican torta instead of a Portuguese bifana)"
-             if dish else "building, or the same kind of building in another city")
-    good = ("appetising, well composed photo with the subject filling the frame" if dish else
-            "well composed photo showing the whole monument or its defining facade, straight lines, no heavy crop")
+    kind = item.get("kind", "dish")
+    if kind == "country":
+        subject = ("cover photo of a country: a wide, beautiful and representative view of the country: a landscape, "
+                   "a famous natural site or the panorama of a historic town")
+        wrong = ("a single building close up, an interior, a map, a flag, food, a crowd, a road sign, a collage, or "
+                 "text overlays. A view of " + city + " itself is acceptable only as a wide panorama. ")
+        other = "country"
+        good = "wide, well composed view with depth and a clear subject, level horizon"
+    elif kind == "dish":
+        subject = "dish as it is served or eaten"
+        wrong = "raw ingredients only, packaging, a menu, a collage, people dominating the frame, or text overlays. "
+        other = "dish, product or place-specific variant (for example a Mexican torta instead of a Portuguese bifana)"
+        good = "appetising, well composed photo with the subject filling the frame"
+    else:
+        subject = "monument (the building or structure itself)"
+        wrong = ("only an interior detail, a museum object, a plaque, a map, a drawing or old print, a collage, a night "
+                 "shot where the building is unreadable, people or traffic dominating the frame, or text overlays. ")
+        other = "building, or the same kind of building in another city"
+        good = "well composed photo showing the whole monument or its defining facade, straight lines, no heavy crop"
     text = ("You review photos for a travel guide. Decide whether this photograph clearly shows the " + subject +
             " described below. mismatch: a different subject, " + wrong + "uncertain: it could be it but you cannot tell. "
             "The file title and description written by the photographer are given too: if they name a different "
@@ -268,7 +291,7 @@ def choose_photo(item, city, transport=None, per_item_budget=4, search=commons_s
     item["photo_city"] = city
     # Drop unreviewed candidates that do not name the dish (left by older, looser ranking).
     if item.get("photo_candidates"):
-        item["photo_candidates"] = [c for c in item["photo_candidates"] if "visual" in c or relevance(c, item)[0] > 0]
+        item["photo_candidates"] = [c for c in item["photo_candidates"] if "visual" in c or usable(c, item)]
     # Searches Commons refused as busy are retried once per run.
     failed = item.pop("photo_failed_queries", None)
     if failed is None:  # runs saved before failed queries were recorded
