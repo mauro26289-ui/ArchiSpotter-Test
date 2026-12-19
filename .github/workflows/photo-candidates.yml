@@ -1,0 +1,47 @@
+name: Photo candidates
+# Builds a numbered contact sheet of free-licensed Commons photos for one or more searches and
+# pushes it to the photo-candidates branch, to choose a photo by eye.
+run-name: "Photo candidates: ${{ inputs.name }}"
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: Short file name, e.g. siracusa-teatro
+        required: true
+        type: string
+      queries:
+        description: Commons searches separated by ;
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Build the sheet
+        env:
+          NAME: ${{ inputs.name }}
+          QUERIES: ${{ inputs.queries }}
+        run: |
+          [[ "$NAME" =~ ^[a-z0-9-]{1,40}$ ]] || { echo "invalid name"; exit 1; }
+          IFS=';' read -ra Q <<< "$QUERIES"
+          cd studio && python photo_candidates.py "${Q[@]}" --out "../../sheet/$NAME"
+      - name: Push to the photo-candidates branch
+        env:
+          NAME: ${{ inputs.name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin photo-candidates && git checkout photo-candidates || git checkout --orphan photo-candidates
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p candidates && cp ../sheet/* candidates/
+          git add candidates
+          git commit -qm "Photo candidates: $NAME"
+          git push origin photo-candidates

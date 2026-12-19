@@ -249,6 +249,40 @@ class PublishTests(unittest.TestCase):
         self.assertIn("RENDER_OK", out.stdout)
 
 
+class MonumentPhotoTests(unittest.TestCase):
+    def test_photos_of_a_bot_monument_are_replaced(self):
+        import set_monument_photos as s
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            preview = tmp / "preview"
+            shutil.copytree(ROOT / "preview" / "assets" / "data", preview / "assets" / "data")
+            shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
+            package = tmp / "package"
+            package.mkdir()
+            make_package(package)
+            add_monuments(package)
+            publish_city.apply(package, preview)
+            info = {"source": "https://commons.wikimedia.org/wiki/File:Sun.jpg", "artist": "Ana", "license": "CC BY 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"}
+            name = s.apply("si|Liubliana", "puente triple", [info, dict(info, artist="Bea")], preview,
+                           [b"RIFFaaaaWEBP", b"RIFFbbbbWEBP"])
+            self.assertEqual(name, "Puente Triple")
+            catalog = (preview / "assets" / "data" / "monument-catalog.js").read_text()
+            entry = s.bot_entry(preview / "assets" / "data" / "monument-catalog.js", "si|Liubliana")
+            photos = entry["monuments"][1]["photos"]
+            self.assertEqual([p["url"] for p in photos], ["./assets/images/monuments/ljubljana/2-1.webp",
+                                                          "./assets/images/monuments/ljubljana/2-2.webp"])
+            self.assertEqual(photos[1]["artist"], "Bea")
+            self.assertEqual((preview / "assets/images/monuments/ljubljana/2-2.webp").read_bytes(), b"RIFFbbbbWEBP")
+            self.assertEqual(catalog.count("si|Liubliana"), 1)
+            with self.assertRaises(ValueError):
+                s.apply("si|Liubliana", "Coliseo", [info], preview, [b"RIFFxxxxWEBP"])
+            with self.assertRaises(ValueError):
+                s.apply("it|Roma", "Coliseo", [info], preview, [b"RIFFxxxxWEBP"])  # hand-written city
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()
 
