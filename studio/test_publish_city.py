@@ -247,3 +247,44 @@ class PublishTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FlickrCoverTests(unittest.TestCase):
+    def answer(self, license_url):
+        return lambda url: json.dumps({"title": "Praha", "author_name": "Miquel", "license": "Attribution-ShareAlike License",
+                                       "license_url": license_url, "url": "https://live.staticflickr.com/1/2_b.jpg",
+                                       "width": 2048, "height": 1365}).encode()
+
+    def test_only_free_licenses_are_accepted(self):
+        import set_country_cover as s
+        page = "https://www.flickr.com/photos/someone/26463223382"
+        info = s.flickr_info(page, self.answer("https://creativecommons.org/licenses/by-sa/2.0/"))
+        self.assertEqual((info["artist"], info["source"]), ("Miquel", page))
+        for bad in ("https://creativecommons.org/licenses/by-nc-sa/2.0/", "https://creativecommons.org/licenses/by-nd/2.0/", ""):
+            with self.assertRaises(ValueError):
+                s.flickr_info(page, self.answer(bad))
+        with self.assertRaises(ValueError):
+            s.flickr_info("https://evil.example/photos/x/1", self.answer("https://creativecommons.org/licenses/by/2.0/"))
+
+    def test_cover_replaces_the_bot_countrys_photo(self):
+        import set_country_cover as s
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            preview = tmp / "preview"
+            shutil.copytree(ROOT / "preview" / "assets" / "data", preview / "assets" / "data")
+            shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
+            package = tmp / "package"
+            package.mkdir()
+            make_package(package)
+            add_monuments(package)
+            publish_city.apply(package, preview)
+            info = s.flickr_info("https://www.flickr.com/photos/someone/1", self.answer("https://creativecommons.org/licenses/by/2.0/"))
+            s.apply("si|Liubliana", info, preview, b"RIFF0000WEBP")
+            line = [l for l in (preview / "assets" / "data" / "monument-catalog.js").read_text().splitlines() if "si|Liubliana" in l]
+            self.assertEqual(len(line), 1)
+            self.assertIn('"countryPhoto": {"url": "./assets/images/countries/si.webp"', line[0])
+            self.assertIn('"artist": "Miquel"', line[0])
+            with self.assertRaises(ValueError):  # hand-written countries are never touched
+                s.apply("pt|Lisboa", info, preview, b"RIFF0000WEBP")
+        finally:
+            shutil.rmtree(tmp)
