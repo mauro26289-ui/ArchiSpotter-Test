@@ -181,6 +181,10 @@ class PublishTests(unittest.TestCase):
         (self.package / "monument-entry.json").write_text(json.dumps(data))
         with self.assertRaises(ValueError):
             publish_city.apply(self.package, self.preview)
+        data["entry"]["monuments"][0]["editorial"]["architecture"]["en"][1] = "Neog\u0000tico"
+        (self.package / "monument-entry.json").write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            publish_city.apply(self.package, self.preview)
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_loader_adds_new_country_and_extends_existing_city_without_overwriting(self):

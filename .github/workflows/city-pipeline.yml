@@ -22,6 +22,11 @@ on:
         description: Maximum paid requests
         type: number
         default: 100
+      reuse_run_id:
+        description: Optional earlier run of this workflow, same city, to resume without paying twice
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: write
   actions: read
@@ -38,6 +43,7 @@ jobs:
           CITY: ${{ inputs.city }}
           COUNTRY: ${{ inputs.country }}
           REQUEST: ${{ inputs.request_id }}
+          REUSE: ${{ inputs.reuse_run_id }}
         run: |
           # Plain names only: letters (any language), spaces, dots, apostrophes and hyphens.
           python3 - <<'PY'
@@ -48,6 +54,8 @@ jobs:
                   sys.exit(f"Nombre no válido: {key}")
           if not re.fullmatch(r"[A-Za-z0-9-]{1,40}", os.environ["REQUEST"]):
               sys.exit("request_id no válido")
+          if not re.fullmatch(r"\d{0,20}", os.environ["REUSE"]):
+              sys.exit("reuse_run_id no válido")
           PY
       - uses: actions/checkout@v4
         with:
@@ -62,6 +70,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - if: inputs.reuse_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: city-bot
+          path: run
+          run-id: ${{ inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
       - name: Instalar herramientas
         run: |
           pip install Pillow
@@ -76,7 +91,7 @@ jobs:
         run: |
           set -o pipefail
           cd bot
-          python studio/city_bot.py --city "$CITY" --country "$COUNTRY" --output ../run --budget "$BUDGET" --live | tee ../console.txt
+          python studio/city_bot.py --city "$CITY" --country "$COUNTRY" --output ../run --budget "$BUDGET" --live --leave-out-unready | tee ../console.txt
       - name: Revisar que la ciudad esté completa
         run: |
           python3 - <<'PY'
