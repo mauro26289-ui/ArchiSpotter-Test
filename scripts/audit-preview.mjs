@@ -130,6 +130,21 @@ for(const [name,photos] of Object.entries(own)){
   assert(!bytes.includes(Buffer.from('EXIF')),`Own photo keeps EXIF data (location, camera): ${photo.url}`);
  }
 }
+// City covers saved in the app: a known city, the file and a credit.
+const coverFile=path.join(preview,'assets/data/city-covers.js');
+if(fs.existsSync(coverFile)){
+ const cityCtx={window:{ArchiSpotterData:{}}};vm.createContext(cityCtx);
+ vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/cities.js'),'utf8'),cityCtx);
+ vm.runInContext(fs.readFileSync(coverFile,'utf8'),cityCtx);
+ const knownCities=new Set([...Object.values(cityCtx.window.ArchiSpotterData.countryCitySamples||{}).flat().map(c=>c[0]),
+  ...Object.values(catalog).map(e=>e.city?.[0]).filter(Boolean)]);
+ for(const [city,cover] of Object.entries(cityCtx.window.ArchiSpotterCityCovers||{})){
+  assert(knownCities.has(city),`Cover for an unknown city: ${city}`);
+  assert(/^\.\/assets\/images\/cities\/[a-z0-9-]+\.webp$/.test(cover.url||''),`Invalid city cover path: ${city}`);
+  assert(fs.existsSync(path.join(preview,cover.url||'')),`Missing city cover: ${cover.url}`);
+  assert(Boolean(cover.source&&cover.artist&&cover.license),`City cover without credit: ${city}`);
+ }
+}
 assert(names.length>=51,`Unexpected monument count: ${names.length}`);
 console.log(`Preview QA: ${names.length} monuments, ${Object.keys(editorial).length} editorial entries, ${scripts.length} local scripts`);
 for(const message of warnings)console.warn('WARNING:',message);

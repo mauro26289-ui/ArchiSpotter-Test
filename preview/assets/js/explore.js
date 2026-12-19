@@ -42,9 +42,11 @@ window.ArchiSpotterExplore = (function () {
       function openCity(city) {
         var idx={es:0,en:1,it:2}[currentLang()]||0;
         var photo=document.getElementById('city-detail-photo');
-        photo.src='https://images.unsplash.com/'+city[3]+'?auto=format&fit=crop&w=1100&q=80';
-        if(city[0]==='Veytaux'&&window.ArchiSpotterPhotos){var chillon=window.ArchiSpotterPhotos.getImages(['Castillo de Chillon']);if(chillon.length)photo.src=chillon[0];}
-        if(!city[3]&&window.ArchiSpotterPhotos){var cover=city[4].map(function(p){return window.ArchiSpotterPhotos.getImages(p)[0];}).filter(Boolean)[0];photo.src=cover||'';}
+        var cover=window.ArchiSpotterCityCover(city,1100);
+        photo.src=cover.url;
+        var credit=document.getElementById('city-detail-credit');
+        credit.hidden=!cover.artist;credit.textContent=cover.artist?'Foto: '+cover.artist+' · '+cover.license:'';
+        if(cover.source)credit.href=cover.source;else credit.removeAttribute('href');
         document.getElementById('city-detail-name').textContent=city[idx];
         var guide=window.ArchiSpotterCityGuides&&window.ArchiSpotterCityGuides[city[0]];
         var lang=currentLang();
