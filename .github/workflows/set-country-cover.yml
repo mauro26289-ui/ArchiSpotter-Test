@@ -1,0 +1,63 @@
+name: Set country cover from Flickr
+# Checks a Flickr photo's license (only CC BY, CC BY-SA, CC0, Public Domain Mark) and, with publish,
+# makes it the cover of a country published by the city bot.
+run-name: "Country cover ${{ inputs.key }} (${{ inputs.publish && 'publish' || 'check' }})"
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: Catalog key, e.g. cz|Praga
+        required: true
+        type: string
+      flickr:
+        description: Flickr photo page URL
+        required: true
+        type: string
+      publish:
+        description: Apply and push (off = only check the license)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: city-pipeline
+  cancel-in-progress: false
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install Pillow
+      - name: Check license and apply
+        env:
+          KEY: ${{ inputs.key }}
+          FLICKR: ${{ inputs.flickr }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          args=(--key "$KEY" --flickr "$FLICKR")
+          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
+          python studio/set_country_cover.py "${args[@]}"
+      - name: Test the app
+        if: inputs.publish
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node scripts/smoke-preview.mjs preview
+      - name: Commit
+        if: inputs.publish
+        env:
+          KEY: ${{ inputs.key }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/assets/data/monument-catalog.js preview/assets/images/countries preview/index.html
+          git commit -m "Country cover for $KEY from Flickr"
+          for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase; done
+          exit 1
