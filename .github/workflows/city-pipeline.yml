@@ -1,0 +1,132 @@
+name: City pipeline
+# Started from the app's developer mode (or by hand): researches a city with the bot and,
+# when the package is ready, publishes it to the preview. Step names are shown in the app.
+run-name: "Ciudad ${{ inputs.city }}, ${{ inputs.country }} [${{ inputs.request_id }}]"
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: City
+        required: true
+        type: string
+      country:
+        description: Country
+        required: true
+        type: string
+      request_id:
+        description: Identifier the app uses to find this run
+        required: false
+        type: string
+        default: manual
+      budget:
+        description: Maximum paid requests
+        type: number
+        default: 100
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: city-pipeline  # one city at a time: each run pushes to main
+  cancel-in-progress: false
+jobs:
+  city:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Preparar
+        env:
+          CITY: ${{ inputs.city }}
+          COUNTRY: ${{ inputs.country }}
+          REQUEST: ${{ inputs.request_id }}
+        run: |
+          # Plain names only: letters (any language), spaces, dots, apostrophes and hyphens.
+          python3 - <<'PY'
+          import os, re, sys
+          ok = re.compile(r"[^\W\d_][\w .'’-]{0,58}", re.UNICODE)
+          for key in ("CITY", "COUNTRY"):
+              if not ok.fullmatch(os.environ[key].strip()):
+                  sys.exit(f"Nombre no válido: {key}")
+          if not re.fullmatch(r"[A-Za-z0-9-]{1,40}", os.environ["REQUEST"]):
+              sys.exit("request_id no válido")
+          PY
+      - uses: actions/checkout@v4
+        with:
+          path: app
+      - uses: actions/checkout@v4
+        with:
+          ref: gastronomy-v2
+          path: bot
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar herramientas
+        run: |
+          pip install Pillow
+          # The bot skips monuments and guides the app already has: give it the app's current data.
+          cp app/preview/assets/data/cities.js app/preview/assets/data/city-guides.js app/preview/assets/data/veytaux-guide.js bot/preview/assets/data/
+      - name: Investigar platos, monumentos, guía y fotos
+        env:
+          CITY: ${{ inputs.city }}
+          COUNTRY: ${{ inputs.country }}
+          BUDGET: ${{ inputs.budget }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -o pipefail
+          cd bot
+          python studio/city_bot.py --city "$CITY" --country "$COUNTRY" --output ../run --budget "$BUDGET" --live | tee ../console.txt
+      - name: Revisar que la ciudad esté completa
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          s = json.load(open("run/package/summary.json"))
+          print("Lista para publicar" if s["ready_to_publish"] else "Necesita revisión")
+          for issue in s["issues"]:
+              print(" -", issue)
+          sys.exit(0 if s["ready_to_publish"] else 1)
+          PY
+      - name: Publicar en la app
+        run: |
+          set -o pipefail
+          cd app
+          python -m unittest discover -s studio -p 'test_publish_city.py'
+          python studio/publish_city.py ../run/package --replace | tee ../published.txt
+          node --check preview/assets/data/food-catalog.js
+          node --check preview/assets/data/monument-catalog.js
+      - name: Probar la app con la ciudad nueva
+        run: |
+          cd app
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node scripts/smoke-preview.mjs preview
+      - name: Guardar cambios
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          cd app
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/assets/data/food-catalog.js preview/assets/data/monument-catalog.js preview/assets/images/food preview/index.html
+          if [ -d preview/assets/images/monuments ]; then git add preview/assets/images/monuments; fi
+          git commit -m "$(cat ../published.txt) to mobile preview (city pipeline run $RUN_ID)"
+          for i in 1 2 3 4; do
+            git push && exit 0
+            sleep $((i * 5)); git pull --rebase
+          done
+          exit 1
+      - name: Resumen
+        if: always()
+        run: |
+          {
+            echo '```'
+            cat console.txt 2>/dev/null || echo "Sin salida"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: city-bot
+          path: run/
+          if-no-files-found: ignore

@@ -1,0 +1,31 @@
+/* Developer mode: new-city panel and the lock screen shown while the bot works. */
+.dev-city-panel summary{cursor:pointer;font-weight:600;color:#543b2b}
+.dev-city-panel form{display:grid;gap:10px;margin-top:12px}
+.dev-city-panel input{font:inherit;padding:12px 14px;border:1px solid #d9c8b2;border-radius:12px;background:#fffaf3;color:#2b211b}
+.dev-city-note{font-size:13px;line-height:1.45;color:#6b5a4c;margin:0}
+.dev-city-error{color:#a8402a;font-size:13px;margin:8px 0 0;min-height:1em}
+.dev-city-forget,.dev-city-cancel{background:none;border:0;color:#7a6656;font:inherit;font-size:13px;text-decoration:underline;padding:6px;cursor:pointer}
+html.dev-city-locked,html.dev-city-locked body{overflow:hidden}
+.dev-city-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:rgba(24,20,17,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);touch-action:none}
+.dev-city-overlay[hidden]{display:none}
+.dev-city-card{width:min(360px,100%);background:#fff8ef;border-radius:24px;padding:26px 22px 18px;text-align:center;color:#2b211b;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);display:grid;gap:8px}
+.dev-city-card h2{font-family:Fraunces,Georgia,serif;font-size:23px;margin:4px 0 0;line-height:1.2}
+.dev-city-subtitle{margin:0;color:#7a6656}
+.dev-city-clock{font-variant-numeric:tabular-nums;font-size:30px;font-weight:600;margin:6px 0 0;color:#a84e30}
+.dev-city-step{margin:0;min-height:2.6em;font-size:14px;color:#543b2b}
+.dev-city-hint{margin:0 0 6px;font-size:12px;color:#8a7767}
+.dev-city-link{font-size:14px;color:#a84e30}
+.dev-city-drawing{width:150px;height:112px;margin:0 auto;fill:none;stroke:#626c43;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dev-city-b{stroke-dasharray:160;stroke-dashoffset:160;animation:dev-city-draw 4.8s ease-in-out infinite}
+.dev-city-b.b2{animation-delay:.6s}.dev-city-b.b3{animation-delay:1.2s}.dev-city-b.b4{animation-delay:1.8s}
+.dev-city-crane{stroke:#a84e30}
+.dev-city-load{fill:#a84e30;stroke:none;animation:dev-city-lift 2.4s ease-in-out infinite alternate}
+@keyframes dev-city-draw{0%{stroke-dashoffset:160}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-160}}
+@keyframes dev-city-lift{from{transform:translateY(0)}to{transform:translateY(30px)}}
+.dev-city-overlay[data-state="done"] .dev-city-b{animation:none;stroke-dashoffset:0}
+.dev-city-overlay[data-state="done"] .dev-city-load,.dev-city-overlay[data-state="failed"] .dev-city-load{animation:none}
+.dev-city-overlay[data-state="failed"] .dev-city-clock{color:#8a7767}
+@media (prefers-reduced-motion:reduce){.dev-city-b,.dev-city-load{animation:none;stroke-dashoffset:0}}
+.dev-city-card [hidden],.dev-city-panel [hidden]{display:none!important}

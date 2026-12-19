@@ -1,0 +1,30 @@
+name: Preview smoke test
+# Opens every country, city, monument and food-guide city of the preview in Chromium.
+on:
+  push:
+    paths:
+      - 'preview/**'
+      - 'scripts/smoke-preview.mjs'
+      - '.github/workflows/preview-smoke.yml'
+  pull_request:
+    paths:
+      - 'preview/**'
+      - 'scripts/smoke-preview.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Smoke test
+        run: node scripts/smoke-preview.mjs preview

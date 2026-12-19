@@ -41,6 +41,7 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
 })();
 </script>
 <link rel="stylesheet" href="./assets/css/food-guide.css?v=6">
+<link rel="stylesheet" href="./assets/css/dev-city.css?v=1">
 </head>
 <body>
   <div id="backdrop" aria-hidden="true">
@@ -174,6 +175,20 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
         <div class="app-panel"><h3 data-i18n="language">Idioma</h3><div class="lang-choices" role="group" aria-label="Idioma">
           <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
         </div><p id="welcome-user"></p></div>
+        <details class="app-panel dev-city-panel" id="dev-city-panel"><summary>Modo desarrollador · Nueva ciudad</summary>
+          <form id="dev-token-form" autocomplete="off">
+            <p class="dev-city-note">Para pedir ciudades, pegá una vez un token de GitHub (fine-grained, solo el repositorio ArchiSpotter-Test, permiso <b>Actions: lectura y escritura</b>). Se guarda solo en este dispositivo.</p>
+            <input id="dev-token" type="password" placeholder="github_pat_…" aria-label="Token de GitHub" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+            <button type="submit" class="btn btn-primary">Guardar token</button>
+          </form>
+          <form id="dev-city-form" autocomplete="off" hidden>
+            <input id="dev-city-name" type="text" placeholder="Ciudad (ej.: Praga)" aria-label="Ciudad" maxlength="60" required>
+            <input id="dev-city-country" type="text" placeholder="País (ej.: República Checa)" aria-label="País" maxlength="60" required>
+            <button type="submit" class="btn btn-primary" id="dev-city-submit">Crear ciudad</button>
+            <button type="button" class="dev-city-forget" id="dev-token-forget">Olvidar token</button>
+          </form>
+          <p class="dev-city-error" id="dev-city-error" role="alert"></p>
+        </details>
         <button type="button" class="btn btn-secondary" id="logout-btn" data-i18n="logout" style="width:100%">Cerrar sesión</button>
       </div>
     </main>
@@ -190,6 +205,26 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
     <img class="photo-viewer-image" id="photo-viewer-image" alt="Coliseo de Roma" draggable="false" />
     <button type="button" class="photo-viewer-close" id="photo-viewer-close" aria-label="Cerrar imagen">×</button>
     <div class="photo-viewer-hint" id="photo-viewer-hint">Pellizca para ampliar · Arrastra para explorar</div>
+  </div>
+
+  <div class="dev-city-overlay" id="dev-city-overlay" role="alertdialog" aria-modal="true" aria-labelledby="dev-city-title" data-state="working" hidden>
+    <div class="dev-city-card">
+      <svg class="dev-city-drawing" viewBox="0 0 120 90" aria-hidden="true">
+        <path class="dev-city-sky" d="M4 80h112"/>
+        <path class="dev-city-b b1" d="M14 80V46h16v34"/><path class="dev-city-b b2" d="M34 80V30l10-12 10 12v50"/>
+        <path class="dev-city-b b3" d="M58 80V52h22v28"/><path class="dev-city-b b4" d="M84 80V38h8V24l4-6 4 6v14h8v42"/>
+        <path class="dev-city-crane" d="M70 52V12h34M70 18l-14 0M98 12v14"/><rect class="dev-city-load" x="94" y="26" width="8" height="6"/>
+      </svg>
+      <h2 id="dev-city-title">Trabajando en la ciudad</h2>
+      <p class="dev-city-subtitle" id="dev-city-subtitle"></p>
+      <p class="dev-city-clock" id="dev-city-clock" aria-label="Tiempo transcurrido">0:00</p>
+      <p class="dev-city-step" id="dev-city-step" role="status" aria-live="polite"></p>
+      <p class="dev-city-hint">Platos, monumentos, guía y fotos. Suele tardar entre 10 y 20 minutos; podés cerrar la app y volver.</p>
+      <button type="button" class="btn btn-primary" id="dev-city-restart" hidden>Reiniciar la app</button>
+      <a class="dev-city-link" id="dev-city-link" target="_blank" rel="noopener noreferrer" hidden>Ver detalle en GitHub</a>
+      <button type="button" class="btn btn-secondary" id="dev-city-close" hidden>Cerrar</button>
+      <button type="button" class="dev-city-cancel" id="dev-city-cancel">Cancelar</button>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
@@ -220,5 +255,6 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
 <script src="./assets/data/food-catalog.js?v=8" defer></script>
 <script src="./assets/js/food-guide.js?v=16" defer></script>
 <script src="./assets/js/travel-welcome.js?v=separate-screens-1" defer></script>
+<script src="./assets/js/dev-city.js?v=1" defer></script>
 </body>
 </html>
