@@ -91,6 +91,45 @@ for(const id of localIds)for(const lang of ['es','en','it']){
  const f=path.join(preview,'audio',`${id}-${lang}.mp3`);
  if(!fs.existsSync(f))warnings.push(`Missing local MP3: ${id}-${lang}.mp3`);
 }
+// Catalog monuments (city bot and hand-added) and ArchiSpotter's own photos.
+const catalogCtx={window:{}};vm.createContext(catalogCtx);
+for(const file of ['assets/data/monument-catalog.js','assets/data/manual-monuments.js','assets/data/own-photos.js'])
+ vm.runInContext(fs.readFileSync(path.join(preview,file),'utf8'),catalogCtx,{filename:file});
+const catalog=catalogCtx.window.ArchiSpotterMonumentCatalog||{};
+const catalogNames=[];
+for(const [key,entry] of Object.entries(catalog)){
+ for(const m of entry.monuments||[]){
+  const name=m.names?.[0];catalogNames.push(name);
+  if(!key.endsWith('|manual'))continue;
+  assert(Array.isArray(m.names)&&m.names.length===3&&m.names.every(Boolean),`Hand-added monument needs 3 names: ${key}`);
+  assert(!names.includes(name),`Hand-added monument already exists: ${name}`);
+  for(const lang of ['es','en','it']){
+   assert(typeof m.editorial?.history?.[lang]==='string'&&m.editorial.history[lang].trim(),`Missing history ${name} ${lang}`);
+   assert(typeof m.editorial?.curiosity?.[lang]==='string'&&m.editorial.curiosity[lang].trim(),`Missing curiosity ${name} ${lang}`);
+   assert(Array.isArray(m.editorial?.architecture?.[lang])&&m.editorial.architecture[lang].length===3,`Architecture must have 3 details: ${name} ${lang}`);
+  }
+  assert(Array.isArray(m.meta)&&m.meta.length===3,`Missing meta: ${name}`);
+  assert(Array.isArray(m.coordinates)&&m.coordinates.length===2,`Missing coordinates: ${name}`);
+ }
+ for(const m of entry.monuments||[])for(const photo of m.photos||[]){
+  if(photo.url?.startsWith('./'))assert(fs.existsSync(path.join(preview,photo.url)),`Missing catalog photo: ${m.names?.[0]} (${photo.url})`);
+  assert(Boolean(photo.source&&photo.license&&photo.artist),`Catalog photo without credit: ${m.names?.[0]}`);
+ }
+}
+assert(catalogNames.length===new Set(catalogNames).size,'Duplicate catalog monument names');
+const own=catalogCtx.window.ArchiSpotterOwnPhotos||{};
+for(const [name,photos] of Object.entries(own)){
+ assert(names.includes(name)||catalogNames.includes(name),`Own photo for an unknown monument: ${name}`);
+ for(const photo of photos){
+  assert(/^\.\/assets\/images\/monuments\/own\/[a-z0-9-]+\.webp$/.test(photo.url||''),`Invalid own photo path: ${name}`);
+  assert(Number.isInteger(photo.at)&&photo.at>=0,`Own photo needs a position: ${name}`);
+  const file=path.join(preview,photo.url||'');
+  if(!fs.existsSync(file)){errors.push(`Missing own photo: ${photo.url}`);continue;}
+  const bytes=fs.readFileSync(file);
+  assert(bytes.subarray(0,4).toString()==='RIFF'&&bytes.subarray(8,12).toString()==='WEBP',`Own photo is not WebP: ${photo.url}`);
+  assert(!bytes.includes(Buffer.from('EXIF')),`Own photo keeps EXIF data (location, camera): ${photo.url}`);
+ }
+}
 assert(names.length>=51,`Unexpected monument count: ${names.length}`);
 console.log(`Preview QA: ${names.length} monuments, ${Object.keys(editorial).length} editorial entries, ${scripts.length} local scripts`);
 for(const message of warnings)console.warn('WARNING:',message);

@@ -350,3 +350,68 @@ class CommonsCoverTests(unittest.TestCase):
             s.photo_info(page, self.answer("https://creativecommons.org/licenses/by-nc/2.0"))
         with self.assertRaises(ValueError):
             s.photo_info(page, self.answer("https://creativecommons.org/licenses/by/2.0", restrictions="trademarked"))
+
+
+class OwnPhotoTests(unittest.TestCase):
+    def test_own_photo_is_stored_apart_without_exif(self):
+        import io
+        import own_photos
+        from PIL import Image
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            preview = tmp / "preview"
+            (preview / "assets" / "data").mkdir(parents=True)
+            (preview / "index.html").write_text('<script src="./assets/data/own-photos.js?v=3"></script>')
+            exif = Image.Exif()
+            exif[0x010F] = "PhoneMaker"
+            source = io.BytesIO()
+            Image.new("RGB", (2400, 1800), "red").save(source, "JPEG", exif=exif)
+            image = own_photos.to_webp(source.getvalue(), blur=[(0, 0, 100, 100)])
+            self.assertNotIn(b"EXIF", image)
+            self.assertNotIn(b"PhoneMaker", image)
+            self.assertEqual(Image.open(io.BytesIO(image)).size, (1600, 1200))
+            first = own_photos.add(preview, "Coliseo", image, 1)
+            second = own_photos.add(preview, "Coliseo", image, 3)
+            self.assertEqual((first, second), ("./assets/images/monuments/own/coliseo-1.webp",
+                                               "./assets/images/monuments/own/coliseo-2.webp"))
+            self.assertEqual([e["at"] for e in own_photos.read(preview)["Coliseo"]], [1, 3])
+            self.assertIn("own-photos.js?v=5", (preview / "index.html").read_text())
+            with self.assertRaises(ValueError):
+                own_photos.to_webp(source.getvalue(), blur=[(0, 0, 9999, 10)])
+            with self.assertRaises(ValueError):
+                own_photos.add(preview, "Coliseo", b"JPEG", 0)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_gallery_merge_puts_own_photos_in_place(self):
+        script = (ROOT / "preview" / "assets" / "js" / "own-photos.js").read_text()
+        code = ("global.window={ArchiSpotterPhotoPairs:{A:[{url:'a1'},{url:'a2'}]},ArchiSpotterOwnPhotos:{"
+                "A:[{url:'o2',at:9},{url:'o1',at:0},{url:'a1',at:1}],B:[{url:'b',at:2}]}};" + script +
+                "console.log(JSON.stringify([window.ArchiSpotterPhotoPairs.A.map(p=>p.url),"
+                "window.ArchiSpotterPhotoPairs.B.map(p=>p.url),window.ArchiSpotterPhotoPairs.A[0].artist]))")
+        out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [["o1", "a1", "a2", "o2"], ["b"], "ArchiSpotter"])
+
+
+class ManualMonumentPhotoTests(unittest.TestCase):
+    def test_photos_for_a_hand_added_monument(self):
+        import set_monument_photos as s
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            preview = tmp / "preview"
+            shutil.copytree(ROOT / "preview" / "assets" / "data", preview / "assets" / "data")
+            shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
+            info = {"source": "https://commons.wikimedia.org/wiki/File:Arco.jpg", "artist": "Ana", "license": "CC BY 4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"}
+            name = s.apply("it|Roma|manual", "arch of constantine", [info], preview, [b"RIFFaaaaWEBP"])
+            self.assertEqual(name, "Arco de Constantino")
+            catalog, mark = s.target(preview, "it|Roma|manual")
+            photos = s.read_entry(catalog, "it|Roma|manual", mark)["monuments"][0]["photos"]
+            self.assertEqual(photos[0]["url"], "./assets/images/monuments/manual/roma/1-1.webp")
+            self.assertEqual((preview / "assets/images/monuments/manual/roma/1-1.webp").read_bytes(), b"RIFFaaaaWEBP")
+            self.assertEqual(catalog.read_text().count("it|Roma|manual"), 1)
+            self.assertIn("manual-monuments.js?v=2", (preview / "index.html").read_text())
+            with self.assertRaises(ValueError):  # the bot catalog has no such key
+                s.apply("it|Roma", "Arco de Constantino", [info], preview, [b"RIFFaaaaWEBP"])
+        finally:
+            shutil.rmtree(tmp)

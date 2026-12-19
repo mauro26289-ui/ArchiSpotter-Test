@@ -88,7 +88,7 @@ window.ArchiSpotterOwnPhotos={
   {
    "url": "./assets/images/monuments/own/torre-de-la-polvora-2.webp",
    "artist": "ArchiSpotter",
-   "at": 2
+   "at": 3
   }
  ],
  "Coliseo": [
@@ -107,7 +107,7 @@ window.ArchiSpotterOwnPhotos={
   {
    "url": "./assets/images/monuments/own/arco-de-constantino-2.webp",
    "artist": "ArchiSpotter",
-   "at": 2
+   "at": 3
   }
  ],
  "Catedral de San Pablo": [

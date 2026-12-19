@@ -17,6 +17,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import publish_city
+
 DATA = Path("assets/data/own-photos.js")
 FOLDER = "assets/images/monuments/own"
 PREFIX = "window.ArchiSpotterOwnPhotos="
@@ -80,6 +82,7 @@ def add(preview, monument, image, at):
     (preview / url[2:]).write_bytes(image)
     entries.append({"url": url, "artist": ARTIST, "at": at})
     write(preview, photos)
+    publish_city.bump_cache(preview / "index.html", DATA.name)  # phones fetch the new list
     return url
 
 
