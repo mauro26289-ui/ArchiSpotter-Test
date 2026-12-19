@@ -42,24 +42,49 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
 </script>
 <link rel="stylesheet" href="./assets/css/food-guide.css?v=6">
 <link rel="stylesheet" href="./assets/css/dev-city.css?v=2">
+<script src="./assets/data/splash.js?v=1"></script>
 </head>
 <body>
   <div id="backdrop" aria-hidden="true">
-    <!-- Fotografía real de Unsplash; una sola capa compartida entre splash y acceso. -->
-    <img
-      id="bg-img"
-      src="https://images.unsplash.com/photo-1763374046991-632df3a66127?auto=format&amp;fit=crop&amp;w=1400&amp;q=82"
-      alt=""
-      decoding="async"
-      fetchpriority="high"
-    />
+    <!-- Una foto distinta cada vez que se abre la app (assets/data/splash.js); capa compartida entre splash y acceso. -->
+    <img id="bg-img" alt="" decoding="async" fetchpriority="high" />
+    <script>
+    /* Pick the photo before the first paint: never the same one twice in a row. */
+    (function(){
+      var list=(window.ArchiSpotterSplash||[]).filter(function(p){return p&&p.url;}),key='archispotter_splash_last',last=-1,n;
+      if(!list.length)list=[{url:'https://images.unsplash.com/photo-1763374046991-632df3a66127?auto=format&fit=crop&w=1400&q=82',
+        label:['Coliseo de Roma','Colosseum, Rome','Colosseo, Roma'],artist:'Pablo Fernández',license:'Unsplash License',
+        source:'https://unsplash.com/photos/close-up-of-the-ancient-roman-colosseum-arches-M32BbLBXGuc'}];
+      try{last=parseInt(localStorage.getItem(key),10);}catch(_){}
+      n=Math.floor(Math.random()*list.length);
+      if(list.length>1&&n===last)n=(n+1+Math.floor(Math.random()*(list.length-1)))%list.length;
+      try{localStorage.setItem(key,String(n));}catch(_){}
+      window.ArchiSpotterSplashPhoto=list[n];
+      document.getElementById('bg-img').src=list[n].url;
+    })();
+    </script>
     <div class="veil"></div>
   </div>
 
-  <nav class="scene-picker" aria-label="Fotografía del Coliseo de Roma">
-    <span class="scene-label">Coliseo de Roma</span>
+  <nav class="scene-picker" id="scene-picker" aria-label="Fotografía">
+    <span class="scene-label" id="scene-label"></span>
   </nav>
-  <div class="scene-credit" id="scene-credit">Foto: <a href="https://unsplash.com/photos/close-up-of-the-ancient-roman-colosseum-arches-M32BbLBXGuc" target="_blank" rel="noopener noreferrer">Pablo Fernández / Unsplash</a></div>
+  <div class="scene-credit" id="scene-credit"></div>
+  <script>
+  (function(){
+    var p=window.ArchiSpotterSplashPhoto;if(!p)return;
+    var lang='es';try{lang=localStorage.getItem('archispotter_language')||'es';}catch(_){}
+    var label=(p.label||[])[{es:0,en:1,it:2}[lang]||0]||'';
+    document.getElementById('scene-label').textContent=label;
+    document.getElementById('scene-picker').setAttribute('aria-label',label);
+    var credit=document.getElementById('scene-credit'),artist=String(p.artist||'').replace(/\s+/g,' ').trim();
+    if(!p.source){credit.textContent='Foto: '+artist;return;}  // our own photo
+    credit.appendChild(document.createTextNode('Foto: '));
+    var a=document.createElement('a');a.href=p.source;a.target='_blank';a.rel='noopener noreferrer';
+    a.textContent=artist+(/unsplash/.test(p.source)?' / Unsplash':' · Wikimedia Commons · '+p.license);
+    credit.appendChild(a);
+  })();
+  </script>
 
   <section id="splash" class="screen is-active" aria-label="Splash">
     <h1 class="mark">ArchiSpotter</h1>

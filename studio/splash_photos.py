@@ -6,7 +6,7 @@ write preview/assets/images/splash/NN.webp plus preview/assets/data/splash.js (l
 
 Each entry: {"label": [es, en, it], "page": Commons file page or Flickr photo page, "focus": 0..1}
 or, for a photo whose license is checked by hand (Unsplash), {"label", "image", "source", "artist",
-"license", "licenseUrl", "focus"}. `focus` is the horizontal point kept when a wide photo is cropped
+"license", "licenseUrl", "focus"}, or one of ArchiSpotter's own photos: {"label", "own": "./assets/...webp"}. `focus` is the horizontal point kept when a wide photo is cropped
 to the portrait screen (0 = left edge, 0.5 = centre, 1 = right edge).
 """
 import argparse
@@ -44,6 +44,8 @@ def crop(data, focus=0.5):
 def credit(entry, get=fetch):
     if not (isinstance(entry.get("label"), list) and len(entry["label"]) == 3 and all(entry["label"])):
         raise ValueError(f"Entry needs three labels: {entry}")
+    if entry.get("own"):  # our own photo, already in the app: credited "Foto: ArchiSpotter"
+        return {"image": entry["own"], "source": "", "artist": "ArchiSpotter", "license": "", "licenseUrl": ""}
     if entry.get("page"):
         info = photo_info(entry["page"], get)
         return {"image": info["image"], "source": info["source"], "artist": info["artist"],
@@ -70,7 +72,8 @@ def run(preview, publish, get=fetch, manifest=MANIFEST):
         url = f"./{FOLDER}/{n:02d}.webp"
         target = Path(preview) / url[2:]
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(crop(get(info["image"]), float(entry.get("focus", 0.5))))
+        data = (Path(preview) / info["image"][2:]).read_bytes() if entry.get("own") else get(info["image"])
+        target.write_bytes(crop(data, float(entry.get("focus", 0.5))))
         photos.append({"url": url, "label": entry["label"], "source": info["source"], "artist": info["artist"],
                        "license": info["license"], "licenseUrl": info["licenseUrl"]})
     if publish:
