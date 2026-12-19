@@ -73,7 +73,7 @@ def credit(entry, get=fetch):
     return {k: entry.get(k, "") for k in ("image", "source", "artist", "license", "licenseUrl")}
 
 
-def patient(get, tries=6, wait=10, pause=2):
+def patient(get, tries=8, wait=30, pause=4):
     """Wikimedia answers 429 to quick series of downloads: pause between requests and wait on refusals."""
     def fetch_slowly(url):
         for attempt in range(tries):
@@ -94,19 +94,41 @@ def write_data(preview, photos):
                     encoding="utf-8")
 
 
+def read_data(preview):
+    path = Path(preview) / DATA
+    if not path.exists():
+        return []
+    return json.loads(path.read_text(encoding="utf-8").split("window.ArchiSpotterSplash=", 1)[1].strip().rstrip(";"))
+
+
 def run(preview, publish, get=None, manifest=MANIFEST):
     get = get or patient(fetch)
     entries = json.loads(Path(manifest).read_text(encoding="utf-8"))
+    done = {(p["url"], p["source"] or p.get("own", "")): p for p in read_data(preview)}
     photos = []
     for n, entry in enumerate(entries, 1):
-        info = credit(entry, get)
+        url = f"./{FOLDER}/{n:02d}.webp"
+        key = (url, entry.get("page") or entry.get("source") or "")
+        if publish and key in done and (Path(preview) / url[2:]).exists() and not entry.get("own"):
+            photos.append(dict(done[key], label=entry["label"]))  # downloaded by an earlier run
+            print(f"{n:02d} {entry['label'][0]}: kept")
+            continue
+        try:
+            info = credit(entry, get)
+        except Exception:
+            if publish:
+                write_data(preview, photos)  # keep what is done, so a new run continues from here
+            raise
         print(f"{n:02d} {entry['label'][0]}: {info['artist']} · {info['license']}")
         if not publish:
             continue
-        url = f"./{FOLDER}/{n:02d}.webp"
         target = Path(preview) / url[2:]
         target.parent.mkdir(parents=True, exist_ok=True)
-        data = (Path(preview) / info["image"][2:]).read_bytes() if entry.get("own") else get(info["image"])
+        try:
+            data = (Path(preview) / info["image"][2:]).read_bytes() if entry.get("own") else get(info["image"])
+        except Exception:
+            write_data(preview, photos)
+            raise
         target.write_bytes(crop(data, float(entry.get("focus", 0.5))))
         photos.append({"url": url, "label": entry["label"], "source": info["source"], "artist": info["artist"],
                        "license": info["license"], "licenseUrl": info["licenseUrl"]})
