@@ -22,6 +22,7 @@ DEFAULT_BUDGET = 100
 DEFAULT_VISUAL_PER_ITEM = 4
 STAGES = ("city", "gastronomy", "local", "stories", "photos", "monuments", "monument_texts", "guide",
           "monument_photos", "country_photo", "export")
+COVER_VERSION = 2  # 2: the country cover is a panorama of the city, not a landscape of the country
 MONUMENT_PHOTOS = 2  # main photo plus one more for the card's gallery
 MAX_LOCAL_ROUNDS = 2
 
@@ -168,7 +169,8 @@ def stage_monument_photos(state, out, transport, visual_per_item, io):
 
 
 def stage_country_photo(state, out, transport, visual_per_item, io):
-    """A cover for a country the app does not show yet, different from every dish and monument photo."""
+    """A cover for a country the app does not show yet: a panorama of the city, different from every
+    dish and monument photo."""
     from citybot.monuments import preview_facts
     from citybot.photos import choose_photo
     data, save = monument_state(state, out)
@@ -179,9 +181,14 @@ def stage_country_photo(state, out, transport, visual_per_item, io):
         data.pop("country_photo", None)
         save()
         return
-    item = data.setdefault("country_photo", {"kind": "country", "name": city["country_names"]["local"],
-                                              "english_name": city["country_names"]["en"],
-                                              "description": "landscape of " + city["country_names"]["en"]})
+    old = data.get("country_photo") or {}
+    if old.get("cover") != COVER_VERSION:  # covers searched with an earlier brief are searched again
+        data["country_photo"] = {"kind": "country", "cover": COVER_VERSION, "name": city["names"]["local"],
+                                 "english_name": city["names"]["en"],
+                                 "description": "panorama of " + city["names"]["en"] + ", " + city["country_names"]["en"],
+                                 "photo_rejected": list(old.get("photo_rejected", []))
+                                 + ([old["photo"]["id"]] if old.get("photo") else [])}
+    item = data["country_photo"]
     report = load_json(out / "gastronomy.json") or {}
     used = [c["id"] for m in data.get("monuments", []) for c in m.get("photo_candidates", [])]
     used += [c["id"] for d in report.get("dishes", []) for c in d.get("photo_candidates", [])]
