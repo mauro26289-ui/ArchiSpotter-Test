@@ -573,8 +573,10 @@ class LocalIdentityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             state = self.run_bot(tmp, CityApi(unclear={"Plat 1"}, unbound={"Plat 3"}))
             self.assertFalse(state["summary"]["ready_to_publish"])
+            # Plat 3's evidence URL was never consulted, but the selection search cited a page for it
             self.assertEqual(sorted(i for i in state["summary"]["issues"] if "local identity" in i),
-                             ["Plat 1: local identity unclear", "Plat 3: local identity unclear"])
+                             ["Plat 1: local identity unclear"])
+            self.assertEqual(self.report(tmp)["local_identity"]["Plat 3"]["basis"], "selection source")
 
 
     def test_unattended_run_leaves_out_dishes_that_need_an_editor(self):
@@ -661,6 +663,31 @@ class MonumentTests(unittest.TestCase):
             before = len(api.calls)
             self.run_bot(tmp, api)
             self.assertEqual(len(api.calls), before)  # resuming pays nothing
+
+    def test_unattended_export_leaves_out_monuments_without_a_verified_photo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, CityApi())
+            out = Path(tmp) / "out"
+            data = self.load(tmp, "monuments.json")
+            data["monuments"][1]["photo_status"] = "unverified"
+            (out / "monuments.json").write_text(json.dumps(data))
+            city_bot.stage_export(state, out, IO, True)
+            summary = state["summary"]
+            self.assertTrue(summary["ready_to_publish"], summary["issues"])
+            self.assertIn("Palacio de Schönbrunn: left out, photo unverified (optional)", summary["issues"])
+            e = self.load(tmp, "package/monument-entry.json")["entry"]
+            self.assertEqual(len(e["monuments"]), 4)
+            third = e["monuments"][1]  # Hofburg moves up: its photos are numbered 2-*
+            self.assertEqual(third["names"][0], "Palacio Imperial de Hofburg")
+            self.assertEqual([p["url"].rsplit("/", 1)[1] for p in third["photos"]], ["2-1.webp", "2-2.webp"])
+            folder = out / "package" / "images" / "vienna" / "monuments"
+            self.assertEqual(sorted(f.name for f in folder.iterdir()), sorted(f"{n}-{k}.webp" for n in range(1, 5) for k in (1, 2)))
+            # the photo is fixed later: the monument comes back
+            data = self.load(tmp, "monuments.json")
+            data["monuments"][1]["photo_status"] = "verified"
+            (out / "monuments.json").write_text(json.dumps(data))
+            city_bot.stage_export(state, out, IO, True)
+            self.assertEqual(len(self.load(tmp, "package/monument-entry.json")["entry"]["monuments"]), 5)
 
     def test_texts_need_two_websites_and_a_working_check(self):
         for kw, status in (({"one_source": True}, "needs_sources"), ({"check_breaks": True}, "check_failed")):

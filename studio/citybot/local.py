@@ -11,7 +11,7 @@ reserve; an unclear one is left for human review.
 import json
 
 from gastronomy_v4_api import model
-from gastronomy_v4_sources import bind, canon, consulted, output_json
+from gastronomy_v4_sources import bind, canon, consulted, output_json, weak_source
 
 CONFIRMED = ("local_specialty", "national_with_local_tradition")
 VERDICTS = list(CONFIRMED) + ["not_local", "unclear"]
@@ -37,6 +37,23 @@ def prompt(city, country, entries):
             "evidence_url: the exact URL of a page that supports the verdict: either one you open in this search or one "
             "of the dish's pages_already_consulted, copied character for character; never Wikipedia or tasteatlas.com; "
             "empty if none. explanation: one sentence. Return every dish once, with the name copied exactly.")
+
+
+def selection_evidence(entry):
+    """A page the dish selection search consulted and cited for this very dish (not a menu or a shop)."""
+    return next((u for u in entry.get("selection_sources", []) if isinstance(u, str) and u.startswith("http")
+                 and not weak_source(u)), "")
+
+
+def rejudge(cache, entries):
+    """Free: a confirmation whose evidence URL was not bound (the model often repeats one URL for every
+    dish) still counts when the selection search had already cited a page for that dish."""
+    for name, result in cache.items():
+        entry = entries.get(name)
+        if (entry and result.get("verdict") == "unclear" and result.get("model_verdict") in CONFIRMED
+                and selection_evidence(entry)):
+            result.update(verdict=result["model_verdict"], evidence=selection_evidence(entry),
+                          basis="selection source")
 
 
 def check(report, transport, save=lambda: None):
@@ -67,6 +84,7 @@ def check(report, transport, save=lambda: None):
                                     "attempts": cache.get(entry["name"], {}).get("attempts", 0) + 1,
                                     "model_verdict": found.get("verdict"), "model_evidence": found.get("evidence_url")}
         save()
+    rejudge(cache, report["entries"])
     not_local = []
     for name in list(report["active"]):
         result = cache.get(name, {})

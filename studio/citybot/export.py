@@ -11,6 +11,7 @@ package/
 Nothing here publishes: publish.py applies an approved package to preview/.
 """
 import hashlib
+import shutil
 import html
 import io
 import json
@@ -226,6 +227,23 @@ def blocking(problem):
 MIN_AUTO_DISHES = 3
 
 
+def leave_out_monuments(monuments, problems):
+    """For unattended runs: monuments with a blocking problem are dropped while MIN_MONUMENTS remain.
+    Returns a note per monument left out (none when nothing changed)."""
+    active = active_monuments(monuments)
+    bad = []
+    for m in active:
+        names = set(m["names"].values())
+        why = [p.split(": ", 1)[1] for p in problems if blocking(p) and p.split(": ", 1)[0] in names]
+        if why:
+            bad.append((m, why))
+    if not bad or len(active) - len(bad) < MIN_MONUMENTS:
+        return []
+    for m, _ in bad:
+        m["dropped"] = m["auto_dropped"] = True
+    return [f"{m['names']['es']}: left out, {'; '.join(why)} (optional)" for m, why in bad]
+
+
 def leave_out_unready(city, report, photo_files):
     """For unattended runs: the dishes with a blocking problem (no verified photo, local identity not
     confirmed, ...) are left out of the package, so long as MIN_AUTO_DISHES good ones remain. Returns
@@ -276,8 +294,23 @@ def export(state, report, out_dir, download=fetch_bytes, convert=to_webp, monume
     problems += [f"{name}: left out, {'; '.join(why)} (optional)" for name, why in left_out.items()]
     monument_files, monument_errors = ({}, {})
     if monuments is not None:
+        earlier = [m for m in monuments.get("monuments", []) if m.pop("auto_dropped", None)]
+        if earlier:  # an earlier unattended export left these out: judge them again, files numbered afresh
+            for m in earlier:
+                m["dropped"] = False
+            for m in monuments.get("monuments", []):
+                m.pop("photo_files", None)
+            shutil.rmtree(images / "monuments", ignore_errors=True)
         monument_files, monument_errors = download_monument_photos(monuments, images / "monuments", download, convert)
-        problems += monument_issues(monuments, monument_files, monument_errors)
+        found = monument_issues(monuments, monument_files, monument_errors)
+        notes = leave_out_monuments(monuments, found) if leave_out else []
+        if notes:  # files are numbered by position: number them again without the monuments left out
+            shutil.rmtree(images / "monuments", ignore_errors=True)
+            for m in monuments.get("monuments", []):
+                m.pop("photo_files", None)
+            monument_files, monument_errors = download_monument_photos(monuments, images / "monuments", download, convert)
+            found = monument_issues(monuments, monument_files, monument_errors) + notes
+        problems += found
         save_json(out_dir / "monument-entry.json", {"key": city["catalog_key"], "slug": slug,
                                                      "entry": build_monument_entry(city, monuments, slug, monument_files)})
     photo_errors.update(monument_errors)
