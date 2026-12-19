@@ -203,6 +203,9 @@ def download_monument_photos(monuments, folder, download, convert):
                 if not target.exists() or done.get(target.name) != p["image_url"]:
                     target.write_bytes(convert(download(p["image_url"])))
                     done[target.name] = p["image_url"]
+                    for other in monuments.get("monuments", []):  # the file is this monument's now
+                        if other is not m:
+                            (other.get("photo_files") or {}).pop(target.name, None)
                 names.append((p, target.name))
             except (OSError, ValueError) as exc:
                 errors[f"{m['names']['es']} {k}"] = type(exc).__name__
