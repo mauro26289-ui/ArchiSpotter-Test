@@ -77,12 +77,12 @@ def fake_search(query):
 class CityApi(FakeApi):
     """FakeApi plus the city, story-check and photo-check endpoints."""
 
-    def __init__(self, city=VIENNA, story_supported=True, not_local=(), unclear=(), unbound=(), monuments=None,
+    def __init__(self, city=VIENNA, story_supported=True, web_story="supported", not_local=(), unclear=(), unbound=(), monuments=None,
                  text_words=130, check_breaks=False, one_source=False, **kw):
         super().__init__(selection=selection_response(city="Viena", country="Austria"), **kw)
         self.monuments = monument_rows() if monuments is None else monuments
         self.text_words, self.check_breaks, self.one_source = text_words, check_breaks, one_source
-        self.city, self.story_supported = city, story_supported
+        self.city, self.story_supported, self.web_story = city, story_supported, web_story
         self.not_local, self.unclear, self.unbound = set(not_local), set(unclear), set(unbound)
 
     def kind(self, payload):
@@ -105,6 +105,15 @@ class CityApi(FakeApi):
             ok = self.story_supported
             return response({"page_is_about_dish": True, "supported": ok, "translations_consistent": True,
                              "unsupported_claims": [] if ok else ["year"], "explanation": "checked"})
+        if name == "story_research":
+            self.calls.append(payload)
+            words = lambda k: " ".join([f"confirmed-{k}"] * 40)
+            story = {k: words(k) for k in ("es", "en", "it")} if self.web_story != "none" else {k: "" for k in ("es", "en", "it")}
+            two = ["https://wien.info/a", "https://history.example/b"]
+            return response({"supported": self.web_story == "supported", "explanation": "e",
+                             "unsupported_claims": [] if self.web_story == "supported" else ["year"],
+                             "story": story, "sources": two},
+                            sources=two[:1] if self.web_story == "one_site" else two)
         if name == "monument_selection":
             self.calls.append(payload)
             return response({"monuments": self.monuments},
@@ -346,34 +355,58 @@ def withheld_dish():
             "languages": {k: {"description": "d", "history": ""} for k in ("es", "en", "it")}}
 
 
+def long_page(url):  # real pages are longer than the anti-bot threshold
+    return ok_fetch(url) * 10
+
+
 class StoryTests(unittest.TestCase):
     def test_supported_story_is_restored_and_stays_restored_for_free(self):
         api, report = CityApi(), {"dishes": [withheld_dish()]}
-        self.assertEqual(stories.review_withheld(report, api, fetch=ok_fetch), 1)
+        self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 1)
         dish = report["dishes"][0]
         self.assertEqual((dish["languages"]["en"]["history"], dish["story_check"]), ("Legend says...", "model_verified"))
         # gastronomy_v4 withholds it again on its next run; restoring costs nothing.
         dish["history_publication_status"] = "withheld_pending_evidence"
         for item in dish["languages"].values():
             item["history"] = ""
-        self.assertEqual(stories.review_withheld(report, api, fetch=ok_fetch), 1)
+        self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 1)
         self.assertEqual(api.count("story_check"), 1)
 
     def test_unsupported_story_stays_withheld_and_is_not_paid_again(self):
-        api, report = CityApi(story_supported=False), {"dishes": [withheld_dish()]}
-        stories.review_withheld(report, api, fetch=ok_fetch)
-        stories.review_withheld(report, api, fetch=ok_fetch)
+        api, report = CityApi(story_supported=False, web_story="none"), {"dishes": [withheld_dish()]}
+        stories.review_withheld(report, api, fetch=long_page)
+        stories.review_withheld(report, api, fetch=long_page)
         self.assertEqual(report["dishes"][0]["languages"]["en"]["history"], "")
-        self.assertEqual(api.count("story_check"), 1)
+        self.assertEqual((api.count("story_check"), api.count("story_research")), (1, 1))
 
-    def test_download_failure_is_retried_on_the_next_run(self):
-        api, report = CityApi(), {"dishes": [withheld_dish()]}
-
+    def test_unreadable_page_is_checked_on_the_web_instead(self):
         def broken(url):
             raise OSError("down")
-        stories.review_withheld(report, api, fetch=broken)
-        self.assertEqual(report["dishes"][0]["story_model_check"]["status"], "fetch_failed")
-        self.assertEqual(stories.review_withheld(report, api, fetch=ok_fetch), 1)
+        for fetch in (broken, lambda url: "<p>Just a moment... Enable JavaScript and cookies to continue</p>"):
+            api, report = CityApi(), {"dishes": [withheld_dish()]}
+            self.assertEqual(stories.review_withheld(report, api, fetch=fetch), 1)
+            dish = report["dishes"][0]
+            self.assertEqual(dish["story_model_check"]["status"], "fetch_failed")
+            self.assertEqual(api.count("story_check"), 0)  # an anti-bot page is not worth a paid check
+            self.assertEqual((dish["languages"]["en"]["history"], dish["story_check"]), ("Legend says...", "web_verified"))
+
+    def test_story_the_page_does_not_support_is_rewritten_with_confirmed_facts(self):
+        api, report = CityApi(story_supported=False, web_story="corrected"), {"dishes": [withheld_dish()]}
+        self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 1)
+        dish = report["dishes"][0]
+        self.assertTrue(dish["languages"]["it"]["history"].startswith("confirmed-it"))
+        # gastronomy_v4 withholds it again on its next run; the checked version comes back for free
+        dish["history_publication_status"] = "withheld_pending_evidence"
+        dish["languages"]["it"]["history"] = ""
+        self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 1)
+        self.assertTrue(dish["languages"]["it"]["history"].startswith("confirmed-it"))
+        self.assertEqual((api.count("story_check"), api.count("story_research")), (1, 1))
+
+    def test_web_check_needs_two_websites_the_search_consulted(self):
+        api, report = CityApi(story_supported=False, web_story="one_site"), {"dishes": [withheld_dish()]}
+        self.assertEqual(stories.review_withheld(report, api, fetch=long_page), 0)
+        self.assertEqual(report["dishes"][0]["story_web_check"]["status"], "not_supported")
+        self.assertEqual(report["dishes"][0]["languages"]["en"]["history"], "")
 
 
 class BudgetTests(unittest.TestCase):
