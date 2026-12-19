@@ -113,9 +113,9 @@ def commons_candidate(page):
 
 
 def queries(item, city):
-    if item.get("kind") == "country":
-        return list(dict.fromkeys([f"{item['english_name']} landscape", f"{item['english_name']} panorama",
-                                   f"{item['name']} landscape", f"Landscapes of {item['english_name']}"]))
+    if item.get("kind") == "country":  # the cover shows the city itself, seen from above or across
+        return list(dict.fromkeys([f"{item['english_name']} skyline", f"{item['english_name']} panorama",
+                                   f"{item['name']} panorama", f"View over {item['english_name']}"]))
     names = [item["name"]] + ([item["english_name"]] if loose(item.get("english_name")) != loose(item["name"]) else [])
     suffix = "dish" if item.get("kind", "dish") == "dish" else "building"
     out = []
@@ -128,7 +128,7 @@ def queries(item, city):
 def second_queries(item, city):
     """Narrower searches used once, when every first-round candidate failed: files titled with the dish."""
     if item.get("kind") == "country":
-        return [f"{item['english_name']} countryside", f"{item['english_name']} scenery", f"{item['english_name']} aerial view"]
+        return [f"{item['english_name']} cityscape", f"{item['english_name']} aerial view", f"{item['name']} from above"]
     out = []
     extra = "food" if item.get("kind", "dish") == "dish" else "exterior"
     for name in dict.fromkeys([item["name"], item.get("english_name") or item["name"]]):
@@ -160,10 +160,10 @@ def relevance(candidate, item):
 
 
 def usable(candidate, item):
-    """Worth a paid check: a dish or monument file must name its subject; a country cover must be a
-    wide picture and not one already used for the city's dishes or monuments."""
+    """Worth a paid check: the file must name its subject; a country cover must also be a wide
+    picture of the city and not one already used for the city's dishes or monuments."""
     if item.get("kind") == "country":
-        return (candidate["width"] >= 1.3 * max(candidate["height"], 1)
+        return (candidate["width"] >= 1.3 * max(candidate["height"], 1) and relevance(candidate, item)[0] > 0
                 and candidate["id"] not in set(item.get("photo_exclude", [])))
     return relevance(candidate, item)[0] > 0
 
@@ -199,12 +199,12 @@ def visual_schema():
 def visual_check(candidate, item, transport, city=""):
     kind = item.get("kind", "dish")
     if kind == "country":
-        subject = ("cover photo of a country: a wide, beautiful and representative view of the country: a landscape, "
-                   "a famous natural site or the panorama of a historic town")
-        wrong = ("a single building close up, an interior, a map, a flag, food, a crowd, a road sign, a collage, or "
-                 "text overlays. A view of " + city + " itself is acceptable only as a wide panorama. ")
-        other = "country"
-        good = "wide, well composed view with depth and a clear subject, level horizon"
+        subject = ("cover photo: a wide panorama or skyline of the city named below, where the city itself fills the "
+                   "picture (rooftops, towers, river or old town seen from a height or from across)")
+        wrong = ("countryside, mountains or nature without the city, another city, a single building close up, an "
+                 "interior, a street-level snapshot, a map, food, a crowd, a collage, or text overlays. ")
+        other = "city"
+        good = "wide, well composed view of the city with depth, level horizon, many recognisable buildings"
     elif kind == "dish":
         subject = "dish as it is served or eaten"
         wrong = "raw ingredients only, packaging, a menu, a collage, people dominating the frame, or text overlays. "

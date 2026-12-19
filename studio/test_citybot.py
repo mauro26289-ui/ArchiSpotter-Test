@@ -61,7 +61,7 @@ def guide_card(words=170):
 
 def candidate(cid, good, title=None, kind=None):
     # Default titles name the test dishes, as real Commons files name what they show.
-    names = " ".join(TEST_DISHES + tuple(m[0] + " " + m[2] for m in TEST_MONUMENTS))
+    names = " ".join(("Wien", "Vienna") + TEST_DISHES + tuple(m[0] + " " + m[2] for m in TEST_MONUMENTS))
     return {"provider": "Wikimedia Commons", "id": cid, "title": title or f"File:{cid} {names}.jpg",
             "page": f"https://commons.wikimedia.org/wiki/File:{cid}.jpg",
             "image_url": f"https://upload.wikimedia.org/t/{kind or ('good' if good else 'bad')}-{cid}.jpg",
@@ -698,13 +698,13 @@ class CountryCoverTests(unittest.TestCase):
             self.assertEqual(cover["photo_status"], "verified")
             used = {c["id"] for m in data["monuments"] for c in m["photo_candidates"]}
             self.assertNotIn(cover["photo"]["id"], used)
-            self.assertIn("landscape", " ".join(photos.queries(cover, "Vienna")))
+            self.assertIn("Vienna skyline", photos.queries(cover, "Vienna"))
             e = json.loads((Path(tmp) / "out" / "package" / "monument-entry.json").read_text())["entry"]
             self.assertEqual(e["countryPhoto"]["url"], "./assets/images/countries/at.webp")
             self.assertTrue((Path(tmp) / "out" / "package" / "images" / "vienna" / "country.webp").exists())
-            prompt = next(c for c in api.calls if api.kind(c) == "photo_check" and "cover photo of a country"
+            prompt = next(c for c in api.calls if api.kind(c) == "photo_check" and "panorama or skyline"
                           in c["input"][0]["content"][0]["text"])
-            self.assertIn("Austria", prompt["input"][0]["content"][0]["text"])
+            self.assertIn("Vienna", prompt["input"][0]["content"][0]["text"])
 
     def test_countries_with_a_card_keep_it(self):
         api = CityApi()
@@ -720,7 +720,23 @@ class CountryCoverTests(unittest.TestCase):
             self.assertNotIn("country_photo", json.loads((out / "monuments.json").read_text()))
 
     def test_cover_candidates_must_be_wide_and_unused(self):
-        item = {"kind": "country", "name": "Česko", "english_name": "Czech Republic", "photo_exclude": ["used"]}
-        self.assertTrue(photos.usable({**candidate("new", True), "width": 2000, "height": 1200}, item))
-        self.assertFalse(photos.usable({**candidate("new", True), "width": 1200, "height": 1600}, item))
-        self.assertFalse(photos.usable({**candidate("used", True), "width": 2000, "height": 1200}, item))
+        item = {"kind": "country", "name": "Praha", "english_name": "Prague", "photo_exclude": ["used"]}
+        self.assertTrue(photos.usable({**candidate("new", True, title="File:Prague panorama.jpg"), "width": 2000, "height": 1200}, item))
+        self.assertFalse(photos.usable({**candidate("new", True, title="File:Lysa hora.jpg"), "width": 2000, "height": 1200}, item))
+        self.assertFalse(photos.usable({**candidate("new", True, title="File:Prague.jpg"), "width": 1200, "height": 1600}, item))
+        self.assertFalse(photos.usable({**candidate("used", True, title="File:Prague.jpg"), "width": 2000, "height": 1200}, item))
+
+    def test_landscape_covers_from_the_first_brief_are_replaced(self):
+        api = CityApi()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            city_bot.run("Viena", "Austria", out, api, io=IO)
+            data = json.loads((out / "monuments.json").read_text())
+            old_id = data["country_photo"]["photo"]["id"]
+            data["country_photo"].pop("cover")  # as saved by the first version
+            (out / "monuments.json").write_text(json.dumps(data))
+            city_bot.run("Viena", "Austria", out, api, io=IO)
+            cover = json.loads((out / "monuments.json").read_text())["country_photo"]
+            self.assertEqual((cover["cover"], cover["name"]), (city_bot.COVER_VERSION, "Wien"))
+            self.assertIn(old_id, cover["photo_rejected"])
+            self.assertNotEqual(cover["photo"]["id"], old_id)
