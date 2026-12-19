@@ -287,6 +287,42 @@ class MonumentPhotoTests(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class CityCoverTests(unittest.TestCase):
+    def test_cover_is_cropped_credited_and_old_ones_removed(self):
+        import io
+        import city_covers
+        from PIL import Image
+        tall = io.BytesIO()
+        Image.new("RGB", (2000, 3000), "green").save(tall, "JPEG")
+        meta = {"Artist": {"value": "Ana"}, "LicenseShortName": {"value": "CC BY-SA 4.0"},
+                "LicenseUrl": {"value": "https://creativecommons.org/licenses/by-sa/4.0/"}}
+
+        def get(url):
+            if "api.php" in url:
+                return json.dumps({"query": {"pages": {"1": {"imageinfo": [{
+                    "url": "https://upload.wikimedia.org/a.jpg", "thumburl": "https://upload.wikimedia.org/a.jpg",
+                    "width": 2000, "height": 3000, "extmetadata": meta}]}}}}).encode()
+            return tall.getvalue()
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            manifest = tmp / "m.json"
+            page = "https://commons.wikimedia.org/wiki/File:A.jpg"
+            manifest.write_text(json.dumps([{"city": "Milán", "page": page}]))
+            (tmp / "assets" / "images" / "cities").mkdir(parents=True)
+            (tmp / "assets" / "images" / "cities" / "old.webp").write_bytes(b"old")
+            covers = city_covers.run(tmp, True, get, manifest)
+            self.assertEqual(covers["Milán"]["url"], "./assets/images/cities/milan.webp")
+            self.assertEqual(covers["Milán"]["artist"], "Ana")
+            self.assertEqual(Image.open(tmp / "assets/images/cities/milan.webp").size, (1200, 800))
+            self.assertFalse((tmp / "assets/images/cities/old.webp").exists())
+            self.assertEqual(city_covers.read_data(tmp), covers)
+            manifest.write_text(json.dumps([{"city": "Milán", "page": page}, {"city": "Milán", "page": page}]))
+            with self.assertRaises(ValueError):
+                city_covers.run(tmp, False, get, manifest)
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()
 

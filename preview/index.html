@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/app.css?v=country-credit-1" />
+  <link rel="stylesheet" href="./assets/css/app.css?v=city-covers-1" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="./assets/css/map.css?v=travel-mate-map-1" />
   <link rel="stylesheet" href="./assets/css/gallery.css?v=mod3" />
@@ -166,7 +166,7 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
         </div>
         <div id="city-detail" hidden>
           <button type="button" class="city-back" id="city-back" data-i18n="backCountry">← Volver al país</button>
-          <div class="city-cover"><img id="city-detail-photo" alt="" /><h2 id="city-detail-name"></h2></div>
+          <div class="city-cover"><img id="city-detail-photo" alt="" /><h2 id="city-detail-name"></h2><a class="city-cover-credit" id="city-detail-credit" target="_blank" rel="noopener" hidden></a></div>
           <section class="city-guide"><div class="city-guide-kicker">ARCHISPOTTER · CITY STORIES</div><h2 id="city-guide-heading"></h2><p id="city-guide-description"></p><button id="city-guide-audio" type="button" class="city-guide-audio"></button><h3 id="city-curiosities-heading"></h3><ul id="city-curiosities"></ul></section><section id="city-food" class="city-food" hidden><h2 id="city-food-title"></h2><div id="city-food-list"></div></section>
         </div>
         <div id="monument-detail" hidden>
@@ -304,7 +304,9 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
   <script src="./assets/js/monument-catalog.js?v=2" defer></script>
   <script src="./assets/data/own-photos.js?v=1" defer></script>
   <script src="./assets/js/own-photos.js?v=1" defer></script>
-  <script src="./assets/js/explore.js?v=monument-catalog-1" defer></script>
+  <script src="./assets/data/city-covers.js?v=1" defer></script>
+  <script src="./assets/js/city-covers.js?v=1" defer></script>
+  <script src="./assets/js/explore.js?v=city-covers-1" defer></script>
   <script src="./assets/js/auth.js?v=mod7" defer></script>
   <script src="./assets/js/map.js?v=monument-catalog-1" defer></script>
   <script src="./assets/js/app.js?v=preview-direct-1" defer></script>
@@ -313,7 +315,7 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
   <script src="./assets/data/travel-climate.js?v=2"></script>
 <script src="./assets/data/food-catalog.js?v=14" defer></script>
 <script src="./assets/js/food-guide.js?v=16" defer></script>
-<script src="./assets/js/travel-welcome.js?v=separate-screens-1" defer></script>
+<script src="./assets/js/travel-welcome.js?v=city-covers-1" defer></script>
 <script src="./assets/js/dev-city.js?v=3" defer></script>
 </body>
 </html>

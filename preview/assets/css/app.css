@@ -614,3 +614,5 @@ html.is-in-app:has(#view-travel:not([hidden])),html.is-in-app:has(#view-travel:n
 #view-travel #travel-preview{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:#543b2b;} #view-travel #travel-preview-title{font:600 30px/1.2 Fraunces,Georgia,serif;color:#543b2b;margin:0 0 12px;} #view-travel .food-intro{color:#75634f;font:14px/1.55 Inter,sans-serif;margin:0 0 12px;} #view-travel .food-choice{background:#fff8ef;} #view-travel #travel-preview-close{margin-top:16px;}
 .country-photo-credit{font-size:11px;opacity:.7;margin:6px 16px 0}
 .country-photo-credit a{color:inherit}
+#city-detail .city-cover-credit {position:absolute;z-index:1;top:8px;right:10px;max-width:70%;padding:2px 7px;border-radius:9px;background:rgba(10,12,14,.45);color:#f4efe6;font:500 10px/1.4 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#city-detail .city-cover-credit[hidden] {display:none;}

@@ -1,0 +1,9 @@
+[
+ {"city": "Milán", "page": "https://commons.wikimedia.org/wiki/File:Milan_skyline_skyscrapers_of_Porta_Nuova_business_district.jpg"},
+ {"city": "Granada", "page": "https://commons.wikimedia.org/wiki/File:Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1_%28cropped%29.jpg", "focus": 0.5},
+ {"city": "Siracusa", "page": "https://commons.wikimedia.org/wiki/File:Ortigia_%28SR%29.jpg"},
+ {"city": "Delfos", "page": "https://commons.wikimedia.org/wiki/File:Delphi-Panorama.jpg"},
+ {"city": "Veytaux", "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon_and_the_snow-capped_Dents_du_Midi%2C_Veytaux%2C_Vaud.jpg", "focus": 0.45},
+ {"city": "Praga", "page": "https://commons.wikimedia.org/wiki/File:Prague_Castle_from_Alsovo_nabrezi.jpg"},
+ {"city": "Budapest", "page": "https://commons.wikimedia.org/wiki/File:Budapest_Panorama_R01.jpg"}
+]
