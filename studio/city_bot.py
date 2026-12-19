@@ -21,7 +21,7 @@ from citybot.common import Budget, BudgetExhausted, load_json, save_json, slugif
 DEFAULT_BUDGET = 100
 DEFAULT_VISUAL_PER_ITEM = 4
 STAGES = ("city", "gastronomy", "local", "stories", "photos", "monuments", "monument_texts", "guide",
-          "monument_photos", "export")
+          "monument_photos", "country_photo", "export")
 MONUMENT_PHOTOS = 2  # main photo plus one more for the card's gallery
 MAX_LOCAL_ROUNDS = 2
 
@@ -73,6 +73,10 @@ def apply_photo_edits(report, redo=(), use=(), monuments=None, drop=()):
     for m in (monuments or {}).get("monuments", []):
         for name in m["names"].values():
             items.setdefault(loose(name), m)
+    cover = (monuments or {}).get("country_photo")
+    if cover:  # the country cover is edited by the country's name
+        for name in (cover["name"], cover["english_name"]):
+            items.setdefault(loose(name), cover)
 
     def item(name):
         if loose(name) not in items:
@@ -163,6 +167,31 @@ def stage_monument_photos(state, out, transport, visual_per_item, io):
     state["monument_photos"] = {m["names"]["es"]: m.get("photo_status") for m in data.get("monuments", [])}
 
 
+def stage_country_photo(state, out, transport, visual_per_item, io):
+    """A cover for a country the app does not show yet, different from every dish and monument photo."""
+    from citybot.monuments import preview_facts
+    from citybot.photos import choose_photo
+    data, save = monument_state(state, out)
+    city = state["city"]
+    if "country_card" not in (data.get("preview") or {}):  # runs saved before covers existed
+        data.setdefault("preview", {})["country_card"] = preview_facts(city)["country_card"]
+    if data["preview"]["country_card"]:
+        data.pop("country_photo", None)
+        save()
+        return
+    item = data.setdefault("country_photo", {"kind": "country", "name": city["country_names"]["local"],
+                                              "english_name": city["country_names"]["en"],
+                                              "description": "landscape of " + city["country_names"]["en"]})
+    report = load_json(out / "gastronomy.json") or {}
+    used = [c["id"] for m in data.get("monuments", []) for c in m.get("photo_candidates", [])]
+    used += [c["id"] for d in report.get("dishes", []) for c in d.get("photo_candidates", [])]
+    item["photo_exclude"] = sorted(set(used))
+    per_item = visual_per_item + 2 if visual_per_item > 0 else 0
+    choose_photo(item, city["names"]["en"], transport("country_photo") if per_item else None, per_item, save=save,
+                 **({"search": io["search"]} if io.get("search") else {}))
+    save()
+
+
 def stage_export(state, out, io):
     from citybot.export import export
     report = load_json(out / "gastronomy.json")
@@ -204,6 +233,7 @@ def run(city, country, out, transport, budget_limit=DEFAULT_BUDGET, visual_per_i
              "monument_texts": lambda: stage_monument_texts(state, out, paid),
              "guide": lambda: stage_guide(state, out, paid),
              "monument_photos": lambda: stage_monument_photos(state, out, paid, visual_per_item, io),
+             "country_photo": lambda: stage_country_photo(state, out, paid, visual_per_item, io),
              "export": lambda: stage_export(state, out, io)}
     for name in STAGES:
         if name == "city" and state["stages"].get("city", {}).get("status") == "done":
@@ -316,6 +346,11 @@ def print_monuments(out):
               f" search errors {m.get('photo_search_errors', [])}")
     for r in data.get("rejected_monuments", []):
         print(f"  rejected: {r['name']} ({r['reason']})")
+    cover = data.get("country_photo")
+    if cover:
+        photo = cover.get("photo") or {}
+        print(f"Country cover: {cover.get('photo_status')} quality={(photo.get('visual') or {}).get('quality')}"
+              f" id={photo.get('id')} {photo.get('page', '')}")
     g = data.get("guide") or {}
     print(f"Guide: {g.get('status')} sources={len(g.get('sources', []))} changes={len(g.get('changes', []))}")
 

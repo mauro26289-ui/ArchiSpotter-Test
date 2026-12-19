@@ -139,7 +139,16 @@ def build_monument_entry(city, monuments, slug, files):
                       "photos": photos})
     return {"country": city["country_code"], "countryNames": [city["country_names"][k] for k in LANGS],
             "city": [city["names"][k] for k in LANGS], "center": [city["latitude"], city["longitude"]],
-            "guide": plain_guide(g.get("guide")) if g.get("status") != "kept_hand_written" else None, "monuments": items}
+            "guide": plain_guide(g.get("guide")) if g.get("status") != "kept_hand_written" else None, "monuments": items,
+            "countryPhoto": country_photo_entry(city, files)}
+
+
+def country_photo_entry(city, files):
+    p = files.get("country")
+    if not p:
+        return None
+    return {"url": f"./assets/images/countries/{city['country_code']}.webp", "source": p["page"], "artist": p["author"],
+            "license": p["license"], "licenseUrl": p["license_url"], "modifications": "Resized and converted to WebP"}
 
 
 def monument_issues(monuments, files, errors):
@@ -166,6 +175,12 @@ def monument_issues(monuments, files, errors):
             out.append(f"{name}: photo download failed")
         if len(monument_photos(m)) < 2:
             out.append(f"{name}: only one photo (optional)")
+    cover = monuments.get("country_photo")
+    if cover and cover.get("photo_status") not in FINAL:
+        out.append("country cover photo " + (cover.get("photo_status") or "not searched")
+                   + ", the first monument photo is used instead (optional)")
+    elif cover and not files.get("country"):
+        out.append("country cover photo download failed (optional)")
     status = (monuments.get("guide") or {}).get("status")
     if status not in ("checked", "kept_hand_written"):
         out.append("city guide " + {"needs_sources": "has sources from fewer than 2 websites",
@@ -190,6 +205,17 @@ def download_monument_photos(monuments, folder, download, convert):
                 names.append((p, target.name))
             except (OSError, ValueError) as exc:
                 errors[f"{m['names']['es']} {k}"] = type(exc).__name__
+    cover = monuments.get("country_photo") or {}
+    p = cover.get("photo") if cover.get("photo_status") in FINAL else None
+    if p:
+        target = folder.parent / "country.webp"
+        try:
+            if not target.exists() or cover.get("photo_file") != p["image_url"]:
+                target.write_bytes(convert(download(p["image_url"])))
+                cover["photo_file"] = p["image_url"]
+            files["country"] = p
+        except (OSError, ValueError) as exc:
+            errors["country cover"] = type(exc).__name__
     return files, errors
 
 
@@ -327,6 +353,18 @@ def monuments_html(monuments, files, slug, e):
              if m.get("check_changes") else "") +
             "<p class=meta>Fuentes: " + " · ".join(f"<a href=\"{e(u)}\">{e(u)}</a>" for u in m.get("sources", [])) + "</p>"
             + alternatives_html(m, e, label=m["names"]["es"]) + "</article>")
+    cover = monuments.get("country_photo")
+    if cover:
+        out.append("<h2>Portada del país</h2><article>")
+        if files.get("country"):
+            p = files["country"]
+            out.append(f"<img src=\"images/{e(slug)}/country.webp\" alt=\"\"><p class=meta>{e(cover.get('photo_status'))} · "
+                       f"<a href=\"{e(p['page'])}\">{e(p['author'])}</a> {e(p['license'])}"
+                       + (f" · calidad {e(p['visual'].get('quality'))}/100" if p.get("visual") else "")
+                       + f" · ID <code>{e(p['id'])}</code></p>")
+        else:
+            out.append(f"<p class=warn>Sin portada ({e(cover.get('photo_status'))}): se usa la foto del primer monumento</p>")
+        out.append(alternatives_html(cover, e, label=cover["english_name"]) + "</article>")
     rejected = monuments.get("rejected_monuments") or []
     if rejected:
         out.append("<p class=meta>Descartados: " + e("; ".join(f"{r['name']} ({r['reason']})" for r in rejected)) + "</p>")

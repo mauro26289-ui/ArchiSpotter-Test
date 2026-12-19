@@ -93,24 +93,29 @@ def good_sources(urls, known):
 
 def preview_facts(city, root=ROOT):
     """What the preview already has: {'here': monument names shown for this city, 'all': every
-    hand-written monument name (a bot card must never take one), 'guide': True if the city has a guide}."""
+    hand-written monument name (a bot card must never take one), 'guide': True if the city has a guide,
+    'country_card': True if the country already has a card, hand-written or published by the bot}."""
     data = root / "preview" / "assets" / "data"
-    empty = {"here": [], "all": [], "guide": False}
+    empty = {"here": [], "all": [], "guide": False, "country_card": False}
     if not (data / "cities.js").exists() or not shutil.which("node"):
         return empty
-    script = ("global.window=global;const fs=require('fs');for(const f of ['cities.js','city-guides.js','veytaux-guide.js'])"
+    script = ("global.window=global;const fs=require('fs');"
+              "for(const f of ['countries.js','cities.js','city-guides.js','veytaux-guide.js','monument-catalog.js'])"
               "{try{eval(fs.readFileSync(process.argv[1]+'/'+f,'utf8'));}catch(e){}}"
               "const d=window.ArchiSpotterData.countryCitySamples,g=window.ArchiSpotterCityGuides||{};"
-              "console.log(JSON.stringify(Object.values(d).flat().map(c=>[c.slice(0,3),c[4].map(p=>p[0]),!!g[c[0]]])))")
+              "const codes=Object.keys(window.ArchiSpotterData.countryNames||{}).concat("
+              "Object.keys(window.ArchiSpotterMonumentCatalog||{}).map(k=>k.split('|')[0]));"
+              "console.log(JSON.stringify({rows:Object.values(d).flat().map(c=>[c.slice(0,3),c[4].map(p=>p[0]),!!g[c[0]]]),codes}))")
     try:
         out = subprocess.run(["node", "-e", script, str(data)], capture_output=True, text=True, timeout=30, check=True)
-        rows = json.loads(out.stdout)
-    except (OSError, ValueError, subprocess.SubprocessError):
+        data = json.loads(out.stdout)
+        rows, codes = data["rows"], data["codes"]
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
         return empty
     wanted = {loose(v) for v in city["names"].values()}
     mine = [r for r in rows if wanted & {loose(n) for n in r[0]}]
     return {"here": [m for r in mine for m in r[1]], "all": [m for r in rows for m in r[1]],
-            "guide": any(r[2] for r in mine)}
+            "guide": any(r[2] for r in mine), "country_card": city.get("country_code") in codes}
 
 
 # ---------------------------------------------------------------- selection
