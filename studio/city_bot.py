@@ -65,10 +65,10 @@ def stage_stories(state, out, transport, io):
     save_json(path, report)
 
 
-def apply_photo_edits(report, redo=(), use=(), monuments=None, drop=()):
+def apply_photo_edits(report, redo=(), use=(), monuments=None, drop=(), pages=(), fetch=None):
     """Editor decisions from the command line: reject a photo, pick a listed candidate, or leave a
     monument out of the package. Dishes and monuments are found by any of their names."""
-    from citybot.photos import reject_photo, use_photo
+    from citybot.photos import reject_photo, use_page, use_photo
     from gastronomy_v4_sources import loose
     items = {loose(d["name"]): d for d in report.get("dishes", [])}
     for m in (monuments or {}).get("monuments", []):
@@ -91,6 +91,14 @@ def apply_photo_edits(report, redo=(), use=(), monuments=None, drop=()):
         if not name or not candidate:
             raise ValueError(f"Use NAME=CANDIDATE_ID, got {pair!r}")
         use_photo(item(name.strip()), candidate.strip())
+    seen = set()
+    for pair in pages:  # "Name=Commons file page"; a second page for the same name joins its gallery
+        name, _, url = pair.partition("=")
+        if not name.strip() or not url.strip():
+            raise ValueError(f"Use NAME=COMMONS_FILE_PAGE, got {pair!r}")
+        found = item(name.strip())
+        use_page(found, url.strip(), extra=id(found) in seen, **({"fetch": fetch} if fetch else {}))
+        seen.add(id(found))
     for name in drop:
         found = item(name)
         if found.get("kind") != "monument":
@@ -105,7 +113,8 @@ def stage_photos(state, out, transport, visual_per_item, io, edits=None):
     edits = edits or {}
     mpath = out / "monuments.json"
     monuments = load_json(mpath)
-    apply_photo_edits(report, edits.get("redo", ()), edits.get("use", ()), monuments, edits.get("drop", ()))
+    apply_photo_edits(report, edits.get("redo", ()), edits.get("use", ()), monuments, edits.get("drop", ()),
+                      edits.get("pages", ()), io.get("commons"))
     save_json(path, report)
     if monuments:
         save_json(mpath, monuments)
@@ -275,6 +284,8 @@ def main(argv=None):
                    help="Reject the current photo of a dish or monument and pick the next best (repeatable)")
     p.add_argument("--use-photo", action="append", default=[], metavar="DISH=ID",
                    help="Use a specific candidate listed in review.html (repeatable)")
+    p.add_argument("--use-page", action="append", default=[], metavar="NAME=COMMONS_PAGE",
+                   help="Use a Wikimedia Commons file page as the photo; again for the same name adds a second photo")
     p.add_argument("--drop-monument", action="append", default=[], metavar="NAME",
                    help="Leave a monument out of the package (repeatable)")
     p.add_argument("--leave-out-unready", action="store_true",
@@ -297,7 +308,7 @@ def main(argv=None):
         return paid_request(payload, max_attempts=3)
 
     state = run(city, country, out, transport, a.budget, a.visual_per_item,
-                photo_edits={"redo": a.redo_photo, "use": a.use_photo, "drop": a.drop_monument},
+                photo_edits={"redo": a.redo_photo, "use": a.use_photo, "drop": a.drop_monument, "pages": a.use_page},
                 leave_out_unready=a.leave_out_unready)
     for name in STAGES:
         info = state["stages"].get(name, {"status": "not_run"})

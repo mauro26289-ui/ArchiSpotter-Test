@@ -269,6 +269,41 @@ def use_photo(item, candidate_id):
     item["extra_photos"] = [c for c in item.get("extra_photos", []) if c["id"] != candidate_id]
 
 
+COMMONS_PAGE = re.compile(r"https://commons\.wikimedia\.org/wiki/(File(?::|%3A)[^?#]+)$")
+
+
+def commons_page_candidate(url, fetch=fetch_json):
+    """A candidate from a Commons file page an editor chose; same license rules as the search."""
+    found = COMMONS_PAGE.fullmatch(str(url).strip())
+    if not found:
+        raise ValueError(f"Not a Wikimedia Commons file page: {url!r}")
+    title = urllib.parse.unquote(found[1]).replace("_", " ")
+    params = {"action": "query", "format": "json", "titles": title, "prop": "imageinfo",
+              "iiprop": "url|mime|size|extmetadata", "iiurlwidth": THUMB_WIDTH,
+              "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|Restrictions|ImageDescription"}
+    data = fetch(COMMONS_API + "?" + urllib.parse.urlencode(params))
+    page = next(iter(data.get("query", {}).get("pages", {}).values()), {})
+    candidate = commons_candidate(page)
+    if not candidate:
+        raise ValueError(f"{title}: its license, author or size does not allow publication")
+    return candidate
+
+
+def use_page(item, url, extra=False, fetch=fetch_json):
+    """Editor chose a Commons file for this subject: the main photo, or with extra=True one more for its gallery."""
+    chosen = commons_page_candidate(url, fetch)
+    item.setdefault("photo_candidates", [])
+    if chosen["id"] not in {c["id"] for c in item["photo_candidates"]}:
+        item["photo_candidates"].append(chosen)
+    if extra:
+        item["extra_photos"] = [c for c in item.get("extra_photos") or [] if c["id"] != chosen["id"]] + [chosen]
+    else:
+        item.update(photo=chosen, photo_status="chosen_by_editor", extra_photos=[])
+    if item.get("kind") == "monument":
+        item["dropped"] = False  # an editor who picks its photo wants the monument in the package
+        item.pop("auto_dropped", None)
+
+
 def choose_photo(item, city, transport=None, per_item_budget=4, search=commons_search, save=lambda: None, want=1):
     """Fill item['photo'] and item['photo_status']; with want > 1 also item['extra_photos'],
     further verified photos of the same subject for the card's gallery.

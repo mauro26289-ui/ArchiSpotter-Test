@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+import urllib.parse
 from pathlib import Path
 
 import city_bot
@@ -701,6 +702,40 @@ class MonumentTests(unittest.TestCase):
             (out / "monuments.json").write_text(json.dumps(data))
             city_bot.stage_export(state, out, IO, True)
             self.assertEqual(len(self.load(tmp, "package/monument-entry.json")["entry"]["monuments"]), 5)
+
+    def test_editor_brings_back_a_monument_with_commons_pages(self):
+        def commons(url):
+            title = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["titles"][0]
+            nc = "NC" in title
+            return {"query": {"pages": {"7": {"pageid": 7 if "Sun" in title else 8, "title": title, "imageinfo": [{
+                "mime": "image/jpeg", "width": 3000, "height": 2000, "thumburl": f"https://upload.wikimedia.org/t/good-{title}.jpg",
+                "url": "https://upload.wikimedia.org/o.jpg", "descriptionurl": "https://commons.wikimedia.org/wiki/" + title,
+                "extmetadata": {"LicenseUrl": {"value": "https://creativecommons.org/licenses/by-nc/4.0" if nc
+                                               else "https://creativecommons.org/licenses/by-sa/4.0"},
+                                "LicenseShortName": {"value": "CC BY-SA 4.0"}, "Artist": {"value": "Ana"}}}]}}}}
+        io = dict(IO, commons=commons)
+        with tempfile.TemporaryDirectory() as tmp:
+            state = self.run_bot(tmp, CityApi())
+            out = Path(tmp) / "out"
+            data = self.load(tmp, "monuments.json")
+            data["monuments"][1].update(photo_status="unverified", photo=None)
+            (out / "monuments.json").write_text(json.dumps(data))
+            city_bot.stage_export(state, out, io, True)
+            self.assertEqual(len(self.load(tmp, "package/monument-entry.json")["entry"]["monuments"]), 4)
+            api = CityApi()
+            state = city_bot.run("Viena", "Austria", out, api, io=io, leave_out_unready=True, photo_edits={"pages": [
+                "Palacio de Schönbrunn=https://commons.wikimedia.org/wiki/File:Sun.jpg",
+                "Schönbrunn Palace=https://commons.wikimedia.org/wiki/File%3AMore.jpg"]})
+            self.assertEqual(state["stages"]["photos"]["status"], "done", state["stages"]["photos"])
+            self.assertTrue(state["summary"]["ready_to_publish"], state["summary"]["issues"])
+            e = self.load(tmp, "package/monument-entry.json")["entry"]
+            self.assertEqual(len(e["monuments"]), 5)
+            second = e["monuments"][1]
+            self.assertEqual([p["source"].rsplit(":", 1)[1] for p in second["photos"]], ["Sun.jpg", "More.jpg"])
+            self.assertEqual(api.count("photo_check"), 0)  # an editor's choice is not checked again
+            bad = city_bot.run("Viena", "Austria", out, api, io=io, photo_edits={"pages": [
+                "Palacio de Schönbrunn=https://commons.wikimedia.org/wiki/File:NC.jpg"]})
+            self.assertEqual(bad["stages"]["photos"]["status"], "error")
 
     def test_texts_need_two_websites_and_a_working_check(self):
         for kw, status in (({"one_source": True}, "needs_sources"), ({"check_breaks": True}, "check_failed")):
