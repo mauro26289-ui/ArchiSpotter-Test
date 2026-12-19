@@ -119,6 +119,14 @@ def validate_monuments(package, key, slug, preview):
                 raise ValueError(f"Monument photo {file} is not a WebP file")
             if not all(photo.get(k) for k in ("source", "artist", "license", "licenseUrl")):
                 raise ValueError(f"Monument photo {file} lacks attribution")
+    cover = entry.get("countryPhoto")
+    if cover is not None:
+        if cover.get("url") != f"./assets/images/countries/{entry['country']}.webp" or entry["country"] != key.split("|")[0]:
+            raise ValueError("Unexpected country cover path")
+        if (package / "images" / slug / "country.webp").read_bytes()[:4] != b"RIFF":
+            raise ValueError("Country cover is not a WebP file")
+        if not all(cover.get(k) for k in ("source", "artist", "license", "licenseUrl")):
+            raise ValueError("Country cover lacks attribution")
     return entry
 
 
@@ -155,7 +163,7 @@ def apply(package, preview, replace=False, allow_unverified=False):
     target = preview / "assets" / "images" / "food" / slug
     if target.exists():
         shutil.rmtree(target)
-    shutil.copytree(package / "images" / slug, target, ignore=shutil.ignore_patterns("monuments"))
+    shutil.copytree(package / "images" / slug, target, ignore=shutil.ignore_patterns("monuments", "country.webp"))
     catalog.write_text(text, encoding="utf-8")
     bump_cache(preview / "index.html", "food-catalog.js")
     if monuments:
@@ -164,6 +172,10 @@ def apply(package, preview, replace=False, allow_unverified=False):
             shutil.rmtree(target)
         if (package / "images" / slug / "monuments").exists():
             shutil.copytree(package / "images" / slug / "monuments", target)
+        if monuments.get("countryPhoto"):
+            covers = preview / "assets" / "images" / "countries"
+            covers.mkdir(parents=True, exist_ok=True)
+            shutil.copy(package / "images" / slug / "country.webp", covers / f"{monuments['country']}.webp")
         monument_file.write_text(monument_text, encoding="utf-8")
         bump_cache(preview / "index.html", "monument-catalog.js")
     return key
