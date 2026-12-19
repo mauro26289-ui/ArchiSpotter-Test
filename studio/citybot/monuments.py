@@ -40,6 +40,32 @@ LISTS = {"type": "object", "additionalProperties": False, "required": list(LANGS
 URLS = {"type": "array", "items": {"type": "string"}}
 
 
+CITATION = re.compile(r"\s*\(\[[^\]]*\]\([^)]*\)\)")
+LINK = re.compile(r"\[([^\]]*)\]\((?:https?://)?[^)]*\)")
+LIST_ITEM = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
+
+
+def clean_text(text, drop=()):
+    """Plain prose for the app: web-search answers sometimes come back as Markdown with inline
+    citations, bullet lists, bold headings and the facts repeated at the end."""
+    text = CITATION.sub("", str(text or ""))
+    text = LINK.sub(r"\1", text).replace("**", "").replace("__", "")
+    text = re.sub(r"\s*\((?:https?://|www\.)[^)]*\)", "", text)
+    dropped = {loose(clean_text(d)) for d in drop if str(d).strip()}
+    lines = []
+    for line in text.splitlines():
+        line = LIST_ITEM.sub("", line).strip()
+        if not line or loose(line) in dropped:
+            continue
+        if line.endswith(":") and len(line.split()) <= 4 and not lines:
+            continue
+        lines.append(line)
+    # A short heading left at the end ("Datos sorprendentes:") introduced the facts that were dropped.
+    while lines and lines[-1].endswith(":") and len(lines[-1].split()) <= 4:
+        lines.pop()
+    return re.sub(r"\s+", " ", " ".join(lines)).strip()
+
+
 def obj(props):
     return {"type": "object", "additionalProperties": False, "required": list(props), "properties": props}
 
@@ -253,7 +279,8 @@ STYLE = ("history: 120-180 words in each language, written as an audio guide for
          "monument (second person, present tense): origin, who built it and why, what happened to it, why it matters. "
          "curiosity: one surprising, verifiable fact in one or two sentences. architecture: exactly three short "
          "details a visitor can spot (style, material, a specific element), one sentence each. The Spanish, English "
-         "and Italian versions say exactly the same thing. No invented dates, numbers, names or legends presented as fact. ")
+         "and Italian versions say exactly the same thing. Plain text only: no Markdown, lists, links or citations "
+         "inside the texts (sources go in sources). No invented dates, numbers, names or legends presented as fact. ")
 
 
 def write_prompt(item, city):
@@ -279,9 +306,9 @@ def check_prompt(item, city, text):
 def valid_text(data, words=HISTORY_WORDS):
     """The card if it is complete, else None."""
     try:
-        history = {k: str(data["history"][k]).strip() for k in LANGS}
-        curiosity = {k: str(data["curiosity"][k]).strip() for k in LANGS}
-        details = {k: [str(d).strip() for d in data["architecture"][k] if str(d).strip()][:3] for k in LANGS}
+        history = {k: clean_text(data["history"][k]) for k in LANGS}
+        curiosity = {k: clean_text(data["curiosity"][k]) for k in LANGS}
+        details = {k: [clean_text(d) for d in data["architecture"][k] if clean_text(d)][:3] for k in LANGS}
     except (KeyError, TypeError):
         return None
     if not all(words[0] <= len(history[k].split()) <= words[1] for k in LANGS):
@@ -341,13 +368,14 @@ def guide_schema(check=False):
 GUIDE_STYLE = ("text: 150-220 words in each language: why the city was founded where it is, where its name comes from "
                "(say so when the origin is uncertain), its main historical periods and how they shaped what a visitor "
                "sees today. facts: exactly two short, surprising, verifiable facts per language. The Spanish, English and "
-               "Italian versions say exactly the same thing. No invented dates, numbers or legends presented as fact. ")
+               "Italian versions say exactly the same thing. Plain text only: no Markdown, lists, links or citations "
+               "inside the texts, and the facts are not repeated in the text. No invented dates, numbers or legends presented as fact. ")
 
 
 def valid_guide(data):
     try:
-        text = {k: str(data["text"][k]).strip() for k in LANGS}
-        facts = {k: [str(f).strip() for f in data["facts"][k] if str(f).strip()][:2] for k in LANGS}
+        facts = {k: [clean_text(f) for f in data["facts"][k] if clean_text(f)][:2] for k in LANGS}
+        text = {k: clean_text(data["text"][k], drop=facts[k]) for k in LANGS}
     except (KeyError, TypeError):
         return None
     if not all(GUIDE_WORDS[0] <= len(text[k].split()) <= GUIDE_WORDS[1] for k in LANGS):

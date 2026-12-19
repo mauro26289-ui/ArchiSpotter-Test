@@ -669,3 +669,19 @@ class MonumentDetailTests(unittest.TestCase):
         self.assertEqual(normalize_meta({"es": "Iglesia gótica · 14º–16º siglo", "en": "Castle · 870–present",
                                          "it": "Chiesa · 14º–16º secolo"}),
                          {"es": "Iglesia gótica · siglos XIV–XVI", "en": "Castle · from 870", "it": "Chiesa · XIV–XVI secolo"})
+
+
+class PlainTextTests(unittest.TestCase):
+    def test_markdown_citations_lists_and_repeated_facts_are_removed(self):
+        from citybot.monuments import clean_text, valid_guide
+        raw = ("Praga creció junto al río. ([whc.unesco.org](https://whc.unesco.org/en/list/616?utm_source=openai))\n\n"
+               "Etapas:\n\n- **Edad Media**: auge con Carlos IV. ([en.wikipedia.org](https://en.wikipedia.org/wiki/Prague))\n"
+               "- Barroco: iglesias.\n\n**Datos sorprendentes**:\n\n1. Tiene cien torres. ([whc.unesco.org](https://x))\n"
+               "2. Tiene un reloj antiguo.")
+        self.assertEqual(clean_text(raw, drop=["Tiene cien torres.", "Tiene un reloj antiguo."]),
+                         "Praga creció junto al río. Etapas: Edad Media: auge con Carlos IV. Barroco: iglesias.")
+        self.assertEqual(clean_text("Ver [la web](https://a.example) hoy (https://b.example)."), "Ver la web hoy.")
+        words = " ".join(["ciudad"] * 150)
+        g = valid_guide({"text": {k: words + " ([a.example](https://a.example))" for k in ("es", "en", "it")},
+                         "facts": {k: ["**Uno**", "Dos ([b](https://b))"] for k in ("es", "en", "it")}})
+        self.assertEqual(g["es"], [words, ["Uno", "Dos"]])

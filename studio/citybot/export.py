@@ -104,6 +104,26 @@ def monument_photos(m):
     return [p for p in [m.get("photo")] + list(m.get("extra_photos") or []) if p]
 
 
+def plain(value, drop=()):
+    """clean_text over every string of a card, also for runs saved before texts were cleaned."""
+    from .monuments import clean_text
+    if isinstance(value, dict):
+        return {k: plain(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [plain(v) for v in value]
+    return clean_text(value, drop) if isinstance(value, str) else value
+
+
+def plain_guide(guide):
+    if not guide:
+        return guide
+    out = {}
+    for k, (text, facts) in guide.items():
+        facts = plain(facts)
+        out[k] = [plain(text, facts), facts]
+    return out
+
+
 def build_monument_entry(city, monuments, slug, files):
     g = (monuments or {}).get("guide") or {}
     items = []
@@ -114,12 +134,12 @@ def build_monument_entry(city, monuments, slug, files):
                   for p, f in files.get(n, [])]
         items.append({"names": [m["names"][k] for k in LANGS], "meta": [m["meta"][k] for k in LANGS],
                       "coordinates": m["coordinates"], "official": m.get("official", ""),
-                      "editorial": {"history": text.get("history"), "curiosity": text.get("curiosity"),
-                                    "architecture": text.get("architecture"), "sources": m.get("sources", [])},
+                      "editorial": {"history": plain(text.get("history")), "curiosity": plain(text.get("curiosity")),
+                                    "architecture": plain(text.get("architecture")), "sources": m.get("sources", [])},
                       "photos": photos})
     return {"country": city["country_code"], "countryNames": [city["country_names"][k] for k in LANGS],
             "city": [city["names"][k] for k in LANGS], "center": [city["latitude"], city["longitude"]],
-            "guide": g.get("guide") if g.get("status") != "kept_hand_written" else None, "monuments": items}
+            "guide": plain_guide(g.get("guide")) if g.get("status") != "kept_hand_written" else None, "monuments": items}
 
 
 def monument_issues(monuments, files, errors):
