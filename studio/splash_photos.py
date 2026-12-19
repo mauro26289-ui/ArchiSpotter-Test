@@ -13,6 +13,8 @@ import argparse
 import io
 import json
 import sys
+import time
+import urllib.error
 from pathlib import Path
 
 from set_country_cover import fetch, photo_info
@@ -55,13 +57,29 @@ def credit(entry, get=fetch):
     return {k: entry.get(k, "") for k in ("image", "source", "artist", "license", "licenseUrl")}
 
 
+def patient(get, tries=6, wait=10, pause=2):
+    """Wikimedia answers 429 to quick series of downloads: pause between requests and wait on refusals."""
+    def fetch_slowly(url):
+        for attempt in range(tries):
+            time.sleep(pause)
+            try:
+                return get(url)
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
+                    raise
+                print(f"HTTP {exc.code}, waiting", file=sys.stderr)
+                time.sleep(wait * (attempt + 1))
+    return fetch_slowly
+
+
 def write_data(preview, photos):
     path = Path(preview) / DATA
     path.write_text(HEADER + "window.ArchiSpotterSplash=" + json.dumps(photos, ensure_ascii=False, indent=1) + ";\n",
                     encoding="utf-8")
 
 
-def run(preview, publish, get=fetch, manifest=MANIFEST):
+def run(preview, publish, get=None, manifest=MANIFEST):
+    get = get or patient(fetch)
     entries = json.loads(Path(manifest).read_text(encoding="utf-8"))
     photos = []
     for n, entry in enumerate(entries, 1):
