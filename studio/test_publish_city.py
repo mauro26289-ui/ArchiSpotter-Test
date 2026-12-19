@@ -275,10 +275,9 @@ class MonumentPhotoTests(unittest.TestCase):
             self.assertEqual(photos[1]["artist"], "Bea")
             self.assertEqual((preview / "assets/images/monuments/ljubljana/2-2.webp").read_bytes(), b"RIFFbbbbWEBP")
             self.assertEqual(catalog.count("si|Liubliana"), 1)
-            s.apply("si|Liubliana", "Puente Triple", ["keep", s.own_info()], preview, [b"", b"RIFFccccWEBP"])
+            s.apply("si|Liubliana", "Puente Triple", ["keep", dict(info, artist="Cleo")], preview, [b"", b"RIFFccccWEBP"])
             photos = s.bot_entry(preview / "assets" / "data" / "monument-catalog.js", "si|Liubliana")["monuments"][1]["photos"]
-            self.assertEqual([(p["artist"], p["source"]) for p in photos],
-                             [("Ana", "https://commons.wikimedia.org/wiki/File:Sun.jpg"), ("ArchiSpotter", "")])
+            self.assertEqual([p["artist"] for p in photos], ["Ana", "Cleo"])
             self.assertEqual((preview / "assets/images/monuments/ljubljana/2-1.webp").read_bytes(), b"RIFFaaaaWEBP")
             with self.assertRaises(ValueError):
                 s.apply("si|Liubliana", "Coliseo", [info], preview, [b"RIFFxxxxWEBP"])

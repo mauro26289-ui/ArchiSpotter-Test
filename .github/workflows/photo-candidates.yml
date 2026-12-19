@@ -13,6 +13,10 @@ on:
         description: Commons searches separated by ;
         required: true
         type: string
+      portrait:
+        description: Also accept upright photos (towers, facades)
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -29,10 +33,12 @@ jobs:
         env:
           NAME: ${{ inputs.name }}
           QUERIES: ${{ inputs.queries }}
+          PORTRAIT: ${{ inputs.portrait }}
         run: |
           [[ "$NAME" =~ ^[a-z0-9-]{1,40}$ ]] || { echo "invalid name"; exit 1; }
           IFS=';' read -ra Q <<< "$QUERIES"
-          cd studio && python photo_candidates.py "${Q[@]}" --out "../../sheet/$NAME"
+          extra=(); if [ "$PORTRAIT" = true ]; then extra=(--portrait); fi
+          cd studio && python photo_candidates.py "${Q[@]}" "${extra[@]}" --out "../../sheet/$NAME"
       - name: Push to the photo-candidates branch
         env:
           NAME: ${{ inputs.name }}
