@@ -57,7 +57,7 @@ LOADER = r"""
 const fs=require('fs');const dir=process.argv[1];
 global.window=global;const cards=[];
 const html=fs.readFileSync(dir+'/index.html','utf8');
-const grid={querySelector:s=>html.includes(s.slice(1,-1))||cards.some(c=>s.includes('"'+c.attrs['data-country']+'"'))||null,appendChild(c){cards.push(c);}};
+const grid={querySelector:s=>html.includes(s.slice(1,-1))||cards.some(c=>s.includes('"'+c.attrs['data-country']+'"'))||null,appendChild(c){cards.push(c);},addEventListener(){}};
 function el(tag){return {tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},appendChild(c){this.children.push(c);}};}
 global.document={createElement:el,querySelector:s=>s==='.countries-grid'?grid:null};
 for(const f of ['countries.js','cities.js','photo-pairs.js','editorial.js','restored-monuments.js','city-guides.js','veytaux-guide.js','monument-catalog.js'])
@@ -149,6 +149,24 @@ class PublishTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             publish_city.apply(self.package, self.preview)
         self.assertNotIn("Liubliana", (self.preview / "assets" / "data" / "monument-catalog.js").read_text())
+
+    def test_publishes_a_country_cover_with_credit(self):
+        make_package(self.package)
+        add_monuments(self.package)
+        data = json.loads((self.package / "monument-entry.json").read_text())
+        data["entry"]["countryPhoto"] = {"url": "./assets/images/countries/si.webp", "source": "https://commons.wikimedia.org/wiki/File:L.jpg",
+                                         "artist": "Ana", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"}
+        (self.package / "monument-entry.json").write_text(json.dumps(data))
+        with self.assertRaises(FileNotFoundError):  # the package must carry the file
+            publish_city.apply(self.package, self.preview)
+        (self.package / "images" / "ljubljana" / "country.webp").write_bytes(b"RIFF0000WEBP")
+        publish_city.apply(self.package, self.preview)
+        self.assertTrue((self.preview / "assets" / "images" / "countries" / "si.webp").exists())
+        self.assertFalse((self.preview / "assets" / "images" / "food" / "ljubljana" / "country.webp").exists())
+        data["entry"]["countryPhoto"]["url"] = "./assets/images/countries/pt.webp"
+        (self.package / "monument-entry.json").write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            publish_city.apply(self.package, self.preview, replace=True)
 
     def test_refuses_markdown_and_citations_in_texts(self):
         make_package(self.package)

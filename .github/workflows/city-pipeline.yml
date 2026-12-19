@@ -110,6 +110,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add preview/assets/data/food-catalog.js preview/assets/data/monument-catalog.js preview/assets/images/food preview/index.html
           if [ -d preview/assets/images/monuments ]; then git add preview/assets/images/monuments; fi
+          if [ -d preview/assets/images/countries ]; then git add preview/assets/images/countries; fi
           git commit -m "$(cat ../published.txt) to mobile preview (city pipeline run $RUN_ID)"
           for i in 1 2 3 4; do
             git push && exit 0
