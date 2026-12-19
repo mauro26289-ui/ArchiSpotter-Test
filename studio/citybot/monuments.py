@@ -48,7 +48,7 @@ LIST_ITEM = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
 def clean_text(text, drop=()):
     """Plain prose for the app: web-search answers sometimes come back as Markdown with inline
     citations, bullet lists, bold headings and the facts repeated at the end."""
-    text = CITATION.sub("", str(text or ""))
+    text = CITATION.sub("", CONTROL.sub("", str(text or "")))
     text = LINK.sub(r"\1", text).replace("**", "").replace("__", "")
     text = re.sub(r"\s*\((?:https?://|www\.)[^)]*\)", "", text)
     dropped = {loose(clean_text(d)) for d in drop if str(d).strip()}
@@ -134,6 +134,8 @@ PERIOD_RULES = ("type_period: 'type · period' in each language, short, like 'Ca
                 "'from 870' / 'dal 870', never 'present' or 'presente'. ")
 ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI",
          "XVII", "XVIII", "XIX", "XX", "XXI"]
+# The model sometimes returns a NUL or another control character in place of an accented letter.
+CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 BAD_PERIOD = re.compile(r"present|oggi|\d\s*[ºª°]|\d+\s*(?:siglo|secolo)|(?:siglo|secolo)s?\s+\d", re.I)
 
 
@@ -141,6 +143,8 @@ def normalize_meta(meta):
     """Fix the period formats the model gets wrong most often, in place of a paid retry."""
     out = {}
     for k, text in meta.items():
+        text = re.sub(r"(\d)\s*([–-])\s*(\d)", r"\1\2\3", CONTROL.sub("", text)).strip()
+
         def roman(n):
             n = int(n)
             return ROMAN[n] if 0 < n < len(ROMAN) else str(n)
@@ -164,7 +168,11 @@ def needs_details(m):
     or a period format the guide does not use."""
     names = m["names"]
     translated = loose(names["local"]) == loose(names["es"]) and loose(names["es"]) != loose(names["en"])
-    return translated or any(BAD_PERIOD.search(v) for v in m["meta"].values())
+    return translated or garbled(m) or any(BAD_PERIOD.search(v) for v in m["meta"].values())
+
+
+def garbled(m):
+    return any(CONTROL.search(v) for v in list(m["names"].values()) + list(m["meta"].values()))
 
 
 def details_schema():
@@ -175,7 +183,8 @@ def details_schema():
 def repair_details(state, transport, save):
     """One paid request corrects local names and periods of saved monuments that need it (also for runs
     saved before these checks existed); the deterministic normalizer runs on every monument."""
-    items = [m for m in state.get("monuments", []) if not m.get("details_checked") and needs_details(m)]
+    items = [m for m in state.get("monuments", [])
+             if (not m.get("details_checked") or garbled(m)) and needs_details(m)]
     if items:
         n = state["city"]["names"]
         response = transport(request("monument_details", details_schema(), (
@@ -191,15 +200,16 @@ def repair_details(state, transport, save):
             row = fixed.get(loose(m["names"]["en"])) or {}
             local = str(row.get("local_name", "")).strip()
             meta = {k: str((row.get("type_period") or {}).get(k, "")).strip() for k in LANGS}
-            if local:
+            if local and not CONTROL.search(local):
                 m["names"]["local"] = m["name"] = local
-            if all(meta.values()):
+            if all(meta.values()) and not any(CONTROL.search(v) for v in meta.values()):
                 m["meta"] = meta
                 m["description"] = meta["en"]
             m["details_checked"] = True
         save()
     for m in state.get("monuments", []):
         m["meta"] = normalize_meta(m["meta"])
+        m["names"] = {k: CONTROL.sub("", v) for k, v in m["names"].items()}  # last resort if the repair failed
     save()
 
 

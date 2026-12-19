@@ -70,11 +70,11 @@ def build_entry(city, report, slug, photo_files):
             "center": [city["latitude"], city["longitude"]], "cache": f"archi-food-{slug}-bot-v1"}
 
 
-def issues(city, report, photo_files):
+def issues(city, report, photo_files, expected=EXPECTED_DISHES):
     out = []
     dishes = report.get("dishes", [])
-    if len(dishes) != EXPECTED_DISHES:
-        out.append(f"{len(dishes)} of {EXPECTED_DISHES} dishes completed")
+    if len(dishes) != expected:
+        out.append(f"{len(dishes)} of {expected} dishes completed")
     for d in dishes:
         if not all(d.get("languages", {}).get(k, {}).get("description") for k in LANGS):
             out.append(f"{d['name']}: missing description")
@@ -223,7 +223,27 @@ def blocking(problem):
     return not problem.endswith("(optional)")
 
 
-def export(state, report, out_dir, download=fetch_bytes, convert=to_webp, monuments=None):
+MIN_AUTO_DISHES = 3
+
+
+def leave_out_unready(city, report, photo_files):
+    """For unattended runs: the dishes with a blocking problem (no verified photo, local identity not
+    confirmed, ...) are left out of the package, so long as MIN_AUTO_DISHES good ones remain. Returns
+    the report to export and {dish: [problems]} for the dishes left out."""
+    dishes = report.get("dishes", [])
+    bad = {}
+    for problem in issues(city, report, photo_files, len(dishes)):
+        for d in dishes:
+            if blocking(problem) and problem.startswith(f"{d['name']}: "):
+                bad.setdefault(d["name"], []).append(problem[len(d["name"]) + 2:])
+    keep = [d for d in dishes if d["name"] not in bad]
+    if not bad or len(keep) < MIN_AUTO_DISHES:
+        return report, {}
+    view = dict(report, dishes=keep, active=[n for n in report.get("active", []) if n not in bad])
+    return view, bad
+
+
+def export(state, report, out_dir, download=fetch_bytes, convert=to_webp, monuments=None, leave_out=False):
     city = state["city"]
     slug = slugify(city["names"]["en"])
     out_dir = Path(out_dir)
@@ -245,8 +265,15 @@ def export(state, report, out_dir, download=fetch_bytes, convert=to_webp, monume
             photo_files[dish["name"]] = target.name
         except (OSError, ValueError) as exc:
             photo_errors[dish["name"]] = type(exc).__name__
+    left_out = {}
+    if leave_out:
+        report, left_out = leave_out_unready(city, report, photo_files)
+        for name in left_out:  # files keep the numbers of the full ranking; publish none that is unused
+            if name in photo_files:
+                (images / photo_files.pop(name)).unlink(missing_ok=True)
     entry = build_entry(city, report, slug, photo_files)
-    problems = issues(city, report, photo_files)
+    problems = issues(city, report, photo_files, len(report.get("dishes", [])) if left_out else EXPECTED_DISHES)
+    problems += [f"{name}: left out, {'; '.join(why)} (optional)" for name, why in left_out.items()]
     monument_files, monument_errors = ({}, {})
     if monuments is not None:
         monument_files, monument_errors = download_monument_photos(monuments, images / "monuments", download, convert)
@@ -256,6 +283,7 @@ def export(state, report, out_dir, download=fetch_bytes, convert=to_webp, monume
     photo_errors.update(monument_errors)
     summary = {"city": city["names"]["en"], "key": city["catalog_key"], "slug": slug,
                "ready_to_publish": not any(blocking(p) for p in problems), "issues": problems,
+               "left_out": sorted(left_out),
                "photo_errors": photo_errors, "paid_requests": state.get("paid_requests")}
     save_json(out_dir / "catalog-entry.json", {"key": city["catalog_key"], "slug": slug, "entry": entry})
     save_json(out_dir / "summary.json", summary)
