@@ -59,7 +59,7 @@ def texts(value, count=None):
             and all(isinstance(t, str) and t.strip() for t in value))
 
 
-MARKUP = re.compile(r"\]\(|\*\*|utm_source|https?://|^\s*(?:[-*•]|\d+\.)\s", re.M)
+MARKUP = re.compile(r"\]\(|\*\*|utm_source|https?://|^\s*(?:[-*•]|\d+\.)\s|[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", re.M)
 
 
 def plain_texts(value, where):
@@ -71,7 +71,7 @@ def plain_texts(value, where):
         for v in value:
             plain_texts(v, where)
     elif isinstance(value, str) and MARKUP.search(value):
-        raise ValueError(f"{where}: text contains Markdown, links or citations: {value[:80]!r}")
+        raise ValueError(f"{where}: text contains Markdown, links, citations or control characters: {value[:80]!r}")
 
 
 def validate_monuments(package, key, slug, preview):
