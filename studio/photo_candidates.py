@@ -23,8 +23,8 @@ def api(params, get=fetch):
     return json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"format": "json", **params})))
 
 
-def search(query, limit=50, get=fetch, skipped=None):
-    """Free, landscape, large files for a search, in Commons' ranking. Image details are asked in small
+def search(query, limit=50, get=fetch, skipped=None, portrait=False):
+    """Free, large files for a search (landscape only unless `portrait`), in Commons' ranking. Image details are asked in small
     batches: with thumbnails, one big request returns details for only a few files."""
     skipped = skipped if skipped is not None else {}
     hits = api({"action": "query", "list": "search", "srnamespace": 6, "srlimit": limit,
@@ -42,7 +42,8 @@ def search(query, limit=50, get=fetch, skipped=None):
             license_url = meta.get("LicenseUrl", "").replace("http://", "https://")
             width, height = int(info.get("width") or 0), int(info.get("height") or 0)
             reason = ("no details" if not info else "license" if not FREE.match(license_url) or meta.get("Restrictions")
-                      else "small" if width < 1400 else "portrait" if width < height * 1.15 else "")
+                      else "small" if max(width, height) < 1400 or min(width, height) < 900 or (not portrait and width < 1400)
+                      else "portrait" if not portrait and width < height * 1.15 else "")
             if reason:
                 skipped[reason] = skipped.get(reason, 0) + 1
                 continue
@@ -76,13 +77,16 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("query", nargs="+")
     p.add_argument("--out", required=True)
+    p.add_argument("--portrait", action="store_true", help="Also accept upright photos (towers, facades)")
     a = p.parse_args(argv)
     items, skipped = [], {}
     for query in a.query:
-        for item in search(query, skipped=skipped):
+        for item in search(query, skipped=skipped, portrait=a.portrait):
             if item["page"] not in {i["page"] for i in items}:
                 items.append(item)
     items = items[:32]
+    if not items:
+        raise SystemExit(f"No free photo found; skipped: {skipped}")
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet(items).save(out.with_suffix(".jpg"), quality=82)
