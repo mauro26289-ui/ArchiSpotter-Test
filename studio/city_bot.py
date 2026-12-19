@@ -337,7 +337,11 @@ def print_details(out):
         print(f"    photo search: {len(cands)} candidates, round {d.get('photo_search_round', 1)},"
               f" verdicts {verdicts}, check errors {errors}, search errors {d.get('photo_search_errors', [])}")
         print(f"    story: {d.get('story_type')} / {d.get('history_publication_status') or d.get('story_check')}"
-              + (f" / check: {story.get('status')}: {story.get('explanation', '')}" if story else ""))
+              + (f" / check: {story.get('status')}: {story.get('explanation', '')[:160]}" if story else ""))
+        web = d.get("story_web_check")
+        if web:
+            print(f"    story web check: {web.get('status')} sources={len(web.get('sources', []))}"
+                  f" {web.get('reason') or web.get('error') or ''}")
 
 
 def print_monuments(out):
