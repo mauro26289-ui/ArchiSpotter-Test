@@ -1,0 +1,98 @@
+"""Download the splash photos listed in studio/splash-photos.json, crop them for a phone screen and
+write preview/assets/images/splash/NN.webp plus preview/assets/data/splash.js (labels and credits).
+
+    python studio/splash_photos.py            # check the licenses only
+    python studio/splash_photos.py --publish  # download, crop and write
+
+Each entry: {"label": [es, en, it], "page": Commons file page or Flickr photo page, "focus": 0..1}
+or, for a photo whose license is checked by hand (Unsplash), {"label", "image", "source", "artist",
+"license", "licenseUrl", "focus"}. `focus` is the horizontal point kept when a wide photo is cropped
+to the portrait screen (0 = left edge, 0.5 = centre, 1 = right edge).
+"""
+import argparse
+import io
+import json
+import sys
+from pathlib import Path
+
+from set_country_cover import fetch, photo_info
+
+MANIFEST = Path(__file__).with_name("splash-photos.json")
+FOLDER = "assets/images/splash"
+DATA = "assets/data/splash.js"
+HEIGHT = 1600
+RATIO = 0.6  # width / height kept from wide photos: a phone screen with some room to spare
+HEADER = ("/* Splash photos, one picked at random each time the app opens (see index.html). Written by\n"
+          "   studio/splash_photos.py from studio/splash-photos.json; do not edit by hand. */\n")
+
+
+def crop(data, focus=0.5):
+    from PIL import Image, ImageOps
+    image = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+    w, h = image.size
+    if w > h * RATIO:
+        width = int(h * RATIO)
+        left = min(max(int(w * focus - width / 2), 0), w - width)
+        image = image.crop((left, 0, left + width, h))
+    if image.height > HEIGHT:
+        image = image.resize((round(image.width * HEIGHT / image.height), HEIGHT), Image.LANCZOS)
+    out = io.BytesIO()
+    image.save(out, "WEBP", quality=80)
+    return out.getvalue()
+
+
+def credit(entry, get=fetch):
+    if not (isinstance(entry.get("label"), list) and len(entry["label"]) == 3 and all(entry["label"])):
+        raise ValueError(f"Entry needs three labels: {entry}")
+    if entry.get("page"):
+        info = photo_info(entry["page"], get)
+        return {"image": info["image"], "source": info["source"], "artist": info["artist"],
+                "license": info["license"], "licenseUrl": info["licenseUrl"]}
+    if not all(entry.get(k) for k in ("image", "source", "artist", "license")):
+        raise ValueError(f"Entry without page needs image, source, artist and license: {entry['label'][0]}")
+    return {k: entry.get(k, "") for k in ("image", "source", "artist", "license", "licenseUrl")}
+
+
+def write_data(preview, photos):
+    path = Path(preview) / DATA
+    path.write_text(HEADER + "window.ArchiSpotterSplash=" + json.dumps(photos, ensure_ascii=False, indent=1) + ";\n",
+                    encoding="utf-8")
+
+
+def run(preview, publish, get=fetch, manifest=MANIFEST):
+    entries = json.loads(Path(manifest).read_text(encoding="utf-8"))
+    photos = []
+    for n, entry in enumerate(entries, 1):
+        info = credit(entry, get)
+        print(f"{n:02d} {entry['label'][0]}: {info['artist']} · {info['license']}")
+        if not publish:
+            continue
+        url = f"./{FOLDER}/{n:02d}.webp"
+        target = Path(preview) / url[2:]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(crop(get(info["image"]), float(entry.get("focus", 0.5))))
+        photos.append({"url": url, "label": entry["label"], "source": info["source"], "artist": info["artist"],
+                       "license": info["license"], "licenseUrl": info["licenseUrl"]})
+    if publish:
+        for old in (Path(preview) / FOLDER).glob("*.webp"):  # photos taken off the list
+            if f"./{FOLDER}/{old.name}" not in {p["url"] for p in photos}:
+                old.unlink()
+        write_data(preview, photos)
+    return photos
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--preview", default="preview")
+    p.add_argument("--publish", action="store_true")
+    a = p.parse_args(argv)
+    try:
+        run(a.preview, a.publish)
+    except (ValueError, OSError, KeyError) as exc:
+        print("Not done:", exc, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

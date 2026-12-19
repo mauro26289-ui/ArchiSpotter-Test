@@ -1,6 +1,7 @@
 """Contact sheet of free-licensed Wikimedia Commons photos for a search, to choose a photo by eye.
 
     python studio/photo_candidates.py "Teatro Greco Siracusa" --out candidates/teatro
+    python studio/photo_candidates.py https://example.org/photo.jpg --out candidates/look   # an image URL is shown as is
 
 Writes <out>.jpg (numbered thumbnails) and <out>.json (number, Commons page, author, license, size).
 Only CC BY, CC BY-SA, CC0 and Public Domain Mark files without restrictions, landscape, at least
@@ -80,10 +81,17 @@ def main(argv=None):
     p.add_argument("--portrait", action="store_true", help="Also accept upright photos (towers, facades)")
     a = p.parse_args(argv)
     items, skipped = [], {}
+    searches = [q for q in a.query if not q.startswith("https://")]
+    share = -(-32 // max(1, len(searches)))  # several searches share the sheet evenly
     for query in a.query:
+        if query.startswith("https://"):  # an image to look at as it is, e.g. the photo in use now
+            items.append({"page": query, "title": query, "artist": "", "license": "", "size": [0, 0], "thumb": query})
+            continue
+        added = 0
         for item in search(query, skipped=skipped, portrait=a.portrait):
-            if item["page"] not in {i["page"] for i in items}:
+            if added < share and item["page"] not in {i["page"] for i in items}:
                 items.append(item)
+                added += 1
     items = items[:32]
     if not items:
         raise SystemExit(f"No free photo found; skipped: {skipped}")

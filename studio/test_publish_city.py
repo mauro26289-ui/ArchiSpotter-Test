@@ -401,6 +401,7 @@ class ManualMonumentPhotoTests(unittest.TestCase):
             preview = tmp / "preview"
             shutil.copytree(ROOT / "preview" / "assets" / "data", preview / "assets" / "data")
             shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
+            before = int(re.search(r"manual-monuments\.js\?v=(\d+)", (preview / "index.html").read_text())[1])
             info = {"source": "https://commons.wikimedia.org/wiki/File:Arco.jpg", "artist": "Ana", "license": "CC BY 4.0",
                     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"}
             name = s.apply("it|Roma|manual", "arch of constantine", [info], preview, [b"RIFFaaaaWEBP"])
@@ -410,8 +411,46 @@ class ManualMonumentPhotoTests(unittest.TestCase):
             self.assertEqual(photos[0]["url"], "./assets/images/monuments/manual/roma/1-1.webp")
             self.assertEqual((preview / "assets/images/monuments/manual/roma/1-1.webp").read_bytes(), b"RIFFaaaaWEBP")
             self.assertEqual(catalog.read_text().count("it|Roma|manual"), 1)
-            self.assertIn("manual-monuments.js?v=2", (preview / "index.html").read_text())
+            self.assertIn(f"manual-monuments.js?v={before + 1}", (preview / "index.html").read_text())
             with self.assertRaises(ValueError):  # the bot catalog has no such key
                 s.apply("it|Roma", "Arco de Constantino", [info], preview, [b"RIFFaaaaWEBP"])
+        finally:
+            shutil.rmtree(tmp)
+
+
+class SplashPhotoTests(unittest.TestCase):
+    def test_wide_photo_is_cropped_and_listed(self):
+        import io
+        import splash_photos
+        from PIL import Image
+        wide = io.BytesIO()
+        Image.new("RGB", (4000, 2000), "blue").save(wide, "JPEG")
+        meta = {"Artist": {"value": "Ana"}, "LicenseShortName": {"value": "CC BY 4.0"},
+                "LicenseUrl": {"value": "https://creativecommons.org/licenses/by/4.0/"}}
+
+        def get(url):
+            if "api.php" in url:
+                return json.dumps({"query": {"pages": {"1": {"imageinfo": [{
+                    "url": "https://upload.wikimedia.org/a.jpg", "thumburl": "https://upload.wikimedia.org/a.jpg",
+                    "width": 4000, "height": 2000, "extmetadata": meta}]}}}}).encode()
+            return wide.getvalue()
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            manifest = tmp / "m.json"
+            manifest.write_text(json.dumps([
+                {"label": ["Uno", "One", "Uno"], "page": "https://commons.wikimedia.org/wiki/File:A.jpg", "focus": 0.2},
+                {"label": ["Dos", "Two", "Due"], "image": "https://images.unsplash.com/x", "source": "https://unsplash.com/photos/x",
+                 "artist": "Bea", "license": "Unsplash License", "licenseUrl": "https://unsplash.com/license"}]))
+            (tmp / "assets" / "images" / "splash").mkdir(parents=True)
+            (tmp / "assets" / "data").mkdir(parents=True)
+            (tmp / "assets" / "images" / "splash" / "07.webp").write_bytes(b"old")
+            photos = splash_photos.run(tmp, True, get, manifest)
+            self.assertEqual([p["url"] for p in photos], ["./assets/images/splash/01.webp", "./assets/images/splash/02.webp"])
+            self.assertEqual(Image.open(tmp / "assets/images/splash/01.webp").size, (960, 1600))
+            self.assertFalse((tmp / "assets/images/splash/07.webp").exists())
+            self.assertIn('"artist": "Bea"', (tmp / "assets/data/splash.js").read_text())
+            manifest.write_text(json.dumps([{"label": ["Uno", "One"], "page": "https://commons.wikimedia.org/wiki/File:A.jpg"}]))
+            with self.assertRaises(ValueError):
+                splash_photos.run(tmp, False, get, manifest)
         finally:
             shutil.rmtree(tmp)

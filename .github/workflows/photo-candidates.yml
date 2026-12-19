@@ -50,4 +50,5 @@ jobs:
           mkdir -p candidates && cp ../sheet/* candidates/
           git add candidates
           git commit -qm "Photo candidates: $NAME"
-          git push origin photo-candidates
+          for i in 1 2 3 4; do git push origin photo-candidates && exit 0; sleep $((i * 5)); git pull --rebase origin photo-candidates; done
+          exit 1
