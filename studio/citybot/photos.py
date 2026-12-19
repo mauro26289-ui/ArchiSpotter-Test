@@ -86,7 +86,10 @@ def _commons_search_once(query, fetch):
     return [c for c in (commons_candidate(p) for p in pages) if c]
 
 
-def commons_candidate(page):
+EDITOR_MIN_WIDTH = 800  # an editor who picks a file by eye may accept a smaller one
+
+
+def commons_candidate(page, min_width=MIN_WIDTH):
     """A candidate only if the file metadata alone allows publication with attribution."""
     info = (page.get("imageinfo") or [{}])[0]
     meta = info.get("extmetadata", {})
@@ -100,7 +103,7 @@ def commons_candidate(page):
         return None
     if not author or loose(author) in ("unknown", "anonymous", "unknown author", "own work"):
         return None
-    if int(info.get("width") or 0) < MIN_WIDTH or not info.get("thumburl") or not info.get("descriptionurl"):
+    if int(info.get("width") or 0) < min_width or not info.get("thumburl") or not info.get("descriptionurl"):
         return None
     if NOT_A_PHOTO.search(loose(title)):
         return None
@@ -283,7 +286,7 @@ def commons_page_candidate(url, fetch=fetch_json):
               "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|Restrictions|ImageDescription"}
     data = fetch(COMMONS_API + "?" + urllib.parse.urlencode(params))
     page = next(iter(data.get("query", {}).get("pages", {}).values()), {})
-    candidate = commons_candidate(page)
+    candidate = commons_candidate(page, EDITOR_MIN_WIDTH)
     if not candidate:
         raise ValueError(f"{title}: its license, author or size does not allow publication")
     return candidate
