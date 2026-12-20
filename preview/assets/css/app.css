@@ -700,3 +700,10 @@ html.is-in-app:has(#view-travel:not([hidden])),html.is-in-app:has(#view-travel:n
 #travel-preview .plan-route-add {display:block;width:100%;min-height:44px;margin:4px 0 2px;padding:8px 14px;border:1px dashed #626c43;border-radius:12px;background:transparent;color:#4e583b;font:600 14px/1.3 Inter,sans-serif;text-align:center;}
 #travel-preview .plan-route-add[aria-pressed="true"] {border-style:solid;background:#626c43;color:#fff8ef;}
 #travel-preview .plan-pick-summary {display:block;font:600 13px/1.4 Inter,sans-serif;color:#543b2b;}
+/* Planner dates: compact */
+#travel-preview .planner-no-data {font:400 13px/1.45 Inter,sans-serif;color:#75634f;margin:4px 0 0;}
+#travel-preview .planner-flights {display:flex;align-items:center;justify-content:center;min-height:44px;margin:4px 0;border:1px solid #626c43;border-radius:22px;color:#4e583b;font:600 14px Inter,sans-serif;text-decoration:none;}
+#travel-preview .planner-annual summary {cursor:pointer;font:600 15px/1.4 Inter,sans-serif;color:#543b2b;padding:4px 0;}
+#travel-preview .planner-annual[open] summary {margin-bottom:8px;}
+#travel-preview .planner-calendar > .planner-calendar-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;}
+#travel-preview .planner-calendar > .planner-calendar-grid button {min-height:38px;padding:4px 0;font-size:13px;}
