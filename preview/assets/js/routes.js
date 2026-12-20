@@ -181,6 +181,8 @@
     canBack: function () { return !!current; },
     back: function () { if (!current) return; current = null; draw(); if (reveal) reveal(document.getElementById('travel-preview')); },
     reset: function () { current = null; theme = 'all'; returning = null; closeMap(); },
+    /* Search opens a route (id) or the list of one theme. */
+    select: function (themeKey, id) { theme = themeKey && THEMES.indexOf(themeKey) >= 0 ? themeKey : 'all'; current = id || null; },
     returning: function () { return !!returning; },
     km: km
   };
