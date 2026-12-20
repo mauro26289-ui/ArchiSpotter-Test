@@ -67,7 +67,7 @@
       var card = add('button', '', grid, 'route-card');
       card.type = 'button';
       var src = photo(place(r, r.stops[0]));
-      if (src) { var img = add('img', '', card); img.src = src; img.alt = ''; img.loading = 'lazy'; }
+      if (src) { var img = add('img', '', card); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = function () { img.remove(); }; }
       var text = add('span', '', card, 'route-card-text');
       add('small', r.themes.map(function (t) { return w.themes[THEMES.indexOf(t)]; }).join(' · ') + ' · ' + city(r)[i], text);
       add('b', r.title[i], text);
@@ -82,7 +82,7 @@
     var c = city(r);
     var hero = add('div', '', root, 'route-hero');
     var src = photo(place(r, r.stops[0]));
-    if (src) { var img = add('img', '', hero); img.src = src; img.alt = ''; }
+    if (src) { var img = add('img', '', hero); img.src = src; img.alt = ''; img.onerror = function () { img.remove(); }; }
     var heroText = add('div', '', hero, 'route-hero-text');
     add('small', c[i] + ' · ' + r.themes.map(function (t) { return w.themes[THEMES.indexOf(t)]; }).join(' · '), heroText);
     add('h4', r.title[i], heroText);
@@ -133,7 +133,7 @@
       b.type = 'button';
       add('span', String(n + 1), b, 'route-stop-number');
       var src = photo(p);
-      if (src) { var im = add('img', '', b); im.src = src; im.alt = ''; im.loading = 'lazy'; }
+      if (src) { var im = add('img', '', b); im.src = src; im.alt = ''; im.loading = 'lazy'; im.onerror = function () { im.remove(); }; }
       var t = add('span', '', b, 'route-stop-text');
       add('b', p ? p[i] : s.monument, t);
       var meta = p && window.ArchiSpotterMonumentMeta && window.ArchiSpotterMonumentMeta[p[0]];

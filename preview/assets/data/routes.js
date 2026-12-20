@@ -55,5 +55,66 @@ window.ArchiSpotterRouteData = [
         'About 15 minutes through the old Jewish Ghetto and Largo di Torre Argentina, the square of Republican temples where Julius Caesar was murdered.',
         'Circa 15 minuti attraverso l’antico Ghetto ebraico e Largo di Torre Argentina, la piazza dei templi repubblicani dove fu ucciso Giulio Cesare.']}
     ]
+  },
+  {
+    id: 'atenas-clasica',
+    themes: ['greeks', 'unesco'],
+    country: 'gr',
+    city: 'Atenas',
+    title: ['Atenas clásica', 'Classical Athens', 'Atene classica'],
+    summary: [
+      'De los templos de la Acrópolis a la plaza donde nació la democracia.',
+      'From the temples of the Acropolis to the square where democracy was born.',
+      'Dai templi dell’Acropoli alla piazza dove nacque la democrazia.'
+    ],
+    intro: [
+      'Un recorrido a pie alrededor y sobre la Acrópolis: el templo más grande de Grecia, el teatro donde nació la tragedia, el Partenón y la plaza donde Sócrates conversaba con los atenienses. Termina en el barrio de Monastiraki, entre restos romanos y el mercado de pulgas. La Acrópolis es Patrimonio de la Humanidad de la UNESCO.',
+      'A walk around and up the Acropolis: the largest temple in Greece, the theatre where tragedy was born, the Parthenon and the square where Socrates talked with the Athenians. It ends in the Monastiraki district, among Roman remains and the flea market. The Acropolis is a UNESCO World Heritage Site.',
+      'Una passeggiata intorno e sopra l’Acropoli: il tempio più grande della Grecia, il teatro dove nacque la tragedia, il Partenone e la piazza dove Socrate conversava con gli Ateniesi. Finisce nel quartiere di Monastiraki, tra resti romani e il mercato delle pulci. L’Acropoli è Patrimonio dell’Umanità UNESCO.'
+    ],
+    time: ['4 a 5 horas con visitas', '4 to 5 hours with visits', 'Da 4 a 5 ore con le visite'],
+    tip: [
+      'Hay una entrada combinada que incluye la Acrópolis, el templo de Zeus Olímpico, el Ágora antigua, el Ágora romana y la Biblioteca de Adriano. La Acrópolis se visita con horario reservado: conviene ir temprano, sobre todo en verano. El mármol resbala: llevá calzado con buena suela, agua y sombrero.',
+      'A combined ticket covers the Acropolis, the Temple of Olympian Zeus, the Ancient Agora, the Roman Agora and Hadrian’s Library. The Acropolis is visited at a booked time: go early, especially in summer. The marble is slippery: wear shoes with good grip and bring water and a hat.',
+      'Un biglietto cumulativo comprende l’Acropoli, il tempio di Zeus Olimpio, l’Agorà antica, l’Agorà romana e la Biblioteca di Adriano. L’Acropoli si visita con orario prenotato: conviene andare presto, soprattutto d’estate. Il marmo è scivoloso: porta scarpe con buona suola, acqua e cappello.'
+    ],
+    stops: [
+      {monument: 'Templo de Zeus Olímpico', at: [37.9693, 23.7331], walk: [
+        'Empezá en el templo de Zeus Olímpico, a unos 5 minutos de la estación de metro Akrópoli o de la plaza Sintagma.',
+        'Start at the Temple of Olympian Zeus, about 5 minutes from Akropoli metro station or Syntagma Square.',
+        'Comincia dal tempio di Zeus Olimpio, a circa 5 minuti dalla stazione della metro Akropoli o da piazza Syntagma.']},
+      {monument: 'Arco de Adriano', at: [37.9702, 23.7322], walk: [
+        'A 2 minutos, junto a la entrada del templo, sobre la avenida Amalías.',
+        '2 minutes away, beside the temple entrance, on Amalias Avenue.',
+        'A 2 minuti, accanto all’ingresso del tempio, sul viale Amalias.']},
+      {monument: 'Teatro de Dioniso', at: [37.9703, 23.7278], walk: [
+        'Unos 7 minutos por la calle peatonal Dionysíou Areopagítou hasta la entrada sur de la Acrópolis.',
+        'About 7 minutes along pedestrian Dionysiou Areopagitou Street to the southern entrance of the Acropolis.',
+        'Circa 7 minuti lungo la via pedonale Dionysiou Areopagitou fino all’ingresso sud dell’Acropoli.']},
+      {monument: 'Odeón de Herodes Ático', at: [37.9708, 23.7246], walk: [
+        'Unos 10 minutos subiendo por el sendero de la ladera sur. El odeón se ve desde arriba: solo se entra en los conciertos de verano.',
+        'About 10 minutes up the path along the southern slope. The odeon is seen from above: you can only go in for the summer concerts.',
+        'Circa 10 minuti salendo per il sentiero del pendio sud. L’odeon si vede dall’alto: si entra solo per i concerti estivi.']},
+      {monument: 'Partenón', at: [37.9715, 23.7267], walk: [
+        'Seguí subiendo y entrá a la cima por los Propileos, la gran puerta de mármol: unos 10 minutos.',
+        'Keep climbing and enter the summit through the Propylaea, the great marble gateway: about 10 minutes.',
+        'Continua a salire ed entra in cima dai Propilei, la grande porta di marmo: circa 10 minuti.']},
+      {monument: 'Erecteión', at: [37.972, 23.7265], walk: [
+        'A pocos pasos, del lado norte de la meseta, con su pórtico de las Cariátides.',
+        'A few steps away, on the northern side of the summit, with its Porch of the Caryatids.',
+        'A pochi passi, sul lato nord della spianata, con la sua loggia delle Cariatidi.']},
+      {monument: 'Ágora antigua', at: [37.975, 23.7223], walk: [
+        'Unos 15 minutos de bajada: salí por los Propileos, pasá junto a la roca del Areópago y seguí el sendero hasta la entrada del ágora.',
+        'About 15 minutes downhill: leave through the Propylaea, pass the rock of the Areopagus and follow the path to the Agora entrance.',
+        'Circa 15 minuti in discesa: esci dai Propilei, passa accanto alla roccia dell’Areopago e segui il sentiero fino all’ingresso dell’agorà.']},
+      {monument: 'Torre de los Vientos', at: [37.9743, 23.7267], walk: [
+        'Unos 8 minutos por la calle Polygnótou, entre tabernas, hasta el ágora romana.',
+        'About 8 minutes along Polygnotou Street, past tavernas, to the Roman Agora.',
+        'Circa 8 minuti per via Polygnotou, tra taverne, fino all’agorà romana.']},
+      {monument: 'Biblioteca de Adriano', at: [37.9757, 23.7259], walk: [
+        'A 3 minutos por la calle Áreos. El recorrido termina en la plaza de Monastiraki, con metro y el mercado de pulgas.',
+        '3 minutes along Areos Street. The walk ends in Monastiraki Square, with the metro and the flea market.',
+        'A 3 minuti per via Areos. Il percorso finisce in piazza Monastiraki, con la metro e il mercato delle pulci.']}
+    ]
   }
 ];
