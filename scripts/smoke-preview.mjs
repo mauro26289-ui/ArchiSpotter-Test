@@ -97,6 +97,15 @@ const report = await page.evaluate(async () => {
     const expected = entry.groups.flat().length;
     counts.foodCities++; counts.dishes += dishes;
     if (dishes !== expected) problems.push(`${key}: ${dishes} dishes shown, ${expected} in the catalog`);
+    if ((entry.venues || []).length) {  // food map: one pin per place, positions saved in the app
+      const open = pick('Abrir mapa');
+      if (!open) problems.push(`${key}: no food map button`);
+      else {
+        open.click(); await wait(400);
+        const pins = host.querySelectorAll('.food-map path.leaflet-interactive').length;
+        if (pins !== entry.venues.length) problems.push(`${key}: ${pins} pins on the food map for ${entry.venues.length} places`);
+      }
+    }
     for (const img of host.querySelectorAll('img')) {  // photos are lazy: fetch them instead of waiting for layout
       const src = img.getAttribute('src') || '';
       if (!src.startsWith('./')) continue;

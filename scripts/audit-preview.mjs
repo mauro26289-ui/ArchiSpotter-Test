@@ -145,6 +145,19 @@ if(fs.existsSync(coverFile)){
   assert(Boolean(cover.source&&cover.artist&&cover.license),`City cover without credit: ${city}`);
  }
 }
+// The app must open offline: no scripts or styles from other sites in index.html.
+for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]*\shref)="(https?:[^"]+)"/g))
+ if(!/^https:\/\/fonts\.googleapis\.com\//.test(m[1]))errors.push(`Loaded from another site (breaks offline use): ${m[1]}`);
+// Food-guide places: a map position looked up once (scripts/food-coordinates.mjs).
+{
+ const foodCtx={window:{}};vm.createContext(foodCtx);
+ for(const file of ['assets/data/food-catalog.js','assets/data/food-places.js'])
+  vm.runInContext(fs.readFileSync(path.join(preview,file),'utf8'),foodCtx,{filename:file});
+ const places=foodCtx.window.ArchiSpotterFoodPlaces||{};
+ for(const [key,entry] of Object.entries(foodCtx.window.ArchiSpotterFoodCatalog||{}))
+  for(const [n,venue] of (entry.venues||[]).entries())
+   if(!(entry.fixed||[])[n]&&!places[key]?.[venue[1]])warnings.push(`Food place without map position: ${key} ${venue[0]}`);
+}
 assert(names.length>=51,`Unexpected monument count: ${names.length}`);
 console.log(`Preview QA: ${names.length} monuments, ${Object.keys(editorial).length} editorial entries, ${scripts.length} local scripts`);
 for(const message of warnings)console.warn('WARNING:',message);
