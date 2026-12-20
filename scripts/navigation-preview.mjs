@@ -156,6 +156,49 @@ if ((await page.evaluate(() => document.querySelectorAll('#settings-page-body h4
 await systemBack(); await systemBack(); await expect('System back from Ajustes', {tab: 'explore'});
 if (await page.evaluate(() => history.state?.archispotter) !== 0) errors.push('History is not back at the first screen');
 
+// Home search: dishes, civilizations and monuments are found, and each result opens its page.
+const searchFor = async q => { await page.fill('#travel-search', q); await pause(250);
+  return page.evaluate(() => [...document.querySelectorAll('#travel-search-results .search-group')].map(g => ({title: g.querySelector('h3').textContent,
+    items: [...g.querySelectorAll('.search-result b')].map(b => b.textContent)}))); };
+let found = await searchFor('carbonara');
+if (!found.some(g => g.items.includes('Carbonara'))) errors.push('Search did not find the dish Carbonara');
+await tap('#travel-search-results .search-dish');
+await expect('Dish from the search', {tab: 'travel', food: 2});
+if (!(await page.evaluate(() => [...document.querySelectorAll('#travel-preview .food-dish')].some(c => c.textContent.includes('Carbonara'))))) errors.push('The dish page does not show Carbonara');
+await tap('[data-tab="explore"]');
+found = await searchFor('griegos');
+if (found[0]?.title !== 'Rutas y civilizaciones' || !found[0].items.includes('Griegos')) errors.push(`Search for griegos starts with ${JSON.stringify(found[0])}`);
+if (!found.some(g => g.items.includes('Partenón'))) errors.push('Search for griegos does not list the Parthenon');
+await tap('#travel-search-results .search-theme');
+const themed = await page.evaluate(() => ({theme: document.querySelector('.routes-theme[aria-pressed="true"]')?.textContent, cards: document.querySelectorAll('.route-card').length}));
+if (themed.theme !== 'Griegos' || !themed.cards) errors.push(`Theme from the search: ${JSON.stringify(themed)}`);
+await tap('[data-tab="explore"]');
+found = await searchFor('colosseum');
+await tap('#travel-search-results .search-monument');
+await expect('Monument from the search', {tab: 'explore', explore: 'monument-detail'});
+await tap('[data-tab="explore"]');
+found = await searchFor('xyzzy');
+if (found.length || !(await page.evaluate(() => !!document.querySelector('#travel-search-results .search-empty')))) errors.push('Search with no match shows no message');
+await page.fill('#travel-search', ''); await pause(250);
+if (await page.evaluate(() => !document.getElementById('travel-search-results').hidden || document.querySelector('.countries-grid').offsetParent === null)) errors.push('Clearing the search does not bring the home screen back');
+
+// Quick taps: history.go() is asynchronous, and the app must never step back past its first screen.
+const fresh = await context.newPage();
+await fresh.goto(base + 'index.html');
+await fresh.waitForFunction(() => document.body.classList.contains('is-in-app'), null, {timeout: 15000});
+try {
+  await fresh.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    for (let k = 0; k < 25; k++) for (const b of document.querySelectorAll('.countries-grid [data-country]')) {
+      document.getElementById('country-back').click(); b.click(); await wait(k % 3 * 8);
+      const open = document.querySelector('#country-cities .city-open');
+      if (open) { open.click(); await wait(k % 2 * 5); document.getElementById('city-back').click(); }
+    }
+  });
+  await fresh.waitForTimeout(800);
+  if (!(await fresh.evaluate(() => location.pathname.endsWith('index.html') || location.pathname.endsWith('/')))) errors.push('Quick taps left the app');
+} catch (e) { errors.push(`Quick taps left the app: ${e.message.split('\n')[0]}`); }
+
 await browser.close();
 server.close();
 for (const e of errors) console.error('ERROR:', e);

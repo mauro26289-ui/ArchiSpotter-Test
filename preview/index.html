@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="Dimmi Prueba" />
   <title>Dimmi · Vista de prueba</title>
   <link rel="stylesheet" href="./assets/vendor/fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="./assets/css/app.css?v=about-1" />
+  <link rel="stylesheet" href="./assets/css/app.css?v=search-1" />
   <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css?v=1.9.4" />
   <link rel="stylesheet" href="./assets/css/map.css?v=travel-mate-map-1" />
   <link rel="stylesheet" href="./assets/css/gallery.css?v=mod3" />
@@ -134,7 +134,8 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
             <div class="hero-copy"><span class="eyebrow" data-i18n="explore">Explorar</span><h2 data-i18n="discoverTitle">Descubre la arquitectura</h2></div>
           </div>
           <section class="travel-welcome" aria-label="Travel Mate">
-  <div class="travel-search"><input id="travel-search" type="search" placeholder="Busca un país, ciudad o destino" aria-label="Busca un país, ciudad o destino"></div>
+  <div class="travel-search"><input id="travel-search" type="search" placeholder="Busca ciudades, monumentos, platos o civilizaciones" aria-label="Busca ciudades, monumentos, platos o civilizaciones" autocomplete="off" enterkeyhint="search"></div>
+  <div id="travel-search-results" class="search-results" aria-live="polite" hidden></div>
   <div class="travel-shortcuts">
     <button type="button" data-travel="plan"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#626c43" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg><b>Planear mi viaje</b></button>
     <button type="button" data-travel="food"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#a84e30" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 2-5 6-5 10h5M20 3v18"/></svg><b>Gastronomía</b></button>
@@ -293,7 +294,7 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
   <script src="./assets/js/photos.js?v=gallery-variable-count-20261123" defer></script>
   <script src="./assets/data/city-food.js?v=stage24" defer></script>
   <script src="./assets/js/storage.js?v=stage5-shared-storage-1" defer></script>
-  <script src="./assets/js/navigation.js?v=routes-1" defer></script>
+  <script src="./assets/js/navigation.js?v=search-1" defer></script>
   <script src="./assets/data/editorial.js?v=stage35-audited32-33" defer></script>
   <script src="./assets/js/monuments.js?v=routes-1" defer></script>
   <script src="./assets/data/restored-monuments.js?v=restored-3-1" defer></script>
@@ -315,10 +316,11 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
   <script src="./assets/data/travel-climate.js?v=2"></script>
 <script src="./assets/data/food-catalog.js?v=14" defer></script>
 <script src="./assets/data/food-places.js?v=944d2261" defer></script>
-<script src="./assets/js/food-guide.js?v=18" defer></script>
+<script src="./assets/js/food-guide.js?v=19" defer></script>
 <script src="./assets/data/routes.js?v=2" defer></script>
-<script src="./assets/js/routes.js?v=2" defer></script>
-<script src="./assets/js/travel-welcome.js?v=routes-1" defer></script>
+<script src="./assets/js/routes.js?v=3" defer></script>
+<script src="./assets/js/search.js?v=1" defer></script>
+<script src="./assets/js/travel-welcome.js?v=search-1" defer></script>
 <!-- dev-only --><script src="./assets/js/dev-city.js?v=3" defer></script><!-- /dev-only -->
 <script src="./assets/data/privacy.js?v=3" defer></script>
 <script src="./assets/js/info-pages.js?v=3" defer></script>

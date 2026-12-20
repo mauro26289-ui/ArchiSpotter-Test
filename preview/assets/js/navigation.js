@@ -149,7 +149,7 @@ window.ArchiSpotterNavigation = (function () {
     if(!button)return false;
     document.getElementById(button).click();return true;
   }
-  var historyDepth=0,ignoredPops=0,lastKey='home',lastDepth=0,scrollBefore=0,scrolls={},syncTimer=null;
+  var historyDepth=0,ignoredPops=0,goPending=null,lastKey='home',lastDepth=0,scrollBefore=0,scrolls={},syncTimer=null;
   function scroller(){return document.querySelector('.app-content');}
   function travelBackLabel(){
     var b=document.getElementById('travel-preview-close');if(!b)return;
@@ -161,9 +161,12 @@ window.ArchiSpotterNavigation = (function () {
   function sync(){
     syncTimer=null;
     if(!document.body.classList.contains('is-in-app'))return;
+    /* history.go() is asynchronous: until its popstate arrives no other entry is added or removed, or quick
+       taps could send the browser back past the first screen (out of the app). */
+    if(goPending)return;
     var s=screen(),sc=scroller();
     if(s.depth>historyDepth){while(historyDepth<s.depth){historyDepth++;history.pushState({archispotter:historyDepth},'');}}
-    else if(s.depth<historyDepth){ignoredPops++;history.go(s.depth-historyDepth);historyDepth=s.depth;}
+    else if(s.depth<historyDepth){go(s.depth-historyDepth);historyDepth=s.depth;}
     if(s.key!==lastKey){
       if(s.depth>lastDepth)scrolls[lastKey]=scrollBefore;
       else if(s.depth<lastDepth&&scrolls[s.key]!=null){
@@ -175,12 +178,17 @@ window.ArchiSpotterNavigation = (function () {
     }
     travelBackLabel();
   }
+  function go(delta){
+    ignoredPops++;
+    goPending=setTimeout(function(){goPending=null;ignoredPops=0;later();},600);  // in case the popstate never comes
+    history.go(delta);
+  }
   function later(){if(syncTimer===null)syncTimer=setTimeout(sync,0);}
   function remember(){var sc=scroller();if(sc&&syncTimer===null)scrollBefore=sc.scrollTop;}
   function onPop(e){
-    if(ignoredPops){ignoredPops--;return;}
+    if(ignoredPops){ignoredPops--;if(!ignoredPops&&goPending){clearTimeout(goPending);goPending=null;later();}return;}
     var depth=(e.state&&e.state.archispotter)||0;
-    if(depth>historyDepth){ignoredPops++;history.go(historyDepth-depth);return;}  // browser forward: stay
+    if(depth>historyDepth){go(historyDepth-depth);return;}  // browser forward: stay
     historyDepth=depth;
     remember();
     back();
