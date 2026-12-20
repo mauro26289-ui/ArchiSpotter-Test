@@ -43,8 +43,8 @@ window.ArchiSpotterNavigation = (function () {
     if(e.touches.length!==1||!document.body.classList.contains('is-in-app'))return;
     if(e.touches[0].clientX>32)return;
     if(e.target.closest('#photo-viewer, input, textarea, select, [contenteditable="true"]'))return;
-    var special=currentTab==='settings'?document.getElementById('view-settings'):currentTab==='travel'&&window.ArchiSpotterFood&&window.ArchiSpotterFood.canBack()?document.querySelector('#travel-preview .food-guide'):null;
-    if(special){gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,started:false,panel:special,scroll:document.querySelector('.app-content'),action:currentTab==='settings'?(visible('settings-page')?function(){document.getElementById('settings-page-back').click();}:closeSettings):window.ArchiSpotterFood.back};return;}
+    var special=currentTab==='settings'?document.getElementById('view-settings'):currentTab==='travel'&&window.ArchiSpotterTravel&&window.ArchiSpotterTravel.canBack()?document.querySelector('#travel-preview .food-guide, #travel-preview .routes-guide'):null;
+    if(special){gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,started:false,panel:special,scroll:document.querySelector('.app-content'),action:currentTab==='settings'?(visible('settings-page')?function(){document.getElementById('settings-page-back').click();}:closeSettings):window.ArchiSpotterTravel.back};return;}
     if(currentTab==='travel'){gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,started:false,panel:document.getElementById('view-travel'),scroll:document.querySelector('.app-content'),action:function(){document.getElementById('travel-preview-close').click();}};return;}
     if(!visible('view-explore'))return;
     var panel=visible('monument-detail')?document.getElementById('monument-detail'):
@@ -129,7 +129,7 @@ window.ArchiSpotterNavigation = (function () {
       else if(shown('country-detail')){key='country:'+document.getElementById('country-detail').getAttribute('data-selected');depth=1;}
       else{key='home';depth=0;}
     }else if(currentTab==='travel'){
-      var level=window.ArchiSpotterFood&&window.ArchiSpotterFood.level?window.ArchiSpotterFood.level():0;
+      var level=window.ArchiSpotterTravel&&window.ArchiSpotterTravel.level?window.ArchiSpotterTravel.level():0;
       key='travel:'+(window.ArchiSpotterTravel&&window.ArchiSpotterTravel.active?window.ArchiSpotterTravel.active():'')+':'+level;depth=1+level;
     }else{key=currentTab;depth=1;if(currentTab==='settings'&&shown('settings-page')){key+=':page';depth=2;}}
     if(shown('photo-viewer')){key+='+photo';depth++;}
@@ -140,7 +140,7 @@ window.ArchiSpotterNavigation = (function () {
     if(currentTab==='settings'&&shown('settings-page')){document.getElementById('settings-page-back').click();return true;}
     if(currentTab==='settings'){closeSettings();return true;}
     if(currentTab==='travel'){
-      if(window.ArchiSpotterFood&&window.ArchiSpotterFood.canBack())window.ArchiSpotterFood.back();
+      if(window.ArchiSpotterTravel&&window.ArchiSpotterTravel.canBack())window.ArchiSpotterTravel.back();
       else document.getElementById('travel-preview-close').click();
       return true;
     }
@@ -153,9 +153,10 @@ window.ArchiSpotterNavigation = (function () {
   function scroller(){return document.querySelector('.app-content');}
   function travelBackLabel(){
     var b=document.getElementById('travel-preview-close');if(!b)return;
-    var level=window.ArchiSpotterFood&&window.ArchiSpotterFood.level&&currentTab==='travel'?window.ArchiSpotterFood.level():0;
-    var words={es:['Volver al inicio','Volver a países','Volver a ciudades'],en:['Back to home','Back to countries','Back to cities'],it:['Torna alla home','Torna ai paesi','Torna alle città']}[document.documentElement.lang]||null;
-    if(words)b.textContent='← '+words[level];
+    var level=window.ArchiSpotterTravel&&window.ArchiSpotterTravel.level&&currentTab==='travel'?window.ArchiSpotterTravel.level():0;
+    var routes=window.ArchiSpotterTravel&&window.ArchiSpotterTravel.active()==='history';
+    var words={es:['Volver al inicio','Volver a países','Volver a ciudades','Volver a las rutas'],en:['Back to home','Back to countries','Back to cities','Back to routes'],it:['Torna alla home','Torna ai paesi','Torna alle città','Torna agli itinerari']}[document.documentElement.lang]||null;
+    if(words)b.textContent='← '+words[routes&&level?3:level];
   }
   function sync(){
     syncTimer=null;
