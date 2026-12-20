@@ -145,9 +145,10 @@ if(fs.existsSync(coverFile)){
   assert(Boolean(cover.source&&cover.artist&&cover.license),`City cover without credit: ${city}`);
  }
 }
-// The app must open offline: no scripts or styles from other sites in index.html.
+// The app must open offline and not tell other sites who opens it: no scripts, styles or fonts from
+// other sites in index.html.
 for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]*\shref)="(https?:[^"]+)"/g))
- if(!/^https:\/\/fonts\.googleapis\.com\//.test(m[1]))errors.push(`Loaded from another site (breaks offline use): ${m[1]}`);
+ errors.push(`Loaded from another site (breaks offline use): ${m[1]}`);
 // Food-guide places: a map position looked up once (scripts/food-coordinates.mjs).
 {
  const foodCtx={window:{}};vm.createContext(foodCtx);
@@ -157,6 +158,16 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
  for(const [key,entry] of Object.entries(foodCtx.window.ArchiSpotterFoodCatalog||{}))
   for(const [n,venue] of (entry.venues||[]).entries())
    if(!(entry.fixed||[])[n]&&!places[key]?.[venue[1]])warnings.push(`Food place without map position: ${key} ${venue[0]}`);
+}
+// Privacy policy (Ajustes > Privacidad and privacy.html, the address for the app stores).
+{
+ const ctx={window:{}};vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/privacy.js'),'utf8'),ctx);
+ const policy=ctx.window.ArchiSpotterPrivacy||{};
+ for(const lang of ['es','en','it'])assert(policy[lang]?.sections?.length>=5&&policy[lang].sections.every(s=>s.length>=2&&s.every(Boolean)),`Privacy policy incomplete in ${lang}`);
+ assert(/^\d{4}-\d{2}-\d{2}$/.test(policy.updated||''),'Privacy policy needs its update date');
+ assert(fs.existsSync(path.join(preview,'privacy.html')),'Missing privacy.html');
+ if(!policy.contact)warnings.push('Privacy policy without a contact address (the stores ask for one)');
 }
 assert(names.length>=51,`Unexpected monument count: ${names.length}`);
 console.log(`Preview QA: ${names.length} monuments, ${Object.keys(editorial).length} editorial entries, ${scripts.length} local scripts`);

@@ -1,0 +1,143 @@
+/* Ajustes > Créditos y licencias, and Ajustes > Privacidad.
+   The credits are built when the page opens from the data the app already carries (monument
+   galleries, opening photos, city and country covers, dish photos), so new photos appear by themselves. */
+window.ArchiSpotterInfo = (function () {
+  var T = {
+    es: {settings: '← Volver a Ajustes', credits: 'Créditos y licencias', privacy: 'Privacidad',
+      intro: 'ArchiSpotter usa fotografías, mapas, tipografías y programas de otras personas. Gracias a todas ellas. Toca una sección para ver el detalle.',
+      monuments: 'Fotografías de monumentos', splash: 'Fotos de inicio', cities: 'Portadas de ciudades', countries: 'Portadas de países',
+      food: 'Gastronomía', maps: 'Mapas', software: 'Tipografías y programas', texts: 'Textos y audio', own: 'Foto propia de ArchiSpotter',
+      original: 'original', unsplash: 'Las demás portadas de ciudades y países son de Unsplash (Licencia de Unsplash).',
+      textsBody: ['Textos de ArchiSpotter.', 'Audioguías con la voz del dispositivo; algunas grabaciones se generaron con ElevenLabs.'],
+      mapsBody: 'Mapa base de CARTO (Voyager). Datos del mapa © colaboradores de OpenStreetMap, con licencia ODbL.'},
+    en: {settings: '← Back to Settings', credits: 'Credits and licenses', privacy: 'Privacy',
+      intro: 'ArchiSpotter uses photographs, maps, fonts and software by other people. Thanks to all of them. Tap a section to see the details.',
+      monuments: 'Monument photographs', splash: 'Opening photos', cities: 'City covers', countries: 'Country covers',
+      food: 'Food', maps: 'Maps', software: 'Fonts and software', texts: 'Texts and audio', own: 'ArchiSpotter’s own photo',
+      original: 'original', unsplash: 'The other city and country covers are from Unsplash (Unsplash License).',
+      textsBody: ['Texts by ArchiSpotter.', 'Audio guides use the device’s voice; some recordings were generated with ElevenLabs.'],
+      mapsBody: 'Base map by CARTO (Voyager). Map data © OpenStreetMap contributors, under the ODbL license.'},
+    it: {settings: '← Torna alle Impostazioni', credits: 'Crediti e licenze', privacy: 'Privacy',
+      intro: 'ArchiSpotter usa fotografie, mappe, caratteri e programmi di altre persone. Grazie a tutte. Tocca una sezione per vedere i dettagli.',
+      monuments: 'Fotografie dei monumenti', splash: 'Foto iniziali', cities: 'Copertine delle città', countries: 'Copertine dei paesi',
+      food: 'Gastronomia', maps: 'Mappe', software: 'Caratteri e programmi', texts: 'Testi e audio', own: 'Foto originale di ArchiSpotter',
+      original: 'originale', unsplash: 'Le altre copertine di città e paesi sono di Unsplash (Licenza Unsplash).',
+      textsBody: ['Testi di ArchiSpotter.', 'Le audioguide usano la voce del dispositivo; alcune registrazioni sono state generate con ElevenLabs.'],
+      mapsBody: 'Mappa di base di CARTO (Voyager). Dati della mappa © contributori di OpenStreetMap, con licenza ODbL.'}
+  };
+  var SOFTWARE = [
+    ['Fraunces', 'The Fraunces Project Authors', 'SIL Open Font License 1.1', 'https://openfontlicense.org'],
+    ['Inter', 'The Inter Project Authors', 'SIL Open Font License 1.1', 'https://openfontlicense.org'],
+    ['Leaflet 1.9.4', 'Volodymyr Agafonkin', 'BSD 2-Clause', 'https://github.com/Leaflet/Leaflet/blob/main/LICENSE']
+  ];
+  function lang() { return T[document.documentElement.lang] ? document.documentElement.lang : 'es'; }
+  function el(tag, text, cls, parent) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; if (parent) parent.append(e); return e; }
+  function link(text, href, parent) {
+    if (!href) return el('span', text, '', parent);
+    var a = el('a', text, '', parent); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
+  }
+  function pexelsAuthor(photo) {  // older Pexels records keep the author only in the file name
+    var m = /^pexels-(.+?)(?:-\d+)?-\d+\.\w+$/.exec(photo.file || '');
+    return m ? m[1].replace(/-/g, ' ') : '';
+  }
+  function line(list, label, photo, t) {
+    var li = el('li', '', '', list);
+    if (label) el('b', label + ' · ', '', li);
+    if (photo.own) { li.append(t.own); return; }
+    var artist = photo.artist || photo.author || pexelsAuthor(photo) || (/pexels/.test(photo.source || '') ? 'Pexels' : '');
+    li.append(artist ? artist + ' · ' : '');
+    link(photo.license || '', photo.licenseUrl, li);
+    var source = photo.source || photo.original;
+    if (source) { li.append(' · '); link(t.original, source, li); }
+  }
+  function section(host, title, count) {
+    var d = el('details', '', 'info-section', host);
+    el('summary', title + (count ? ' (' + count + ')' : ''), '', d);
+    return d;
+  }
+  function credits(host) {
+    var t = T[lang()], idx = {es: 0, en: 1, it: 2}[lang()];
+    el('p', t.intro, 'info-intro', host);
+    var pairs = window.ArchiSpotterPhotoPairs || {};
+    var names = Object.keys(pairs).filter(function (n) { return (pairs[n] || []).length; }).sort(function (a, b) { return a.localeCompare(b); });
+    var total = names.reduce(function (n, k) { return n + pairs[k].length; }, 0);
+    var mon = section(host, t.monuments, total);
+    names.forEach(function (name) {
+      el('h4', name, '', mon);
+      var list = el('ul', '', 'info-list', mon);
+      pairs[name].forEach(function (photo) { line(list, '', photo, t); });
+    });
+    var splash = window.ArchiSpotterSplash || [];
+    var sp = section(host, t.splash, splash.length), spList = el('ul', '', 'info-list', sp);
+    splash.forEach(function (p) { line(spList, (p.label || [])[idx] || '', p.artist === 'ArchiSpotter' && !p.source ? {own: true} : p, t); });
+    var covers = window.ArchiSpotterCityCovers || {}, coverNames = Object.keys(covers).sort();
+    var ci = section(host, t.cities, coverNames.length), ciList = el('ul', '', 'info-list', ci);
+    coverNames.forEach(function (c) { line(ciList, c, covers[c], t); });
+    el('p', t.unsplash, 'info-note', ci);
+    var catalog = window.ArchiSpotterMonumentCatalog || {};
+    var countryPhotos = Object.keys(catalog).map(function (k) { return catalog[k]; }).filter(function (e) { return e.countryPhoto; });
+    var co = section(host, t.countries, countryPhotos.length), coList = el('ul', '', 'info-list', co);
+    countryPhotos.forEach(function (e) { line(coList, (e.countryNames || [])[idx] || e.country, e.countryPhoto, t); });
+    el('p', t.unsplash, 'info-note', co);
+    var food = window.ArchiSpotterFoodCatalog || {}, foodKeys = Object.keys(food);
+    var foodTotal = foodKeys.reduce(function (n, k) { return n + (food[k].photos || []).filter(Boolean).length; }, 0);
+    var fo = section(host, t.food, foodTotal);
+    foodKeys.forEach(function (k) {
+      var entry = food[k], photos = (entry.photos || []), dishes = [].concat.apply([], entry.groups || []);
+      if (!photos.filter(Boolean).length) return;
+      el('h4', (entry.names || [])[idx] || entry.city || k.split('|')[1], '', fo);
+      var list = el('ul', '', 'info-list', fo);
+      photos.forEach(function (p, n) { if (p) line(list, dishes[n] || '', p, t); });
+    });
+    var ma = section(host, t.maps); el('p', t.mapsBody, 'info-note', ma);
+    var so = section(host, t.software), soList = el('ul', '', 'info-list', so);
+    SOFTWARE.forEach(function (s) { var li = el('li', '', '', soList); el('b', s[0] + ' · ', '', li); li.append(s[1] + ' · '); link(s[2], s[3], li); });
+    var te = section(host, t.texts); t.textsBody.forEach(function (p) { el('p', p, 'info-note', te); });
+  }
+  function privacy(host, language) {
+    var data = window.ArchiSpotterPrivacy || {}, text = data[language || lang()] || data.es;
+    if (!text) return;
+    el('p', text.updatedLabel + ': ' + data.updated, 'info-intro', host);
+    text.sections.forEach(function (s) {
+      el('h4', s[0], '', host);
+      s.slice(1).forEach(function (p) { el('p', p, 'info-note', host); });
+    });
+    if (data.contact) { var p = el('p', text.contactLabel + ': ', 'info-note', host); link(data.contact, 'mailto:' + data.contact, p); }
+  }
+  var page = null;
+  function open(kind) {
+    var view = document.getElementById('view-settings'), box = document.getElementById('settings-page');
+    if (!view || !box) return;
+    var t = T[lang()];
+    page = kind;
+    [].forEach.call(view.children, function (child) { if (child !== box && !child.hidden) { child.hidden = true; child.setAttribute('data-info-hid', ''); } });
+    box.hidden = false;
+    document.getElementById('settings-page-back').textContent = t.settings;
+    document.getElementById('settings-page-title').textContent = kind === 'credits' ? t.credits : (window.ArchiSpotterPrivacy || {})[lang()] ? window.ArchiSpotterPrivacy[lang()].title : t.privacy;
+    var body = document.getElementById('settings-page-body');
+    body.replaceChildren();
+    if (kind === 'credits') credits(body); else privacy(body);
+    document.querySelector('.app-content').scrollTop = 0;
+  }
+  function close() {
+    var view = document.getElementById('view-settings'), box = document.getElementById('settings-page');
+    if (!view || !box || box.hidden) return;
+    page = null;
+    box.hidden = true;
+    [].forEach.call(view.querySelectorAll('[data-info-hid]'), function (child) { child.hidden = false; child.removeAttribute('data-info-hid'); });
+  }
+  function labels() {
+    var t = T[lang()];
+    [].forEach.call(document.querySelectorAll('[data-settings-page]'), function (b) { b.textContent = t[b.getAttribute('data-settings-page')] + ' ›'; });
+    if (page) open(page);
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('[data-settings-page]'), function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-settings-page')); }); });
+    var back = document.getElementById('settings-page-back');
+    if (back) back.addEventListener('click', close);
+    labels();
+    new MutationObserver(labels).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+    document.addEventListener('archispotter:tab', function (e) { if (e.detail !== 'settings') close(); });
+  });
+  return {open: open, close: close, isOpen: function () { return page !== null; }, privacy: privacy};
+})();

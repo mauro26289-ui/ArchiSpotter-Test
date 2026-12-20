@@ -623,3 +623,19 @@ html.is-in-app:has(#view-travel:not([hidden])),html.is-in-app:has(#view-travel:n
 #view-travel .travel-soon-tags {list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;}
 #view-travel .travel-soon-tags li {padding:6px 12px;border-radius:999px;background:#ebe2d3;color:#6b5a48;font:500 13px Inter,sans-serif;}
 .saved-empty-action {display:block;margin:4px auto 0;}
+/* Ajustes: Créditos y licencias, Privacidad. */
+.settings-links {display:flex;flex-direction:column;gap:2px;padding:6px 18px;}
+.settings-link {display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px 0;color:#543b2b;font:500 15px Inter,sans-serif;cursor:pointer;}
+.settings-link + .settings-link {border-top:1px solid #eadcc8;}
+.settings-page-back {display:block;border:0;background:transparent;color:#626c43;padding:8px 0 14px;font:500 14px Inter,sans-serif;cursor:pointer;}
+.settings-page h2 {font:600 30px/1.2 Fraunces,Georgia,serif;color:#543b2b;margin:0 0 12px;}
+.settings-page .info-intro {color:#75634f;font:14px/1.55 Inter,sans-serif;margin:0 0 14px;}
+.settings-page h4 {font:600 15px/1.35 Inter,sans-serif;color:#543b2b;margin:16px 0 6px;}
+.settings-page .info-note {color:#5f4e3e;font:14px/1.6 Inter,sans-serif;margin:6px 0;}
+.settings-page .info-section {background:#fffaf2;border:1px solid #eadcc8;border-radius:14px;padding:0 16px;margin:0 0 10px;}
+.settings-page .info-section summary {padding:14px 0;font:600 15px Inter,sans-serif;color:#543b2b;cursor:pointer;}
+.settings-page .info-section[open] {padding-bottom:12px;}
+.settings-page .info-list {list-style:none;padding:0;margin:0;}
+.settings-page .info-list li {font:13px/1.5 Inter,sans-serif;color:#5f4e3e;padding:3px 0;overflow-wrap:anywhere;}
+.settings-page .info-list a, .settings-page .info-note a {color:#a84e30;}
+#view-settings > [data-info-hid] {display:none !important;}
