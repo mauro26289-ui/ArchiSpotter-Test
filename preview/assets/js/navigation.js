@@ -44,7 +44,7 @@ window.ArchiSpotterNavigation = (function () {
     if(e.touches[0].clientX>32)return;
     if(e.target.closest('#photo-viewer, input, textarea, select, [contenteditable="true"]'))return;
     var special=currentTab==='settings'?document.getElementById('view-settings'):currentTab==='travel'&&window.ArchiSpotterFood&&window.ArchiSpotterFood.canBack()?document.querySelector('#travel-preview .food-guide'):null;
-    if(special){gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,started:false,panel:special,scroll:document.querySelector('.app-content'),action:currentTab==='settings'?closeSettings:window.ArchiSpotterFood.back};return;}
+    if(special){gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,started:false,panel:special,scroll:document.querySelector('.app-content'),action:currentTab==='settings'?(visible('settings-page')?function(){document.getElementById('settings-page-back').click();}:closeSettings):window.ArchiSpotterFood.back};return;}
     if(currentTab==='travel'){gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,started:false,panel:document.getElementById('view-travel'),scroll:document.querySelector('.app-content'),action:function(){document.getElementById('travel-preview-close').click();}};return;}
     if(!visible('view-explore'))return;
     var panel=visible('monument-detail')?document.getElementById('monument-detail'):
@@ -131,12 +131,13 @@ window.ArchiSpotterNavigation = (function () {
     }else if(currentTab==='travel'){
       var level=window.ArchiSpotterFood&&window.ArchiSpotterFood.level?window.ArchiSpotterFood.level():0;
       key='travel:'+(window.ArchiSpotterTravel&&window.ArchiSpotterTravel.active?window.ArchiSpotterTravel.active():'')+':'+level;depth=1+level;
-    }else{key=currentTab;depth=1;}
+    }else{key=currentTab;depth=1;if(currentTab==='settings'&&shown('settings-page')){key+=':page';depth=2;}}
     if(shown('photo-viewer')){key+='+photo';depth++;}
     return {key:key,depth:depth};
   }
   function back(){
     if(shown('photo-viewer')){document.getElementById('photo-viewer-close').click();return true;}
+    if(currentTab==='settings'&&shown('settings-page')){document.getElementById('settings-page-back').click();return true;}
     if(currentTab==='settings'){closeSettings();return true;}
     if(currentTab==='travel'){
       if(window.ArchiSpotterFood&&window.ArchiSpotterFood.canBack())window.ArchiSpotterFood.back();

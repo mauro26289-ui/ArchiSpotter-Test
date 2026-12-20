@@ -104,6 +104,24 @@ if (await page.evaluate(() => document.getElementById('photo-viewer').hidden)) e
 await systemBack();
 if (!(await page.evaluate(() => document.getElementById('photo-viewer').hidden))) errors.push('System back did not close the photo viewer');
 await expect('After closing the photo viewer', {tab: 'explore', explore: 'country-overview'});
+// Ajustes > Créditos: every photo the app carries is credited; the system back returns to Ajustes.
+await tap('[data-tab="settings"]'); await tap('[data-settings-page="credits"]');
+const credits = await page.evaluate(() => {
+  const count = obj => Object.values(obj || {}).reduce((n, list) => n + list.length, 0);
+  const food = Object.values(window.ArchiSpotterFoodCatalog || {}).reduce((n, e) => n + (e.photos || []).filter(Boolean).length, 0);
+  const want = count(window.ArchiSpotterPhotoPairs) + (window.ArchiSpotterSplash || []).length + Object.keys(window.ArchiSpotterCityCovers || {}).length +
+    Object.values(window.ArchiSpotterMonumentCatalog || {}).filter(e => e.countryPhoto).length + food;
+  const lines = [...document.querySelectorAll('#settings-page .info-list li')];
+  return {want, got: lines.length - 3, empty: lines.filter(li => !li.textContent.replace(/[·\s]/g, '')).length};
+});
+if (credits.got !== credits.want) errors.push(`Credits list ${credits.got} photos, the app carries ${credits.want}`);
+if (credits.empty) errors.push(`${credits.empty} empty credit lines`);
+await systemBack();
+if (!(await page.evaluate(() => document.getElementById('settings-page').hidden))) errors.push('System back did not close the credits page');
+await expect('System back from the credits page', {tab: 'settings'});
+await tap('[data-settings-page="privacy"]');
+if ((await page.evaluate(() => document.querySelectorAll('#settings-page-body h4').length)) < 5) errors.push('Privacy page is empty');
+await systemBack(); await systemBack(); await expect('System back from Ajustes', {tab: 'explore'});
 if (await page.evaluate(() => history.state?.archispotter) !== 0) errors.push('History is not back at the first screen');
 
 await browser.close();
