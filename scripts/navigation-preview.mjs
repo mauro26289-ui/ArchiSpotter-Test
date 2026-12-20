@@ -197,6 +197,10 @@ await tap('[data-travel="plan"]');
 await run(() => [...document.querySelectorAll('#travel-preview .planner-country-toggle')].find(b => b.textContent.startsWith('Grecia')).click());
 await run(() => [...document.querySelectorAll('#travel-preview .planner-city')].find(b => b.textContent.startsWith('Atenas')).click());
 await run(() => document.querySelector('#travel-preview .planner-next').click());
+// Dates step: no empty rows, one flights link, Athens climate shown.
+const dates = await page.evaluate(() => ({empty: [...document.querySelectorAll('#travel-preview .planner-calendar dd')].filter(d => d.textContent === 'Sin datos verificados').length,
+  flights: document.querySelectorAll('#travel-preview .planner-flights').length, climate: /°C/.test(document.querySelector('#travel-preview .planner-calendar')?.textContent || '')}));
+if (dates.empty || dates.flights !== 1 || !dates.climate) errors.push(`Dates step: ${JSON.stringify(dates)}`);
 await run(() => document.querySelector('#travel-preview .planner-next').click());
 await run(() => document.querySelector('#travel-preview .plan-route-add')?.click());
 const picked = await page.evaluate(() => ({cards: document.querySelectorAll('#travel-preview .plan-pick').length, on: document.querySelectorAll('#travel-preview .plan-pick[aria-pressed="true"]').length}));
