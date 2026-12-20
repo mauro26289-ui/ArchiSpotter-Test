@@ -172,6 +172,19 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
 // Historia y patrimonio routes: every stop is a monument the app has in that city, near where it is,
 // and within walking distance of the previous one.
 {
+// Climate (Planear mi viaje): 12 months of min/max temperature and rain, a source page and a label for every city.
+{
+ const ctx={window:{}};vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/travel-climate.js'),'utf8'),ctx);
+ for(const [key,c] of Object.entries(ctx.window.ArchiSpotterClimate||{})){
+  const twelve=v=>Array.isArray(v)&&v.length===12&&v.every(n=>typeof n==='number'&&Number.isFinite(n));
+  assert(twelve(c.min)&&twelve(c.max)&&twelve(c.rain),`Climate ${key}: min, max and rain need 12 numbers`);
+  if(twelve(c.min)&&twelve(c.max))c.min.forEach((n,m)=>assert(n<=c.max[m]&&n>-40&&c.max[m]<50,`Climate ${key}: month ${m+1} min ${n} / max ${c.max[m]}`));
+  if(twelve(c.rain))assert(c.rain.every(n=>n>=0&&n<1000),`Climate ${key}: rain out of range`);
+  assert(/^https:\/\//.test(c.source||'')&&typeof c.label==='string'&&c.label.trim(),`Climate ${key}: source page and label needed`);
+ }
+}
+
  const ctx={window:{ArchiSpotterData:{}}};vm.createContext(ctx);
  vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/cities.js'),'utf8'),ctx);
  vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/routes.js'),'utf8'),ctx);
