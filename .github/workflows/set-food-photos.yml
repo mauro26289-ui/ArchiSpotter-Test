@@ -51,7 +51,7 @@ jobs:
           args=("$MODE" --key "$KEY")
           if [ "$MODE" = photos ]; then
             IFS=';' read -ra P <<< "$PHOTOS"
-            for pair in "${P[@]}"; do pair="$(echo "$pair" | xargs)"; [ -n "$pair" ] && args+=(--photo "$pair"); done
+            for pair in "${P[@]}"; do pair="${pair#"${pair%%[![:space:]]*}"}"; pair="${pair%"${pair##*[![:space:]]}"}"; [ -n "$pair" ] && args+=(--photo "$pair"); done
             if [ "$PUBLISH" = true ]; then args+=(--publish); fi
           fi
           cd studio && python set_food_photos.py "${args[@]}" --preview ../preview
