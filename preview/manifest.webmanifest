@@ -1,6 +1,6 @@
 {
-  "name": "ArchiSpotter - Test",
-  "short_name": "ArchiSpotter",
+  "name": "Dimmi - Test",
+  "short_name": "Dimmi",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

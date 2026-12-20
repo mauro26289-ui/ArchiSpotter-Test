@@ -137,7 +137,7 @@ window.ArchiSpotterMap = (function () {
     set('#map-search',['Buscar monumento o ciudad…','Search monument or city…','Cerca monumento o città…'],'placeholder');
     set('#map-search',['Buscar monumento o ciudad','Search monument or city','Cerca monumento o città'],'aria-label');
     set('#map-locate',['◎ Mi ubicación','◎ My location','◎ La mia posizione']);
-    set('#archi-map',['Mapa de monumentos de ArchiSpotter','ArchiSpotter monument map','Mappa dei monumenti di ArchiSpotter'],'aria-label');
+    set('#archi-map',['Mapa de monumentos de Dimmi','Dimmi monument map','Mappa dei monumenti di Dimmi'],'aria-label');
     if(map){map.closePopup();if(!tripMode){var count=markers.getLayers().length;var catalog=window.ArchiSpotterData.countryCitySamples,total=Object.keys(catalog).reduce(function(sum,k){return sum+catalog[k].reduce(function(n,c){return n+c[4].length;},0);},0);set('#map-status',[count+' de '+total+' monumentos ubicados',count+' of '+total+' monuments mapped',count+' di '+total+' monumenti sulla mappa']);}else showTrip();}
     set('#map-location-status',locationMarker?['Ubicación aproximada mostrada.','Approximate location shown.','Posizione approssimativa visualizzata.']:['','','']);
     if(searchInput&&searchInput.value&&!searchResults.hidden)updateSearch();

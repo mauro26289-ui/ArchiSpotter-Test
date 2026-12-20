@@ -1,4 +1,4 @@
-/* ArchiSpotter preview smoke test in a real browser.
+/* Dimmi preview smoke test in a real browser.
    Opens every country, city, monument card and food-guide city, and fails on JavaScript errors,
    empty or placeholder texts, missing local photos or monuments without map coordinates.
    Run: node scripts/smoke-preview.mjs [preview folder]   (needs the playwright package) */

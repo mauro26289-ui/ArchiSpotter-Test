@@ -1,4 +1,4 @@
-/* ArchiSpotter offline test in a real browser (service worker, preview/sw.js).
+/* Dimmi offline test in a real browser (service worker, preview/sw.js).
    1. Opens the app, waits for the service worker to save it.
    2. Without internet: the app opens again, with its splash photo, countries, cities and monuments.
    3. Back online: a newly published index.html shows at the first reopening (no stale copy).

@@ -426,7 +426,7 @@ class OwnPhotoTests(unittest.TestCase):
                 "console.log(JSON.stringify([window.ArchiSpotterPhotoPairs.A.map(p=>p.url),"
                 "window.ArchiSpotterPhotoPairs.B.map(p=>p.url),window.ArchiSpotterPhotoPairs.A[0].artist]))")
         out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
-        self.assertEqual(json.loads(out), [["o1", "a1", "a2", "o2"], ["b"], "ArchiSpotter"])
+        self.assertEqual(json.loads(out), [["o1", "a1", "a2", "o2"], ["b"], "Dimmi"])
 
 
 class ManualMonumentPhotoTests(unittest.TestCase):

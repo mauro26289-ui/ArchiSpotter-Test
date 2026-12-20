@@ -6,7 +6,7 @@ write preview/assets/images/splash/NN.webp plus preview/assets/data/splash.js (l
 
 Each entry: {"label": [es, en, it], "page": Commons file page or Flickr photo page, "focus": 0..1}
 or, for a photo whose license is checked by hand (Unsplash), {"label", "image", "source", "artist",
-"license", "licenseUrl", "focus"}, or one of ArchiSpotter's own photos: {"label", "own": "./assets/...webp"}. `focus` is the horizontal point kept when a wide photo is cropped
+"license", "licenseUrl", "focus"}, or one of Dimmi's own photos: {"label", "own": "./assets/...webp"}. `focus` is the horizontal point kept when a wide photo is cropped
 to the portrait screen (0 = left edge, 0.5 = centre, 1 = right edge).
 """
 import argparse
@@ -61,8 +61,8 @@ def standard_thumb(image, width, height):
 def credit(entry, get=fetch):
     if not (isinstance(entry.get("label"), list) and len(entry["label"]) == 3 and all(entry["label"])):
         raise ValueError(f"Entry needs three labels: {entry}")
-    if entry.get("own"):  # our own photo, already in the app: credited "Foto: ArchiSpotter"
-        return {"image": entry["own"], "source": "", "artist": "ArchiSpotter", "license": "", "licenseUrl": ""}
+    if entry.get("own"):  # our own photo, already in the app: credited "Foto: Dimmi"
+        return {"image": entry["own"], "source": "", "artist": "Dimmi", "license": "", "licenseUrl": ""}
     if entry.get("page"):
         info = photo_info(entry["page"], get)
         return {"image": standard_thumb(info["image"], info["width"], info["height"]), "source": info["source"],

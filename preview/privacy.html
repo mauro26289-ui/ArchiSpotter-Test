@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ArchiSpotter · Privacidad</title>
+  <title>Dimmi · Privacidad</title>
   <link rel="icon" href="./archispotter-icon.svg" />
   <link rel="stylesheet" href="./assets/vendor/fonts/fonts.css?v=1" />
   <style>
@@ -22,13 +22,13 @@
 </head>
 <body>
   <main>
-    <p class="brand">ArchiSpotter</p>
+    <p class="brand">Dimmi</p>
     <nav aria-label="Idioma"><a href="?lang=es">ES</a><a href="?lang=en">EN</a><a href="?lang=it">IT</a></nav>
     <h1 id="title"></h1>
     <div id="policy"></div>
   </main>
-  <script src="./assets/data/privacy.js?v=1"></script>
-  <script src="./assets/js/info-pages.js?v=1"></script>
+  <script src="./assets/data/privacy.js?v=2"></script>
+  <script src="./assets/js/info-pages.js?v=3"></script>
   <script>
     /* The same text as Ajustes > Privacidad (assets/data/privacy.js): this page is the address given to the app stores. */
     (function () {
@@ -36,7 +36,7 @@
       var browser = (navigator.language || 'es').slice(0, 2);
       var lang = ['es', 'en', 'it'].indexOf(asked) >= 0 ? asked : ['es', 'en', 'it'].indexOf(browser) >= 0 ? browser : 'es';
       document.documentElement.lang = lang;
-      document.title = 'ArchiSpotter · ' + window.ArchiSpotterPrivacy[lang].title;
+      document.title = 'Dimmi · ' + window.ArchiSpotterPrivacy[lang].title;
       document.getElementById('title').textContent = window.ArchiSpotterPrivacy[lang].title;
       window.ArchiSpotterInfo.privacy(document.getElementById('policy'), lang);
       document.querySelectorAll('nav a').forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '?lang=' + lang)); });

@@ -1,4 +1,4 @@
-/* ArchiSpotter navigation test on a touch phone (Chromium, iPhone size).
+/* Dimmi navigation test on a touch phone (Chromium, iPhone size).
    Checks the system back (Android button, browser back), the edge swipe, scroll memory, tabs that
    keep their place and sections (food guide) that start again after being closed.
    Run: node scripts/navigation-preview.mjs [preview folder]   (needs the playwright package) */
