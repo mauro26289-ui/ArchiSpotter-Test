@@ -1,15 +1,19 @@
 name: Preview smoke test
-# Opens every country, city, monument and food-guide city of the preview in Chromium.
+# Opens every country, city, monument and food-guide city of the preview in Chromium, then checks
+# that the app opens without internet and shows a new version at once.
 on:
   push:
     paths:
       - 'preview/**'
       - 'scripts/smoke-preview.mjs'
+      - 'scripts/offline-preview.mjs'
       - '.github/workflows/preview-smoke.yml'
   pull_request:
     paths:
       - 'preview/**'
       - 'scripts/smoke-preview.mjs'
+      - 'scripts/offline-preview.mjs'
+      - 'scripts/offline-preview.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,3 +32,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Smoke test
         run: node scripts/smoke-preview.mjs preview
+      - name: Offline and update test
+        run: node scripts/offline-preview.mjs preview

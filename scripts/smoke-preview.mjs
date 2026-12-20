@@ -26,7 +26,8 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 const errors = [];
 const browser = await chromium.launch();
-const page = await browser.newPage({viewport: {width: 390, height: 844}});
+// The service worker has its own test (offline-preview.mjs); here it would fetch past the route below.
+const page = await browser.newPage({viewport: {width: 390, height: 844}, serviceWorkers: 'block'});
 page.on('pageerror', e => errors.push(`JavaScript error: ${e.message}`));
 page.on('response', r => { if (r.url().startsWith(base) && r.status() === 404) errors.push(`Missing file: ${r.url().slice(base.length)}`); });
 // Only the preview itself is tested: remote photos, fonts and maps are not needed for these checks.
