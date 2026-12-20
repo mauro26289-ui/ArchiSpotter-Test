@@ -1,19 +1,23 @@
 name: Preview smoke test
 # Opens every country, city, monument and food-guide city of the preview in Chromium, then checks
-# that the app opens without internet and shows a new version at once.
+# that the app opens without internet and shows a new version at once. Then builds the public app
+# (dist/public, without the developer mode), tests it the same way and keeps it as an artifact.
 on:
   push:
     paths:
       - 'preview/**'
       - 'scripts/smoke-preview.mjs'
       - 'scripts/offline-preview.mjs'
+      - 'scripts/build-public.mjs'
       - '.github/workflows/preview-smoke.yml'
   pull_request:
     paths:
       - 'preview/**'
       - 'scripts/smoke-preview.mjs'
       - 'scripts/offline-preview.mjs'
+      - 'scripts/build-public.mjs'
       - 'scripts/offline-preview.mjs'
+      - 'scripts/build-public.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,3 +38,14 @@ jobs:
         run: node scripts/smoke-preview.mjs preview
       - name: Offline and update test
         run: node scripts/offline-preview.mjs preview
+      - name: Build the public app (no developer mode) and test it
+        run: |
+          node scripts/build-public.mjs preview dist/public
+          node scripts/audit-preview.mjs dist/public
+          node scripts/smoke-preview.mjs dist/public
+          node scripts/offline-preview.mjs dist/public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archispotter-public
+          path: dist/public
+          retention-days: 14

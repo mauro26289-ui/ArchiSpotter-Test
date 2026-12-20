@@ -1,9 +1,9 @@
-/* ArchiSpotter preview static regression checks. Run: node scripts/audit-preview.mjs */
+/* ArchiSpotter preview static regression checks. Run: node scripts/audit-preview.mjs [folder, default preview] */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 const root=process.cwd();
-const preview=path.join(root,'preview');
+const preview=path.resolve(root,process.argv[2]||'preview');
 const html=fs.readFileSync(path.join(preview,'index.html'),'utf8');
 const errors=[],warnings=[];
 const assert=(condition,message)=>(condition?undefined:errors.push(message));
