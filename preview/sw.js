@@ -4,7 +4,7 @@
      saved copy is used offline or when the network takes too long.
    - Files of the app (scripts, styles, data, photos): the saved copy at once, refreshed in the
      background, so the next opening has the new one.
-   - Remote photos, fonts, the map library and map tiles: saved the first time they are seen, up to a
+   - Remote photos, fonts and map tiles (CARTO): saved the first time they are seen, up to a
      limit per kind.
    On install it saves index.html and every local file it links, plus the splash photos. */
 var VERSION = 'v1';
@@ -13,8 +13,8 @@ var REMOTE = 'archispotter-remote-' + VERSION;
 var TILES = 'archispotter-tiles-' + VERSION;
 var LIMITS = {}; LIMITS[REMOTE] = 400; LIMITS[TILES] = 600;
 var NETWORK_WAIT = 4000;
-var REMOTE_HOSTS = /(^|\.)(unsplash\.com|wikimedia\.org|pexels\.com|googleapis\.com|gstatic\.com|unpkg\.com)$/;
-var TILE_HOSTS = /(^|\.)tile\.openstreetmap\.org$/;
+var REMOTE_HOSTS = /(^|\.)(unsplash\.com|wikimedia\.org|pexels\.com|googleapis\.com|gstatic\.com)$/;
+var TILE_HOSTS = /(^|\.)basemaps\.cartocdn\.com$/;
 
 function localLinks(html) {
   var found = {}, re = /(?:src|href)=["'](\.\/[^"'#]+)["']/g, m;
