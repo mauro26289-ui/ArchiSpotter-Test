@@ -12,6 +12,8 @@ import io
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -25,16 +27,24 @@ USER_AGENT = "ArchiSpotterCityBot/1.0 (travel guide prototype)"
 MAX_SIDE = 1400
 
 
-def fetch(url, limit=15_000_000):
+def fetch(url, limit=15_000_000, tries=4):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read(limit)
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read(limit)
+        except urllib.error.HTTPError as error:
+            # Wikimedia answers 429 when too many images are asked in a short time: wait and try again.
+            if error.code != 429 or attempt == tries - 1:
+                raise
+            wait = error.headers.get("Retry-After", "")
+            time.sleep(min(int(wait), 90) if wait.isdigit() else 20 * (attempt + 1))
 
 
 def commons_info(page, get=fetch):
     title = urllib.parse.unquote(COMMONS.fullmatch(page)[1]).replace("_", " ")
     query = urllib.parse.urlencode({"action": "query", "format": "json", "titles": title, "prop": "imageinfo",
-                                    "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 2048})
+                                    "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1920})
     pages = json.loads(get("https://commons.wikimedia.org/w/api.php?" + query))["query"]["pages"]
     info = next(iter(pages.values()))["imageinfo"][0]
     meta = {k: re.sub(r"<[^>]+>", "", str(v.get("value", ""))).strip() for k, v in info.get("extmetadata", {}).items()}
