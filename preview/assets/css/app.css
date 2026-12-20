@@ -577,7 +577,7 @@ html.is-in-app:has(#view-settings:not([hidden])),html.is-in-app:has(#view-settin
 #travel-preview .planner-modes button{flex:1;min-height:44px;border:1px solid #b7bda6;border-radius:10px;background:#fff8ef;color:#626c43;font:600 14px Inter,sans-serif;}
 #travel-preview .planner-modes button[aria-pressed="true"]{background:#626c43;color:#fff;border-color:#626c43;}
 #travel-preview .planner-country{display:grid;gap:8px;}
-#travel-preview .planner-country-toggle{width:100%;min-height:48px;padding:12px;text-align:left;background:#fff8ef;color:#543b2b;border:1px solid #c8b79f;border-radius:12px;font:600 14px/1.4 Inter,sans-serif;}
+#travel-preview .planner-country-toggle,#saved-trip .planner-country-toggle{width:100%;min-height:48px;padding:12px;text-align:left;background:#fff8ef;color:#543b2b;border:1px solid #c8b79f;border-radius:12px;font:600 14px/1.4 Inter,sans-serif;}
 #travel-preview .planner-country-toggle[aria-expanded="true"]{border-color:#626c43;}
 
 #travel-preview .planner-date-fields{display:grid;gap:10px;}
@@ -659,3 +659,30 @@ html.is-in-app:has(#view-travel:not([hidden])),html.is-in-app:has(#view-travel:n
 .search-empty {margin:18px 4px;color:#543b2b;font:500 16px/1.4 Inter,sans-serif;}
 .search-empty small {display:block;margin-top:6px;color:#6f5c4a;font-size:14px;}
 .food-dish.is-found {outline:3px solid #a84e30;outline-offset:3px;transition:outline-color .4s;}
+/* Itinerary: city map, days and stops (Planear mi viaje, Mi viaje) */
+.itin-map-wrap {margin:4px 0 10px;}
+.itin-map {height:230px;border-radius:14px;overflow:hidden;border:1px solid #e2d6c6;background:#efe6d8;}
+.itin-chips {display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;}
+.itin-chip {flex:none;min-height:34px;padding:0 12px;border:1px solid #c6b7a4;border-radius:17px;background:#fffaf3;color:#543b2b;font:600 13px Inter,sans-serif;}
+.itin-chip::before {content:'';display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--day,#543b2b);vertical-align:0;}
+.itin-chip[aria-pressed="true"] {background:#543b2b;border-color:#543b2b;color:#fff8ef;}
+.itin-pin span {display:flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid #fff;border-radius:50%;color:#fff;font:700 12px Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.35);}
+.itin-day {display:flex;flex-direction:column;gap:2px;margin:14px 0 6px;padding-left:10px;border-left:4px solid var(--day,#543b2b);}
+.itin-day strong {font:600 17px/1.2 Fraunces,Georgia,serif;color:#3d2a1e;}
+.itin-day small {font:400 12.5px/1.35 Inter,sans-serif;color:#6f5c4a;}
+.itin-stops {display:grid;gap:8px;}
+.itin-stop {display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px;padding:8px;border:1px solid #e9dccb;border-radius:12px;background:#fffdf9;}
+.itin-stop .planner-modes {grid-column:1/-1;}
+.itin-num {display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#fff;font:700 12px Inter,sans-serif;}
+.itin-thumb {width:52px;height:52px;overflow:hidden;border-radius:9px;background:linear-gradient(145deg,#c9bda9,#9a8b74);}
+.itin-thumb img {display:block;width:100%;height:100%;object-fit:cover;}
+.itin-text {display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;}
+.itin-text b {font:600 15px/1.25 Inter,sans-serif;color:#3d2a1e;}
+.itin-text small {font:400 12.5px/1.35 Inter,sans-serif;color:#6f5c4a;}
+.itin-open {margin-top:2px;padding:4px 0;border:0;background:none;color:#a84e30;font:600 13px Inter,sans-serif;}
+.itin-walk {display:grid;gap:6px;margin:8px 0 2px;}
+.itin-gmaps {display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border:1px solid #626c43;border-radius:21px;color:#4e583b;font:600 14px Inter,sans-serif;text-align:center;text-decoration:none;}
+.itin-note {font:400 12.5px Inter,sans-serif;color:#6f5c4a;}
+.itin-day-label {display:block;margin-top:12px;padding-left:10px;border-left:4px solid var(--day,#543b2b);}
+#saved-trip li .planner-country-toggle {width:auto;min-height:38px;padding:6px 14px;margin:2px 0 8px 32px;}
+#saved-trip > section > .planner-country-toggle {margin:6px 0;}
