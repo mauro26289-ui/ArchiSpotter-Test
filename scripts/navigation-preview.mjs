@@ -198,6 +198,9 @@ await run(() => [...document.querySelectorAll('#travel-preview .planner-country-
 await run(() => [...document.querySelectorAll('#travel-preview .planner-city')].find(b => b.textContent.startsWith('Atenas')).click());
 await run(() => document.querySelector('#travel-preview .planner-next').click());
 await run(() => document.querySelector('#travel-preview .planner-next').click());
+await run(() => document.querySelector('#travel-preview .plan-route-add')?.click());
+const picked = await page.evaluate(() => ({cards: document.querySelectorAll('#travel-preview .plan-pick').length, on: document.querySelectorAll('#travel-preview .plan-pick[aria-pressed="true"]').length}));
+if (picked.cards < 9 || picked.on !== 9) errors.push(`Route button in the planner picked ${picked.on} of ${picked.cards} monuments, expected the 9 stops`);
 await run(() => [...document.querySelectorAll('#travel-preview .planner-modes button')].filter(b => b.textContent === 'Seleccionar todos').forEach(b => b.click()));
 await run(() => [...document.querySelectorAll('#travel-preview .planner-next')].pop().click());
 const itinerary = await page.evaluate(() => {

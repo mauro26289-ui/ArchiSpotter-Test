@@ -152,6 +152,6 @@
     /* Remove the maps that are no longer on screen (the planner redraws on every change). */
     clear: function () { maps = maps.filter(function (m) { if (m.getContainer().isConnected) return true; try { m.remove(); } catch (_) {} return false; }); },
     cityMap: cityMap, dayHeader: dayHeader, stopRow: stopRow, walkLinks: walkLinks, openMonument: openMonument,
-    coord: coord, color: color, returning: function () { return !!returning; }
+    coord: coord, color: color, photo: photo, meta: meta, returning: function () { return !!returning; }
   };
 })();
