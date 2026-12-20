@@ -199,6 +199,8 @@
       if (!card || !sc) return;
       requestAnimationFrame(function () {
         sc.scrollTop = Math.max(0, card.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 80);
+        var toggle = card.querySelector('.food-dish-toggle');
+        if (toggle && !card.classList.contains('is-open')) toggle.click();
         card.classList.add('is-found');
         setTimeout(function () { card.classList.remove('is-found'); }, 2200);
       });

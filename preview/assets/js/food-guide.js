@@ -23,7 +23,49 @@ function render(host,lang,reveal){
  add('h4',w[4]+' '+city[i]);
  var entry=(window.ArchiSpotterFoodCatalog||{})[selectedCountry+'|'+selectedCity];if(!entry){add('p',w[9]);return;}
  var groups=entry.groups,descriptions=entry.descriptions,photos=entry.photos,venues=entry.venues,tags=entry.tags;
- groups.forEach(function(dishes,j){if(!dishes.length)return;var section=add('section','',root,'food-category');add('h5',w[5+j*2],section);add('p',w[6+j*2],section);var grid=add('div','',section,'food-dishes');dishes.forEach(function(d,k){var card=add('article','',grid,'food-dish');var index=entry.variableGroups?groups.slice(0,j).reduce(function(n,g){return n+g.length;},0)+k:j*5+k;var photo=photos[index];var slot=add('div','',card,'food-photo-slot');var img=add('img','',slot,'food-photo');img.alt=d;img.loading='lazy';img.decoding='async';if(photo)img.src=photo.src;else{img.hidden=true;slot.textContent=w[10];}img.onerror=function(){img.hidden=true;slot.textContent=['Imagen no disponible','Image unavailable','Immagine non disponibile'][i];};add('strong',d,card);add('p',descriptions[index][i],card,'food-description');var refs=entry.sources&&entry.sources[index];if(Array.isArray(refs)){var links=refs.filter(function(u){return typeof u==='string'&&/^https?:\/\//i.test(u);});if(links.length){/* "Fuentes: 1 · 2 · 3", one line instead of links run together. */var box=add('div','',card,'food-credit food-sources');box.append(document.createTextNode((links.length>1?['Fuentes','Sources','Fonti']:['Fuente','Source','Fonte'])[i]+': '));links.forEach(function(u,n){if(n)box.append(document.createTextNode(' · '));var a=add('a',links.length>1?String(n+1):(function(){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;}})(),box);a.href=u;a.target='_blank';a.rel='noopener noreferrer';});}}if(!photo)return;var credit=add('div','',card,'food-credit');var source=add('a',photo.author,credit);source.href=photo.original;source.target='_blank';source.rel='noopener noreferrer';credit.append(document.createTextNode(' · '));var license=add('a',photo.license,credit);license.href=photo.licenseUrl;license.target='_blank';license.rel='noopener noreferrer';add('span',[' · recorte visual',' · display crop',' · ritaglio visivo'][i],credit);});});
+ /* Dishes: compact rows (photo, name, short text) that open to show the whole text, sources and photo credit.
+    A filter bar above them: category chips and a search box. */
+ var dishList=[];
+ groups.forEach(function(dishes,j){dishes.forEach(function(d,k){dishList.push({name:d,group:j,index:entry.variableGroups?groups.slice(0,j).reduce(function(n,g){return n+g.length;},0)+k:j*5+k});});});
+ var usedGroups=groups.map(function(g,j){return g.length?j:-1;}).filter(function(j){return j>=0;});
+ var filterState={group:-1,text:''},sections=[],dishCards=[];
+ var bar=add('div','',root,'food-filter');
+ var noMatch;
+ if(usedGroups.length>1){
+  var chips=add('div','',bar,'food-chips');chips.setAttribute('role','group');chips.setAttribute('aria-label',['Filtrar platos','Filter dishes','Filtra i piatti'][i]);
+  var chipList=[[-1,['Todos','All','Tutti'][i],dishList.length]].concat(usedGroups.map(function(j){return [j,w[5+j*2],groups[j].length];}));
+  chipList.forEach(function(c){var b=add('button','',chips,'food-chip');b.type='button';b.dataset.group=c[0];add('span',c[1],b);add('span',String(c[2]),b,'food-chip-count');b.setAttribute('aria-pressed',String(c[0]===-1));b.onclick=function(){filterState.group=c[0];applyFilter();};});
+
+ }
+ if(dishList.length>=6){var search=add('input','',bar,'food-search');search.type='search';search.placeholder=['Buscar un plato o ingrediente','Find a dish or ingredient','Cerca un piatto o ingrediente'][i];search.setAttribute('aria-label',search.placeholder);search.oninput=function(){filterState.text=search.value;applyFilter();};}
+ function fold(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+ function applyFilter(){
+  var q=fold(filterState.text).trim(),shown=0;
+  dishCards.forEach(function(c){var yes=(filterState.group<0||c.group===filterState.group)&&(!q||c.text.indexOf(q)>=0);c.el.hidden=!yes;if(yes)shown++;});
+  sections.forEach(function(s){s.el.hidden=!s.cards.some(function(c){return !c.el.hidden;});});
+  [].forEach.call(bar.querySelectorAll('.food-chip'),function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.group)===filterState.group));});
+  if(noMatch)noMatch.hidden=shown>0;
+ }
+ function sourcesBox(index,parent){var refs=entry.sources&&entry.sources[index];if(!Array.isArray(refs))return;var links=refs.filter(function(u){return typeof u==='string'&&/^https?:\/\//i.test(u);});if(!links.length)return;var box=add('div','',parent,'food-credit food-sources');box.append(document.createTextNode((links.length>1?['Fuentes','Sources','Fonti']:['Fuente','Source','Fonte'])[i]+': '));links.forEach(function(u,n){if(n)box.append(document.createTextNode(' · '));var a=add('a',links.length>1?String(n+1):(function(){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;}})(),box);a.href=u;a.target='_blank';a.rel='noopener noreferrer';});}
+ usedGroups.forEach(function(j){
+  var section=add('section','',root,'food-category');add('h5',w[5+j*2],section);add('p',w[6+j*2],section,'food-category-lead');var grid=add('div','',section,'food-dishes');var entrySection={el:section,cards:[]};sections.push(entrySection);
+  dishList.filter(function(x){return x.group===j;}).forEach(function(x){
+   var d=x.name,index=x.index,photo=photos[index],text=(descriptions[index]||[])[i]||'';
+   var card=add('article','',grid,'food-dish');
+   var toggle=add('button','',card,'food-dish-toggle');toggle.type='button';toggle.setAttribute('aria-expanded','false');
+   var slot=add('span','',toggle,'food-photo-slot');var img=add('img','',slot,'food-photo');img.alt=d;img.loading='lazy';img.decoding='async';
+   if(photo)img.src=photo.src;else{img.hidden=true;slot.classList.add('is-empty');}
+   img.onerror=function(){img.hidden=true;slot.classList.add('is-empty');};
+   var body=add('span','',toggle,'food-dish-body');add('strong',d,body);add('span',text,body,'food-description');
+   add('span','',toggle,'food-dish-chevron').setAttribute('aria-hidden','true');
+   var extra=add('div','',card,'food-dish-extra');extra.hidden=true;
+   sourcesBox(index,extra);
+   if(photo){var credit=add('div','',extra,'food-credit');var source=add('a',photo.author,credit);source.href=photo.original;source.target='_blank';source.rel='noopener noreferrer';credit.append(document.createTextNode(' · '));var license=add('a',photo.license,credit);license.href=photo.licenseUrl;license.target='_blank';license.rel='noopener noreferrer';add('span',[' · recorte visual',' · display crop',' · ritaglio visivo'][i],credit);}
+   toggle.onclick=function(){var open=!card.classList.contains('is-open');card.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));extra.hidden=!open;};
+   var item={el:card,group:j,text:fold(d+' '+text)};dishCards.push(item);entrySection.cards.push(item);
+  });
+ });
+ if(bar.childNodes.length){noMatch=add('p',['Ningún plato coincide con la búsqueda.','No dish matches the search.','Nessun piatto corrisponde alla ricerca.'][i],root,'food-no-match');noMatch.hidden=true;root.insertBefore(noMatch,bar.nextSibling);}else bar.remove();
  if(!venues.length)return;
  var venueSection=add('section','',root,'food-category');
  var mapPanel=add('section','',venueSection,'food-map-panel');
