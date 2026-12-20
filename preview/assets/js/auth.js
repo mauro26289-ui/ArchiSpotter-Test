@@ -27,7 +27,8 @@ window.ArchiSpotterAuth = (function () {
         var bytes = await crypto.subtle.digest('SHA-256', data);
         return Array.from(new Uint8Array(bytes), function (n) { return n.toString(16).padStart(2, '0'); }).join('');
       }
-      document.getElementById('logout-btn').addEventListener('click', function () {
+      var logout = document.getElementById('logout-btn');  // removed from Ajustes: the app needs no account
+      if (logout) logout.addEventListener('click', function () {
         try { localStorage.removeItem(SESSION); } catch (_) {}
         document.getElementById('auth-form').reset();
         error.textContent = '';

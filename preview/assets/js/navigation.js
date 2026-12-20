@@ -115,6 +115,75 @@ window.ArchiSpotterNavigation = (function () {
     settleTimer=setTimeout(function(){settleTimer=null;settlingGesture=null;finish();},190);
   }
   function onTouchCancel(){cancelSettle();if(gesture){resetPreview(gesture);gesture=null;}}
+
+  /* System back (Android back button or gesture, browser back) and scroll memory.
+     The app tells the browser each time it goes one screen deeper (history.pushState) and goes back
+     one screen when the system asks (popstate), so the Android back button follows the app instead
+     of closing it. Going back also returns to where the previous screen was scrolled. */
+  function shown(id){var el=document.getElementById(id);return !!(el&&!el.hidden);}
+  function screen(){
+    var key,depth;
+    if(currentTab==='explore'){
+      if(shown('monument-detail')){key='monument:'+(document.getElementById('monument-name').textContent||'');depth=document.getElementById('monument-back').getAttribute('data-direct-country')==='true'?2:3;}
+      else if(shown('city-detail')){key='city:'+(document.getElementById('city-detail-name').textContent||'');depth=2;}
+      else if(shown('country-detail')){key='country:'+document.getElementById('country-detail').getAttribute('data-selected');depth=1;}
+      else{key='home';depth=0;}
+    }else if(currentTab==='travel'){
+      var level=window.ArchiSpotterFood&&window.ArchiSpotterFood.level?window.ArchiSpotterFood.level():0;
+      key='travel:'+(window.ArchiSpotterTravel&&window.ArchiSpotterTravel.active?window.ArchiSpotterTravel.active():'')+':'+level;depth=1+level;
+    }else{key=currentTab;depth=1;}
+    if(shown('photo-viewer')){key+='+photo';depth++;}
+    return {key:key,depth:depth};
+  }
+  function back(){
+    if(shown('photo-viewer')){document.getElementById('photo-viewer-close').click();return true;}
+    if(currentTab==='settings'){closeSettings();return true;}
+    if(currentTab==='travel'){
+      if(window.ArchiSpotterFood&&window.ArchiSpotterFood.canBack())window.ArchiSpotterFood.back();
+      else document.getElementById('travel-preview-close').click();
+      return true;
+    }
+    if(currentTab!=='explore'){showTab('explore');return true;}
+    var button=shown('monument-detail')?'monument-back':shown('city-detail')?'city-back':shown('country-detail')?'country-back':null;
+    if(!button)return false;
+    document.getElementById(button).click();return true;
+  }
+  var historyDepth=0,ignoredPops=0,lastKey='home',lastDepth=0,scrollBefore=0,scrolls={},syncTimer=null;
+  function scroller(){return document.querySelector('.app-content');}
+  function travelBackLabel(){
+    var b=document.getElementById('travel-preview-close');if(!b)return;
+    var level=window.ArchiSpotterFood&&window.ArchiSpotterFood.level&&currentTab==='travel'?window.ArchiSpotterFood.level():0;
+    var words={es:['Volver al inicio','Volver a países','Volver a ciudades'],en:['Back to home','Back to countries','Back to cities'],it:['Torna alla home','Torna ai paesi','Torna alle città']}[document.documentElement.lang]||null;
+    if(words)b.textContent='← '+words[level];
+  }
+  function sync(){
+    syncTimer=null;
+    if(!document.body.classList.contains('is-in-app'))return;
+    var s=screen(),sc=scroller();
+    if(s.depth>historyDepth){while(historyDepth<s.depth){historyDepth++;history.pushState({archispotter:historyDepth},'');}}
+    else if(s.depth<historyDepth){ignoredPops++;history.go(s.depth-historyDepth);historyDepth=s.depth;}
+    if(s.key!==lastKey){
+      if(s.depth>lastDepth)scrolls[lastKey]=scrollBefore;
+      else if(s.depth<lastDepth&&scrolls[s.key]!=null){
+        var top=scrolls[s.key];
+        sc.scrollTop=top;requestAnimationFrame(function(){sc.scrollTop=top;});
+      }
+      if(s.depth<=lastDepth)Object.keys(scrolls).forEach(function(k){if(k===lastKey)delete scrolls[k];});
+      lastKey=s.key;lastDepth=s.depth;
+    }
+    travelBackLabel();
+  }
+  function later(){if(syncTimer===null)syncTimer=setTimeout(sync,0);}
+  function remember(){var sc=scroller();if(sc&&syncTimer===null)scrollBefore=sc.scrollTop;}
+  function onPop(e){
+    if(ignoredPops){ignoredPops--;return;}
+    var depth=(e.state&&e.state.archispotter)||0;
+    if(depth>historyDepth){ignoredPops++;history.go(historyDepth-depth);return;}  // browser forward: stay
+    historyDepth=depth;
+    remember();
+    back();
+    later();
+  }
   var initialized=false;
   function init() {
     if(initialized)return;
@@ -125,7 +194,17 @@ window.ArchiSpotterNavigation = (function () {
     document.addEventListener('touchcancel',onTouchCancel,{passive:true});
     document.addEventListener('visibilitychange',function(){if(document.hidden)onTouchCancel();});
     document.getElementById('settings-close').addEventListener('click',closeSettings);
-    document.querySelectorAll('[data-tab]').forEach(function (button) { button.addEventListener('click', function () { var tab=button.getAttribute('data-tab');if(tab==='explore'){if(window.ArchiSpotterTravel)window.ArchiSpotterTravel.close();['country-detail','city-detail','monument-detail'].forEach(function(id){document.getElementById(id).hidden=true;});document.getElementById('country-overview').hidden=false;}showTab(tab); }); });
+    // A tab keeps where it was; tapping the tab you are already on goes back to its start.
+    document.querySelectorAll('[data-tab]').forEach(function (button) { button.addEventListener('click', function () {
+      var tab=button.getAttribute('data-tab'),travel=currentTab==='travel';
+      if(travel&&window.ArchiSpotterTravel)window.ArchiSpotterTravel.close();
+      if(tab==='explore'&&(currentTab==='explore'||travel)){['country-detail','city-detail','monument-detail'].forEach(function(id){document.getElementById(id).hidden=true;});document.getElementById('country-overview').hidden=false;}
+      showTab(tab);
+    }); });
+    history.replaceState({archispotter:0},'');
+    ['click','keydown','touchstart'].forEach(function(type){document.addEventListener(type,remember,true);document.addEventListener(type,later);});
+    document.addEventListener('archispotter:tab',later);
+    window.addEventListener('popstate',onPop);
   }
-  return { showTab: showTab, init: init };
+  return { showTab: showTab, init: init, back: back, sync: sync };
 })();

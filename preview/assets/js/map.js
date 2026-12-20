@@ -131,6 +131,7 @@ window.ArchiSpotterMap = (function () {
     var i=({es:0,en:1,it:2}[document.documentElement.lang]||0);
     function set(selector,values,attr){var el=document.querySelector(selector);if(el){if(attr)el.setAttribute(attr,values[i]);else el.textContent=values[i];}}
     set('[data-tab="map"] .nav-label',['Mapa','Map','Mappa']);
+    set('#view-map .map-eyebrow',['Mapa','Map','Mappa']);
     set('#view-map .map-title',['Mapa arquitectónico','Architecture map','Mappa architettonica']);
     set('#view-map .map-note',['Explora los monumentos en el mapa interactivo.','Explore monuments on the interactive map.','Esplora i monumenti sulla mappa interattiva.']);
     set('#map-search',['Buscar monumento o ciudad…','Search monument or city…','Cerca monumento o città…'],'placeholder');

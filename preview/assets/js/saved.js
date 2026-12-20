@@ -4,7 +4,7 @@ window.ArchiSpotterSaved=(function(){
   var storage=window.ArchiSpotterStorage;
   var keys=storage.keys;
   function lang(){return {es:0,en:1,it:2}[document.documentElement.lang]||0;}
-  function labels(){return ({es:{empty:'Todavía no guardaste monumentos.',open:'Ver ficha',remove:'Quitar',count:'monumentos guardados'},en:{empty:'No monuments saved yet.',open:'View details',remove:'Remove',count:'saved monuments'},it:{empty:'Non hai ancora salvato monumenti.',open:'Apri scheda',remove:'Rimuovi',count:'monumenti salvati'}})[document.documentElement.lang]||({empty:'Todavía no guardaste monumentos.',open:'Ver ficha',remove:'Quitar',count:'monumentos guardados'});}
+  function labels(){return ({es:{empty:'Todavía no guardaste monumentos.',tripEmpty:'Todavía no tienes un viaje. Planifícalo eligiendo ciudades y fechas, o agrega monumentos desde su ficha.',tripStart:'Planear mi viaje',open:'Ver ficha',remove:'Quitar',count:'monumentos guardados'},en:{empty:'No monuments saved yet.',tripEmpty:'You have no trip yet. Plan one by choosing cities and dates, or add monuments from their page.',tripStart:'Plan my trip',open:'View details',remove:'Remove',count:'saved monuments'},it:{empty:'Non hai ancora salvato monumenti.',tripEmpty:'Non hai ancora un viaggio. Pianificalo scegliendo città e date, oppure aggiungi monumenti dalla loro scheda.',tripStart:'Pianifica il viaggio',open:'Apri scheda',remove:'Rimuovi',count:'monumenti salvati'}})[document.documentElement.lang]||({empty:'Todavía no guardaste monumentos.',tripEmpty:'Todavía no tienes un viaje. Planifícalo eligiendo ciudades y fechas, o agrega monumentos desde su ficha.',tripStart:'Planear mi viaje',open:'Ver ficha',remove:'Quitar',count:'monumentos guardados'});}
   function read(key){return storage.read(key);}
   function lookup(){var result={};Object.keys(catalog).forEach(function(country){catalog[country].forEach(function(city){city[4].forEach(function(place){result[city[0]+'|'+place[0]]={country:country,city:city,place:place};});});});return result;}
   var editingSaved=false;
@@ -33,7 +33,9 @@ window.ArchiSpotterSaved=(function(){
     var root=document.getElementById('saved-'+type);if(!root)return;
     root.replaceChildren();var dict=lookup(),items=read(keys[type]),words=labels(),idx=lang(),valid=items.filter(function(id){return !!dict[id];});
     if(type==='trip')renderItinerary(root,dict,idx);
-    if(!valid.length){var empty=document.createElement('p');empty.className='saved-empty';empty.textContent=words.empty;root.appendChild(empty);return;}
+    if(!valid.length){if(type==='trip'&&root.children.length)return;var empty=document.createElement('p');empty.className='saved-empty';empty.textContent=type==='trip'?words.tripEmpty:words.empty;root.appendChild(empty);
+      if(type==='trip'){var start=document.createElement('button');start.type='button';start.className='btn btn-primary saved-empty-action';start.textContent=words.tripStart;start.onclick=function(){var plan=document.querySelector('[data-travel="plan"]');window.ArchiSpotterNavigation.showTab('explore');if(plan)plan.click();};root.appendChild(start);}
+      return;}
     var count=document.createElement('p');count.className='saved-count';count.textContent=valid.length+' '+words.count;root.appendChild(count);
     if(type==='trip'){
       var routeNote=document.createElement('p');routeNote.className='saved-count';

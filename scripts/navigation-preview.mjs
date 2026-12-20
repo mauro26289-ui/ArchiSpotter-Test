@@ -1,0 +1,113 @@
+/* ArchiSpotter navigation test on a touch phone (Chromium, iPhone size).
+   Checks the system back (Android button, browser back), the edge swipe, scroll memory, tabs that
+   keep their place and sections (food guide) that start again after being closed.
+   Run: node scripts/navigation-preview.mjs [preview folder]   (needs the playwright package) */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+
+const require = createRequire(import.meta.url);
+let chromium, devices;
+try { ({chromium, devices} = require('playwright')); } catch { ({chromium, devices} = await import('playwright')); }
+
+const root = path.resolve(process.argv[2] || 'preview');
+const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.jpg': 'image/jpeg',
+  '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json'};
+const server = http.createServer((req, res) => {
+  let name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (name.endsWith('/')) name += 'index.html';
+  const file = path.join(root, name);
+  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, {'Content-Type': types[path.extname(file)] || 'application/octet-stream'});
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${server.address().port}/`;
+
+const errors = [];
+const browser = await chromium.launch();
+const context = await browser.newContext({...devices['iPhone 13'], serviceWorkers: 'block'});
+await context.route(url => !url.href.startsWith(base), route => route.abort());
+const page = await context.newPage();
+page.on('pageerror', e => errors.push(`JavaScript error: ${e.message}`));
+const cdp = await context.newCDPSession(page);
+await page.goto(base + 'index.html');
+await page.waitForFunction(() => document.body.classList.contains('is-in-app'), null, {timeout: 20000});
+await page.waitForTimeout(300);
+
+const pause = ms => page.waitForTimeout(ms);
+const run = async fn => { await page.evaluate(fn); await pause(350); };
+const tap = async selector => run(new Function(`document.querySelector(${JSON.stringify(selector)}).click();`));
+const pick = async label => run(new Function(`[...document.querySelectorAll('#travel-preview button')].find(b => b.textContent.replace(' ›','').trim() === ${JSON.stringify(label)})?.click();`));
+const systemBack = async () => {
+  await page.goBack({waitUntil: 'commit'}).catch(() => {}); await pause(450);
+  if (!page.url().startsWith(base)) { console.error('ERROR: the system back left the app instead of going back one screen'); process.exit(1); }
+};
+const swipe = async () => {
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: 8, y: 420}]});
+  for (let i = 1; i <= 10; i++) { await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: 8 + 26 * i, y: 420}]}); await pause(16); }
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+  await pause(500);
+};
+const where = () => page.evaluate(() => {
+  const shown = id => { const e = document.getElementById(id); return !!e && !e.hidden; };
+  const tab = [...document.querySelectorAll('.app-view')].find(v => !v.hidden)?.id.replace('view-', '');
+  const explore = ['monument-detail', 'city-detail', 'country-detail', 'country-overview'].find(shown);
+  return {tab, explore, food: window.ArchiSpotterFood?.level?.() ?? -1, back: document.getElementById('travel-preview-close')?.textContent,
+    top: document.querySelector('.app-content').scrollTop};
+});
+const expect = async (label, want) => {
+  const now = await where();
+  for (const [k, v] of Object.entries(want)) if (now[k] !== v) errors.push(`${label}: ${k} is ${JSON.stringify(now[k])}, expected ${JSON.stringify(v)}`);
+};
+
+// Food guide: one level per tap, back by the top button, the system back and the swipe; starts again after closing.
+await tap('[data-travel="food"]');
+await expect('Food guide opened', {tab: 'travel', food: 0, back: '← Volver al inicio'});
+await pick('Italia'); await pick('Roma');
+await expect('Food guide city', {food: 2, back: '← Volver a ciudades'});
+await systemBack(); await expect('System back in the food guide', {tab: 'travel', food: 1, back: '← Volver a países'});
+await pick('Roma'); await swipe(); await expect('Swipe in the food guide', {tab: 'travel', food: 1});
+await pick('Roma'); await tap('#travel-preview-close'); await expect('Top back button in the food guide', {food: 1});
+await pick('Roma');
+await run(() => document.querySelector('[data-tab="explore"]').click());
+await expect('Explore tab while in the food guide', {tab: 'explore', explore: 'country-overview'});
+await tap('[data-travel="food"]'); await expect('Food guide opened again', {tab: 'travel', food: 0});
+await systemBack(); await expect('System back from the food guide', {tab: 'explore', explore: 'country-overview'});
+
+// Explore: system back and swipe, each returning to where the list was scrolled.
+await tap('[data-country="it"]');
+await run(() => { document.querySelector('.app-content').scrollTop = 700; });
+const top = (await where()).top;
+await run(() => document.querySelectorAll('#country-cities .city-open')[1].click());
+await expect('City opened', {explore: 'city-detail', top: 0});
+await systemBack(); await expect('System back from a city', {explore: 'country-detail', top});
+await run(() => document.querySelectorAll('#country-cities .city-open')[0].click());
+await swipe(); await expect('Swipe back from a city', {explore: 'country-detail', top});
+await run(() => document.querySelector('#country-cities .landmark-card').click());
+await expect('Monument opened from the country', {explore: 'monument-detail'});
+await systemBack(); await expect('System back from a monument', {explore: 'country-detail', top});
+await systemBack(); await expect('System back from a country', {explore: 'country-overview'});
+
+// Tabs keep their place; tapping the current tab goes to its start; the system back returns to Explore.
+await tap('[data-country="fr"]');
+await run(() => document.querySelector('#country-cities .city-open').click());
+await tap('[data-tab="map"]'); await expect('Map tab', {tab: 'map'});
+await systemBack(); await expect('System back from the map', {tab: 'explore', explore: 'city-detail'});
+await tap('[data-tab="favorites"]'); await tap('[data-tab="explore"]');
+await expect('Explore tab keeps the city', {tab: 'explore', explore: 'city-detail'});
+await tap('[data-tab="explore"]'); await expect('Explore tab tapped again', {explore: 'country-overview'});
+await tap('[data-tab="settings"]'); await systemBack(); await expect('System back from settings', {tab: 'explore'});
+await tap('#explore-hero');
+if (await page.evaluate(() => document.getElementById('photo-viewer').hidden)) errors.push('Photo viewer did not open');
+await systemBack();
+if (!(await page.evaluate(() => document.getElementById('photo-viewer').hidden))) errors.push('System back did not close the photo viewer');
+await expect('After closing the photo viewer', {tab: 'explore', explore: 'country-overview'});
+if (await page.evaluate(() => history.state?.archispotter) !== 0) errors.push('History is not back at the first screen');
+
+await browser.close();
+server.close();
+for (const e of errors) console.error('ERROR:', e);
+if (errors.length) process.exit(1);
+console.log('PASS: system back, swipe, scroll memory, tabs and sections behave');
