@@ -3,7 +3,7 @@
 .routes-guide .routes-intro,.routes-guide .route-intro,.routes-guide .route-tip{margin:0;font-size:15px;line-height:1.6;color:#5f4e3e}
 .routes-guide .routes-themes{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
 .routes-guide .routes-themes::-webkit-scrollbar{display:none}
-#travel-preview .routes-guide button.routes-theme{flex:0 0 auto;margin:0;padding:8px 14px;border:1px solid #b7bda6;border-radius:999px;background:#fff8ef;color:#626c43;font:600 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+#travel-preview .routes-guide button.routes-theme{flex:0 0 auto;margin:0;padding:8px 14px;border:1px solid #b7bda6;border-radius:999px;background:#fff8ef;color:#626c43;font:600 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}
 #travel-preview .routes-guide button.routes-theme[aria-pressed=true]{background:#626c43;border-color:#626c43;color:#fff}
 #travel-preview .routes-guide button.routes-theme.is-soon{border-style:dashed;color:#9a8a76}
 #travel-preview .routes-guide button.routes-theme.is-soon[aria-pressed=true]{background:#ebe2d3;color:#6b5a48;border-color:#c8b79f}
@@ -24,8 +24,8 @@
 .routes-guide .route-hero-text h4{margin:4px 0 0;font:600 30px/1.1 Fraunces,Georgia,serif;color:#fff}
 .routes-guide .route-meta{margin:0;font:600 14px Inter,sans-serif;color:#626c43}
 .routes-guide .route-actions{display:grid;gap:8px}
-#travel-preview .routes-guide button.route-trip{margin:0;width:100%;min-height:46px;border-radius:12px;font:600 15px Inter,sans-serif}
-.routes-guide .route-gmaps{display:block;text-align:center;padding:12px;border-radius:12px;border:1px solid #c8b79f;color:#543b2b;font:600 14px Inter,sans-serif;text-decoration:none;background:#fff8ef}
+#travel-preview .routes-guide button.route-trip{margin:0;width:100%;min-height:46px;border-radius:12px;font:600 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+.routes-guide .route-gmaps{display:flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;text-align:center;padding:12px;border-radius:12px;border:1px solid #c8b79f;color:#543b2b;font:600 14px Inter,sans-serif;text-decoration:none;background:#fff8ef}
 .routes-guide .route-map{height:300px;width:100%;border-radius:14px;overflow:hidden;isolation:isolate;background:#ebe2d3;display:grid;place-items:center;color:#75634f;font-size:14px}
 .routes-guide .route-map-note{margin:-6px 0 0;font-size:12px;color:#8a7965}
 .routes-guide .route-pin span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#a84e30;color:#fff;font:700 13px Inter,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
