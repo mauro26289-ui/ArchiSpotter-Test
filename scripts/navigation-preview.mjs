@@ -182,6 +182,16 @@ if (found.length || !(await page.evaluate(() => !!document.querySelector('#trave
 await page.fill('#travel-search', ''); await pause(250);
 if (await page.evaluate(() => !document.getElementById('travel-search-results').hidden || document.querySelector('.countries-grid').offsetParent === null)) errors.push('Clearing the search does not bring the home screen back');
 
+// Planear mi viaje: every country by its name, and "1 ciudad" in the singular.
+await tap('[data-tab="explore"]'); await tap('[data-travel="plan"]');
+const planner = await page.evaluate(() => [...document.querySelectorAll('#travel-preview .planner-country-toggle')].map(b => b.textContent));
+if (!planner.length) errors.push('Planear mi viaje lists no country');
+for (const line of planner) {
+  if (/^[a-z]{2} ·/.test(line)) errors.push(`Planear mi viaje shows a country code: ${line}`);
+  if (/(^|\D)1 ciudades/.test(line)) errors.push(`Planear mi viaje says: ${line}`);
+}
+await tap('[data-tab="explore"]');
+
 // Quick taps: history.go() is asynchronous, and the app must never step back past its first screen.
 const fresh = await context.newPage();
 await fresh.goto(base + 'index.html');
