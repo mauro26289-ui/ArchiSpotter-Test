@@ -1,0 +1,47 @@
+name: Climate normals
+# Downloads WMO climate normals (worldweather.wmo.int) to the climate-data branch, for review.
+run-name: "Climate normals: ${{ inputs.mode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: list (city list of some countries) or fetch (climate JSON of some city ids)
+        required: true
+        type: choice
+        options: [list, fetch]
+      values:
+        description: Countries (list), e.g. Italy,France; or city ids (fetch), e.g. 201,602
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: climate-normals
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download
+        env:
+          MODE: ${{ inputs.mode }}
+          VALUES: ${{ inputs.values }}
+        run: |
+          [[ "$VALUES" =~ ^[A-Za-z0-9,\ .-]{1,600}$ ]] || { echo "invalid values"; exit 1; }
+          python scripts/wwis-climate.py "$MODE" "$VALUES" /tmp/climate
+      - name: Push to climate-data
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin climate-data 2>/dev/null; then git checkout -q -B climate-data FETCH_HEAD; else git checkout -q --orphan climate-data; git rm -rfq . ; fi
+          mkdir -p climate && cp /tmp/climate/* climate/
+          git add climate
+          git commit -qm "Climate normals: $MODE" || exit 0
+          git push -q origin climate-data
