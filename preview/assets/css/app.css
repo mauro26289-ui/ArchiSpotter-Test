@@ -632,6 +632,7 @@ html.is-in-app:has(#view-travel:not([hidden])),html.is-in-app:has(#view-travel:n
 .settings-page .info-intro {color:#75634f;font:14px/1.55 Inter,sans-serif;margin:0 0 14px;}
 .settings-page h4 {font:600 15px/1.35 Inter,sans-serif;color:#543b2b;margin:16px 0 6px;}
 .settings-page .info-note {color:#5f4e3e;font:14px/1.6 Inter,sans-serif;margin:6px 0;}
+.settings-page .about-text {font-size:16px;line-height:1.7;margin:0 0 14px;color:#3d3128;}
 .settings-page .info-section {background:#fffaf2;border:1px solid #eadcc8;border-radius:14px;padding:0 16px;margin:0 0 10px;}
 .settings-page .info-section summary {padding:14px 0;font:600 15px Inter,sans-serif;color:#543b2b;cursor:pointer;}
 .settings-page .info-section[open] {padding-bottom:12px;}
