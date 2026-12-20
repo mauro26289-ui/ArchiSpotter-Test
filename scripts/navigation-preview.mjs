@@ -67,6 +67,30 @@ await tap('[data-travel="food"]');
 await expect('Food guide opened', {tab: 'travel', food: 0, back: '← Volver al inicio'});
 await pick('Italia'); await pick('Roma');
 await expect('Food guide city', {food: 2, back: '← Volver a ciudades'});
+// Dish rows: category chips and the search box filter them; a tap opens one (sources and credit inside).
+{
+  const dishes = await page.evaluate(() => {
+    const all = () => [...document.querySelectorAll('#travel-preview .food-dish')];
+    const shown = () => all().filter(c => !c.hidden).length, total = all().length;
+    const chip = document.querySelector('#travel-preview .food-chip[data-group="1"]'), search = document.querySelector('#travel-preview .food-search');
+    if (!chip || !search) return {error: 'no chips or search box'};
+    chip.click(); const table = shown();
+    search.value = 'carciofi'; search.dispatchEvent(new Event('input')); const found = shown();
+    search.value = 'zzzz'; search.dispatchEvent(new Event('input')); const none = shown(), message = !document.querySelector('#travel-preview .food-no-match').hidden;
+    search.value = ''; search.dispatchEvent(new Event('input')); document.querySelector('#travel-preview .food-chip[data-group="-1"]').click();
+    const card = all()[0], toggle = card.querySelector('.food-dish-toggle'), closedExtra = card.querySelector('.food-dish-extra').hidden;
+    toggle.click();
+    return {total, table, found, none, message, back: shown(), closedExtra, open: toggle.getAttribute('aria-expanded'), extra: !card.querySelector('.food-dish-extra').hidden};
+  });
+  if (dishes.error) errors.push('Food dishes: ' + dishes.error);
+  else {
+    if (!(dishes.table > 0 && dishes.table < dishes.total)) errors.push(`Food chip "A la mesa" shows ${dishes.table} of ${dishes.total}`);
+    if (dishes.found !== 1) errors.push(`Food search "carciofi" shows ${dishes.found} dishes`);
+    if (dishes.none !== 0 || !dishes.message) errors.push('Food search with no match does not say so');
+    if (dishes.back !== dishes.total) errors.push('Food filters do not reset');
+    if (!dishes.closedExtra || dishes.open !== 'true' || !dishes.extra) errors.push('A dish row does not open on tap');
+  }
+}
 await systemBack(); await expect('System back in the food guide', {tab: 'travel', food: 1, back: '← Volver a países'});
 await pick('Roma'); await swipe(); await expect('Swipe in the food guide', {tab: 'travel', food: 1});
 await pick('Roma'); await tap('#travel-preview-close'); await expect('Top back button in the food guide', {food: 1});
