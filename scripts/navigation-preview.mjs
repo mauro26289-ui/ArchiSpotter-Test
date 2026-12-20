@@ -192,6 +192,31 @@ for (const line of planner) {
 }
 await tap('[data-tab="explore"]');
 
+// Planner itinerary: a city map with every stop, neighbours on the same day, and a monument page that comes back.
+await tap('[data-travel="plan"]');
+await run(() => [...document.querySelectorAll('#travel-preview .planner-country-toggle')].find(b => b.textContent.startsWith('Grecia')).click());
+await run(() => [...document.querySelectorAll('#travel-preview .planner-city')].find(b => b.textContent.startsWith('Atenas')).click());
+await run(() => document.querySelector('#travel-preview .planner-next').click());
+await run(() => document.querySelector('#travel-preview .planner-next').click());
+await run(() => [...document.querySelectorAll('#travel-preview .planner-modes button')].filter(b => b.textContent === 'Seleccionar todos').forEach(b => b.click()));
+await run(() => [...document.querySelectorAll('#travel-preview .planner-next')].pop().click());
+const itinerary = await page.evaluate(() => {
+  const days = [...document.querySelectorAll('#travel-preview .itin-stops')].map(d => [...d.querySelectorAll('.itin-text b')].map(b => b.textContent));
+  return {pins: document.querySelectorAll('#travel-preview .itin-map .leaflet-marker-icon').length, stops: days.flat().length, days,
+    links: document.querySelectorAll('#travel-preview .itin-gmaps').length};
+});
+if (!itinerary.stops || itinerary.pins !== itinerary.stops) errors.push(`Itinerary map: ${itinerary.pins} pins for ${itinerary.stops} stops`);
+if (!itinerary.days.some(d => d.includes('Partenón') && d.includes('Erecteión'))) errors.push(`Partenón and Erecteión on different days: ${JSON.stringify(itinerary.days)}`);
+if (itinerary.links < itinerary.days.length) errors.push('A day of the itinerary has no Google Maps link');
+const itineraryTop = (await where()).top;
+await run(() => document.querySelectorAll('#travel-preview .itin-open')[1].click());
+await expect('Monument from the itinerary', {tab: 'explore', explore: 'monument-detail'});
+if (await page.evaluate(() => document.getElementById('monument-back').textContent) !== '← Volver al itinerario') errors.push('The monument page does not offer the way back to the itinerary');
+await systemBack();
+await expect('System back to the itinerary', {tab: 'travel', top: itineraryTop});
+if (!(await page.evaluate(() => document.querySelector('#travel-preview .itin-city')?.getClientRects().length))) errors.push('System back did not return to the itinerary');
+await tap('[data-tab="explore"]');
+
 // Quick taps: history.go() is asynchronous, and the app must never step back past its first screen.
 const fresh = await context.newPage();
 await fresh.goto(base + 'index.html');
