@@ -137,7 +137,8 @@
       var t = add('span', '', b, 'route-stop-text');
       add('b', p ? p[i] : s.monument, t);
       var meta = p && window.ArchiSpotterMonumentMeta && window.ArchiSpotterMonumentMeta[p[0]];
-      if (meta && meta[i]) add('small', meta[i], t);
+      meta = meta && (Array.isArray(meta[0]) ? meta[0] : meta);  // stored as [[es, en, it]]
+      if (meta && typeof meta[i] === 'string') add('small', meta[i], t);
       add('span', w.open, t, 'route-stop-open');
       b.onclick = function () { openStop(r, s); };
     });
@@ -149,12 +150,15 @@
     var p = place(r, s);
     if (!p || !window.ArchiSpotterMap || !window.ArchiSpotterMap.openMonument) return;
     var sc = document.querySelector('.app-content');
-    returning = {top: sc ? sc.scrollTop : 0};
+    var back = document.getElementById('monument-back');
+    returning = {top: sc ? sc.scrollTop : 0, label: back.textContent};
     window.ArchiSpotterMap.openMonument(p, city(r), r.country);
+    back.textContent = '← ' + {es: 'Volver a la ruta', en: 'Back to the route', it: 'Torna all’itinerario'}[language];
   }
   function returnToRoute() {
     if (!returning) return;
     var top = returning.top;
+    document.getElementById('monument-back').textContent = returning.label;
     returning = null;
     ['country-detail', 'city-detail', 'monument-detail'].forEach(function (id) { document.getElementById(id).hidden = true; });
     document.getElementById('country-overview').hidden = false;
@@ -167,8 +171,9 @@
     var back = document.getElementById('monument-back');
     if (back) back.addEventListener('click', function () { setTimeout(returnToRoute, 0); });
     // Leaving the monument any other way (a tab, the map) forgets the way back.
-    document.addEventListener('archispotter:tab', function (e) { if (e.detail !== 'explore' && e.detail !== 'travel') returning = null; });
-    document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { returning = null; }); });
+    function forget() { if (!returning) return; document.getElementById('monument-back').textContent = returning.label; returning = null; }
+    document.addEventListener('archispotter:tab', function (e) { if (e.detail !== 'explore' && e.detail !== 'travel') forget(); });
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', forget); });
   });
   window.ArchiSpotterRoutes = {
     render: function (target, lang, revealFn) { host = target; language = W[lang] ? lang : 'es'; reveal = revealFn; draw(); },

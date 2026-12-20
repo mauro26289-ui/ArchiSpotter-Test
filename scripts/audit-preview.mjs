@@ -169,6 +169,40 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
  assert(fs.existsSync(path.join(preview,'privacy.html')),'Missing privacy.html');
  if(!policy.contact)warnings.push('Privacy policy without a contact address (the stores ask for one)');
 }
+// Historia y patrimonio routes: every stop is a monument the app has in that city, near where it is,
+// and within walking distance of the previous one.
+{
+ const ctx={window:{ArchiSpotterData:{}}};vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/cities.js'),'utf8'),ctx);
+ vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/routes.js'),'utf8'),ctx);
+ const mapCoords=Object.fromEntries([...fs.readFileSync(path.join(preview,'assets/js/map.js'),'utf8').matchAll(/"([^"]+)":\[(-?[\d.]+),(-?[\d.]+)\]/g)].map(m=>[m[1],[+m[2],+m[3]]]));
+ const loose=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const metres=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371000;};
+ const tri=v=>Array.isArray(v)&&v.length===3&&v.every(t=>typeof t==='string'&&t.trim());
+ const themes=['unesco','romans','greeks','celts','vikings','medieval'];
+ const ids=new Set();
+ for(const route of ctx.window.ArchiSpotterRouteData||[]){
+  const id=route.id||'?';
+  assert(/^[a-z0-9-]+$/.test(id)&&!ids.has(id),`Route id missing or repeated: ${id}`);ids.add(id);
+  for(const field of ['title','summary','intro','time'])assert(tri(route[field]),`Route ${id} needs ${field} in 3 languages`);
+  if(route.tip)assert(tri(route.tip),`Route ${id} tip needs 3 languages`);
+  assert(Array.isArray(route.themes)&&route.themes.length&&route.themes.every(t=>themes.includes(t)),`Route ${id} has an unknown theme`);
+  const city=(ctx.window.ArchiSpotterData.countryCitySamples?.[route.country]||[]).find(c=>c[0]===route.city);
+  assert(city,`Route ${id}: unknown city ${route.country}|${route.city}`);
+  const known=[...(city?.[4]||[]).map(p=>({names:p.slice(0,3)})),
+   ...Object.entries(catalog).filter(([k])=>k===`${route.country}|${route.city}`||k===`${route.country}|${route.city}|manual`).flatMap(([,e])=>e.monuments||[])];
+  assert(Array.isArray(route.stops)&&route.stops.length>=3,`Route ${id} needs at least 3 stops`);
+  (route.stops||[]).forEach((stop,n)=>{
+   const m=known.find(k=>(k.names||[]).some(x=>loose(x)===loose(stop.monument)));
+   assert(m,`Route ${id}: stop ${stop.monument} is not a monument of ${route.city}`);
+   assert(tri(stop.walk),`Route ${id}: stop ${stop.monument} needs walking directions in 3 languages`);
+   assert(Array.isArray(stop.at)&&stop.at.length===2&&stop.at.every(Number.isFinite),`Route ${id}: stop ${stop.monument} needs coordinates`);
+   const ref=m?.coordinates||mapCoords[m?.names?.[0]];
+   if(ref&&stop.at)assert(metres(ref,stop.at)<500,`Route ${id}: stop ${stop.monument} is ${Math.round(metres(ref,stop.at))} m from the monument`);
+   if(n&&stop.at)assert(metres(route.stops[n-1].at,stop.at)<2500,`Route ${id}: too far to walk from ${route.stops[n-1].monument} to ${stop.monument}`);
+  });
+ }
+}
 assert(names.length>=51,`Unexpected monument count: ${names.length}`);
 console.log(`Preview QA: ${names.length} monuments, ${Object.keys(editorial).length} editorial entries, ${scripts.length} local scripts`);
 for(const message of warnings)console.warn('WARNING:',message);

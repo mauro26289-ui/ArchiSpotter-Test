@@ -76,6 +76,35 @@ await expect('Explore tab while in the food guide', {tab: 'explore', explore: 'c
 await tap('[data-travel="food"]'); await expect('Food guide opened again', {tab: 'travel', food: 0});
 await systemBack(); await expect('System back from the food guide', {tab: 'explore', explore: 'country-overview'});
 
+// Historia y patrimonio: route list, route page, a stop's monument page and back to the route.
+const route = () => page.evaluate(() => ({level: window.ArchiSpotterRoutes?.level?.() ?? -1, cards: document.querySelectorAll('.route-card').length,
+  stops: document.querySelectorAll('.route-stop-card').length, monument: !document.getElementById('monument-detail').hidden,
+  name: document.getElementById('monument-name').textContent, back: document.getElementById('travel-preview-close')?.textContent}));
+await tap('[data-travel="history"]');
+let r = await route();
+if (r.cards < 1) errors.push('Historia y patrimonio shows no route');
+await tap('.route-card');
+r = await route();
+if (r.level !== 1 || r.stops < 3 || r.back !== '← Volver a las rutas') errors.push(`Route page did not open: ${JSON.stringify(r)}`);
+await run(() => { document.querySelectorAll('.route-stop-card')[2].scrollIntoView(); });
+const routeTop = (await where()).top;
+await run(() => document.querySelectorAll('.route-stop-card')[2].click());
+r = await route();
+if (!r.monument || !r.name) errors.push(`A route stop did not open its monument page: ${JSON.stringify(r)}`);
+await systemBack();
+r = await route();
+if (r.monument || r.level !== 1) errors.push(`System back from a stop did not return to the route: ${JSON.stringify(r)}`);
+await expect('Back on the route', {tab: 'travel', top: routeTop});
+await run(() => document.querySelectorAll('.route-stop-card')[0].click());
+await tap('#monument-back');
+r = await route();
+if (r.monument || r.level !== 1) errors.push(`Monument back button did not return to the route: ${JSON.stringify(r)}`);
+await swipe(); r = await route();
+if (r.level !== 0) errors.push(`Swipe on the route page did not return to the list: ${JSON.stringify(r)}`);
+await tap('.route-card'); await tap('#travel-preview-close'); r = await route();
+if (r.level !== 0) errors.push('Top back button on the route page did not return to the list');
+await systemBack(); await expect('System back from the routes', {tab: 'explore', explore: 'country-overview'});
+
 // Explore: system back and swipe, each returning to where the list was scrolled.
 await tap('[data-country="it"]');
 await run(() => { document.querySelector('.app-content').scrollTop = 700; });
