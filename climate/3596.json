@@ -1,0 +1,146 @@
+{
+ "city": {
+  "lang": "en",
+  "cityName": "Versailles",
+  "cityLatitude": "48.804335000",
+  "cityLongitude": "2.133770000",
+  "cityId": 3596,
+  "isCapital": false,
+  "stationName": "Versailles",
+  "tourismURL": "",
+  "tourismBoardName": "",
+  "isDep": false,
+  "timeZone": "+0100",
+  "isDST": "N",
+  "member": {
+   "memId": 62,
+   "memName": "France",
+   "shortMemName": "",
+   "url": "www.meteo.fr/meteonet_en/index.htm",
+   "orgName": "Météo-France",
+   "logo": "france_logo.png",
+   "ra": 6
+  },
+  "forecast": {
+   "issueDate": "2026-12-20 09:00:00",
+   "timeZone": "Local",
+   "forecastDay": [
+    {
+     "forecastDate": "2026-12-20",
+     "wxdesc": "",
+     "weather": "Isolated Showers",
+     "minTemp": "7",
+     "maxTemp": "9",
+     "minTempF": "45",
+     "maxTempF": "48",
+     "weatherIcon": 1101
+    },
+    {
+     "forecastDate": "2026-12-21",
+     "wxdesc": "",
+     "weather": "Isolated Showers",
+     "minTemp": "6",
+     "maxTemp": "9",
+     "minTempF": "43",
+     "maxTempF": "48",
+     "weatherIcon": 1101
+    },
+    {
+     "forecastDate": "2026-12-22",
+     "wxdesc": "",
+     "weather": "Sunny",
+     "minTemp": "5",
+     "maxTemp": "9",
+     "minTempF": "41",
+     "maxTempF": "48",
+     "weatherIcon": 2402
+    },
+    {
+     "forecastDate": "2026-12-23",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "2",
+     "maxTemp": "9",
+     "minTempF": "36",
+     "maxTempF": "48",
+     "weatherIcon": 2202
+    },
+    {
+     "forecastDate": "2026-12-24",
+     "wxdesc": "",
+     "weather": "Cloudy",
+     "minTemp": "7",
+     "maxTemp": "11",
+     "minTempF": "45",
+     "maxTempF": "52",
+     "weatherIcon": 2301
+    },
+    {
+     "forecastDate": "2026-12-25",
+     "wxdesc": "",
+     "weather": "Rain",
+     "minTemp": "8",
+     "maxTemp": "11",
+     "minTempF": "46",
+     "maxTempF": "52",
+     "weatherIcon": 1401
+    },
+    {
+     "forecastDate": "2026-12-26",
+     "wxdesc": "",
+     "weather": "Rain",
+     "minTemp": "6",
+     "maxTemp": "10",
+     "minTempF": "43",
+     "maxTempF": "50",
+     "weatherIcon": 1401
+    },
+    {
+     "forecastDate": "2026-12-27",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "4",
+     "maxTemp": "9",
+     "minTempF": "39",
+     "maxTempF": "48",
+     "weatherIcon": 2202
+    },
+    {
+     "forecastDate": "2026-12-28",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "5",
+     "maxTemp": "9",
+     "minTempF": "41",
+     "maxTempF": "48",
+     "weatherIcon": 2202
+    },
+    {
+     "forecastDate": "2026-12-29",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "6",
+     "maxTemp": "10",
+     "minTempF": "43",
+     "maxTempF": "50",
+     "weatherIcon": 2202
+    }
+   ]
+  },
+  "climate": {
+   "raintype": "N/A",
+   "raindef": "",
+   "rainunit": "",
+   "datab": "",
+   "datae": "",
+   "tempb": "",
+   "tempe": "",
+   "rdayb": "",
+   "rdaye": "",
+   "rainfallb": "",
+   "rainfalle": "",
+   "climatefromclino": "",
+   "climateMonth": []
+  }
+ }
+}

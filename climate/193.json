@@ -1,0 +1,281 @@
+{
+ "city": {
+  "lang": "en",
+  "cityName": "Geneva",
+  "cityLatitude": "46.250000000",
+  "cityLongitude": "6.130000000",
+  "cityId": 193,
+  "isCapital": false,
+  "stationName": "Geneve-Cointrin",
+  "tourismURL": "",
+  "tourismBoardName": "",
+  "isDep": false,
+  "timeZone": "+0100",
+  "isDST": "N",
+  "member": {
+   "memId": 87,
+   "memName": "Switzerland",
+   "shortMemName": "",
+   "url": "www.meteoswiss.ch/web/en/weather.html",
+   "orgName": "MeteoSwiss - Federal Office of Meteorology and Climatology",
+   "logo": "switzerland_logo.png",
+   "ra": 6
+  },
+  "forecast": {
+   "issueDate": "2026-12-20 00:00:00",
+   "timeZone": "Local",
+   "forecastDay": [
+    {
+     "forecastDate": "2026-12-20",
+     "wxdesc": "",
+     "weather": "Rain",
+     "minTemp": "4",
+     "maxTemp": "8",
+     "minTempF": "39",
+     "maxTempF": "46",
+     "weatherIcon": 1401
+    },
+    {
+     "forecastDate": "2026-12-21",
+     "wxdesc": "",
+     "weather": "Light Rain",
+     "minTemp": "3",
+     "maxTemp": "7",
+     "minTempF": "37",
+     "maxTempF": "45",
+     "weatherIcon": 1502
+    },
+    {
+     "forecastDate": "2026-12-22",
+     "wxdesc": "",
+     "weather": "Overcast",
+     "minTemp": "2",
+     "maxTemp": "5",
+     "minTempF": "36",
+     "maxTempF": "41",
+     "weatherIcon": 2001
+    },
+    {
+     "forecastDate": "2026-12-23",
+     "wxdesc": "",
+     "weather": "Sunny Intervals",
+     "minTemp": "1",
+     "maxTemp": "6",
+     "minTempF": "34",
+     "maxTempF": "43",
+     "weatherIcon": 2101
+    },
+    {
+     "forecastDate": "2026-12-24",
+     "wxdesc": "",
+     "weather": "Sunny Periods",
+     "minTemp": "1",
+     "maxTemp": "8",
+     "minTempF": "34",
+     "maxTempF": "46",
+     "weatherIcon": 2201
+    },
+    {
+     "forecastDate": "2026-12-25",
+     "wxdesc": "",
+     "weather": "Sunny Periods",
+     "minTemp": "1",
+     "maxTemp": "9",
+     "minTempF": "34",
+     "maxTempF": "48",
+     "weatherIcon": 2201
+    },
+    {
+     "forecastDate": "2026-12-26",
+     "wxdesc": "",
+     "weather": "Sunny",
+     "minTemp": "2",
+     "maxTemp": "8",
+     "minTempF": "36",
+     "maxTempF": "46",
+     "weatherIcon": 2402
+    },
+    {
+     "forecastDate": "2026-12-27",
+     "wxdesc": "",
+     "weather": "Sunny Intervals",
+     "minTemp": "2",
+     "maxTemp": "7",
+     "minTempF": "36",
+     "maxTempF": "45",
+     "weatherIcon": 2101
+    },
+    {
+     "forecastDate": "2026-12-28",
+     "wxdesc": "",
+     "weather": "Sunny Intervals",
+     "minTemp": "2",
+     "maxTemp": "8",
+     "minTempF": "36",
+     "maxTempF": "46",
+     "weatherIcon": 2101
+    }
+   ]
+  },
+  "climate": {
+   "raintype": "PPT",
+   "raindef": "1",
+   "rainunit": "mm",
+   "datab": 1961,
+   "datae": 1990,
+   "tempb": "",
+   "tempe": "",
+   "rdayb": "",
+   "rdaye": "",
+   "rainfallb": "",
+   "rainfalle": "",
+   "climatefromclino": "",
+   "climateMonth": [
+    {
+     "month": 1,
+     "maxTemp": "3.7",
+     "minTemp": "-1.9",
+     "meanTemp": null,
+     "maxTempF": "38.7",
+     "minTempF": "28.6",
+     "meanTempF": null,
+     "raindays": "10",
+     "rainfall": "69",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 2,
+     "maxTemp": "5.9",
+     "minTemp": "-0.9",
+     "meanTemp": null,
+     "maxTempF": "42.6",
+     "minTempF": "30.4",
+     "meanTempF": null,
+     "raindays": "9",
+     "rainfall": "70",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 3,
+     "maxTemp": "9.8",
+     "minTemp": "0.8",
+     "meanTemp": null,
+     "maxTempF": "49.6",
+     "minTempF": "33.4",
+     "meanTempF": null,
+     "raindays": "10",
+     "rainfall": "68",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 4,
+     "maxTemp": "13.9",
+     "minTemp": "4.1",
+     "meanTemp": null,
+     "maxTempF": "57",
+     "minTempF": "39.4",
+     "meanTempF": null,
+     "raindays": "9",
+     "rainfall": "56",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 5,
+     "maxTemp": "18.4",
+     "minTemp": "8.0",
+     "meanTemp": null,
+     "maxTempF": "65.1",
+     "minTempF": "46.4",
+     "meanTempF": null,
+     "raindays": "11",
+     "rainfall": "66",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 6,
+     "maxTemp": "22.2",
+     "minTemp": "11.3",
+     "meanTemp": null,
+     "maxTempF": "72",
+     "minTempF": "52.3",
+     "meanTempF": null,
+     "raindays": "10",
+     "rainfall": "77",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 7,
+     "maxTemp": "25.3",
+     "minTemp": "13.3",
+     "meanTemp": null,
+     "maxTempF": "77.5",
+     "minTempF": "55.9",
+     "meanTempF": null,
+     "raindays": "8",
+     "rainfall": "58",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 8,
+     "maxTemp": "24.4",
+     "minTemp": "13.0",
+     "meanTemp": null,
+     "maxTempF": "75.9",
+     "minTempF": "55.4",
+     "meanTempF": null,
+     "raindays": "9",
+     "rainfall": "68",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 9,
+     "maxTemp": "20.8",
+     "minTemp": "10.3",
+     "meanTemp": null,
+     "maxTempF": "69.4",
+     "minTempF": "50.5",
+     "meanTempF": null,
+     "raindays": "8",
+     "rainfall": "70",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 10,
+     "maxTemp": "14.9",
+     "minTemp": "6.6",
+     "meanTemp": null,
+     "maxTempF": "58.8",
+     "minTempF": "43.9",
+     "meanTempF": null,
+     "raindays": "8",
+     "rainfall": "66",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 11,
+     "maxTemp": "8.4",
+     "minTemp": "2.1",
+     "meanTemp": null,
+     "maxTempF": "47.1",
+     "minTempF": "35.8",
+     "meanTempF": null,
+     "raindays": "10",
+     "rainfall": "79",
+     "climateFromMemDate": "2001-11-27"
+    },
+    {
+     "month": 12,
+     "maxTemp": "4.5",
+     "minTemp": "-0.5",
+     "meanTemp": null,
+     "maxTempF": "40.1",
+     "minTempF": "31.1",
+     "meanTempF": null,
+     "raindays": "10",
+     "rainfall": "75",
+     "climateFromMemDate": "2001-11-27"
+    }
+   ]
+  }
+ }
+}
