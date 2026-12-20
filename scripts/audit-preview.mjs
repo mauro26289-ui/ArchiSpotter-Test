@@ -1,4 +1,4 @@
-/* ArchiSpotter preview static regression checks. Run: node scripts/audit-preview.mjs [folder, default preview] */
+/* Dimmi preview static regression checks. Run: node scripts/audit-preview.mjs [folder, default preview] */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -91,7 +91,7 @@ for(const id of localIds)for(const lang of ['es','en','it']){
  const f=path.join(preview,'audio',`${id}-${lang}.mp3`);
  if(!fs.existsSync(f))warnings.push(`Missing local MP3: ${id}-${lang}.mp3`);
 }
-// Catalog monuments (city bot and hand-added) and ArchiSpotter's own photos.
+// Catalog monuments (city bot and hand-added) and Dimmi's own photos.
 const catalogCtx={window:{}};vm.createContext(catalogCtx);
 for(const file of ['assets/data/monument-catalog.js','assets/data/manual-monuments.js','assets/data/own-photos.js'])
  vm.runInContext(fs.readFileSync(path.join(preview,file),'utf8'),catalogCtx,{filename:file});

@@ -45,7 +45,7 @@ window.ArchiSpotterSplash=[
    "Cattedrale di San Vito, Praga"
   ],
   "source": "",
-  "artist": "ArchiSpotter",
+  "artist": "Dimmi",
   "license": "",
   "licenseUrl": ""
  },
@@ -177,7 +177,7 @@ window.ArchiSpotterSplash=[
    "Tower Bridge, Londra"
   ],
   "source": "",
-  "artist": "ArchiSpotter",
+  "artist": "Dimmi",
   "license": "",
   "licenseUrl": ""
  },

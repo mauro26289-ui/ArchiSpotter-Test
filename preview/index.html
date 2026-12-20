@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=archispotter-new-1" />
   <link rel="icon" type="image/svg+xml" href="./archispotter-icon.svg?v=archispotter-new-1" />
   <link rel="manifest" href="./manifest.webmanifest?v=archispotter-new-1" />
-  <meta name="apple-mobile-web-app-title" content="ArchiSpotter Prueba" />
-  <title>ArchiSpotter · Vista de prueba</title>
+  <meta name="apple-mobile-web-app-title" content="Dimmi Prueba" />
+  <title>Dimmi · Vista de prueba</title>
   <link rel="stylesheet" href="./assets/vendor/fonts/fonts.css?v=1" />
   <link rel="stylesheet" href="./assets/css/app.css?v=about-1" />
   <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css?v=1.9.4" />
@@ -40,7 +40,7 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
 </script>
 <link rel="stylesheet" href="./assets/css/food-guide.css?v=6">
 <!-- dev-only --><link rel="stylesheet" href="./assets/css/dev-city.css?v=2"><!-- /dev-only -->
-<script src="./assets/data/splash.js?v=1"></script>
+<script src="./assets/data/splash.js?v=2"></script>
 </head>
 <body>
   <div id="backdrop" aria-hidden="true">
@@ -85,14 +85,14 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
   </script>
 
   <section id="splash" class="screen is-active" aria-label="Splash">
-    <h1 class="mark">ArchiSpotter</h1>
+    <h1 class="mark">Dimmi</h1>
     <div class="line" aria-hidden="true"></div>
     <p class="tag">TRAVEL MATE</p>
   </section>
 
   <section id="auth" class="screen" aria-label="Acceso">
     <div class="brand">
-      <h1>ArchiSpotter</h1>
+      <h1>Dimmi</h1>
       <div class="line" aria-hidden="true"></div>
       <p class="tag">TRAVEL MATE</p>
     </div>
@@ -113,8 +113,8 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
     </form>
   </section>
 
-  <section id="home" class="screen" aria-label="ArchiSpotter">
-    <header class="app-heading"><h1>ArchiSpotter</h1><span data-i18n="tagline">TRAVEL MATE</span></header>
+  <section id="home" class="screen" aria-label="Dimmi">
+    <header class="app-heading"><h1>Dimmi</h1><span data-i18n="tagline">TRAVEL MATE</span></header>
     <main class="app-content">
       <div class="app-view" id="view-explore">
         <div id="country-overview">
@@ -165,7 +165,7 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
         <div id="city-detail" hidden>
           <button type="button" class="city-back" id="city-back" data-i18n="backCountry">← Volver al país</button>
           <div class="city-cover"><img id="city-detail-photo" alt="" /><h2 id="city-detail-name"></h2><a class="city-cover-credit" id="city-detail-credit" target="_blank" rel="noopener" hidden></a></div>
-          <section class="city-guide"><div class="city-guide-kicker">ARCHISPOTTER · CITY STORIES</div><h2 id="city-guide-heading"></h2><p id="city-guide-description"></p><button id="city-guide-audio" type="button" class="city-guide-audio"></button><h3 id="city-curiosities-heading"></h3><ul id="city-curiosities"></ul></section><section id="city-food" class="city-food" hidden><h2 id="city-food-title"></h2><div id="city-food-list"></div></section>
+          <section class="city-guide"><div class="city-guide-kicker">DIMMI · CITY STORIES</div><h2 id="city-guide-heading"></h2><p id="city-guide-description"></p><button id="city-guide-audio" type="button" class="city-guide-audio"></button><h3 id="city-curiosities-heading"></h3><ul id="city-curiosities"></ul></section><section id="city-food" class="city-food" hidden><h2 id="city-food-title"></h2><div id="city-food-list"></div></section>
         </div>
         <div id="monument-detail" hidden>
           <button type="button" class="monument-back" id="monument-back" data-i18n="backCity">← Volver a la ciudad</button>
@@ -194,7 +194,7 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
         </div>
       </div>
       <div class="app-view" id="view-travel" hidden><div id="travel-preview" hidden><button type="button" class="travel-back" id="travel-preview-close">← Volver al inicio</button><h3 id="travel-preview-title"></h3><div id="travel-preview-body"></div></div></div>
-      <div class="app-view" id="view-map" hidden><span class="eyebrow map-eyebrow">Mapa</span><h2 class="map-title">Mapa arquitectónico</h2><p class="map-note">Explorá los monumentos en el mapa interactivo.</p><div class="map-search-wrap"><input id="map-search" type="search" autocomplete="off" placeholder="Buscar monumento o ciudad…" aria-label="Buscar monumento o ciudad" aria-controls="map-search-results"><div id="map-search-results" class="map-search-results" role="listbox" hidden></div></div><div class="map-toolbar"><button id="map-locate" class="map-locate" type="button">◎ Mi ubicación</button><span id="map-location-status" class="map-location-status" role="status"></span></div><div id="archi-map" role="region" aria-label="Mapa de monumentos de ArchiSpotter"></div><p id="map-status" class="map-status" role="status"></p></div>
+      <div class="app-view" id="view-map" hidden><span class="eyebrow map-eyebrow">Mapa</span><h2 class="map-title">Mapa arquitectónico</h2><p class="map-note">Explorá los monumentos en el mapa interactivo.</p><div class="map-search-wrap"><input id="map-search" type="search" autocomplete="off" placeholder="Buscar monumento o ciudad…" aria-label="Buscar monumento o ciudad" aria-controls="map-search-results"><div id="map-search-results" class="map-search-results" role="listbox" hidden></div></div><div class="map-toolbar"><button id="map-locate" class="map-locate" type="button">◎ Mi ubicación</button><span id="map-location-status" class="map-location-status" role="status"></span></div><div id="archi-map" role="region" aria-label="Mapa de monumentos de Dimmi"></div><p id="map-status" class="map-status" role="status"></p></div>
       <div class="app-view" id="view-trip" hidden>
         <span class="eyebrow" data-i18n="trip">Mi viaje</span><h2 data-i18n="tripTitle">Mis rutas</h2>
         <div id="saved-trip" class="saved-list"></div>
@@ -208,7 +208,7 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
         <div class="app-panel"><h3 data-i18n="language">Idioma</h3><div class="lang-choices" role="group" aria-label="Idioma">
           <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
         </div><p id="welcome-user"></p></div>
-        <div class="app-panel settings-links"><button type="button" class="settings-link" data-settings-page="about">Acerca de ArchiSpotter ›</button><button type="button" class="settings-link" data-settings-page="credits">Créditos y licencias ›</button><button type="button" class="settings-link" data-settings-page="privacy">Privacidad ›</button></div>
+        <div class="app-panel settings-links"><button type="button" class="settings-link" data-settings-page="about">Acerca de Dimmi ›</button><button type="button" class="settings-link" data-settings-page="credits">Créditos y licencias ›</button><button type="button" class="settings-link" data-settings-page="privacy">Privacidad ›</button></div>
         <div class="settings-page" id="settings-page" hidden><button type="button" class="settings-page-back" id="settings-page-back">← Volver a Ajustes</button><h2 id="settings-page-title"></h2><div id="settings-page-body"></div></div>
         <!-- dev-only --><details class="app-panel dev-city-panel" id="dev-city-panel"><summary>Modo desarrollador · Nueva ciudad</summary>
           <form id="dev-setup-form" hidden>
@@ -294,20 +294,20 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
   <script src="./assets/js/storage.js?v=stage5-shared-storage-1" defer></script>
   <script src="./assets/js/navigation.js?v=info-pages-1" defer></script>
   <script src="./assets/data/editorial.js?v=stage35-audited32-33" defer></script>
-  <script src="./assets/js/monuments.js?v=own-photo-1" defer></script>
+  <script src="./assets/js/monuments.js?v=dimmi-1" defer></script>
   <script src="./assets/data/restored-monuments.js?v=restored-3-1" defer></script>
   <script src="./assets/data/city-guides.js?v=histories-15-20261121" defer></script>
   <script src="./assets/data/veytaux-guide.js?v=veytaux-city-food-1" defer></script>
   <script src="./assets/data/monument-catalog.js?v=12" defer></script>
   <script src="./assets/data/manual-monuments.js?v=3" defer></script>
   <script src="./assets/js/monument-catalog.js?v=2" defer></script>
-  <script src="./assets/data/own-photos.js?v=1" defer></script>
-  <script src="./assets/js/own-photos.js?v=1" defer></script>
+  <script src="./assets/data/own-photos.js?v=2" defer></script>
+  <script src="./assets/js/own-photos.js?v=2" defer></script>
   <script src="./assets/data/city-covers.js?v=1" defer></script>
   <script src="./assets/js/city-covers.js?v=1" defer></script>
   <script src="./assets/js/explore.js?v=city-covers-1" defer></script>
   <script src="./assets/js/auth.js?v=no-logout-1" defer></script>
-  <script src="./assets/js/map.js?v=map-title-1" defer></script>
+  <script src="./assets/js/map.js?v=dimmi-1" defer></script>
   <script src="./assets/js/app.js?v=preview-direct-1" defer></script>
   <script src="./assets/js/gallery.js?v=mod3" defer></script>
   <script src="./assets/js/saved.js?v=trip-empty-1" defer></script>
@@ -317,8 +317,8 @@ html.archi-viewport-test .screen,html.archi-viewport-test #backdrop{bottom:auto;
 <script src="./assets/js/food-guide.js?v=18" defer></script>
 <script src="./assets/js/travel-welcome.js?v=nav-history-1" defer></script>
 <!-- dev-only --><script src="./assets/js/dev-city.js?v=3" defer></script><!-- /dev-only -->
-<script src="./assets/data/privacy.js?v=1" defer></script>
-<script src="./assets/js/info-pages.js?v=2" defer></script>
+<script src="./assets/data/privacy.js?v=2" defer></script>
+<script src="./assets/js/info-pages.js?v=3" defer></script>
 <script src="./assets/js/sw-register.js?v=1" defer></script>
 </body>
 </html>

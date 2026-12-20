@@ -2,7 +2,7 @@
    The credits are built when the page opens from the data the app already carries (monument
    galleries, opening photos, city and country covers, dish photos), so new photos appear by themselves. */
 window.ArchiSpotterInfo = (function () {
-  var APP = 'ArchiSpotter';  // the app's name in the About page: change it here when the app is renamed
+  var APP = 'Dimmi';  // the app's name in the About page: change it here when the app is renamed
   var ABOUT = {
     es: ['Viajando me pasaba seguido: veía un edificio antiguo, una ruina o un monumento y no encontraba información sobre qué era. Y no siempre tenía tiempo o plata para un tour guiado.',
       'Por eso hice {app}, una guía para llevar en el bolsillo que junta cuatro cosas que me gustan: viajar, la historia, la arquitectura y la gastronomía.'],
@@ -13,25 +13,25 @@ window.ArchiSpotterInfo = (function () {
   };
   var T = {
     es: {settings: '← Volver a Ajustes', about: 'Acerca de ' + APP, credits: 'Créditos y licencias', privacy: 'Privacidad',
-      intro: 'ArchiSpotter usa fotografías, mapas, tipografías y programas de otras personas. Gracias a todas ellas. Toca una sección para ver el detalle.',
+      intro: 'Dimmi usa fotografías, mapas, tipografías y programas de otras personas. Gracias a todas ellas. Toca una sección para ver el detalle.',
       monuments: 'Fotografías de monumentos', splash: 'Fotos de inicio', cities: 'Portadas de ciudades', countries: 'Portadas de países',
-      food: 'Gastronomía', maps: 'Mapas', software: 'Tipografías y programas', texts: 'Textos y audio', own: 'Foto propia de ArchiSpotter',
+      food: 'Gastronomía', maps: 'Mapas', software: 'Tipografías y programas', texts: 'Textos y audio', own: 'Foto propia de Dimmi',
       original: 'original', unsplash: 'Las demás portadas de ciudades y países son de Unsplash (Licencia de Unsplash).',
-      textsBody: ['Textos de ArchiSpotter.', 'Audioguías con la voz del dispositivo; algunas grabaciones se generaron con ElevenLabs.'],
+      textsBody: ['Textos de Dimmi.', 'Audioguías con la voz del dispositivo; algunas grabaciones se generaron con ElevenLabs.'],
       mapsBody: 'Mapa base de CARTO (Voyager). Datos del mapa © colaboradores de OpenStreetMap, con licencia ODbL.'},
     en: {settings: '← Back to Settings', about: 'About ' + APP, credits: 'Credits and licenses', privacy: 'Privacy',
-      intro: 'ArchiSpotter uses photographs, maps, fonts and software by other people. Thanks to all of them. Tap a section to see the details.',
+      intro: 'Dimmi uses photographs, maps, fonts and software by other people. Thanks to all of them. Tap a section to see the details.',
       monuments: 'Monument photographs', splash: 'Opening photos', cities: 'City covers', countries: 'Country covers',
-      food: 'Food', maps: 'Maps', software: 'Fonts and software', texts: 'Texts and audio', own: 'ArchiSpotter’s own photo',
+      food: 'Food', maps: 'Maps', software: 'Fonts and software', texts: 'Texts and audio', own: 'Dimmi’s own photo',
       original: 'original', unsplash: 'The other city and country covers are from Unsplash (Unsplash License).',
-      textsBody: ['Texts by ArchiSpotter.', 'Audio guides use the device’s voice; some recordings were generated with ElevenLabs.'],
+      textsBody: ['Texts by Dimmi.', 'Audio guides use the device’s voice; some recordings were generated with ElevenLabs.'],
       mapsBody: 'Base map by CARTO (Voyager). Map data © OpenStreetMap contributors, under the ODbL license.'},
     it: {settings: '← Torna alle Impostazioni', about: 'Informazioni su ' + APP, credits: 'Crediti e licenze', privacy: 'Privacy',
-      intro: 'ArchiSpotter usa fotografie, mappe, caratteri e programmi di altre persone. Grazie a tutte. Tocca una sezione per vedere i dettagli.',
+      intro: 'Dimmi usa fotografie, mappe, caratteri e programmi di altre persone. Grazie a tutte. Tocca una sezione per vedere i dettagli.',
       monuments: 'Fotografie dei monumenti', splash: 'Foto iniziali', cities: 'Copertine delle città', countries: 'Copertine dei paesi',
-      food: 'Gastronomia', maps: 'Mappe', software: 'Caratteri e programmi', texts: 'Testi e audio', own: 'Foto originale di ArchiSpotter',
+      food: 'Gastronomia', maps: 'Mappe', software: 'Caratteri e programmi', texts: 'Testi e audio', own: 'Foto originale di Dimmi',
       original: 'originale', unsplash: 'Le altre copertine di città e paesi sono di Unsplash (Licenza Unsplash).',
-      textsBody: ['Testi di ArchiSpotter.', 'Le audioguide usano la voce del dispositivo; alcune registrazioni sono state generate con ElevenLabs.'],
+      textsBody: ['Testi di Dimmi.', 'Le audioguide usano la voce del dispositivo; alcune registrazioni sono state generate con ElevenLabs.'],
       mapsBody: 'Mappa di base di CARTO (Voyager). Dati della mappa © contributori di OpenStreetMap, con licenza ODbL.'}
   };
   var SOFTWARE = [
@@ -78,7 +78,7 @@ window.ArchiSpotterInfo = (function () {
     });
     var splash = window.ArchiSpotterSplash || [];
     var sp = section(host, t.splash, splash.length), spList = el('ul', '', 'info-list', sp);
-    splash.forEach(function (p) { line(spList, (p.label || [])[idx] || '', p.artist === 'ArchiSpotter' && !p.source ? {own: true} : p, t); });
+    splash.forEach(function (p) { line(spList, (p.label || [])[idx] || '', p.artist === 'Dimmi' && !p.source ? {own: true} : p, t); });
     var covers = window.ArchiSpotterCityCovers || {}, coverNames = Object.keys(covers).sort();
     var ci = section(host, t.cities, coverNames.length), ciList = el('ul', '', 'info-list', ci);
     coverNames.forEach(function (c) { line(ciList, c, covers[c], t); });

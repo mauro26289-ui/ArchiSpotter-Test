@@ -1,4 +1,4 @@
-/* ArchiSpotter service worker: the app opens without internet and always shows the latest version
+/* Dimmi service worker: the app opens without internet and always shows the latest version
    when there is a connection.
    - Pages (index.html): network first, so a new version appears as soon as it is published; the
      saved copy is used offline or when the network takes too long.

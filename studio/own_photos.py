@@ -1,4 +1,4 @@
-"""Add a photo taken by ArchiSpotter itself to any monument of the app (hand-written or city-bot).
+"""Add a photo taken by Dimmi itself to any monument of the app (hand-written or city-bot).
 
     python studio/own_photos.py --monument "Coliseo" --file foto.jpg --at 1
     python studio/own_photos.py --monument "Arco del Triunfo" --file foto.jpg --at 2 --blur 215,1488,335,1530
@@ -22,10 +22,10 @@ import publish_city
 DATA = Path("assets/data/own-photos.js")
 FOLDER = "assets/images/monuments/own"
 PREFIX = "window.ArchiSpotterOwnPhotos="
-HEADER = ("/* Photos taken by ArchiSpotter itself, added with studio/own_photos.py. Kept apart from the city bot's\n"
+HEADER = ("/* Photos taken by Dimmi itself, added with studio/own_photos.py. Kept apart from the city bot's\n"
           "   catalog so republishing a city never drops them; at = position in the gallery (0 = main photo). */\n")
 MAX_SIDE = 1600
-ARTIST = "ArchiSpotter"
+ARTIST = "Dimmi"
 
 
 def slug(text):
