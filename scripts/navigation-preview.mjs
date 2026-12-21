@@ -180,6 +180,15 @@ await tap('[data-country="it"]');
   await expect('Back from the splendor screen', {explore: 'monument-detail'});
   await systemBack(); await systemBack();
   await expect('Back home after the splendor screen', {explore: 'country-overview'});
+  // the Parthenon, in Greece, has its own reconstruction
+  await tap('[data-country="gr"]');
+  await open('Partenón');
+  await expect('Partenón opened', {explore: 'monument-detail'});
+  if (await page.evaluate(() => document.getElementById('monument-splendor').hidden)) errors.push('The Partenón has no splendor button');
+  await tap('#monument-splendor');
+  if (!/partenon-400-exterior/.test(await page.evaluate(() => document.querySelector('.splendor-then')?.getAttribute('src') || ''))) errors.push('The Partenón splendor screen shows other pictures');
+  await systemBack(); await systemBack(); await systemBack();
+  await expect('Back home after the Partenón', {explore: 'country-overview'});
 }
 
 // Tabs keep their place; tapping the current tab goes to its start; the system back returns to Explore.

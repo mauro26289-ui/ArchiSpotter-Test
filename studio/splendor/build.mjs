@@ -1,9 +1,10 @@
-/* Builds the "Esplendor" pictures and 3D model of the Colosseum from colosseum.js and writes them into the app:
-     preview/assets/images/splendor/coliseo-{hoy,80}-{exterior,interior}.webp   (compare slider, 1200 x 800)
-     preview/assets/models/coliseo.glb and coliseo.usdz                          (3D viewer and AR, scale 1:400)
+/* Builds the "Esplendor" pictures and 3D model of a monument and writes them into the app:
+     preview/assets/images/splendor/<name>-{hoy,<then>}-{exterior,interior}.webp   (compare slider, 1200 x 800)
+     preview/assets/models/<name>.glb and <name>.usdz                              (3D viewer and AR)
+   coliseo comes from colosseum.js (AD 80, scale 1:400), partenon from parthenon.js (around 400 BC, scale 1:150).
    Run from the repository root:
      npm install --no-save --prefix studio/splendor three@0.183.2 playwright
-     node studio/splendor/build.mjs
+     node studio/splendor/build.mjs coliseo      (or partenon; without a name, both)
    It renders in headless Chromium with software WebGL, which takes a minute or two. */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -31,16 +32,22 @@ await page.waitForFunction(() => window.ready, null, {timeout: 60000});
 
 fs.mkdirSync(path.join(app, 'images/splendor'), {recursive: true});
 fs.mkdirSync(path.join(app, 'models'), {recursive: true});
-for (const [variant, name] of [['splendor', '80'], ['today', 'hoy']]) {
-  for (const [view, label] of [['aerial', 'exterior'], ['inside', 'interior']]) {
-    const r = await page.evaluate(([v, w]) => window.render(v, w, 1200, 800), [variant, view]);
-    fs.writeFileSync(path.join(app, `images/splendor/coliseo-${name}-${label}.webp`), Buffer.from(r.url.split(',')[1], 'base64'));
-    console.log(`coliseo-${name}-${label}.webp`, r.tris, 'triangles');
+const MONUMENTS = {coliseo: {then: '80', scale: 1 / 400}, partenon: {then: '400', scale: 1 / 150}};
+const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(MONUMENTS);
+for (const monument of names) {
+  const M = MONUMENTS[monument];
+  if (!M) throw new Error(`unknown monument ${monument}`);
+  for (const [variant, name] of [['splendor', M.then], ['today', 'hoy']]) {
+    for (const view of ['exterior', 'interior']) {
+      const r = await page.evaluate(([m, v, w]) => window.render(m, v, w, 1200, 800), [monument, variant, view]);
+      fs.writeFileSync(path.join(app, `images/splendor/${monument}-${name}-${view}.webp`), Buffer.from(r.url.split(',')[1], 'base64'));
+      console.log(`${monument}-${name}-${view}.webp`, r.tris, 'triangles');
+    }
   }
+  const model = await page.evaluate(([m, s]) => window.exportModel(m, 'splendor', s), [monument, M.scale]);
+  fs.writeFileSync(path.join(app, `models/${monument}.glb`), Buffer.from(model.glb, 'base64'));
+  fs.writeFileSync(path.join(app, `models/${monument}.usdz`), Buffer.from(model.usdz, 'base64'));
+  console.log(`${monument}.glb and ${monument}.usdz written`);
 }
-const model = await page.evaluate(() => window.exportModel('splendor', 0.0025));
-fs.writeFileSync(path.join(app, 'models/coliseo.glb'), Buffer.from(model.glb, 'base64'));
-fs.writeFileSync(path.join(app, 'models/coliseo.usdz'), Buffer.from(model.usdz, 'base64'));
-console.log('coliseo.glb and coliseo.usdz written');
 await browser.close();
 server.close();
