@@ -165,6 +165,24 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
   for(const [n,venue] of (entry.venues||[]).entries())
    if(!(entry.fixed||[])[n]&&!places[key]?.[venue[1]])warnings.push(`Food place without map position: ${key} ${venue[0]}`);
 }
+// "Esplendor": every reconstruction is a monument of the app, with its pictures, 3D model and texts in three languages.
+{
+ const ctx={window:{}};vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/splendor.js'),'utf8'),ctx);
+ const local=u=>path.join(preview,String(u||'').replace(/^\.\//,''));
+ const monuments=fs.readFileSync(path.join(preview,'assets/js/monuments.js'),'utf8');
+ assert(fs.existsSync(path.join(preview,'assets/vendor/model-viewer/model-viewer.min.js')),'Missing the 3D viewer (vendor/model-viewer)');
+ for(const [name,entry] of Object.entries(ctx.window.ArchiSpotterSplendorData||{})){
+  assert(monuments.includes(`'${name}'`),`Splendor for an unknown monument: ${name}`);
+  for(const lang of ['es','en','it'])assert(entry.year?.[lang]&&entry.model?.scale?.[lang],`Splendor ${name}: missing year or scale in ${lang}`);
+  for(const f of [entry.model?.glb,entry.model?.usdz])assert(f&&fs.existsSync(local(f)),`Splendor ${name}: missing model ${f}`);
+  assert(entry.views?.length,`Splendor ${name}: no views`);
+  for(const v of entry.views||[]){
+   for(const f of [v.today,v.then])assert(f&&fs.existsSync(local(f)),`Splendor ${name}: missing picture ${f}`);
+   for(const lang of ['es','en','it'])assert(v.label?.[lang]&&v.text?.[lang]?.length>80,`Splendor ${name}: missing text in ${lang}`);
+  }
+ }
+}
 // Privacy policy (Ajustes > Privacidad and privacy.html, the address for the app stores).
 {
  const ctx={window:{}};vm.createContext(ctx);
