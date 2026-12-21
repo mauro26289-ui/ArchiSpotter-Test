@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import * as colosseum from './colosseum.js';
 import * as parthenon from './parthenon.js';
 import * as pantheon from './pantheon.js';
+import * as forum from './forum.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {USDZExporter} from './USDZExporter4.js';
 import {texturize, sceneLook, draw} from './look.js';
@@ -20,6 +21,9 @@ const MONUMENTS={
   panteon:{build:pantheon.build,wear:{today:1,splendor:0.1},look:{elevation:30,azimuth:245,shadow:130},views:{
     exterior:{pos:[-26,11,-134],look:[0,18,-28],fov:44},
     interior:{pos:[-2,1.7,-18.5],look:[0,15,10],fov:78,sun:{elevation:52,azimuth:250,shadow:40,env:0.35}}}},
+  foro:{build:forum.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:36,azimuth:300,shadow:220},views:{
+    exterior:{pos:[-112,58,-20],look:[60,0,10],fov:46},
+    interior:{pos:[25,1.7,8],look:[-80,9,6],fov:62,sun:{elevation:35,azimuth:60,shadow:120}}}},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 window.render=async function(name,variant,view,w,h,dbg={}){
@@ -29,7 +33,7 @@ window.render=async function(name,variant,view,w,h,dbg={}){
   r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.9;r.outputColorSpace=THREE.SRGBColorSpace;
   document.body.innerHTML='';document.body.appendChild(r.domElement);
   const s=new THREE.Scene();
-  const g=M.build(variant,{crowd:true,surroundings:true,view});if(!dbg.notex)texturize(g,M.wear[variant]);(dbg.hide||[]).forEach(n=>g.remove(g.getObjectByName(n)));s.add(g);
+  const g=M.build(variant,{crowd:true,surroundings:true,view});if(!dbg.notex)texturize(g,M.wear[variant],!!M.straight);(dbg.hide||[]).forEach(n=>g.remove(g.getObjectByName(n)));s.add(g);
   const v=M.views[view];
   sceneLook(s,r,{...M.look,...(v.sun||{}),...dbg});
   const cam=new THREE.PerspectiveCamera(v.fov,w/h,1,40000);cam.position.set(...v.pos);cam.lookAt(...v.look);

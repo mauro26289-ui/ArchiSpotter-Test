@@ -9,7 +9,7 @@ import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 const KIND = {stone: 1, stone2: 1, brick: 2, sand: 3, ground: 4, paving: 5, marble: 6, wood: 7, road: 8, pit: 9, leaf: 10, bronze: 11, rock: 12, plateau: 14, pmarble: 13, gold: 11,
-  pfloor: 15, coffer: 16, domeskin: 17, granite: 18, granite2: 18, porphyry: 18, stucco: 16, giallo: 6, tile: 19};
+  pfloor: 15, coffer: 16, domeskin: 17, granite: 18, granite2: 18, porphyry: 18, stucco: 16, giallo: 6, tile: 19, rubble: 9, basalt: 5, tuff: 1};
 
 const NOISE = /* glsl */`
 float hash31(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -26,6 +26,7 @@ vec3 pattern(vec3 p, vec3 n){
   float horiz=step(0.7,abs(n.y));
   float s=atan(p.z/78.0,p.x/94.5)*86.0;            // distance along the ellipse, for the curved walls
   float along=mix(s,p.x+p.z*0.37,step(110.0,length(p.xz))); // straight buildings outside the ring
+  along=mix(along,mix(p.x,p.z,step(abs(n.z),abs(n.x))),uStraight);   // no ring: walls run along x or z
   vec3 c=vec3(1.0);
   float mottle=fbm(p*0.45), fine=fbm(p*5.0);
   if(uKind==1){                                   // travertine blocks
@@ -119,7 +120,7 @@ vec3 pattern(vec3 p, vec3 n){
   return c;
 }`;
 
-export function texturize(group, wear) {
+export function texturize(group, wear, straight = false) {
   group.traverse(o => {
     if (!o.isMesh) return;
     const kind = KIND[o.material.name] || KIND[o.name.replace(/^p\d$/, '')] || 0;
@@ -128,14 +129,15 @@ export function texturize(group, wear) {
     m.onBeforeCompile = shader => {
       shader.uniforms.uKind = {value: kind};
       shader.uniforms.uWear = {value: wear};
+      shader.uniforms.uStraight = {value: straight ? 1 : 0};
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNor;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWPos=(modelMatrix*vec4(transformed,1.0)).xyz;\nvWNor=normalize(mat3(modelMatrix)*objectNormal);');
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNor;\nuniform int uKind;\nuniform float uWear;\n' + NOISE + PATTERN)
+        .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNor;\nuniform int uKind;\nuniform float uWear;\nuniform float uStraight;\n' + NOISE + PATTERN)
         .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb*=pattern(vWPos,normalize(vWNor));');
     };
-    m.customProgramCacheKey = () => 'k' + kind + '-' + wear;
+    m.customProgramCacheKey = () => 'k' + kind + '-' + wear + (straight ? 's' : '');
     m.side = THREE.DoubleSide;
   });
 }
