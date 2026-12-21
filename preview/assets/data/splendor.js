@@ -52,8 +52,8 @@ window.ArchiSpotterSplendorData = {
           "en": "Outside",
           "it": "Esterno"
         },
-        "today": "./assets/images/splendor/partenon-hoy-exterior.webp?v=1",
-        "then": "./assets/images/splendor/partenon-400-exterior.webp?v=1",
+        "today": "./assets/images/splendor/partenon-hoy-exterior.webp?v=2",
+        "then": "./assets/images/splendor/partenon-400-exterior.webp?v=2",
         "text": {
           "es": "Así se veía unos treinta años después de terminado: se consagró en 438 a. C. y las esculturas de los frontones se completaron en 432. Es casi todo de mármol del monte Pentélico, con 46 columnas dóricas alrededor (8 en cada frente y 17 en cada lado). Las esculturas y las molduras estaban pintadas de azul, rojo y dorado. En 1687, durante el asedio veneciano, los otomanos guardaban pólvora adentro y un cañonazo la hizo estallar: se perdieron el techo, la sala interior y buena parte de los lados largos. Muchas de sus esculturas están hoy en el Museo Británico de Londres y en el Museo de la Acrópolis. A la izquierda se ve el Erecteión, con el pórtico de las Cariátides.",
           "en": "This is how it looked some thirty years after it was finished: it was dedicated in 438 BC and the pediment sculptures were completed in 432. It is almost entirely Pentelic marble, with 46 Doric columns around it (8 on each front and 17 on each side). The sculptures and mouldings were painted blue, red and gold. In 1687, during the Venetian siege, the Ottomans stored gunpowder inside and a cannonball set it off: the roof, the inner hall and much of the long sides were lost. Many of its sculptures are now in the British Museum in London and in the Acropolis Museum. On the left is the Erechtheion, with the porch of the Caryatids.",
