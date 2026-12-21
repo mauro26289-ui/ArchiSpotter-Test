@@ -37,6 +37,14 @@ def api(params, get=fetch, tries=4, wait=5):
     return {}
 
 
+def gps(meta):
+    """Where the photo was taken, when the file says: a hint for placing the monument on the map."""
+    try:
+        return {"gps": [round(float(meta["GPSLatitude"]), 5), round(float(meta["GPSLongitude"]), 5)]}
+    except (KeyError, ValueError):
+        return {}
+
+
 def search(query, limit=50, get=fetch, skipped=None, portrait=False):
     """Free, large files for a search (landscape only unless `portrait`), in Commons' ranking. Image details are asked in small
     batches: with thumbnails, one big request returns details for only a few files."""
@@ -64,7 +72,7 @@ def search(query, limit=50, get=fetch, skipped=None, portrait=False):
             out.append({"page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe=":"),
                         "title": title, "artist": re.sub(r"\s+", " ", meta.get("Artist", ""))[:80],
                         "license": meta.get("LicenseShortName", ""), "size": [width, height],
-                        "thumb": info.get("thumburl", "")})
+                        "thumb": info.get("thumburl", ""), **gps(meta)})
     return out
 
 
