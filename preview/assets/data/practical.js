@@ -156,5 +156,27 @@ window.ArchiSpotterPractical = {
     tip: ['Las terrazas bajas son gratis; las altas tienen entrada durante el día.', 'The lower terraces are free; the upper ones need a ticket during the day.', 'Le terrazze basse sono gratuite; quelle alte hanno un biglietto durante il giorno.']},
   'Iglesia de Matías': {visit: [30, 45], entry: 'ticket', go: 'Bus 16 · Szentháromság tér'},
   'Puente de las Cadenas Széchenyi': {visit: [15, 30], entry: 'open', go: 'Tranvía 2 · Széchenyi István tér',
-    tip: ['De noche, con el puente y el castillo iluminados, es una de las mejores vistas de la ciudad.', 'At night, with the bridge and the castle lit up, it is one of the best views in the city.', 'Di sera, con il ponte e il castello illuminati, è una delle viste più belle della città.']}
+    tip: ['De noche, con el puente y el castillo iluminados, es una de las mejores vistas de la ciudad.', 'At night, with the bridge and the castle lit up, it is one of the best views in the city.', 'Di sera, con il ponte e il castello illuminati, è una delle viste più belle della città.']},
+  // Versalles (nuevos)
+  'Grand Trianon': {visit: [45, 75], entry: 'ticket', go: 'RER C · Versailles Château–Rive Gauche + 25 min a pie o trencito',
+    tip: ['El Grand Trianon, el Petit Trianon y la Aldea de la Reina forman el Dominio de María Antonieta, con una sola entrada.', "The Grand Trianon, the Petit Trianon and the Queen's Hamlet make up Marie Antoinette's Estate, with a single ticket.", "Il Grand Trianon, il Petit Trianon e il Borgo della Regina formano la Tenuta di Maria Antonietta, con un solo biglietto."]},
+  'Petit Trianon': {visit: [45, 60], entry: 'ticket', go: 'RER C · Versailles Château–Rive Gauche + 25 min a pie o trencito'},
+  'Aldea de la Reina': {visit: [45, 60], entry: 'ticket', go: 'RER C · Versailles Château–Rive Gauche + 25 min a pie o trencito'},
+  // Delfos (nuevos)
+  'Teatro de Delfos': {visit: [20, 30], entry: 'ticket', go: 'Bus KTEL desde Atenas (unas 3 h)',
+    tip: ['Está dentro del santuario de Apolo y entra con la misma entrada.', 'It is inside the sanctuary of Apollo and covered by the same ticket.', "Si trova nel santuario di Apollo e si visita con lo stesso biglietto."]},
+  'Tesoro de los Atenienses': {visit: [15, 20], entry: 'ticket', go: 'Bus KTEL desde Atenas (unas 3 h)'},
+  'Tholos de Atenea Pronaia': {visit: [30, 45], entry: 'open', go: 'Bus KTEL desde Atenas (unas 3 h)',
+    tip: ['Está a unos 15 minutos a pie del santuario de Apolo, bajando por la carretera.', 'It is about 15 minutes on foot from the sanctuary of Apollo, down along the road.', 'Si trova a circa 15 minuti a piedi dal santuario di Apollo, scendendo lungo la strada.']},
+  // Bath (nuevos)
+  'Abadía de Bath': {visit: [45, 90], entry: 'ticket', go: 'Bath Spa (5 min a pie)',
+    tip: ['La subida guiada a la torre, de 212 escalones, ofrece la mejor vista de la ciudad.', 'The guided tower climb, 212 steps, gives the best view of the city.', 'La salita guidata alla torre, 212 gradini, offre la vista migliore sulla città.']},
+  'Royal Crescent': {visit: [20, 60], entry: 'open', go: 'Bath Spa (20 min a pie)',
+    tip: ['La fachada se ve gratis desde el parque; la casa número 1 es un museo con entrada.', 'The front can be seen for free from the park; number 1 is a museum with a ticket.', 'La facciata si vede gratis dal parco; il numero 1 è un museo a pagamento.']},
+  'Puente Pulteney': {visit: [15, 30], entry: 'open', go: 'Bath Spa (10 min a pie)'},
+  // Colonia (nuevos)
+  'Iglesia de Gran San Martín': {visit: [20, 45], entry: 'free', go: 'Köln Hbf (10 min a pie)'},
+  'Puente Hohenzollern': {visit: [20, 40], entry: 'open', go: 'Köln Hbf (al lado de la estación)'},
+  'Ayuntamiento de Colonia': {visit: [15, 30], entry: 'open', go: 'U-Bahn 5 · Rathaus',
+    tip: ['El exterior y la plaza se ven libremente; las salas históricas solo abren en visitas guiadas ocasionales.', 'The outside and the square are open to all; the historic halls only open on occasional guided tours.', "L'esterno e la piazza sono liberi; le sale storiche aprono solo in visite guidate occasionali."]}
 };
