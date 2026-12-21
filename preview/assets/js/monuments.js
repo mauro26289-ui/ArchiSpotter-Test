@@ -371,7 +371,7 @@ window.ArchiSpotterMonuments = (function () {
         }
         document.querySelector('.app-content').scrollTop=0;
       });
-    return {openMonument:openMonument,renderMonument:renderMonument};
+    return {openMonument:openMonument,renderMonument:renderMonument,current:function(){return selectedMonument?{place:selectedMonument,city:selectedMonumentCity}:null;}};
   }
   return {init:init};
 })();

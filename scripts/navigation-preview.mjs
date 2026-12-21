@@ -391,6 +391,31 @@ try {
   await fb.close();
 }
 
+// Compartir: the link of a monument opens that monument; each country has its own introduction.
+{
+  const sh = await context.newPage();
+  sh.on('pageerror', e => errors.push(`JavaScript error (share): ${e.message}`));
+  await sh.goto(base + 'index.html?m=' + ['gr', 'Atenas', 'Partenón'].map(encodeURIComponent).join('/'));
+  await sh.waitForFunction(() => document.body.classList.contains('is-in-app'), null, {timeout: 15000});
+  await sh.waitForTimeout(700);
+  const got = await sh.evaluate(() => ({open: !document.getElementById('monument-detail').hidden, name: document.getElementById('monument-name').textContent,
+    query: location.search, share: !!document.getElementById('monument-share')}));
+  if (!got.open || got.name !== 'Partenón' || got.query || !got.share) errors.push(`Shared monument link: ${JSON.stringify(got)}`);
+  const sent = await sh.evaluate(() => { let d = null; navigator.share = x => { d = x; return Promise.resolve(); }; document.getElementById('monument-share').click(); return d; });
+  if (!sent || !/\?m=gr\/Atenas\/Partenón|\?m=gr\/Atenas\/Partenón|\?m=gr\/Atenas\/Parten%C3%B3n/.test(sent.url) || !/Partenón/.test(sent.text)) errors.push(`Share data: ${JSON.stringify(sent)}`);
+  await sh.goBack({waitUntil: 'commit'}).catch(() => {}); await sh.waitForTimeout(500);
+  if (!sh.url().startsWith(base)) errors.push('The system back left the app after a shared link');
+  await sh.evaluate(() => { document.querySelector('[data-tab="explore"]').click(); });
+  const intros = await sh.evaluate(async () => {
+    const out = {};
+    for (const cc of ['it', 'cz']) { document.getElementById('country-back')?.click(); document.querySelector(`.countries-grid [data-country="${cc}"]`).click();
+      await new Promise(r => setTimeout(r, 300)); out[cc] = document.querySelector('#country-detail .country-intro').textContent; }
+    return out;
+  });
+  if (!/Roma/.test(intros.it) || !/Praga/.test(intros.cz)) errors.push(`Country introductions: ${JSON.stringify(intros)}`);
+  await sh.close();
+}
+
 await browser.close();
 server.close();
 for (const e of errors) console.error('ERROR:', e);
