@@ -144,6 +144,12 @@ if(fs.existsSync(coverFile)){
   assert(fs.existsSync(path.join(preview,cover.url||'')),`Missing city cover: ${cover.url}`);
   assert(Boolean(cover.source&&cover.artist&&cover.license),`City cover without credit: ${city}`);
  }
+ for(const [code,cover] of Object.entries(cityCtx.window.ArchiSpotterCountryCovers||{})){
+  assert(html.includes(`data-country="${code}"`),`Cover for a country without a card: ${code}`);
+  assert(cover.url===`./assets/images/countries/${code}.webp`,`Invalid country cover path: ${code}`);
+  assert(fs.existsSync(path.join(preview,cover.url||'')),`Missing country cover: ${cover.url}`);
+  assert(Boolean(cover.source&&cover.artist&&cover.license),`Country cover without credit: ${code}`);
+ }
 }
 // The app must open offline and not tell other sites who opens it: no scripts, styles or fonts from
 // other sites in index.html.
