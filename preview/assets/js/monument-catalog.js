@@ -26,7 +26,7 @@
     var line=document.getElementById('country-photo-credit');
     if(!line){line=document.createElement('p');line.id='country-photo-credit';line.className='country-photo-credit';
       cover.insertAdjacentElement('afterend',line);}
-    var photo=credits[code];
+    var photo=credits[code]||(window.ArchiSpotterCountryCovers||{})[code];
     line.replaceChildren();line.hidden=!photo;
     if(!photo)return;
     line.appendChild(document.createTextNode('Foto: '+String(photo.artist||'').replace(/\s+/g,' ').trim()+' · '));

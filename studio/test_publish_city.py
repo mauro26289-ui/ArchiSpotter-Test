@@ -226,7 +226,7 @@ class PublishTests(unittest.TestCase):
         const fs=require('fs');const dir=process.argv[1];
         const els=[];function el(tag){const e={tag,children:[],textContent:'',hidden:false,style:{},dataset:{},
           append(...c){this.children.push(...c);},appendChild(c){this.children.push(c);return c;},
-          replaceChildren(...c){this.children=c;},setAttribute(){},addEventListener(){},querySelector(){return null;},
+          replaceChildren(...c){this.children=c;},get childNodes(){return this.children;},remove(){},insertBefore(){},setAttribute(){},addEventListener(){},querySelector(){return null;},
           get classList(){return {add(){},remove(){},toggle(){}};}};els.push(e);return e;}
         global.window=global;global.sessionStorage={getItem(){return null;},setItem(){}};
         global.document={createElement:el,getElementById:()=>el('div'),createTextNode:t=>({textContent:t}),
@@ -234,9 +234,9 @@ class PublishTests(unittest.TestCase):
         for(const f of ['cities.js','countries.js','food-catalog.js'])eval(fs.readFileSync(dir+'/assets/data/'+f,'utf8'));
         eval(fs.readFileSync(dir+'/assets/js/food-guide.js','utf8'));
         const host=el('div');
-        function click(label){const b=els.find(e=>e.tag==='button'&&e.textContent===label);if(!b)throw Error('missing button '+label);els.length=0;b.onclick();}
+        function click(label){const b=els.find(e=>e.tag==='button'&&(e.dataset.name===label||e.textContent===label));if(!b)throw Error('missing button '+label);els.length=0;b.onclick();}
         window.ArchiSpotterFood.render(host,'en');
-        click('Slovenia ›');click('Ljubljana ›');
+        click('Slovenia');click('Ljubljana');
         const texts=els.map(e=>e.textContent);
         for(const t of ['Burek','Kranjska klobasa','Štruklji','Burek en','Kranjska klobasa en','Štruklji en'])
           if(!texts.includes(t))throw Error('missing '+t);
@@ -319,6 +319,23 @@ class CityCoverTests(unittest.TestCase):
             manifest.write_text(json.dumps([{"city": "Milán", "page": page}, {"city": "Milán", "page": page}]))
             with self.assertRaises(ValueError):
                 city_covers.run(tmp, False, get, manifest)
+            # A country card photo is written next to the city covers, with its own credit list.
+            manifest.write_text(json.dumps([{"city": "Milán", "page": page}, {"country": "it", "page": page}]))
+            covers = city_covers.run(tmp, True, get, manifest)
+            self.assertEqual(list(covers), ["Milán"])
+            countries = city_covers.read_countries(tmp)
+            self.assertEqual(countries["it"]["url"], "./assets/images/countries/it.webp")
+            self.assertEqual(countries["it"]["artist"], "Ana")
+            self.assertTrue((tmp / "assets/images/countries/it.webp").exists())
+            self.assertEqual(city_covers.read_data(tmp), covers)
+            manifest.write_text(json.dumps([{"city": "Milán", "page": page}]))
+            city_covers.run(tmp, True, get, manifest)
+            self.assertEqual(city_covers.read_countries(tmp), {})
+            self.assertFalse((tmp / "assets/images/countries/it.webp").exists())
+            for bad in ([{"country": "Italia", "page": page}], [{"city": "Milán", "country": "it", "page": page}]):
+                manifest.write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    city_covers.run(tmp, False, get, manifest)
         finally:
             shutil.rmtree(tmp)
 

@@ -8,3 +8,13 @@ window.ArchiSpotterCityCover = function (city, width) {
   var first = photos && (city[4] || []).map(function (place) { return photos.getImages(place)[0]; }).filter(Boolean)[0];
   return { url: first || '' };
 };
+
+/* Country card photos saved in the app (assets/data/city-covers.js): they replace the photo written in
+   index.html, on the card and on the country page that copies it. */
+(function () {
+  var covers = window.ArchiSpotterCountryCovers || {};
+  Object.keys(covers).forEach(function (code) {
+    var img = document.querySelector('.countries-grid [data-country="' + code + '"] img');
+    if (img && covers[code].url) img.src = covers[code].url;
+  });
+})();

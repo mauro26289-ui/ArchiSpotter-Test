@@ -6,7 +6,9 @@ preview/assets/images/cities/<slug>.webp plus preview/assets/data/city-covers.js
 
 Each entry: {"city": name as in cities.js (Spanish), "page": Commons file page or Flickr photo page,
 "focus": 0..1 horizontal point kept when a wide photo is cropped, "artist": optional override}.
-Cities not listed keep the cover from cities.js.
+Cities not listed keep the cover from cities.js. An entry with "country" (a country code such as "it")
+in place of "city" sets the photo of that country's card on the home screen
+(preview/assets/images/countries/<code>.webp, credits in window.ArchiSpotterCountryCovers).
 """
 import argparse
 import io
@@ -21,6 +23,7 @@ from splash_photos import STANDARD_WIDTHS, patient
 
 MANIFEST = Path(__file__).with_name("city-covers.json")
 FOLDER = "assets/images/cities"
+COUNTRY_FOLDER = "assets/images/countries"
 DATA = "assets/data/city-covers.js"
 WIDTH, HEIGHT = 1200, 800
 HEADER = ("/* City cover photos with their credits (see assets/js/city-covers.js). Written by\n"
@@ -63,34 +66,53 @@ def thumb(image, width, height):
     return re.sub(r"/\d+px-([^/]+)$", lambda m: f"/{size}px-{m.group(1)}", image)
 
 
-def write_data(preview, covers):
+COUNTRY_MARK = "window.ArchiSpotterCountryCovers="
+
+
+def write_data(preview, covers, countries=None):
     path = Path(preview) / DATA
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(HEADER + "window.ArchiSpotterCityCovers=" + json.dumps(covers, ensure_ascii=False, indent=1) + ";\n",
-                    encoding="utf-8")
+    text = HEADER + "window.ArchiSpotterCityCovers=" + json.dumps(covers, ensure_ascii=False, indent=1) + ";\n"
+    if countries:
+        text += COUNTRY_MARK + json.dumps(countries, ensure_ascii=False, indent=1) + ";\n"
+    path.write_text(text, encoding="utf-8")
+
+
+def _read(preview):
+    path = Path(preview) / DATA
+    if not path.exists():
+        return {}, {}
+    text = path.read_text(encoding="utf-8").split("window.ArchiSpotterCityCovers=", 1)[1]
+    cities, _, rest = text.partition(COUNTRY_MARK)
+    return json.loads(cities.strip().rstrip(";")), (json.loads(rest.strip().rstrip(";")) if rest.strip() else {})
 
 
 def read_data(preview):
-    path = Path(preview) / DATA
-    if not path.exists():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8").split("window.ArchiSpotterCityCovers=", 1)[1].strip().rstrip(";"))
+    return _read(preview)[0]
+
+
+def read_countries(preview):
+    return _read(preview)[1]
 
 
 def run(preview, publish, get=None, manifest=MANIFEST):
     get = get or patient(fetch)
     entries = json.loads(Path(manifest).read_text(encoding="utf-8"))
-    names = [e.get("city") for e in entries]
-    if not all(names) or len(set(names)) != len(names) or not all(e.get("page") for e in entries):
-        raise ValueError("Every entry needs a different city and a page")
-    done = read_data(preview)
+    names = [e.get("city") or ("country:" + str(e.get("country") or "")) for e in entries]
+    countries_ok = all(re.fullmatch(r"[a-z]{2}", str(e["country"])) for e in entries if "country" in e)
+    if (not all(n and n != "country:" for n in names) or len(set(names)) != len(names) or not countries_ok
+            or any("city" in e and "country" in e for e in entries) or not all(e.get("page") for e in entries)):
+        raise ValueError("Every entry needs a different city (or country code) and a page")
+    done_cities, done_countries = _read(preview)
+    done = {**done_cities, **{"country:" + k: v for k, v in done_countries.items()}}
     covers = {}
+    countries = {}
     for entry in entries:
-        city = entry["city"]
-        url = f"./{FOLDER}/{slug(city)}.webp"
+        city = entry.get("city") or "country:" + entry["country"]
+        url = f"./{FOLDER}/{slug(city)}.webp" if "city" in entry else f"./{COUNTRY_FOLDER}/{entry['country']}.webp"
         old = done.get(city)
         if publish and old and old.get("source") == entry["page"] and (Path(preview) / url[2:]).exists():
-            covers[city] = old  # downloaded by an earlier run
+            (covers if "city" in entry else countries)[city.replace("country:", "")] = old  # downloaded earlier
             print(f"{city}: kept")
             continue
         try:
@@ -103,16 +125,20 @@ def run(preview, publish, get=None, manifest=MANIFEST):
                 target.write_bytes(crop(data, float(entry.get("focus", 0.5))))
         except Exception:
             if publish:
-                write_data(preview, {**{k: v for k, v in done.items() if k in names}, **covers})
+                write_data(preview, {**{k: v for k, v in done_cities.items() if k in names}, **covers},
+                           {**{k: v for k, v in done_countries.items() if "country:" + k in names}, **countries})
             raise
-        covers[city] = {"url": url, "source": entry["page"], "artist": entry.get("artist") or info["artist"],
+        (covers if "city" in entry else countries)[city.replace("country:", "")] = {"url": url, "source": entry["page"], "artist": entry.get("artist") or info["artist"],
                         "license": info["license"], "licenseUrl": info["licenseUrl"]}
     if publish:
         keep = {c["url"] for c in covers.values()}
         for stale in (Path(preview) / FOLDER).glob("*.webp"):  # covers taken off the list
             if f"./{FOLDER}/{stale.name}" not in keep:
                 stale.unlink()
-        write_data(preview, covers)
+        for code, old in done_countries.items():  # country photos taken off the list (bot countries' own stay)
+            if code not in countries and (Path(preview) / old["url"][2:]).exists():
+                (Path(preview) / old["url"][2:]).unlink()
+        write_data(preview, covers, countries)
     return covers
 
 
