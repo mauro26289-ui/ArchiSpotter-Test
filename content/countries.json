@@ -1,0 +1,267 @@
+{
+ "countries": [
+  {
+   "code": "it",
+   "names": {
+    "es": "Italia",
+    "en": "Italy",
+    "it": "Italia"
+   },
+   "intro": {
+    "es": "Del Foro Romano a las cúpulas del Renacimiento, Italia guarda casi tres mil años de arquitectura en pocas horas de tren. Roma, Florencia, Milán y Siracusa cuentan esa historia de punta a punta.",
+    "en": "From the Roman Forum to the domes of the Renaissance, Italy holds almost three thousand years of architecture a few train hours apart. Rome, Florence, Milan and Syracuse tell that story from end to end.",
+    "it": "Dal Foro Romano alle cupole del Rinascimento, l'Italia custodisce quasi tremila anni di architettura a poche ore di treno. Roma, Firenze, Milano e Siracusa raccontano questa storia da un capo all'altro."
+   },
+   "cover": {
+    "url": "./assets/images/countries/it.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Positano_%28Italy%29_03.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   },
+   "cities": [
+    "it/roma",
+    "it/florencia",
+    "it/milan",
+    "it/siracusa"
+   ]
+  },
+  {
+   "code": "es",
+   "names": {
+    "es": "España",
+    "en": "Spain",
+    "it": "Spagna"
+   },
+   "intro": {
+    "es": "Romanos, musulmanes y cristianos dejaron su huella en España, y después llegaron Gaudí y el modernismo. De la Alhambra de Granada a la Sagrada Familia, cada ciudad mezcla épocas a su manera.",
+    "en": "Romans, Muslims and Christians all left their mark on Spain, and then came Gaudí and Modernisme. From the Alhambra in Granada to the Sagrada Família, each city blends the ages in its own way.",
+    "it": "Romani, musulmani e cristiani hanno lasciato la loro impronta in Spagna, poi sono arrivati Gaudí e il modernismo. Dall'Alhambra di Granada alla Sagrada Família, ogni città mescola le epoche a modo suo."
+   },
+   "cover": {
+    "url": "./assets/images/countries/es.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a%2C_Seville_4.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "cities": [
+    "es/barcelona",
+    "es/madrid",
+    "es/granada"
+   ]
+  },
+  {
+   "code": "fr",
+   "names": {
+    "es": "Francia",
+    "en": "France",
+    "it": "Francia"
+   },
+   "intro": {
+    "es": "Francia inventó el gótico y llevó el palacio barroco a su máxima escala en Versalles. París suma siglos de catedrales, bulevares y museos que se recorren a pie.",
+    "en": "France invented the Gothic and took the Baroque palace to its grandest scale at Versailles. Paris adds centuries of cathedrals, boulevards and museums you can explore on foot.",
+    "it": "La Francia ha inventato il gotico e ha portato il palazzo barocco alla sua scala più grande a Versailles. Parigi aggiunge secoli di cattedrali, boulevard e musei da girare a piedi."
+   },
+   "cover": {
+    "url": "./assets/images/countries/fr.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mont_St_Michel_at_sunrise.jpg",
+    "artist": "Lynx1211",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "cities": [
+    "fr/paris",
+    "fr/versalles"
+   ]
+  },
+  {
+   "code": "gr",
+   "names": {
+    "es": "Grecia",
+    "en": "Greece",
+    "it": "Grecia"
+   },
+   "intro": {
+    "es": "En Grecia nacieron los órdenes clásicos que el mundo copió durante siglos. La Acrópolis de Atenas y el santuario de Delfos muestran ese origen sobre colinas que miran al mar y a las montañas.",
+    "en": "Greece gave birth to the classical orders the world copied for centuries. The Acropolis of Athens and the sanctuary of Delphi show where it began, on hills that look over sea and mountains.",
+    "it": "In Grecia sono nati gli ordini classici che il mondo ha copiato per secoli. L'Acropoli di Atene e il santuario di Delfi mostrano quell'origine, su colline affacciate sul mare e sui monti."
+   },
+   "cover": {
+    "url": "./assets/images/countries/gr.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg",
+    "artist": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "cities": [
+    "gr/atenas",
+    "gr/delfos"
+   ]
+  },
+  {
+   "code": "gb",
+   "names": {
+    "es": "Reino Unido",
+    "en": "United Kingdom",
+    "it": "Regno Unito"
+   },
+   "intro": {
+    "es": "En el Reino Unido conviven abadías medievales, termas romanas y la arquitectura de la era victoriana. Londres y Bath muestran cómo una ciudad puede crecer durante dos mil años sin borrar su pasado.",
+    "en": "In the United Kingdom, medieval abbeys, Roman baths and Victorian architecture stand side by side. London and Bath show how a city can grow for two thousand years without erasing its past.",
+    "it": "Nel Regno Unito convivono abbazie medievali, terme romane e architettura vittoriana. Londra e Bath mostrano come una città possa crescere per duemila anni senza cancellare il suo passato."
+   },
+   "cover": {
+    "url": "./assets/images/countries/gb.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Seven_Sisters_9.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "cities": [
+    "gb/londres",
+    "gb/bath"
+   ]
+  },
+  {
+   "code": "de",
+   "names": {
+    "es": "Alemania",
+    "en": "Germany",
+    "it": "Germania"
+   },
+   "intro": {
+    "es": "Alemania pasa del gótico de la catedral de Colonia a la historia reciente de Berlín, una ciudad reconstruida y reinventada después de la guerra y de la caída del Muro.",
+    "en": "Germany goes from the Gothic of Cologne Cathedral to the recent history of Berlin, a city rebuilt and reinvented after the war and the fall of the Wall.",
+    "it": "La Germania passa dal gotico del duomo di Colonia alla storia recente di Berlino, una città ricostruita e reinventata dopo la guerra e la caduta del Muro."
+   },
+   "cover": {
+    "url": "./assets/images/countries/de.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:St._Jakob_Kirche_Rothenburg_2014.jpg",
+    "artist": "Tuxyso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   "cities": [
+    "de/berlin",
+    "de/colonia"
+   ]
+  },
+  {
+   "code": "pt",
+   "names": {
+    "es": "Portugal",
+    "en": "Portugal",
+    "it": "Portogallo"
+   },
+   "intro": {
+    "es": "Portugal mira al Atlántico: de ahí salieron sus navegantes y de ahí vienen el estilo manuelino y los azulejos. Lisboa y Oporto se recorren entre colinas, tranvías y miradores sobre el río.",
+    "en": "Portugal faces the Atlantic: its navigators sailed from there, and from there come the Manueline style and the azulejo tiles. Lisbon and Porto are explored among hills, trams and viewpoints over the river.",
+    "it": "Il Portogallo guarda all'Atlantico: da lì partirono i suoi navigatori e da lì vengono lo stile manuelino e gli azulejos. Lisbona e Porto si girano tra colline, tram e belvedere sul fiume."
+   },
+   "cover": {
+    "url": "./assets/images/countries/pt.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sintra_Portugal_Pal%C3%A1cio_da_Pena-01.jpg",
+    "artist": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   "cities": [
+    "pt/lisboa",
+    "pt/oporto"
+   ]
+  },
+  {
+   "code": "ch",
+   "names": {
+    "es": "Suiza",
+    "en": "Switzerland",
+    "it": "Svizzera"
+   },
+   "intro": {
+    "es": "Suiza combina lagos, montañas y castillos de cuento. A orillas del lago Lemán, Veytaux guarda el castillo de Chillon, uno de los más visitados del país, y a su lado Montreux suma hoteles de la Belle Époque, jazz y la estatua de Freddie Mercury.",
+    "en": "Switzerland combines lakes, mountains and fairy-tale castles. On the shore of Lake Geneva, Veytaux is home to Chillon Castle, one of the most visited in the country, while neighbouring Montreux adds Belle Époque hotels, jazz and the Freddie Mercury statue.",
+    "it": "La Svizzera unisce laghi, montagne e castelli da fiaba. Sulle rive del lago Lemano, Veytaux custodisce il castello di Chillon, uno dei più visitati del paese, e accanto Montreux aggiunge alberghi Belle Époque, jazz e la statua di Freddie Mercury."
+   },
+   "cover": {
+    "url": "./assets/images/countries/ch.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Matterhorn_Riffelsee_Spiegelung.jpg",
+    "artist": "Robertuswiki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "cities": [
+    "ch/veytaux",
+    "ch/montreux"
+   ]
+  },
+  {
+   "code": "ar",
+   "names": {
+    "es": "Argentina",
+    "en": "Argentina",
+    "it": "Argentina"
+   },
+   "intro": {
+    "es": "Buenos Aires creció con la inmigración europea y lo muestra en sus fachadas: palacios de estilo francés, teatros de ópera y barrios con identidad propia, del Teatro Colón al Puente de la Mujer.",
+    "en": "Buenos Aires grew with European immigration and it shows in its façades: French-style palaces, opera houses and neighbourhoods with a character of their own, from the Teatro Colón to the Puente de la Mujer.",
+    "it": "Buenos Aires è cresciuta con l'immigrazione europea e lo mostra nelle sue facciate: palazzi in stile francese, teatri d'opera e quartieri con un'identità propria, dal Teatro Colón al Puente de la Mujer."
+   },
+   "cover": {
+    "url": "./assets/images/countries/ar.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Rainbows_at_Iguazu_Falls_frrom_Argentina.jpg",
+    "artist": "Pierre André Leclercq",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "cities": [
+    "ar/buenos-aires"
+   ]
+  },
+  {
+   "code": "cz",
+   "names": {
+    "es": "República Checa",
+    "en": "Czech Republic",
+    "it": "Repubblica Ceca"
+   },
+   "intro": {
+    "es": "Praga salió casi intacta de las guerras del siglo XX, y por eso conserva en pocas cuadras el gótico, el barroco y el art nouveau, con el castillo y el puente de Carlos sobre el Moldava.",
+    "en": "Prague came through the wars of the 20th century almost intact, so a few blocks hold Gothic, Baroque and Art Nouveau, with the castle and Charles Bridge over the Vltava.",
+    "it": "Praga è uscita quasi intatta dalle guerre del Novecento e per questo conserva in pochi isolati il gotico, il barocco e l'art nouveau, con il castello e il ponte Carlo sulla Moldava."
+   },
+   "cities": [
+    "cz/praga"
+   ]
+  },
+  {
+   "code": "hu",
+   "names": {
+    "es": "Hungría",
+    "en": "Hungary",
+    "it": "Ungheria"
+   },
+   "intro": {
+    "es": "Budapest nació de la unión de Buda y Pest a orillas del Danubio. Sus puentes, el Parlamento y sus baños termales hacen de la ciudad una de las más fotogénicas de Europa central.",
+    "en": "Budapest was born from the union of Buda and Pest on the banks of the Danube. Its bridges, its Parliament and its thermal baths make it one of the most photogenic cities in Central Europe.",
+    "it": "Budapest è nata dall'unione di Buda e Pest sulle rive del Danubio. I suoi ponti, il Parlamento e le terme ne fanno una delle città più fotogeniche dell'Europa centrale."
+   },
+   "cities": [
+    "hu/budapest"
+   ]
+  }
+ ],
+ "listOrder": [
+  "it",
+  "es",
+  "fr",
+  "gr",
+  "gb",
+  "de",
+  "pt",
+  "ar",
+  "ch",
+  "cz",
+  "hu"
+ ]
+}

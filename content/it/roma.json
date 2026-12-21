@@ -1,0 +1,1506 @@
+{
+ "id": "it/roma",
+ "country": "it",
+ "names": {
+  "es": "Roma",
+  "en": "Rome",
+  "it": "Roma"
+ },
+ "listPhoto": "photo-1593280276304-bcd6e3c15f39",
+ "cover": {
+  "url": "./assets/images/cities/roma.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Panorama_di_Roma_-_panoramio_%289%29.jpg",
+  "artist": "Mister No",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "caption": {
+  "es": "Historias de un imperio",
+  "en": "Stories of an empire",
+  "it": "Storie di un impero"
+ },
+ "guide": {
+  "es": [
+   "Roma creció junto al río Tíber, cerca de un vado que facilitaba el intercambio entre las comunidades del Lacio. Sus siete colinas tradicionales ofrecían posiciones elevadas sobre las zonas inundables. Según la leyenda, Rómulo fundó la ciudad en 753 a. C. después de una disputa con su hermano Remo; sin embargo, los hallazgos arqueológicos muestran un desarrollo gradual de asentamientos anteriores. El origen exacto del nombre Roma sigue siendo discutido: la explicación que lo relaciona con Rómulo pertenece a la tradición, no a una etimología demostrada. Durante la República, la ciudad se convirtió en el centro de un territorio cada vez mayor. Bajo el Imperio se construyeron foros, acueductos, termas y anfiteatros, conectados por una extensa red de caminos. Tras la Antigüedad, Roma mantuvo su importancia como sede del papado. El Renacimiento y el Barroco añadieron iglesias, palacios y fuentes a un paisaje urbano que nunca dejó de transformarse. El Tíber continúa atravesando la ciudad y recuerda que su historia comenzó mucho antes de los grandes monumentos.",
+   [
+    "La cúpula del Panteón, de 43 metros, sigue siendo la mayor del mundo hecha de hormigón sin armar, casi 1900 años después de construirse.",
+    "Las monedas que se tiran a la Fontana di Trevi se recogen y se donan a Cáritas para ayudar a personas necesitadas."
+   ]
+  ],
+  "en": [
+   "Rome grew beside the River Tiber, near a crossing that encouraged trade between communities in Latium. Its traditional seven hills offered higher ground above flood-prone areas. Legend says Romulus founded the city in 753 BCE after a dispute with his brother Remus, but archaeology reveals a gradual development from earlier settlements. The precise origin of the name Rome remains debated: its association with Romulus is part of the founding legend, not a proven etymology. During the Republic, Rome became the centre of an expanding territory. Under the Empire, forums, aqueducts, baths and amphitheatres were built, connected by an extensive road network. After antiquity, the city remained important as the seat of the papacy. Renaissance and Baroque architects added churches, palaces and fountains to an urban landscape that continued to evolve. The Tiber still runs through Rome, reminding visitors that the city's story began long before its most famous monuments.",
+   [
+    "The Pantheon's 43-metre dome is still the largest unreinforced concrete dome in the world, almost 1,900 years after it was built.",
+    "The coins thrown into the Trevi Fountain are collected and donated to Caritas to help people in need."
+   ]
+  ],
+  "it": [
+   "Roma crebbe lungo il Tevere, vicino a un guado che favoriva gli scambi tra le comunità del Lazio. I tradizionali sette colli offrivano terreni elevati rispetto alle zone soggette alle piene. Secondo la leggenda, Romolo fondò la città nel 753 a.C. dopo una disputa con il fratello Remo; l'archeologia documenta invece uno sviluppo graduale di insediamenti più antichi. L'origine precisa del nome Roma resta discussa: il legame con Romolo appartiene alla tradizione, non a un'etimologia dimostrata. Durante la Repubblica, la città divenne il centro di un territorio in espansione. In età imperiale sorsero fori, acquedotti, terme e anfiteatri, collegati da una vasta rete stradale. Dopo l'antichità, Roma mantenne un ruolo fondamentale come sede del papato. Rinascimento e Barocco aggiunsero chiese, palazzi e fontane a un paesaggio urbano in continua trasformazione. Il Tevere attraversa ancora la città, ricordando che la sua storia iniziò molto prima dei monumenti più celebri.",
+   [
+    "La cupola del Pantheon, di 43 metri, è ancora la più grande al mondo in calcestruzzo non armato, quasi 1900 anni dopo la sua costruzione.",
+    "Le monete lanciate nella Fontana di Trevi vengono raccolte e donate alla Caritas per aiutare chi ha bisogno."
+   ]
+  ]
+ },
+ "food": [
+  [
+   "Carbonara",
+   "Pasta with egg, pecorino, guanciale and pepper",
+   "Pasta con huevo, pecorino, guanciale y pimienta",
+   "Pasta con uova, pecorino, guanciale e pepe"
+  ],
+  [
+   "Cacio e pepe",
+   "Pasta with pecorino and black pepper",
+   "Pasta con pecorino y pimienta negra",
+   "Pasta con pecorino e pepe nero"
+  ],
+  [
+   "Supplì",
+   "Fried rice croquette, often filled with mozzarella",
+   "Croqueta de arroz frita, normalmente con mozzarella",
+   "Crocchetta di riso fritta, spesso con mozzarella"
+  ]
+ ],
+ "foodCatalog": {
+  "groups": [
+   [
+    "Supplì",
+    "Maritozzo",
+    "Pizza al taglio",
+    "Trapizzino",
+    "Panino con porchetta"
+   ],
+   [
+    "Carbonara",
+    "Cacio e pepe",
+    "Amatriciana",
+    "Saltimbocca alla romana",
+    "Carciofi alla giudia"
+   ]
+  ],
+  "descriptions": [
+   [
+    "Croqueta de arroz con tomate, frita y rellena de mozzarella fundida.",
+    "Fried tomato rice croquette with a melted mozzarella centre.",
+    "Crocchetta di riso al pomodoro, fritta e ripiena di mozzarella filante."
+   ],
+   [
+    "Bollo dulce y esponjoso relleno de nata montada, típico del desayuno romano.",
+    "Soft sweet bun filled with whipped cream, a classic Roman breakfast.",
+    "Soffice panino dolce farcito con panna montata, tipico della colazione romana."
+   ],
+   [
+    "Pizza horneada en bandejas rectangulares, cortada en porciones y habitualmente vendida al peso.",
+    "Pizza baked in rectangular trays, cut into slices and usually sold by weight.",
+    "Pizza cotta in teglie rettangolari, tagliata a tranci e generalmente venduta a peso."
+   ],
+   [
+    "Bolsillo triangular de masa de pizza relleno de guisos tradicionales de la cocina romana.",
+    "Triangular pizza dough pocket filled with traditional Roman stews.",
+    "Tasca triangolare di impasto per pizza farcita con preparazioni tradizionali romane."
+   ],
+   [
+    "Bocadillo de cerdo asado con hierbas aromáticas y una característica corteza crujiente.",
+    "Sandwich filled with herb-seasoned roast pork and its characteristic crispy crackling.",
+    "Panino farcito con maiale arrosto alle erbe aromatiche e dalla caratteristica crosta croccante."
+   ],
+   [
+    "Pasta con huevo, guanciale, pecorino romano y pimienta negra, sin necesidad de nata.",
+    "Pasta with eggs, guanciale, Pecorino Romano and black pepper, without cream.",
+    "Pasta con uova, guanciale, pecorino romano e pepe nero, senza panna."
+   ],
+   [
+    "Pasta con pecorino romano y pimienta negra, ligados con el agua de cocción.",
+    "Pasta with Pecorino Romano and black pepper, emulsified with the cooking water.",
+    "Pasta con pecorino romano e pepe nero, amalgamati con l’acqua di cottura."
+   ],
+   [
+    "Pasta con tomate, guanciale y pecorino, originaria de Amatrice y muy popular en Roma.",
+    "Pasta with tomatoes, guanciale and pecorino, originating in Amatrice and popular in Rome.",
+    "Pasta con pomodoro, guanciale e pecorino, originaria di Amatrice e molto diffusa a Roma."
+   ],
+   [
+    "Filetes de ternera con jamón curado y salvia, cocinados habitualmente con vino blanco.",
+    "Veal slices topped with prosciutto and sage, usually cooked with white wine.",
+    "Fettine di vitello con prosciutto crudo e salvia, generalmente cotte con vino bianco."
+   ],
+   [
+    "Alcachofas fritas enteras hasta quedar crujientes, especialidad de la tradición culinaria judeorromana.",
+    "Whole artichokes fried until crisp, a speciality of Roman Jewish cuisine.",
+    "Carciofi interi fritti fino a diventare croccanti, specialità della cucina ebraico-romana."
+   ]
+  ],
+  "sources": [
+   [
+    "https://en.wikipedia.org/wiki/Suppl%C3%AC"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Maritozzo"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Pizza_al_taglio"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Stefano_Callegari_(chef)"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Porchetta"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Carbonara"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Cacio_e_pepe"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Amatriciana"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Saltimbocca"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Roman_cuisine"
+   ]
+  ],
+  "photos": [
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Suppl%C3%AC_al_telefono.jpg/960px-Suppl%C3%AC_al_telefono.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Suppl%C3%AC_al_telefono.jpg",
+    "author": "Krista",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Maritozzo_con_la_panna.jpg/960px-Maritozzo_con_la_panna.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Maritozzo_con_la_panna.jpg",
+    "author": "Serenapaliria",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pizza_al_taglio_01.jpg/960px-Pizza_al_taglio_01.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Pizza_al_taglio_01.jpg",
+    "author": "Camelia.boban",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Trapizzino_-_Pollo_alla_Cacciatora.jpg/960px-Trapizzino_-_Pollo_alla_Cacciatora.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Trapizzino_-_Pollo_alla_Cacciatora.jpg",
+    "author": "Diego Zitelli",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Panino_con_porchetta_di_Ariccia.jpg/960px-Panino_con_porchetta_di_Ariccia.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Panino_con_porchetta_di_Ariccia.jpg",
+    "author": "RodzillaReviews",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1584813913400-1b753efcd4ef?w=960&q=80&auto=format",
+    "original": "https://unsplash.com/photos/white-ceramic-plate-with-stainless-steel-spoon-oNjUPbSwcpw",
+    "author": "Unsplash",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Cacio_e_pepe.jpg/960px-Cacio_e_pepe.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe.jpg",
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Pasta_all%27amatriciana.jpg/500px-Pasta_all%27amatriciana.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Pasta_all%27amatriciana.jpg",
+    "author": "Priscilleluc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Saltimbocca.jpg/960px-Saltimbocca.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Saltimbocca.jpg",
+    "author": "Schnobby",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Carciofo_alla_Giudia.jpg/960px-Carciofo_alla_Giudia.jpg",
+    "original": "https://commons.wikimedia.org/wiki/File:Carciofo_alla_Giudia.jpg",
+    "author": "Simone.lippi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  ],
+  "venues": [
+   [
+    "Supplì Roma",
+    "Via di San Francesco a Ripa 137",
+    4.6,
+    1120,
+    "€",
+    "Supplì · Pizza al taglio"
+   ],
+   [
+    "Pò Mò",
+    "Via Flavia 91",
+    4.6,
+    247,
+    "€",
+    "Pizza al taglio · Supplì"
+   ],
+   [
+    "Trapizzino – Trastevere",
+    "Piazza Trilussa 46",
+    4.5,
+    703,
+    "€",
+    "Trapizzino · Supplì"
+   ],
+   [
+    "Pane e Salame",
+    "Via di Santa Maria in Via 19",
+    4.8,
+    8647,
+    "€",
+    "Panini · Salumi"
+   ],
+   [
+    "Il Maritozzaro",
+    "Via Ettore Rolli 50",
+    4.4,
+    633,
+    "€",
+    "Maritozzo"
+   ],
+   [
+    "Tonnarello – Trastevere",
+    "Via della Paglia 1/2/3",
+    4.7,
+    42004,
+    "",
+    "Carbonara · Cacio e pepe · Amatriciana · Saltimbocca alla romana · Carciofi alla giudia"
+   ],
+   [
+    "Cantina e Cucina",
+    "Via del Governo Vecchio 87",
+    4.7,
+    18852,
+    "",
+    "Carbonara · Cacio e pepe · Amatriciana · Saltimbocca alla romana · Carciofi alla giudia"
+   ],
+   [
+    "Osteria da Fortunata – Baullari",
+    "Via dei Baullari 112",
+    4.8,
+    2814,
+    "",
+    "Carbonara · Cacio e pepe · Amatriciana · Saltimbocca alla romana"
+   ],
+   [
+    "Trattoria Vecchia Roma",
+    "Via Ferruccio 12/b/c",
+    4.4,
+    8063,
+    "",
+    "Amatriciana · Carbonara · Cacio e pepe"
+   ],
+   [
+    "Al Gallinaccio",
+    "Vicolo del Gallinaccio 6",
+    4.4,
+    1362,
+    "",
+    "Carbonara · Cacio e pepe · Amatriciana · Saltimbocca alla romana"
+   ]
+  ],
+  "tags": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [],
+   [
+    1
+   ],
+   [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "center": [
+   41.895,
+   12.48
+  ],
+  "bounds": [
+   41.8,
+   42,
+   12.35,
+   12.65
+  ],
+  "fixed": [
+   null,
+   null,
+   null,
+   [
+    41.90062,
+    12.48178
+   ]
+  ],
+  "address": "Roma, Italia",
+  "city": "Roma",
+  "cache": "archi-food-rome-address-v1",
+  "ratingDate": [
+   "26/11/2026",
+   "26 Nov 2026",
+   "26/11/2026"
+  ]
+ },
+ "foodPlaces": {
+  "Via di San Francesco a Ripa 137": [
+   41.88714,
+   12.47174
+  ],
+  "Via Flavia 91": [
+   41.907,
+   12.49702
+  ],
+  "Piazza Trilussa 46": [
+   41.89146,
+   12.46991
+  ],
+  "Via Ettore Rolli 50": [
+   41.87324,
+   12.46727
+  ],
+  "Via della Paglia 1/2/3": [
+   41.88918,
+   12.46824
+  ],
+  "Via del Governo Vecchio 87": [
+   41.89797,
+   12.47162
+  ],
+  "Via dei Baullari 112": [
+   41.89553,
+   12.47162
+  ],
+  "Via Ferruccio 12/b/c": [
+   41.89327,
+   12.50305
+  ],
+  "Vicolo del Gallinaccio 6": [
+   41.90242,
+   12.4856
+  ]
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=201",
+  "label": "OMM / WMO · Roma · 1971–2000",
+  "min": [
+   3.1,
+   3.5,
+   5.2,
+   7.5,
+   11.6,
+   15.3,
+   18,
+   18.3,
+   15.2,
+   11.3,
+   6.9,
+   4.2
+  ],
+  "max": [
+   11.9,
+   13,
+   15.2,
+   17.7,
+   22.8,
+   26.9,
+   30.3,
+   30.6,
+   26.5,
+   21.4,
+   15.9,
+   12.6
+  ],
+  "rain": [
+   66.9,
+   73.3,
+   57.8,
+   80.5,
+   52.8,
+   34,
+   19.2,
+   36.8,
+   73.3,
+   113.3,
+   115.4,
+   81
+  ]
+ },
+ "hotelPrices": [
+  [
+   195,
+   195,
+   261,
+   313,
+   367,
+   361,
+   300,
+   280,
+   389,
+   390,
+   203,
+   216
+  ],
+  "https://traveldeals.com/prices"
+ ],
+ "measuredSeason": {
+  "values": [
+   3.25,
+   3.33,
+   4.18,
+   4.68,
+   4.82,
+   4.71,
+   4.93,
+   3.75,
+   4.18,
+   4.71,
+   3.82,
+   4.02
+  ],
+  "levels": [
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   0,
+   1,
+   2,
+   0,
+   1
+  ],
+  "source": "https://www.cheaperthancars.com/data-hub/italy/statistics/cities/rome-tourism-statistics/",
+  "label": "ISTAT / Cheaper Than Cars · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ },
+ "monuments": [
+  {
+   "id": "coliseo",
+   "names": {
+    "es": "Coliseo",
+    "en": "Colosseum",
+    "it": "Colosseo"
+   },
+   "listPhoto": "photo-1552832230-c0197dd311b5",
+   "meta": {
+    "es": "Anfiteatro romano · siglo I",
+    "en": "Roman amphitheatre · 1st century",
+    "it": "Anfiteatro romano · I secolo"
+   },
+   "coordinates": [
+    41.89021,
+    12.49223
+   ],
+   "official": "https://colosseo.it/en/",
+   "editorial": {
+    "sourceId": "colosseum",
+    "history": {
+     "es": "Frente a ti se alza el Coliseo de Roma, uno de los monumentos más extraordinarios del mundo antiguo. Su construcción comenzó en el año setenta después de Cristo, durante el gobierno del emperador Vespasiano, y fue inaugurado por su hijo Tito diez años después. Conocido como Anfiteatro Flavio, podía recibir a decenas de miles de espectadores. Imagina las gradas repletas, el murmullo de la multitud y la expectación antes de los espectáculos. Aquí se celebraban combates de gladiadores, exhibiciones de animales y representaciones cuidadosamente organizadas. Bajo la arena, una compleja red de pasillos, cámaras y elevadores permitía preparar entradas sorprendentes. Sus arcos, construidos con una combinación magistral de piedra y hormigón romano, muestran la capacidad técnica de aquella civilización. Terremotos, transformaciones y siglos de historia dejaron sus huellas sobre el edificio. Hoy, cuando levantas la mirada hacia sus enormes arcadas, no solo ves una ruina monumental: estás frente a un lugar que todavía conserva el eco de la vida de la antigua Roma.",
+     "en": "Before you stands the Colosseum in Rome, one of the most extraordinary monuments of the ancient world. Construction began in the year seventy A D under Emperor Vespasian, and the amphitheatre was inaugurated under his son, Titus. Known as the Flavian Amphitheatre, it could welcome tens of thousands of spectators. Imagine the crowded tiers, the rising murmur of anticipation, and the excitement before a public spectacle. Gladiatorial contests, animal displays, and carefully staged performances took place here. Beneath the arena, a network of passages, chambers, and lifts made dramatic entrances possible. Its soaring arches, built with an ingenious combination of stone and Roman concrete, reveal the remarkable skill of its engineers. Earthquakes, changing uses, and the passage of centuries have left their marks on the structure. Today, as you look up at these ancient arcades, you are seeing more than an impressive ruin. You are standing in a place where the stories of imperial Rome still feel wonderfully close.",
+     "it": "Davanti a te si erge il Colosseo di Roma, uno dei monumenti più straordinari del mondo antico. La costruzione iniziò nell'anno settanta dopo Cristo, sotto l'imperatore Vespasiano, e l'anfiteatro fu inaugurato durante il regno di suo figlio Tito. Conosciuto come Anfiteatro Flavio, poteva accogliere decine di migliaia di spettatori. Immagina le gradinate affollate, il brusio della folla e l'attesa prima degli spettacoli. Qui si svolgevano combattimenti tra gladiatori, esibizioni di animali e rappresentazioni organizzate con grande precisione. Sotto l'arena, una rete di corridoi, ambienti e montacarichi rendeva possibili apparizioni sorprendenti. Le grandi arcate, costruite con pietra e calcestruzzo romano, testimoniano l'abilità degli ingegneri antichi. Terremoti, trasformazioni e secoli di storia hanno lasciato tracce profonde sull'edificio. Oggi, osservando queste arcate monumentali, non vedi soltanto una rovina: ti trovi in un luogo dove le storie della Roma imperiale sembrano ancora vicine."
+    },
+    "curiosity": {
+     "es": "Su nombre actual probablemente proviene de una estatua colosal cercana.",
+     "en": "Its modern name probably comes from a colossal statue nearby.",
+     "it": "Il nome attuale deriva probabilmente da una statua colossale vicina."
+    },
+    "architecture": {
+     "es": [
+      "Planta elíptica de aproximadamente 188 por 156 metros.",
+      "Tres órdenes superpuestos: toscano-dórico, jónico y corintio.",
+      "Los accesos exteriores estaban numerados para orientar al público."
+     ],
+     "en": [
+      "Elliptical footprint measuring approximately 188 by 156 metres.",
+      "Three superimposed orders: Tuscan-Doric, Ionic and Corinthian.",
+      "Outer entrances were numbered to guide spectators."
+     ],
+     "it": [
+      "Pianta ellittica di circa 188 per 156 metri.",
+      "Tre ordini sovrapposti: tuscanico-dorico, ionico e corinzio.",
+      "Gli ingressi esterni erano numerati per orientare gli spettatori."
+     ]
+    },
+    "sources": [
+     "https://colosseo.it/en/area/the-colosseum/"
+    ]
+   },
+   "practical": {
+    "visit": [
+     90,
+     150
+    ],
+    "entry": "must",
+    "go": "Metro B · Colosseo",
+    "tip": [
+     "La misma entrada suele incluir el Foro Romano y el Palatino: conviene dedicarle medio día.",
+     "The same ticket usually covers the Roman Forum and the Palatine: plan half a day.",
+     "Lo stesso biglietto di solito include il Foro Romano e il Palatino: conviene dedicare mezza giornata."
+    ]
+   },
+   "visitMinutes": 90,
+   "photos": [
+    {
+     "url": "./assets/photos/pexels/2064820.jpg",
+     "file": "Pexels:2064820",
+     "source": "https://www.pexels.com/photo/2064820/",
+     "artist": "Davi Pimentel",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 2064820,
+     "sha256": "852f4326be021572fae2608bfa3de1dfddbe62504c7dc83be2834be4a34900f7",
+     "bytes": 545787,
+     "stage": 1
+    },
+    {
+     "url": "./assets/images/monuments/own/coliseo-1.webp",
+     "source": "",
+     "artist": "Dimmi",
+     "license": "",
+     "licenseUrl": "",
+     "own": true
+    },
+    {
+     "url": "./assets/photos/pexels/14683046.jpg",
+     "file": "Pexels:14683046",
+     "source": "https://www.pexels.com/photo/14683046/",
+     "artist": "Rafael Nicida",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 14683046,
+     "sha256": "fefd234b8df885fee51cfb1c5cdbf5190b6a23e52ac1a4016eca58302d8148fa",
+     "bytes": 474919,
+     "stage": 1
+    }
+   ],
+   "ownPhotos": [
+    {
+     "url": "./assets/images/monuments/own/coliseo-1.webp",
+     "artist": "Dimmi",
+     "at": 1
+    }
+   ],
+   "splendor": {
+    "year": {
+     "es": "Año 80 d. C.",
+     "en": "AD 80",
+     "it": "Anno 80 d.C."
+    },
+    "model": {
+     "glb": "./assets/models/coliseo.glb",
+     "usdz": "./assets/models/coliseo.usdz",
+     "scale": {
+      "es": "Escala 1:400, unos 47 cm de largo",
+      "en": "Scale 1:400, about 47 cm long",
+      "it": "Scala 1:400, circa 47 cm di lunghezza"
+     }
+    },
+    "views": [
+     {
+      "label": {
+       "es": "Exterior",
+       "en": "Outside",
+       "it": "Esterno"
+      },
+      "today": "./assets/images/splendor/coliseo-hoy-exterior.webp?v=2",
+      "then": "./assets/images/splendor/coliseo-80-exterior.webp?v=2",
+      "text": {
+       "es": "Así se veía cuando Tito lo inauguró, con cien días de juegos. La fachada de travertino tenía 80 arcos por piso, con columnas toscanas, jónicas y corintias, y estatuas en los arcos de los pisos segundo y tercero. Arriba, unos 240 mástiles sostenían el velario, el toldo que daba sombra al público. Hoy falta casi todo el anillo exterior del lado sur: se derrumbó con los terremotos, sobre todo el de 1349, y sus piedras se reutilizaron en otras obras de Roma. A la izquierda se ven el Coloso de Nerón, la estatua de bronce de unos 30 metros que probablemente le dio nombre al Coliseo, y la fuente Meta Sudans; hoy, en esa zona, está el Arco de Constantino (año 315).",
+       "en": "This is how it looked when Titus opened it with a hundred days of games. The travertine facade had 80 arches on each floor, framed by Tuscan, Ionic and Corinthian columns, with statues in the arches of the second and third floors. At the top, some 240 masts held the velarium, the awning that shaded the crowd. Today most of the outer ring on the south side is gone: it fell in earthquakes, above all the one of 1349, and its stone was reused in other buildings of Rome. On the left stand the Colossus of Nero, the 30-metre bronze statue that probably gave the Colosseum its name, and the Meta Sudans fountain; today the Arch of Constantine (AD 315) stands in that area.",
+       "it": "Così appariva quando Tito lo inaugurò con cento giorni di giochi. La facciata di travertino aveva 80 arcate per piano, con colonne tuscaniche, ioniche e corinzie, e statue negli archi del secondo e del terzo piano. In cima, circa 240 pali reggevano il velario, la tenda che faceva ombra al pubblico. Oggi manca quasi tutto l'anello esterno sul lato sud: crollò con i terremoti, soprattutto quello del 1349, e le sue pietre furono riutilizzate in altri edifici di Roma. A sinistra si vedono il Colosso di Nerone, la statua di bronzo di circa 30 metri che probabilmente diede il nome al Colosseo, e la fontana della Meta Sudans; oggi in quella zona c'è l'Arco di Costantino (anno 315)."
+      }
+     },
+     {
+      "label": {
+       "es": "Desde las gradas",
+       "en": "From the stands",
+       "it": "Dalle gradinate"
+      },
+      "today": "./assets/images/splendor/coliseo-hoy-interior.webp?v=2",
+      "then": "./assets/images/splendor/coliseo-80-interior.webp?v=2",
+      "text": {
+       "es": "Unas 50.000 personas se sentaban según su rango: los senadores abajo, junto a la arena, y las mujeres y los más pobres arriba, en gradas de madera. La arena era un piso de tablas cubierto de arena. Hoy, sin ese piso, se ven los pasillos subterráneos del hipogeo, que Domiciano agregó poco después: allí esperaban fieras y gladiadores antes de subir por montacargas.",
+       "en": "Some 50,000 people sat according to their rank: senators at the bottom, next to the arena, and women and the poor at the top, on wooden benches. The arena was a wooden floor covered with sand. Today, without that floor, you see the underground corridors of the hypogeum, added soon after by Domitian: animals and gladiators waited there before being lifted up.",
+       "it": "Circa 50.000 persone sedevano secondo il loro rango: i senatori in basso, vicino all'arena, e le donne e i più poveri in alto, su gradini di legno. L'arena era un pavimento di tavole coperto di sabbia. Oggi, senza quel pavimento, si vedono i corridoi sotterranei dell'ipogeo, aggiunto poco dopo da Domiziano: lì aspettavano belve e gladiatori prima di essere sollevati."
+      }
+     }
+    ]
+   },
+   "audio": {
+    "id": "colosseum"
+   }
+  },
+  {
+   "id": "panteon-de-agripa",
+   "names": {
+    "es": "Panteón de Agripa",
+    "en": "Pantheon",
+    "it": "Pantheon"
+   },
+   "listPhoto": "photo-1552832230-c0197dd311b5",
+   "meta": {
+    "es": "Templo romano · siglo II",
+    "en": "Roman temple · 2nd century",
+    "it": "Tempio romano · II secolo"
+   },
+   "coordinates": [
+    41.89861,
+    12.47687
+   ],
+   "official": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/",
+   "editorial": {
+    "sourceId": "pantheon",
+    "history": {
+     "es": "Estás frente al Panteón de Roma, uno de los edificios mejor conservados de la Antigüedad. Aunque su fachada recuerda al templo que impulsó Marco Agripa, el edificio actual fue reconstruido durante el gobierno del emperador Adriano, en el siglo segundo después de Cristo. Al entrar, el espacio se abre bajo una cúpula inmensa, todavía considerada una de las grandes hazañas del hormigón romano. En su centro hay una abertura circular llamada óculo. Es la única fuente directa de luz natural del interior, y también permite que entre la lluvia. Fíjate cómo el haz de luz cambia de posición a lo largo del día: el propio cielo forma parte de la arquitectura. Los nichos, las columnas y los revestimientos de mármol contribuyen a una sensación de equilibrio casi perfecta. El edificio fue transformado en iglesia cristiana en el siglo séptimo, algo que ayudó a conservarlo. Aquí también descansan personajes ilustres, como el pintor Rafael. El Panteón nos recuerda que una idea arquitectónica puede seguir emocionando casi dos mil años después.",
+     "en": "You are standing before the Pantheon, one of the best-preserved buildings of ancient Rome. Although the inscription on its façade honours Marcus Agrippa, the structure we see today was rebuilt under Emperor Hadrian in the second century A D. Step inside, and the space opens beneath an immense dome, still celebrated as a triumph of Roman concrete engineering. At its centre is a circular opening known as the oculus. It is the interior's only direct source of natural light, and rain can fall through it as well. Watch how the sunlight travels across the walls and floor: here, the sky becomes part of the architecture. Marble surfaces, elegant columns, and carefully proportioned niches create a remarkable sense of harmony. The building became a Christian church in the seventh century, helping to preserve it through the ages. It is also the resting place of notable figures, including the artist Raphael. The Pantheon shows how a single architectural idea can inspire wonder for almost two thousand years.",
+     "it": "Ti trovi davanti al Pantheon, uno degli edifici meglio conservati dell'antica Roma e uno dei più straordinari esempi di ingegneria romana. Sebbene l'iscrizione sulla facciata ricordi Marco Agrippa, che fece costruire il primo edificio in questo luogo, la struttura attuale risale alla ricostruzione voluta dall'imperatore Adriano, nel secondo secolo dopo Cristo. Osserva il maestoso portico, sostenuto da enormi colonne di granito provenienti dall'Egitto. Superando l'ingresso, scoprirai uno spazio circolare sorprendente, dominato da una cupola immensa, realizzata in calcestruzzo romano. Con un diametro di oltre quarantatré metri, questa cupola rimane ancora oggi la più grande al mondo costruita in calcestruzzo non armato. Per alleggerirne il peso, gli architetti romani utilizzarono materiali progressivamente più leggeri verso la sommità. Al centro della cupola si apre l'oculo, un'apertura circolare di quasi nove metri di diametro. È l'unica fonte diretta di luce naturale dell'ambiente e lascia entrare anche la pioggia, che viene raccolta da un ingegnoso sistema di drenaggio nel pavimento. Osserva come la luce del sole attraversa lentamente lo spazio, trasformando l'interno in una sorta di meridiana monumentale. Qui, la geometria e la luce diventano parte integrante dell'architettura. Marmi colorati, colonne imponenti e nicchie dalle proporzioni armoniose creano un'atmosfera di straordinario equilibrio. Nel settimo secolo, il Pantheon fu trasformato in una chiesa cristiana, contribuendo alla sua eccezionale conservazione. Al suo interno riposano anche importanti personaggi della storia italiana, tra cui il grande pittore Raffaello. Dopo quasi duemila anni, il Pantheon continua a dimostrare come l'ingegno umano possa trasformare pietra, luce e geometria in un capolavoro senza tempo."
+    },
+    "curiosity": {
+     "es": "Cada 21 de abril, la luz solar ilumina especialmente su entrada.",
+     "en": "On 21 April, sunlight creates a striking effect near its entrance.",
+     "it": "Il 21 aprile, la luce solare crea un effetto particolare all'ingresso."
+    },
+    "architecture": {
+     "es": [
+      "La rotonda mide aproximadamente 43,3 metros de diámetro.",
+      "El hormigón se aligera progresivamente hacia la parte superior.",
+      "El pavimento tiene discretos desagües para evacuar el agua."
+     ],
+     "en": [
+      "The rotunda measures approximately 43.3 metres across.",
+      "The concrete becomes progressively lighter towards the top.",
+      "Subtle floor drains channel away rainwater."
+     ],
+     "it": [
+      "La rotonda misura circa 43,3 metri di diametro.",
+      "Il calcestruzzo diventa progressivamente più leggero verso l'alto.",
+      "Piccoli scarichi nel pavimento smaltiscono l'acqua piovana."
+     ]
+    },
+    "sources": [
+     "https://direzionemuseiroma.cultura.gov.it/en/pantheon/"
+    ]
+   },
+   "practical": {
+    "visit": [
+     30,
+     45
+    ],
+    "entry": "book",
+    "go": "Bus 40, 64 · Largo di Torre Argentina",
+    "tip": [
+     "Se entra con una entrada de bajo costo; en temporada alta la reserva evita la fila.",
+     "Entry needs a low-cost ticket; in high season booking saves the queue.",
+     "Si entra con un biglietto economico; in alta stagione la prenotazione evita la fila."
+    ]
+   },
+   "visitMinutes": 45,
+   "photos": [
+    {
+     "url": "./assets/photos/pexels/33009166.jpg",
+     "file": "Pexels:33009166",
+     "source": "https://www.pexels.com/photo/33009166/",
+     "artist": "AXP Photography",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 33009166,
+     "sha256": "0ab3be99ab58a370777d46659cedc21f5e7fb447c425334b9d36041018713424",
+     "bytes": 248029,
+     "stage": 1
+    },
+    {
+     "url": "./assets/photos/pexels/11932863.jpg",
+     "file": "Pexels:11932863",
+     "source": "https://www.pexels.com/photo/11932863/",
+     "artist": "Elia",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 11932863,
+     "sha256": "5db32cbddf1fb35b6b10470e6dfedb07f0f33adec759b05e1281343580272829",
+     "bytes": 785358,
+     "stage": 1
+    }
+   ],
+   "photoTitle": "Pantheon, Rome",
+   "splendor": {
+    "year": {
+     "es": "Hacia el 125 d. C.",
+     "en": "Around AD 125",
+     "it": "Intorno al 125 d.C."
+    },
+    "model": {
+     "glb": "./assets/models/panteon.glb",
+     "orbit": "-150deg 70deg auto",
+     "exposure": "0.9",
+     "usdz": "./assets/models/panteon.usdz",
+     "scale": {
+      "es": "Escala 1:150, unos 56 cm de largo",
+      "en": "Scale 1:150, about 56 cm long",
+      "it": "Scala 1:150, circa 56 cm di lunghezza"
+     }
+    },
+    "views": [
+     {
+      "label": {
+       "es": "Exterior",
+       "en": "Outside",
+       "it": "Esterno"
+      },
+      "today": "./assets/images/splendor/panteon-hoy-exterior.webp?v=1",
+      "then": "./assets/images/splendor/panteon-125-exterior.webp?v=1",
+      "text": {
+       "es": "Así se veía hacia el 125, cuando Adriano terminó de reconstruirlo en el lugar del templo de Agripa (27-25 a. C.), que se había quemado dos veces. Por eso la inscripción del frente todavía nombra a Agripa. La cúpula estaba cubierta de tejas de bronce dorado, que el emperador bizantino Constante II se llevó en 663, y delante se abría una plaza larga rodeada de pórticos; se subía al templo por escalones, porque el suelo estaba más bajo que hoy. Las 16 columnas del pórtico son de granito egipcio, cada una de una sola pieza. En 1625 el papa Urbano VIII Barberini quitó el bronce del techo del pórtico, de ahí el dicho «lo que no hicieron los bárbaros, lo hicieron los Barberini». Hoy delante está la fuente de Giacomo della Porta (1575), con un obelisco egipcio agregado en 1711.",
+       "en": "This is how it looked around 125, when Hadrian finished rebuilding it on the site of Agrippa's temple (27-25 BC), which had burned down twice. That is why the inscription on the front still names Agrippa. The dome was covered with gilded bronze tiles, which the Byzantine emperor Constans II took away in 663, and in front lay a long square lined with porticoes; you climbed steps to the temple, because the ground was lower than today. The 16 columns of the portico are Egyptian granite, each one a single piece. In 1625 Pope Urban VIII Barberini removed the bronze from the portico ceiling, hence the saying \"what the barbarians did not do, the Barberini did\". Today the fountain by Giacomo della Porta (1575) stands in front, with an Egyptian obelisk added in 1711.",
+       "it": "Così appariva intorno al 125, quando Adriano finì di ricostruirlo sul luogo del tempio di Agrippa (27-25 a.C.), bruciato due volte. Per questo l'iscrizione sulla facciata nomina ancora Agrippa. La cupola era coperta di tegole di bronzo dorato, che l'imperatore bizantino Costante II portò via nel 663, e davanti si apriva una lunga piazza circondata da portici; si saliva al tempio per alcuni gradini, perché il suolo era più basso di oggi. Le 16 colonne del pronao sono di granito egiziano, ognuna di un solo pezzo. Nel 1625 papa Urbano VIII Barberini tolse il bronzo dal soffitto del pronao, da cui il detto «quod non fecerunt barbari, fecerunt Barberini». Oggi davanti c'è la fontana di Giacomo della Porta (1575), con un obelisco egizio aggiunto nel 1711."
+      }
+     },
+     {
+      "label": {
+       "es": "Bajo la cúpula",
+       "en": "Under the dome",
+       "it": "Sotto la cupola"
+      },
+      "today": "./assets/images/splendor/panteon-hoy-interior.webp?v=1",
+      "then": "./assets/images/splendor/panteon-125-interior.webp?v=1",
+      "text": {
+       "es": "La cúpula mide 43,3 metros de diámetro, lo mismo que la altura hasta el piso: adentro cabría una esfera perfecta. Sigue siendo la cúpula de hormigón sin armar más grande del mundo; hacia arriba el hormigón lleva piedra pómez para pesar menos. La única luz entra por el óculo, de casi 9 metros, y un círculo de sol recorre las paredes a lo largo del día; cuando llueve, el agua sale por agujeros del piso. Se cree que en los nichos había estatuas de dioses, y es posible que los casetones tuvieran rosetas de bronce dorado. En 609 se convirtió en la iglesia de Santa María de los Mártires, y eso lo salvó. Hoy guarda la tumba de Rafael (1520) y las de los reyes Víctor Manuel II y Humberto I.",
+       "en": "The dome is 43.3 metres across, the same as its height above the floor: a perfect sphere would fit inside. It is still the largest unreinforced concrete dome in the world; towards the top the concrete is mixed with pumice to make it lighter. The only light comes through the oculus, almost 9 metres wide, and a disc of sunlight moves across the walls during the day; when it rains, the water drains through holes in the floor. The niches are believed to have held statues of the gods, and the coffers may have had gilded bronze rosettes. In 609 it became the church of Santa Maria ad Martyres, which saved it. Today it holds the tomb of Raphael (1520) and those of the kings Victor Emmanuel II and Umberto I.",
+       "it": "La cupola misura 43,3 metri di diametro, quanto l'altezza dal pavimento: dentro ci starebbe una sfera perfetta. È ancora la più grande cupola in calcestruzzo non armato del mondo; verso l'alto il calcestruzzo contiene pomice per pesare meno. L'unica luce entra dall'oculo, largo quasi 9 metri, e un disco di sole percorre le pareti durante il giorno; quando piove, l'acqua esce da fori nel pavimento. Si ritiene che nelle nicchie ci fossero statue di dèi, e forse i lacunari avevano rosette di bronzo dorato. Nel 609 divenne la chiesa di Santa Maria ad Martyres, e questo lo salvò. Oggi custodisce la tomba di Raffaello (1520) e quelle dei re Vittorio Emanuele II e Umberto I."
+      }
+     }
+    ]
+   },
+   "audio": {
+    "id": "pantheon"
+   }
+  },
+  {
+   "id": "fontana-di-trevi",
+   "names": {
+    "es": "Fontana di Trevi",
+    "en": "Trevi Fountain",
+    "it": "Fontana di Trevi"
+   },
+   "listPhoto": "photo-1552832230-c0197dd311b5",
+   "meta": {
+    "es": "Fuente barroca · 1732–1762",
+    "en": "Baroque fountain · 1732–1762",
+    "it": "Fontana barocca · 1732–1762"
+   },
+   "coordinates": [
+    41.90093,
+    12.48331
+   ],
+   "official": "https://www.turismoroma.it/en/places/trevi-fountain",
+   "editorial": {
+    "history": {
+     "es": "La Fontana di Trevi nació de una necesidad antigua: llevar agua a la ciudad. En este lugar terminaba el recorrido del acueducto Aqua Virgo, construido en época romana para abastecer distintos sectores de la capital. Con el paso de los siglos, aquel punto de llegada fue adquiriendo un significado urbano y ceremonial cada vez mayor. En el siglo XVIII, el papa Clemente XII decidió sustituir la fuente existente por una composición monumental. En 1732 convocó un concurso y eligió el proyecto de Nicola Salvi. La obra transformó la parte posterior del Palacio Poli en un escenario público dedicado al agua. Salvi no llegó a contemplar el resultado final: murió mientras continuaban los trabajos. Otros artistas y responsables prosiguieron la ejecución, hasta que Giuseppe Pannini completó el conjunto en 1762. Desde entonces, la fuente ha acompañado los cambios de Roma sin perder su función como punto de encuentro. También se convirtió en una imagen internacional de la ciudad gracias al cine y a los viajeros que la visitan. Contemplarla permite entender cómo una infraestructura destinada al suministro cotidiano podía convertirse, con el tiempo, en una declaración artística y política. El monumento pertenece tanto a la historia de los servicios urbanos como a la de las grandes intervenciones promovidas por el papado.",
+     "en": "The Trevi Fountain began with an ancient necessity: bringing water into the city. This was the terminal area of the Aqua Virgo aqueduct, constructed in Roman times to supply different parts of the capital. Over the centuries, that point of arrival acquired increasing urban and ceremonial importance. In the eighteenth century, Pope Clement XII decided to replace the existing fountain with a monumental composition. He launched a competition in 1732 and selected Nicola Salvi's design. The project transformed the rear of Palazzo Poli into a public setting devoted to water. Salvi never saw the finished result: he died while construction was still under way. Other artists and supervisors continued the work until Giuseppe Pannini completed the ensemble in 1762. Since then, the fountain has accompanied Rome through successive changes while remaining a gathering place. It also became an internationally recognizable image of the city through cinema and the countless travellers who visited it. Looking at the monument reveals how an infrastructure intended to provide an everyday service could gradually become an artistic and political statement. Its history belongs both to the development of urban water supplies and to the ambitious public projects sponsored by the papacy. The fountain thus connects practical needs, civic identity and artistic ambition across very different periods of Roman life.",
+     "it": "La Fontana di Trevi nasce da un'esigenza antica: portare acqua in città. Qui terminava il percorso dell'acquedotto Aqua Virgo, costruito in epoca romana per rifornire diversi settori della capitale. Nel corso dei secoli, quel punto di arrivo acquistò un'importanza urbana e cerimoniale sempre maggiore. Nel Settecento papa Clemente XII decise di sostituire la fontana esistente con una composizione monumentale. Nel 1732 indisse un concorso e scelse il progetto di Nicola Salvi. L'intervento trasformò il retro di Palazzo Poli in uno scenario pubblico dedicato all'acqua. Salvi non vide il risultato definitivo: morì quando i lavori erano ancora in corso. Altri artisti e responsabili proseguirono la realizzazione, fino al completamento dell'insieme da parte di Giuseppe Pannini nel 1762. Da allora la fontana ha accompagnato i cambiamenti di Roma, mantenendo il proprio ruolo di luogo d'incontro. È diventata anche un'immagine della città conosciuta in tutto il mondo, grazie al cinema e ai viaggiatori che la visitano. Osservarla permette di comprendere come un'infrastruttura destinata a un servizio quotidiano potesse trasformarsi, nel tempo, in una dichiarazione artistica e politica. La sua storia appartiene sia allo sviluppo dell'approvvigionamento idrico urbano sia ai grandi interventi pubblici promossi dal papato."
+    },
+    "curiosity": {
+     "es": "Su nombre podría aludir al encuentro de tres calles cercanas.",
+     "en": "Its name may refer to three streets meeting nearby.",
+     "it": "Il nome potrebbe richiamare l'incrocio di tre strade vicine."
+    },
+    "architecture": {
+     "es": [
+      "Océano ocupa el nicho central sobre un carro con forma de concha.",
+      "Dos caballos representan las aguas agitadas y las tranquilas.",
+      "La escenografía rocosa se integra directamente con la fachada de Palazzo Poli."
+     ],
+     "en": [
+      "Oceanus occupies the central niche on a shell-shaped chariot.",
+      "Two horses represent turbulent and calm waters.",
+      "The rocky setting merges directly with the façade of Palazzo Poli."
+     ],
+     "it": [
+      "Oceano occupa la nicchia centrale su un carro a forma di conchiglia.",
+      "Due cavalli rappresentano le acque agitate e quelle calme.",
+      "La scenografia rocciosa si integra con la facciata di Palazzo Poli."
+     ]
+    },
+    "sources": [
+     "https://www.turismoroma.it/es/places/la-fuente-de-trevi"
+    ]
+   },
+   "practical": {
+    "visit": [
+     15,
+     30
+    ],
+    "entry": "open",
+    "go": "Metro A · Barberini",
+    "tip": [
+     "Temprano a la mañana o de noche hay mucha menos gente.",
+     "Early in the morning or at night there are far fewer people.",
+     "Al mattino presto o di sera c’è molta meno gente."
+    ]
+   },
+   "visitMinutes": 30,
+   "photos": [
+    {
+     "url": "./assets/photos/pexels/12268455.jpg",
+     "file": "Pexels:12268455",
+     "source": "https://www.pexels.com/photo/12268455/",
+     "artist": "Federica Amerio",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 12268455,
+     "sha256": "413ac4c83224040761dbcc7807428747ee936f03f70ed59bace61424eea0fa38",
+     "bytes": 283245,
+     "stage": 1
+    },
+    {
+     "url": "./assets/photos/pexels/27065807.jpg",
+     "file": "Pexels:27065807",
+     "source": "https://www.pexels.com/photo/27065807/",
+     "artist": "Hasan Lütfü Örsdemir",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 27065807,
+     "sha256": "3b8ee922c5aae1b4d20ceb05716fee50c84285adff26ae274d1e9b2853a1132c",
+     "bytes": 366357,
+     "stage": 1
+    }
+   ],
+   "photoTitle": "Trevi Fountain",
+   "audio": {
+    "id": "trevi-fountain",
+    "recent": true
+   }
+  },
+  {
+   "id": "foro-romano",
+   "names": {
+    "es": "Foro Romano",
+    "en": "Roman Forum",
+    "it": "Foro Romano"
+   },
+   "listPhoto": "photo-1552832230-c0197dd311b5",
+   "meta": {
+    "es": "Centro cívico romano",
+    "en": "Roman civic centre",
+    "it": "Centro civico romano"
+   },
+   "coordinates": [
+    41.8925,
+    12.4853
+   ],
+   "official": "https://colosseo.it/en/",
+   "editorial": {
+    "sourceId": "forum",
+    "history": {
+     "es": "A tus pies se extiende el Foro Romano, el antiguo corazón político, religioso y social de Roma. Lo que hoy parece un paisaje de columnas y ruinas fue, durante siglos, una plaza llena de actividad. Por aquí caminaban senadores, comerciantes, sacerdotes y ciudadanos que acudían a escuchar discursos, participar en ceremonias o resolver asuntos cotidianos. Entre los restos destacan templos, basílicas y arcos de triunfo, construidos en distintas etapas de la historia romana. La Vía Sacra atravesaba este espacio y formaba parte del recorrido de importantes procesiones. Imaginá el ruido de los pasos sobre la piedra, las voces de los vendedores y el movimiento constante de la ciudad. Con el paso del tiempo, el centro político se desplazó, los edificios cambiaron de función y muchas estructuras quedaron enterradas. Las excavaciones permitieron recuperar parte de este paisaje histórico. Hoy, cada fragmento de mármol y cada columna nos ayuda a reconstruir una ciudad que influyó profundamente en la cultura y las instituciones de Occidente. Detenete a observar el Arco de Septimio Severo y las columnas del templo de Saturno. Cada edificio tenía una función distinta: celebrar victorias, custodiar riquezas o rendir culto a los dioses. El Foro no fue construido de una sola vez; creció durante siglos, a medida que Roma se transformaba de república en imperio.",
+     "en": "Below you stretches the Roman Forum, once the political, religious, and social heart of ancient Rome. What now looks like a landscape of columns and ruins was, for centuries, a busy public space. Senators, merchants, priests, and ordinary citizens walked here to hear speeches, attend ceremonies, and conduct their daily affairs. The surviving remains include temples, basilicas, and triumphal arches, built at different moments in Roman history. The Via Sacra crossed this area and formed part of the route taken by major processions. Imagine footsteps on the stone paving, merchants calling out, and the constant movement of a powerful city. Over time, political life shifted elsewhere, buildings acquired new uses, and many structures disappeared beneath layers of earth. Archaeological excavations have gradually revealed this extraordinary urban landscape. Today, every fragment of marble and every surviving column helps us picture the city whose ideas, institutions, and architecture left such a lasting mark on the world. Look for the Arch of Septimius Severus and the surviving columns of the Temple of Saturn. Each building had a different purpose: celebrating victories, safeguarding wealth, or honouring the gods. The Forum was never designed all at once. It evolved over centuries, reflecting Rome’s transformation from republic to empire.",
+     "it": "Davanti a te si estende il Foro Romano, un tempo cuore politico, religioso e sociale dell'antica Roma. Quello che oggi appare come un paesaggio di colonne e rovine fu per secoli uno spazio pubblico pieno di vita. Qui camminavano senatori, mercanti, sacerdoti e cittadini, venuti ad ascoltare discorsi, partecipare a cerimonie e occuparsi degli affari quotidiani. Tra i resti si riconoscono templi, basiliche e archi di trionfo, costruiti in epoche diverse. La Via Sacra attraversava quest'area e faceva parte del percorso delle grandi processioni. Immagina i passi sul selciato, le voci dei venditori e il movimento continuo della città. Con il tempo il centro politico si spostò, gli edifici cambiarono funzione e molte strutture finirono sepolte. Gli scavi archeologici hanno riportato alla luce parte di questo straordinario paesaggio urbano. Oggi ogni frammento di marmo e ogni colonna ci aiutano a ricostruire la città che ha lasciato un'impronta profonda nella storia. Cerca di riconoscere l’Arco di Settimio Severo e le colonne superstiti del tempio di Saturno. Ogni edificio aveva una funzione diversa: celebrare vittorie, custodire ricchezze oppure onorare gli dèi. Il Foro non nacque da un unico progetto: cambiò per secoli, accompagnando la trasformazione di Roma dalla repubblica all’impero."
+    },
+    "curiosity": {
+     "es": "Durante siglos, parte del lugar fue conocido como Campo Vaccino.",
+     "en": "For centuries, parts of the site were called Campo Vaccino.",
+     "it": "Per secoli parte del sito fu chiamata Campo Vaccino."
+    },
+    "architecture": {
+     "es": [
+      "La Curia Julia conserva una gran sala rectangular de reuniones.",
+      "El templo de Antonino y Faustina presenta columnas monolíticas de cipollino.",
+      "El Arco de Tito posee un único vano central."
+     ],
+     "en": [
+      "The Curia Julia contains a large rectangular meeting hall.",
+      "The Temple of Antoninus and Faustina features monolithic cipollino columns.",
+      "The Arch of Titus has a single central passage."
+     ],
+     "it": [
+      "La Curia Iulia conserva una grande aula rettangolare.",
+      "Il tempio di Antonino e Faustina presenta colonne monolitiche in cipollino.",
+      "L'Arco di Tito presenta un solo fornice centrale."
+     ]
+    },
+    "sources": [
+     "https://colosseo.it/en/area/the-roman-forum/"
+    ]
+   },
+   "practical": {
+    "visit": [
+     90,
+     150
+    ],
+    "entry": "must",
+    "go": "Metro B · Colosseo",
+    "tip": [
+     "Lleva agua y calzado cómodo: hay poca sombra y mucho suelo irregular.",
+     "Bring water and comfortable shoes: there is little shade and the ground is uneven.",
+     "Porta acqua e scarpe comode: c’è poca ombra e il terreno è irregolare."
+    ]
+   },
+   "visitMinutes": 120,
+   "photos": [
+    {
+     "url": "./assets/photos/pexels/20778184.jpg",
+     "file": "Pexels:20778184",
+     "source": "https://www.pexels.com/photo/20778184/",
+     "artist": "V Marin",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 20778184,
+     "sha256": "137e442c5a3aa33959ed0261f7f7fceba0c26229705aa29feed49bff1e8b8c35",
+     "bytes": 515806,
+     "stage": 1
+    },
+    {
+     "url": "./assets/photos/pexels/30208659.jpg",
+     "file": "Pexels:30208659",
+     "source": "https://www.pexels.com/photo/30208659/",
+     "artist": "Natalia Sevruk",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 30208659,
+     "sha256": "516a206fcc401ec0b4514446fe59b4c2360eed1643e482659ce9a80c086fd456",
+     "bytes": 565081,
+     "stage": 1
+    }
+   ],
+   "photoTitle": "Roman Forum",
+   "splendor": {
+    "year": {
+     "es": "Hacia el 320 d. C.",
+     "en": "Around AD 320",
+     "it": "Intorno al 320 d.C."
+    },
+    "model": {
+     "glb": "./assets/models/foro.glb",
+     "orbit": "80deg 58deg auto",
+     "exposure": "0.9",
+     "usdz": "./assets/models/foro.usdz",
+     "scale": {
+      "es": "Escala 1:500, unos 50 cm de largo",
+      "en": "Scale 1:500, about 50 cm long",
+      "it": "Scala 1:500, circa 50 cm di lunghezza"
+     }
+    },
+    "views": [
+     {
+      "label": {
+       "es": "Desde el Capitolio",
+       "en": "From the Capitol",
+       "it": "Dal Campidoglio"
+      },
+      "today": "./assets/images/splendor/foro-hoy-exterior.webp?v=1",
+      "then": "./assets/images/splendor/foro-320-exterior.webp?v=1",
+      "text": {
+       "es": "Así se veía hacia el 320, desde el Capitolio. Durante siglos el Foro fue el centro de la vida pública de Roma: aquí se votaba, se juzgaba, se daban discursos desde los Rostra y pasaban los desfiles triunfales por la Vía Sacra. Adelante están el arco de Septimio Severo (203) y los templos de Vespasiano y de Saturno, donde se guardaba el tesoro del Estado. A los lados, las basílicas Julia y Emilia, salas para tribunales y negocios, y al fondo la basílica de Majencio, recién terminada, y el Coliseo. Cuando cayó el Imperio, los edificios se volvieron iglesias o canteras y el lugar quedó enterrado bajo metros de tierra: en la Edad Media lo llamaban Campo Vaccino, el campo de las vacas. Las excavaciones sistemáticas empezaron en el siglo XIX.",
+       "en": "This is how it looked around 320, seen from the Capitol. For centuries the Forum was the heart of Rome's public life: people voted and stood trial here, speeches were given from the Rostra and triumphal processions passed along the Sacred Way. In front are the Arch of Septimius Severus (203) and the temples of Vespasian and of Saturn, where the state treasury was kept. On either side are the Basilica Julia and the Basilica Aemilia, halls for courts and business, and at the far end the newly finished Basilica of Maxentius and the Colosseum. When the Empire fell, the buildings became churches or quarries and the place was buried under metres of earth: in the Middle Ages it was called Campo Vaccino, the cow field. Systematic excavations began in the 19th century.",
+       "it": "Così appariva intorno al 320, visto dal Campidoglio. Per secoli il Foro fu il centro della vita pubblica di Roma: qui si votava, si tenevano i processi, si parlava dai Rostri e passavano i trionfi lungo la Via Sacra. Davanti ci sono l'arco di Settimio Severo (203) e i templi di Vespasiano e di Saturno, dove si custodiva il tesoro dello Stato. Ai lati, la Basilica Giulia e la Basilica Emilia, sale per tribunali e affari, e in fondo la Basilica di Massenzio, appena finita, e il Colosseo. Con la caduta dell'Impero gli edifici divennero chiese o cave e il luogo finì sepolto sotto metri di terra: nel Medioevo lo chiamavano Campo Vaccino. Gli scavi sistematici cominciarono nell'Ottocento."
+      }
+     },
+     {
+      "label": {
+       "es": "En la Vía Sacra",
+       "en": "On the Sacred Way",
+       "it": "Sulla Via Sacra"
+      },
+      "today": "./assets/images/splendor/foro-hoy-interior.webp?v=1",
+      "then": "./assets/images/splendor/foro-320-interior.webp?v=1",
+      "text": {
+       "es": "Desde la Vía Sacra, mirando hacia el Capitolio. La plaza estaba llena de monumentos: columnas honoríficas con estatuas doradas y la tribuna de los Rostra, que tomó su nombre de los espolones de barcos enemigos que la adornaban. Al fondo estaban el templo de la Concordia y el Tabulario, el archivo del Estado. A la derecha, la Curia, donde se reunía el Senado; se conservó porque en el siglo VII se convirtió en iglesia, y sus puertas de bronce originales están hoy en San Juan de Letrán. Hoy se ve la columna de Focas, el último monumento del Foro, levantada en 608, y sobre el Tabulario el Palazzo Senatorio, sede del ayuntamiento de Roma, con una fachada hecha según un proyecto de Miguel Ángel.",
+       "en": "From the Sacred Way, looking towards the Capitol. The square was full of monuments: honorary columns with gilded statues and the Rostra platform, named after the rams of enemy ships that decorated it. At the far end stood the Temple of Concord and the Tabularium, the state archive. On the right is the Curia, where the Senate met; it survived because it became a church in the 7th century, and its original bronze doors are now at St John Lateran. Today you see the Column of Phocas, the last monument of the Forum, set up in 608, and above the Tabularium the Palazzo Senatorio, Rome's city hall, with a facade built to a design by Michelangelo.",
+       "it": "Dalla Via Sacra, guardando verso il Campidoglio. La piazza era piena di monumenti: colonne onorarie con statue dorate e la tribuna dei Rostri, che prese il nome dai rostri delle navi nemiche che la ornavano. In fondo c'erano il tempio della Concordia e il Tabularium, l'archivio dello Stato. A destra, la Curia, dove si riuniva il Senato; si è conservata perché nel VII secolo divenne una chiesa, e le sue porte di bronzo originali sono oggi a San Giovanni in Laterano. Oggi si vede la colonna di Foca, l'ultimo monumento del Foro, eretta nel 608, e sopra il Tabularium il Palazzo Senatorio, sede del Comune di Roma, con una facciata realizzata su progetto di Michelangelo."
+      }
+     }
+    ]
+   },
+   "audio": {
+    "id": "forum"
+   }
+  },
+  {
+   "id": "castillo-de-sant-angelo",
+   "names": {
+    "es": "Castillo de Sant'Angelo",
+    "en": "Castel Sant'Angelo",
+    "it": "Castel Sant'Angelo"
+   },
+   "listPhoto": "photo-1552832230-c0197dd311b5",
+   "meta": {
+    "es": "Mausoleo romano · siglo II",
+    "en": "Roman mausoleum · 2nd century",
+    "it": "Mausoleo romano · II secolo"
+   },
+   "coordinates": [
+    41.90306,
+    12.46628
+   ],
+   "official": "https://direzionemuseiroma.cultura.gov.it/en/",
+   "editorial": {
+    "history": {
+     "es": "El Castillo de Sant'Angelo no nació como fortaleza. Su historia comenzó en el siglo II d. C., cuando el emperador Adriano mandó construir junto al Tíber un mausoleo para él y su familia. El edificio funerario pasó después a formar parte de las defensas de Roma, una transformación que modificó profundamente su destino. Durante la Edad Media fue disputado por distintas familias poderosas y se convirtió en una posición estratégica para controlar el acceso a la ciudad. Su cercanía al Vaticano acabó vinculándolo estrechamente con los pontífices. En 1367, las llaves del edificio fueron entregadas al papa Urbano V, en un momento marcado por los esfuerzos para restablecer la presencia papal en Roma. Los sucesivos pontífices reforzaron sus defensas y acondicionaron espacios residenciales. Bajo Pablo III, en el siglo XVI, los apartamentos alcanzaron especial riqueza decorativa. El castillo también sirvió como prisión, particularmente para detenidos relacionados con conflictos políticos. Tras la incorporación de Roma al Estado italiano, pasó a usos militares y, finalmente, se convirtió en museo nacional en 1925. Su recorrido reúne así funciones que rara vez conviven en un mismo edificio: tumba imperial, bastión defensivo, residencia de gobierno, cárcel y museo. Cada transformación responde a una etapa distinta de la historia de Roma.",
+     "en": "Castel Sant'Angelo was not originally a fortress. Its story began in the second century AD, when Emperor Hadrian commissioned a mausoleum beside the Tiber for himself and his family. The funerary building was later incorporated into Rome's defences, a transformation that profoundly changed its destiny. During the Middle Ages, powerful families competed to control it, and the structure became a strategic position overlooking access to the city. Its proximity to the Vatican eventually tied it closely to the popes. In 1367, the keys were handed to Pope Urban V during efforts to restore the papal presence in Rome. Successive pontiffs strengthened its defences and created residential quarters. Under Paul III, in the sixteenth century, the papal apartments acquired particularly rich decoration. The castle also served as a prison, especially for people detained during political conflicts. After Rome became part of the Italian state, the complex had military uses before finally becoming a national museum in 1925. Its rooms therefore bring together functions rarely found in one building: an imperial tomb, defensive stronghold, government residence, prison and museum. Each successive use reflects a different chapter in Rome's history. Rather than preserving a single moment, the monument reveals how a city continually reshapes the buildings inherited from earlier generations.",
+     "it": "Castel Sant'Angelo non nacque come fortezza. La sua storia iniziò nel II secolo d.C., quando l'imperatore Adriano fece costruire presso il Tevere un mausoleo per sé e per la propria famiglia. L'edificio funerario venne successivamente inserito nelle difese di Roma, una trasformazione che ne cambiò profondamente il destino. Durante il Medioevo diverse famiglie potenti si contesero il controllo della struttura, diventata una posizione strategica per sorvegliare gli accessi alla città. La vicinanza al Vaticano finì per legarla strettamente ai pontefici. Nel 1367 le chiavi dell'edificio furono consegnate a papa Urbano V, mentre si cercava di ristabilire la presenza papale a Roma. I pontefici successivi rafforzarono le difese e predisposero ambienti residenziali. Sotto Paolo III, nel Cinquecento, gli appartamenti raggiunsero una particolare ricchezza decorativa. Il castello fu utilizzato anche come prigione, soprattutto per detenuti coinvolti in conflitti politici. Dopo l'annessione di Roma allo Stato italiano, il complesso ebbe funzioni militari e divenne infine museo nazionale nel 1925. Il suo percorso riunisce quindi funzioni raramente presenti nello stesso edificio: sepolcro imperiale, baluardo difensivo, residenza di governo, carcere e museo. Ogni cambiamento corrisponde a una fase diversa della storia della città. Il monumento mostra come Roma abbia continuamente trasformato gli edifici ricevuti dal passato."
+    },
+    "curiosity": {
+     "es": "Una leyenda atribuye su nombre a una visión del arcángel Miguel.",
+     "en": "A legend links its name to a vision of Archangel Michael.",
+     "it": "Una leggenda collega il nome a una visione dell'arcangelo Michele."
+    },
+    "architecture": {
+     "es": [
+      "El núcleo original combina una base cuadrada y un gran cuerpo cilíndrico.",
+      "Las defensas posteriores incorporaron una muralla de trazado pentagonal.",
+      "El Passetto di Borgo proporciona una conexión elevada hacia el Vaticano."
+     ],
+     "en": [
+      "The original core combines a square base with a large cylinder.",
+      "Later defences included a pentagonal perimeter wall.",
+      "The Passetto di Borgo provides an elevated connection towards the Vatican."
+     ],
+     "it": [
+      "Il nucleo originario unisce una base quadrata e un grande cilindro.",
+      "Le difese successive comprendono una cinta muraria pentagonale.",
+      "Il Passetto di Borgo offre un collegamento sopraelevato verso il Vaticano."
+     ]
+    },
+    "sources": [
+     "https://direzionemuseiroma.cultura.gov.it/en/museo-nazionale-di-castel-santangelo/"
+    ]
+   },
+   "practical": {
+    "visit": [
+     90,
+     120
+    ],
+    "entry": "ticket",
+    "go": "Metro A · Lepanto · Bus 40"
+   },
+   "visitMinutes": 90,
+   "photos": [
+    {
+     "url": "./assets/photos/pexels/15677808.jpg",
+     "file": "Pexels:15677808",
+     "source": "https://www.pexels.com/photo/15677808/",
+     "artist": "Efrem Efre",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 15677808,
+     "sha256": "233d04812a90f1f8d0bbf24e8bc6af9f61b90580c792d1dec9179bcbf15953dd",
+     "bytes": 165508,
+     "stage": 1
+    },
+    {
+     "url": "./assets/photos/pexels/13999204.jpg",
+     "file": "Pexels:13999204",
+     "source": "https://www.pexels.com/photo/13999204/",
+     "artist": "Linh Bo",
+     "license": "Pexels License",
+     "licenseUrl": "https://www.pexels.com/license/",
+     "pexelsId": 13999204,
+     "sha256": "dd620a6dfaf348d563bdadbb6e520c871e8ea9c2e76a799adfa80e684d8539c1",
+     "bytes": 283479,
+     "stage": 1
+    }
+   ],
+   "photoTitle": "Castel Sant'Angelo",
+   "audio": {
+    "id": "castel-sant-angelo",
+    "recent": true
+   }
+  },
+  {
+   "id": "arco-de-constantino",
+   "names": {
+    "es": "Arco de Constantino",
+    "en": "Arch of Constantine",
+    "it": "Arco di Costantino"
+   },
+   "meta": {
+    "es": "Arco de triunfo romano · 315 d. C.",
+    "en": "Roman triumphal arch · AD 315",
+    "it": "Arco trionfale romano · 315 d.C."
+   },
+   "coordinates": [
+    41.8898,
+    12.4906
+   ],
+   "official": "https://colosseo.it/en/",
+   "editorial": {
+    "history": {
+     "es": "Frente a ti se alza el Arco de Constantino, el mayor arco de triunfo que se conserva de la antigua Roma. El Senado lo dedicó en el año 315 para celebrar la victoria del emperador Constantino sobre su rival Majencio en la batalla del Puente Milvio, librada en el 312, y los diez años de su reinado. Está situado entre el Coliseo y el Palatino, sobre el recorrido que seguían los desfiles triunfales. Lo más sorprendente es que buena parte de su decoración no se hizo para él: los constructores reutilizaron relieves y estatuas de monumentos dedicados a emperadores anteriores, como Trajano, Adriano y Marco Aurelio, y retallaron algunas cabezas para darles los rasgos de Constantino. Junto a esas piezas reaprovechadas aparecen relieves de la época de Constantino, más esquemáticos, que permiten comparar de un vistazo dos momentos del arte romano. La inscripción del ático atribuye la victoria a la inspiración de la divinidad, una fórmula ambigua en un momento en que el emperador empezaba a favorecer al cristianismo. A lo largo de los siglos el arco quedó integrado en fortificaciones medievales, y más tarde fue liberado y restaurado. Hoy se contempla desde la calle, rodeado por una reja, a pocos pasos del Coliseo.",
+     "en": "Before you stands the Arch of Constantine, the largest surviving triumphal arch of ancient Rome. The Senate dedicated it in 315 to celebrate Emperor Constantine's victory over his rival Maxentius at the Battle of the Milvian Bridge, fought in 312, and the tenth year of his reign. It stands between the Colosseum and the Palatine Hill, on the route followed by triumphal processions. Most remarkably, much of its decoration was not made for it: the builders reused reliefs and statues from monuments dedicated to earlier emperors such as Trajan, Hadrian and Marcus Aurelius, and recut some of the heads to give them Constantine's features. Alongside these reused pieces are reliefs from Constantine's own time, simpler in style, so that two moments of Roman art can be compared at a glance. The inscription on the attic credits the victory to the inspiration of the divinity, an ambiguous phrase at a time when the emperor was beginning to favour Christianity. Over the centuries the arch was built into medieval fortifications, and it was later freed and restored. Today it is seen from the street, behind a railing, a few steps from the Colosseum.",
+     "it": "Davanti a te si erge l'Arco di Costantino, il più grande arco trionfale giunto a noi dall'antica Roma. Il Senato lo dedicò nel 315 per celebrare la vittoria dell'imperatore Costantino sul rivale Massenzio nella battaglia di Ponte Milvio, combattuta nel 312, e i dieci anni del suo regno. Si trova tra il Colosseo e il Palatino, lungo il percorso seguito dai cortei trionfali. La cosa più sorprendente è che gran parte della sua decorazione non fu realizzata per l'arco: i costruttori riutilizzarono rilievi e statue di monumenti dedicati a imperatori precedenti, come Traiano, Adriano e Marco Aurelio, e rilavorarono alcune teste per dare loro i tratti di Costantino. Accanto a questi pezzi di reimpiego compaiono rilievi dell'epoca costantiniana, più schematici, che permettono di confrontare a colpo d'occhio due momenti dell'arte romana. L'iscrizione dell'attico attribuisce la vittoria all'ispirazione della divinità, una formula ambigua in un momento in cui l'imperatore cominciava a favorire il cristianesimo. Nel corso dei secoli l'arco fu inglobato in fortificazioni medievali, poi liberato e restaurato. Oggi lo si ammira dalla strada, dietro una cancellata, a pochi passi dal Colosseo."
+    },
+    "curiosity": {
+     "es": "Muchos de sus relieves proceden de monumentos de Trajano, Adriano y Marco Aurelio.",
+     "en": "Many of its reliefs come from monuments of Trajan, Hadrian and Marcus Aurelius.",
+     "it": "Molti dei suoi rilievi provengono da monumenti di Traiano, Adriano e Marco Aurelio."
+    },
+    "architecture": {
+     "es": [
+      "Arco de tres vanos de unos 21 metros de altura.",
+      "Columnas corintias exentas sobre pedestales decorados.",
+      "Ático con la inscripción dedicatoria flanqueada por relieves."
+     ],
+     "en": [
+      "Triple archway about 21 metres high.",
+      "Free-standing Corinthian columns on decorated pedestals.",
+      "Attic bearing the dedicatory inscription flanked by reliefs."
+     ],
+     "it": [
+      "Arco a tre fornici alto circa 21 metri.",
+      "Colonne corinzie libere su piedistalli decorati.",
+      "Attico con l'iscrizione dedicatoria affiancata da rilievi."
+     ]
+    },
+    "sources": [
+     "https://colosseo.it/en/",
+     "https://en.wikipedia.org/wiki/Arch_of_Constantine"
+    ]
+   },
+   "practical": {
+    "visit": [
+     10,
+     20
+    ],
+    "entry": "open",
+    "go": "Metro B · Colosseo"
+   },
+   "visitMinutes": 15,
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/1-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_%28Rome%29_-_South_side%2C_from_Via_triumphalis.jpg",
+     "artist": "NikonZ7II",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/own/arco-de-constantino-1.webp",
+     "source": "",
+     "artist": "Dimmi",
+     "license": "",
+     "licenseUrl": "",
+     "own": true
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/1-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Colosseum_and_Arch_of_Constantine_seen_from_Palatine.jpg",
+     "artist": "Livioandronico2013",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/own/arco-de-constantino-2.webp",
+     "source": "",
+     "artist": "Dimmi",
+     "license": "",
+     "licenseUrl": "",
+     "own": true
+    }
+   ],
+   "ownPhotos": [
+    {
+     "url": "./assets/images/monuments/own/arco-de-constantino-1.webp",
+     "artist": "Dimmi",
+     "at": 1
+    },
+    {
+     "url": "./assets/images/monuments/own/arco-de-constantino-2.webp",
+     "artist": "Dimmi",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "id": "monte-palatino",
+   "names": {
+    "es": "Monte Palatino",
+    "en": "Palatine Hill",
+    "it": "Palatino"
+   },
+   "meta": {
+    "es": "Colina y palacios imperiales · siglo VIII a. C.–siglo I",
+    "en": "Hill and imperial palaces · 8th century BC–1st century AD",
+    "it": "Colle e palazzi imperiali · VIII sec. a.C.–I sec. d.C."
+   },
+   "coordinates": [
+    41.8893,
+    12.4875
+   ],
+   "official": "https://colosseo.it/en/",
+   "editorial": {
+    "history": {
+     "es": "Estás sobre el Palatino, la colina donde, según la leyenda, Rómulo fundó Roma en el año 753 a. C. La arqueología confirma que aquí hubo cabañas de pastores ya en el siglo VIII a. C., y todavía se ven los agujeros que dejaron sus postes en la roca. En tiempos de la República, la colina se llenó de casas de familias poderosas: aquí vivieron Cicerón y Marco Antonio. Augusto nació muy cerca y eligió el Palatino para su casa, una vivienda bastante modesta junto a la de su esposa Livia, cuyas paredes conservan pinturas de colores vivos. Sus sucesores fueron mucho menos discretos. El emperador Domiciano encargó al arquitecto Rabirio un palacio gigantesco, terminado hacia el año 92, que cubrió casi toda la colina con salones de recepción, patios con fuentes y hasta un jardín con forma de estadio. Durante tres siglos, este fue el centro del poder del Imperio. Tanto, que el nombre de la colina, Palatium, terminó dando origen a la palabra «palacio» en muchos idiomas. En el siglo XVI, la familia Farnese construyó sobre las ruinas unos jardines escalonados, de los primeros jardines botánicos de Europa. Desde sus terrazas se ve el Foro Romano a un lado y el Circo Máximo al otro.",
+     "en": "You are standing on the Palatine, the hill where, according to legend, Romulus founded Rome in 753 BC. Archaeology confirms that shepherds' huts stood here as early as the eighth century BC, and the holes left by their posts can still be seen in the rock. Under the Republic the hill filled with the houses of powerful families: Cicero and Mark Antony both lived here. Augustus was born nearby and chose the Palatine for his home, a fairly modest house beside that of his wife Livia, whose walls still keep their brightly coloured paintings. His successors were far less restrained. The emperor Domitian commissioned the architect Rabirius to build a vast palace, finished around AD 92, which covered almost the whole hill with reception halls, courtyards with fountains and even a garden shaped like a stadium. For three centuries this was the centre of imperial power. So much so that the hill's name, Palatium, gave the word 'palace' to many languages. In the sixteenth century the Farnese family laid out terraced gardens over the ruins, among the first botanical gardens in Europe. From their terraces you can see the Roman Forum on one side and the Circus Maximus on the other.",
+     "it": "Sei sul Palatino, il colle dove, secondo la leggenda, Romolo fondò Roma nel 753 a.C. L'archeologia conferma che qui sorgevano capanne di pastori già nell'VIII secolo a.C., e nella roccia si vedono ancora i fori lasciati dai loro pali. In età repubblicana il colle si riempì delle case di famiglie potenti: qui vissero Cicerone e Marco Antonio. Augusto nacque poco lontano e scelse il Palatino per la sua dimora, una casa piuttosto modesta accanto a quella della moglie Livia, le cui pareti conservano pitture dai colori vivaci. I suoi successori furono molto meno discreti. L'imperatore Domiziano affidò all'architetto Rabirio un palazzo immenso, completato intorno al 92 d.C., che coprì quasi tutto il colle con sale di rappresentanza, cortili con fontane e perfino un giardino a forma di stadio. Per tre secoli questo fu il centro del potere imperiale. Tanto che il nome del colle, Palatium, ha dato origine alla parola «palazzo» in molte lingue. Nel Cinquecento la famiglia Farnese realizzò sulle rovine giardini a terrazze, tra i primi orti botanici d'Europa. Dalle loro terrazze si vede il Foro Romano da un lato e il Circo Massimo dall'altro."
+    },
+    "curiosity": {
+     "es": "La palabra «palacio» viene de Palatium, el nombre latino de esta colina.",
+     "en": "The word 'palace' comes from Palatium, the Latin name of this hill.",
+     "it": "La parola «palazzo» deriva da Palatium, il nome latino di questo colle."
+    },
+    "architecture": {
+     "es": [
+      "Restos del palacio de Domiciano: Domus Flavia y Domus Augustana.",
+      "Estadio palatino, un jardín hundido de unos 160 metros de largo.",
+      "Casas de Augusto y de Livia con pinturas murales originales."
+     ],
+     "en": [
+      "Remains of Domitian's palace: the Domus Flavia and Domus Augustana.",
+      "The Palatine Stadium, a sunken garden about 160 metres long.",
+      "Houses of Augustus and Livia with original wall paintings."
+     ],
+     "it": [
+      "Resti del palazzo di Domiziano: Domus Flavia e Domus Augustana.",
+      "Lo Stadio palatino, un giardino ribassato lungo circa 160 metri.",
+      "Case di Augusto e di Livia con pitture murali originali."
+     ]
+    },
+    "sources": [
+     "https://colosseo.it/en/area/the-palatine/",
+     "https://en.wikipedia.org/wiki/Palatine_Hill"
+    ]
+   },
+   "practical": {
+    "visit": [
+     60,
+     120
+    ],
+    "entry": "must",
+    "go": "Metro B · Colosseo · Circo Massimo"
+   },
+   "visitMinutes": 90,
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/2-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:0_Domus_Augustana_%282%29.JPG",
+     "artist": "Jean-Pol GRANDMONT",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/2-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:0_Stadio_Domus_Augustana_-_Palatino_-_Rome_%282%29.JPG",
+     "artist": "Jean-Pol GRANDMONT",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  },
+  {
+   "id": "circo-maximo",
+   "names": {
+    "es": "Circo Máximo",
+    "en": "Circus Maximus",
+    "it": "Circo Massimo"
+   },
+   "meta": {
+    "es": "Circo romano · siglo VI a. C.",
+    "en": "Roman circus · 6th century BC",
+    "it": "Circo romano · VI secolo a.C."
+   },
+   "coordinates": [
+    41.8861,
+    12.4851
+   ],
+   "official": "https://www.sovraintendenzaroma.it/",
+   "editorial": {
+    "history": {
+     "es": "Esta larga explanada verde, entre el Palatino y el Aventino, fue el mayor lugar de espectáculos del mundo antiguo. Según la tradición, los primeros reyes de Roma ya organizaban aquí carreras en el siglo VI a. C., aprovechando el valle natural como pista y las laderas como gradas. Julio César lo amplió y lo convirtió en un enorme estadio de unos 600 metros de largo, con capacidad para unos 150.000 espectadores, y más tarde los emperadores lo siguieron agrandando. Las carreras de cuadrigas eran la gran pasión de los romanos: cuatro equipos, identificados por colores, competían dando siete vueltas alrededor de la espina, el muro central decorado con estatuas, fuentes y dos obeliscos traídos de Egipto. Los aurigas más famosos eran tan ricos y admirados como los deportistas de hoy. En el año 64, durante el reinado de Nerón, un incendio que empezó en las tiendas que rodeaban el circo se extendió y destruyó buena parte de Roma. La última carrera se celebró en el año 549. Con los siglos, el valle se cubrió de tierra, huertos y talleres. Los dos obeliscos siguen en Roma: hoy están en la Piazza del Popolo y en la plaza de San Juan de Letrán.",
+     "en": "This long green field between the Palatine and the Aventine was the largest venue for spectacles in the ancient world. According to tradition, Rome's early kings were already holding races here in the sixth century BC, using the natural valley as a track and its slopes as seating. Julius Caesar enlarged it into an enormous stadium about 600 metres long, holding some 150,000 spectators, and later emperors kept making it bigger. Chariot racing was the great passion of the Romans: four teams, known by their colours, raced seven laps around the spina, the central barrier decorated with statues, fountains and two obelisks brought from Egypt. The most famous charioteers were as rich and admired as today's sports stars. In AD 64, under Nero, a fire that broke out in the shops around the circus spread and destroyed much of Rome. The last race was held in 549. Over the centuries the valley filled with earth, vegetable gardens and workshops. Both obelisks are still in Rome: today they stand in Piazza del Popolo and in the square of St John Lateran.",
+     "it": "Questa lunga distesa verde tra il Palatino e l'Aventino fu il più grande luogo di spettacoli del mondo antico. Secondo la tradizione, i primi re di Roma vi organizzavano corse già nel VI secolo a.C., sfruttando la valle naturale come pista e le pendici come gradinate. Giulio Cesare lo ampliò trasformandolo in un enorme stadio lungo circa 600 metri, capace di ospitare circa 150.000 spettatori, e gli imperatori successivi continuarono ad ingrandirlo. Le corse delle quadrighe erano la grande passione dei Romani: quattro squadre, riconoscibili dai colori, compivano sette giri intorno alla spina, il muro centrale decorato con statue, fontane e due obelischi portati dall'Egitto. Gli aurighi più famosi erano ricchi e ammirati come gli sportivi di oggi. Nel 64 d.C., sotto Nerone, un incendio scoppiato nelle botteghe intorno al circo si propagò e distrusse gran parte di Roma. L'ultima corsa si tenne nel 549. Nei secoli la valle si riempì di terra, orti e botteghe. I due obelischi sono ancora a Roma: oggi si trovano in Piazza del Popolo e in piazza San Giovanni in Laterano."
+    },
+    "curiosity": {
+     "es": "El gran incendio de Roma del año 64 empezó en las tiendas que rodeaban el circo.",
+     "en": "The Great Fire of Rome in AD 64 began in the shops around the circus.",
+     "it": "Il grande incendio di Roma del 64 d.C. scoppiò nelle botteghe intorno al circo."
+    },
+    "architecture": {
+     "es": [
+      "Pista de unos 600 metros de largo en un valle natural.",
+      "Restos de las gradas y de la torre medieval de los Frangipane en el extremo sur.",
+      "La espina central, hoy marcada por una franja de terreno elevada."
+     ],
+     "en": [
+      "Track about 600 metres long laid out in a natural valley.",
+      "Remains of the seating and of the medieval Frangipane tower at the southern end.",
+      "The central spina, now marked by a raised strip of ground."
+     ],
+     "it": [
+      "Pista lunga circa 600 metri ricavata in una valle naturale.",
+      "Resti delle gradinate e della torre medievale dei Frangipane all'estremità sud.",
+      "La spina centrale, oggi segnata da una striscia di terreno rialzata."
+     ]
+    },
+    "sources": [
+     "https://www.sovraintendenzaroma.it/",
+     "https://en.wikipedia.org/wiki/Circus_Maximus"
+    ]
+   },
+   "practical": {
+    "visit": [
+     20,
+     40
+    ],
+    "entry": "open",
+    "go": "Metro B · Circo Massimo"
+   },
+   "visitMinutes": 20,
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/3-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Circus_Maximus_%2815472125828%29.jpg",
+     "artist": "Victor R. Ruiz from Arinaga, Canary Islands, Spain",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/3-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Circo_Massimo%2C_Rome%2C_Italy.jpg",
+     "artist": "Jebulon",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  },
+  {
+   "id": "teatro-de-marcelo",
+   "names": {
+    "es": "Teatro de Marcelo",
+    "en": "Theatre of Marcellus",
+    "it": "Teatro di Marcello"
+   },
+   "meta": {
+    "es": "Teatro romano · 13 a. C.",
+    "en": "Roman theatre · 13 BC",
+    "it": "Teatro romano · 13 a.C."
+   },
+   "coordinates": [
+    41.8919,
+    12.4797
+   ],
+   "official": "https://www.sovraintendenzaroma.it/",
+   "editorial": {
+    "history": {
+     "es": "Este edificio de arcos superpuestos parece un pequeño Coliseo, pero es casi un siglo más antiguo: es el Teatro de Marcelo, el teatro romano mejor conservado de la ciudad. Lo empezó Julio César y lo terminó Augusto, que lo inauguró hacia el año 13 a. C. y lo dedicó a su sobrino Marcelo, el heredero que había elegido y que murió muy joven. Tenía capacidad para unos 15.000 espectadores, que venían a ver comedias, tragedias y espectáculos musicales. Su fachada, con un piso de arcos de estilo dórico y otro de estilo jónico, sirvió de modelo para el Coliseo. Cuando terminó el Imperio, el teatro no se abandonó: en la Edad Media, familias nobles como los Fabi y los Savelli lo transformaron en fortaleza, aprovechando sus muros macizos. En el siglo XVI, el arquitecto Baldassarre Peruzzi construyó un palacio sobre las gradas, que más tarde pasó a la familia Orsini. Por eso hoy se ve algo único: arcos romanos abajo y ventanas de un palacio renacentista arriba, donde todavía hay viviendas. A su lado se levantan tres columnas corintias del templo de Apolo Sosiano, y en verano el lugar se usa para conciertos al aire libre.",
+     "en": "This building of stacked arches looks like a small Colosseum, but it is almost a century older: it is the Theatre of Marcellus, the best-preserved Roman theatre in the city. Julius Caesar began it and Augustus completed it, opening it around 13 BC and dedicating it to his nephew Marcellus, the heir he had chosen, who died very young. It held about 15,000 spectators, who came to watch comedies, tragedies and musical performances. Its façade, with one storey of Doric arches and another of Ionic ones, served as a model for the Colosseum. When the Empire ended, the theatre was not abandoned: in the Middle Ages noble families such as the Fabii and the Savelli turned it into a fortress, making use of its massive walls. In the sixteenth century the architect Baldassarre Peruzzi built a palace on top of the seating, which later passed to the Orsini family. That is why you see something unique today: Roman arches below and the windows of a Renaissance palace above, where people still live. Beside it stand three Corinthian columns of the Temple of Apollo Sosianus, and in summer the site hosts open-air concerts.",
+     "it": "Questo edificio ad arcate sovrapposte sembra un piccolo Colosseo, ma è più antico di quasi un secolo: è il Teatro di Marcello, il teatro romano meglio conservato della città. Lo iniziò Giulio Cesare e lo completò Augusto, che lo inaugurò intorno al 13 a.C. e lo dedicò al nipote Marcello, l'erede che aveva scelto e che morì giovanissimo. Ospitava circa 15.000 spettatori, che venivano ad assistere a commedie, tragedie e spettacoli musicali. La sua facciata, con un ordine di arcate doriche e uno di arcate ioniche, fece da modello al Colosseo. Alla fine dell'Impero il teatro non fu abbandonato: nel Medioevo famiglie nobili come i Fabi e i Savelli lo trasformarono in fortezza, sfruttandone le mura massicce. Nel Cinquecento l'architetto Baldassarre Peruzzi costruì un palazzo sopra le gradinate, passato poi alla famiglia Orsini. Per questo oggi si vede qualcosa di unico: arcate romane in basso e le finestre di un palazzo rinascimentale in alto, dove ci sono ancora abitazioni. Accanto si innalzano tre colonne corinzie del tempio di Apollo Sosiano, e d'estate il luogo ospita concerti all'aperto."
+    },
+    "curiosity": {
+     "es": "Todavía hoy hay viviendas habitadas sobre los arcos de este teatro romano.",
+     "en": "People still live in apartments above the arches of this Roman theatre.",
+     "it": "Ancora oggi ci sono appartamenti abitati sopra le arcate di questo teatro romano."
+    },
+    "architecture": {
+     "es": [
+      "Fachada curva con arcos dóricos abajo y jónicos arriba.",
+      "Palacio renacentista de Baldassarre Peruzzi construido sobre las gradas.",
+      "Muros de travertino y hormigón romano de más de dos mil años."
+     ],
+     "en": [
+      "Curved façade with Doric arches below and Ionic arches above.",
+      "Renaissance palace by Baldassarre Peruzzi built over the seating.",
+      "Walls of travertine and Roman concrete more than two thousand years old."
+     ],
+     "it": [
+      "Facciata curva con arcate doriche in basso e ioniche in alto.",
+      "Palazzo rinascimentale di Baldassarre Peruzzi costruito sopra le gradinate.",
+      "Mura in travertino e calcestruzzo romano di oltre duemila anni."
+     ]
+    },
+    "sources": [
+     "https://www.sovraintendenzaroma.it/",
+     "https://en.wikipedia.org/wiki/Theatre_of_Marcellus"
+    ]
+   },
+   "practical": {
+    "visit": [
+     15,
+     30
+    ],
+    "entry": "open",
+    "go": "Bus 30, 44, 63, 81 · Teatro Marcello"
+   },
+   "visitMinutes": 20,
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/4-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Roma_Teatro_Marcello_%26_Tempio_di_Apollo_Sosiano_%2852349560702%29.jpg",
+     "artist": "Jorge Franganillo",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/4-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Teatro_di_Marcello_Roma_2016.jpg",
+     "artist": "Gaiadh",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  }
+ ]
+}

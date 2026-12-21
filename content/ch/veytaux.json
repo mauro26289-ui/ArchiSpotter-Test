@@ -1,0 +1,322 @@
+{
+ "id": "ch/veytaux",
+ "country": "ch",
+ "names": {
+  "es": "Veytaux",
+  "en": "Veytaux",
+  "it": "Veytaux"
+ },
+ "listPhoto": "photo-1500530855697-b586d89ba3ee",
+ "cover": {
+  "url": "./assets/images/cities/veytaux.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chillon_and_the_snow-capped_Dents_du_Midi%2C_Veytaux%2C_Vaud.jpg",
+  "artist": "Christian David",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "guide": {
+  "es": [
+   "Veytaux es una pequeña comuna del cantón de Vaud, situada en la orilla oriental del lago Lemán, entre Montreux y las primeras pendientes de los Alpes. Su paisaje reúne viñedos, montañas, vías de comunicación históricas y una estrecha franja de tierra junto al agua. Aunque hoy se relaciona sobre todo con el turismo, durante siglos este corredor del lago fue importante para el tránsito entre la región del Lemán y los pasos alpinos. El cercano castillo de Chillon, levantado sobre un islote rocoso, permitió vigilar esa circulación y cobrar peajes. La primera mención escrita conocida del castillo data de 1150 y, durante la Edad Media, estuvo estrechamente vinculado a los condes de Saboya. En 1536 pasó a manos bernesas; desde finales del siglo XVIII quedó ligado a la historia del cantón de Vaud. El entorno también forma parte de la Riviera vaudoise, célebre por sus vistas al lago y a las montañas. Desde Veytaux se puede recorrer el paseo junto al agua y descubrir cómo el relieve condicionó tanto las defensas medievales como las rutas modernas. Su historia no se explica por grandes avenidas, sino por la relación entre el lago, la roca y el paso de viajeros.",
+   [
+    "Chillon se construyó sobre un islote rocoso que servía de protección natural.",
+    "La primera referencia escrita al castillo se remonta a 1150."
+   ]
+  ],
+  "en": [
+   "Veytaux is a small municipality in the canton of Vaud on the eastern shore of Lake Geneva, between Montreux and the foothills of the Alps. Its landscape combines vineyards, mountains, historic transport routes and a narrow strip of land beside the water. Although tourism is now closely associated with the area, this lakeside corridor was important for travel between the Lake Geneva region and the Alpine passes for centuries. Nearby Chillon Castle, built on a rocky islet, helped control movement and collect tolls. The earliest known written reference to the castle dates from 1150, and in the Middle Ages it was closely associated with the Counts of Savoy. It passed to Bernese control in 1536 and later became part of the history of the canton of Vaud. Veytaux also belongs to the Vaud Riviera, celebrated for its views across the lake towards the mountains. Walking along the lakeshore reveals how the landscape shaped both medieval fortifications and modern transport routes. Rather than grand boulevards, the story of this place is told through the relationship between water, rock and generations of travellers.",
+   [
+    "Chillon stands on a rocky islet that provided natural protection.",
+    "The castle's earliest known written mention dates to 1150."
+   ]
+  ],
+  "it": [
+   "Veytaux è un piccolo comune del Canton Vaud sulla riva orientale del lago Lemano, tra Montreux e i primi rilievi delle Alpi. Il paesaggio unisce vigneti, montagne, antiche vie di comunicazione e una stretta fascia di terra lungo l'acqua. Sebbene oggi la zona sia associata soprattutto al turismo, per secoli questo corridoio lacustre fu importante per i collegamenti tra il Lemano e i passi alpini. Il vicino castello di Chillon, costruito su un isolotto roccioso, consentiva di controllare il transito e riscuotere pedaggi. La prima menzione scritta nota del castello risale al 1150 e nel Medioevo fu strettamente legato ai conti di Savoia. Nel 1536 passò sotto il controllo bernese e in seguito entrò nella storia del Canton Vaud. Veytaux fa parte anche della Riviera vodese, apprezzata per i panorami sul lago e sulle montagne. Passeggiando lungo la riva si scopre come il paesaggio abbia influenzato le fortificazioni medievali e le vie di trasporto moderne. La storia del luogo si legge nel rapporto tra l'acqua, la roccia e il passaggio di generazioni di viaggiatori.",
+   [
+    "Chillon sorge su un isolotto roccioso che offriva una protezione naturale.",
+    "La prima menzione scritta nota del castello risale al 1150."
+   ]
+  ]
+ },
+ "food": [
+  [
+   "Filets de perche",
+   "Lake perch fillets, typically pan-fried and served with lemon",
+   "Filetes de perca del lago, generalmente salteados y servidos con limón",
+   "Filetti di pesce persico del lago, generalmente saltati e serviti con limone"
+  ],
+  [
+   "Papet vaudois",
+   "Traditional Vaud dish of leeks, potatoes and cabbage sausage",
+   "Plato tradicional de Vaud con puerros, papas y salchicha de col",
+   "Piatto tradizionale vodese con porri, patate e salsiccia al cavolo"
+  ],
+  [
+   "Malakoff",
+   "Crisp fried cheese speciality traditionally associated with the Vaud region",
+   "Especialidad de queso frito y crujiente típica del cantón de Vaud",
+   "Specialità vodese di formaggio fritto, croccante all'esterno"
+  ]
+ ],
+ "foodCatalog": {
+  "groups": [
+   [
+    "Malakoff",
+    "Taillé aux greubons"
+   ],
+   [
+    "Filets de perche",
+    "Papet vaudois",
+    "Fondue moitié-moitié"
+   ]
+  ],
+  "descriptions": [
+   [
+    "Buñuelo de queso gruyère sobre pan, frito hasta quedar dorado. Es una especialidad del cantón de Vaud, de la orilla del lago Lemán.",
+    "A Gruyère cheese fritter on bread, fried until golden. It is a speciality of the canton of Vaud, on the shores of Lake Geneva.",
+    "Frittella di gruviera su pane, fritta fino a dorarsi. È una specialità del cantone di Vaud, sulle rive del lago Lemano."
+   ],
+   [
+    "Hojaldre salado de Vaud hecho con chicharrones de cerdo (greubons) mezclados en la masa. Se come de aperitivo con un vino blanco local.",
+    "A savoury pastry from Vaud made with pork cracklings (greubons) worked into the dough. It is eaten as an aperitif with a local white wine.",
+    "Sfoglia salata del Vaud con ciccioli di maiale (greubons) impastati. Si mangia come aperitivo con un vino bianco locale."
+   ],
+   [
+    "Filetes de perca del lago Lemán, fritos o salteados en manteca y servidos con papas fritas y limón. Es el plato típico de las terrazas junto al lago.",
+    "Perch fillets from Lake Geneva, fried or sautéed in butter and served with chips and lemon. It is the typical dish of the lakeside terraces.",
+    "Filetti di pesce persico del lago Lemano, fritti o saltati nel burro e serviti con patatine e limone. È il piatto tipico delle terrazze sul lago."
+   ],
+   [
+    "Puerros y papas cocidos lentamente con nata, servidos con salchicha de col o saucisson vaudois. Es el plato emblemático del cantón de Vaud.",
+    "Leeks and potatoes slowly cooked with cream, served with cabbage sausage or saucisson vaudois. It is the emblematic dish of the canton of Vaud.",
+    "Porri e patate cotti lentamente con panna, serviti con salsiccia di cavolo o saucisson vaudois. È il piatto simbolo del cantone di Vaud."
+   ],
+   [
+    "Fondue de mitad gruyère y mitad vacherin fribourgeois, fundidos con vino blanco y ajo, en la que se mojan trozos de pan. Es la fondue suiza más clásica.",
+    "A fondue of half Gruyère and half Vacherin Fribourgeois melted with white wine and garlic, for dipping pieces of bread. It is the classic Swiss fondue.",
+    "Fonduta di metà gruviera e metà vacherin friburghese fusi con vino bianco e aglio, in cui si intingono pezzi di pane. È la fonduta svizzera più classica."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "./assets/images/food/veytaux/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Malakoff.jpeg",
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/veytaux/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Tgreubons.jpg",
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/veytaux/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Filets_de_perches_du_L%C3%A9man_-_1.JPG",
+    "author": "Clément Bucco-Lechat",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/veytaux/4.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Papet_vaudois_et_saucisse_aux_choux.jpg",
+    "author": "Clément Bucco-Lechat",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/veytaux/5.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Fondue_au_fromage_du_Jura_002.JPG",
+    "author": "Arnaud 25",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
+  "sources": [
+   [
+    "https://fr.wikipedia.org/wiki/Malakoff_(gastronomie)"
+   ],
+   [
+    "https://fr.wikipedia.org/wiki/Taill%C3%A9_aux_greubons"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Swiss_cuisine"
+   ],
+   [
+    "https://fr.wikipedia.org/wiki/Papet_vaudois"
+   ],
+   [
+    "https://en.wikipedia.org/wiki/Fondue"
+   ]
+  ],
+  "variableGroups": true,
+  "venues": [],
+  "tags": [],
+  "fixed": [],
+  "city": "Veytaux",
+  "names": [
+   "Veytaux",
+   "Veytaux",
+   "Veytaux"
+  ],
+  "country": "ch",
+  "countryNames": [
+   "Suiza",
+   "Switzerland",
+   "Svizzera"
+  ],
+  "address": "Veytaux, Suiza",
+  "center": [
+   46.4206,
+   6.9271
+  ],
+  "cache": "archi-food-veytaux-manual-v1"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=193",
+  "label": "OMM / WMO · Geneve-Cointrin (≈ 75 km) · 1961–1990",
+  "min": [
+   -1.9,
+   -0.9,
+   0.8,
+   4.1,
+   8,
+   11.3,
+   13.3,
+   13,
+   10.3,
+   6.6,
+   2.1,
+   -0.5
+  ],
+  "max": [
+   3.7,
+   5.9,
+   9.8,
+   13.9,
+   18.4,
+   22.2,
+   25.3,
+   24.4,
+   20.8,
+   14.9,
+   8.4,
+   4.5
+  ],
+  "rain": [
+   69,
+   70,
+   68,
+   56,
+   66,
+   77,
+   58,
+   68,
+   70,
+   66,
+   79,
+   75
+  ]
+ },
+ "monuments": [
+  {
+   "id": "castillo-de-chillon",
+   "names": {
+    "es": "Castillo de Chillon",
+    "en": "Chillon Castle",
+    "it": "Castello di Chillon"
+   },
+   "listPhoto": "photo-1500530855697-b586d89ba3ee",
+   "meta": {
+    "es": "Castillo medieval · lago Lemán",
+    "en": "Medieval castle · Lake Geneva",
+    "it": "Castello medievale · lago Lemano"
+   },
+   "coordinates": [
+    46.4142,
+    6.9275
+   ],
+   "official": "https://www.chillon.ch/en/",
+   "editorial": {
+    "sourceId": "chillon-castle",
+    "history": {
+     "es": "A orillas del lago Lemán se alza el Castillo de Chillon, una fortaleza que parece surgir directamente del agua. Su ubicación, sobre una pequeña isla rocosa, permitía controlar una ruta estratégica entre el norte y el sur de los Alpes. El castillo fue creciendo a lo largo de la Edad Media, especialmente bajo el dominio de los condes de Saboya. En su interior se combinan salas de representación, espacios de vivienda, patios y dependencias defensivas. Fijate en las torres y los muros que se reflejan en el lago: la belleza del paisaje convive con una función militar muy concreta. Las bóvedas de los espacios subterráneos recuerdan otra parte de su historia. Aquí estuvo encarcelado François Bonivard, cuya historia inspiró al poeta Lord Byron. Durante siglos, el castillo cambió de manos y de usos, pero conservó buena parte de su carácter medieval. Hoy es uno de los monumentos históricos más visitados de Suiza. Detenete junto al agua y pensá en los viajeros que pasaron por este mismo lugar hace cientos de años. La posición del castillo permitía vigilar el paso junto al lago y cobrar derechos sobre mercancías que circulaban por esta ruta comercial. Sus habitaciones muestran que no era solamente una fortaleza: también funcionaba como residencia y centro administrativo. Las ventanas enmarcan el paisaje alpino, recordándonos que aquí la geografía y la historia siempre estuvieron estrechamente relacionadas.",
+     "en": "On the shores of Lake Geneva stands Chillon Castle, a fortress that seems to rise straight out of the water. Built on a small rocky island, it occupied a strategic position along a route connecting northern and southern Europe through the Alps. The castle developed throughout the Middle Ages, particularly under the Counts of Savoy. Inside, ceremonial halls, living quarters, courtyards, and defensive structures reveal its many purposes. Notice how the towers and walls are reflected in the lake: the beauty of the setting sits alongside a very practical military history. The vaulted underground rooms tell another part of its story. François Bonivard was imprisoned here, and his experience later inspired the poet Lord Byron. Over the centuries, the castle changed hands and uses, while retaining much of its medieval character. Today it is one of Switzerland's most visited historic monuments. Pause by the water and imagine the travellers who passed this same point hundreds of years ago. Its position allowed the castle’s rulers to watch the lakeside passage and collect tolls on goods travelling along this important trade route. The rooms show that Chillon was more than a fortress: it was also a residence and an administrative centre. Its windows frame the Alpine scenery, reminding us how closely geography and history are connected here.",
+     "it": "Sulle rive del lago Lemano sorge il Castello di Chillon, una fortezza che sembra emergere direttamente dall'acqua. Costruito su una piccola isola rocciosa, occupava una posizione strategica lungo una via di collegamento attraverso le Alpi. Il castello si sviluppò durante il Medioevo, soprattutto sotto i conti di Savoia. All'interno, sale di rappresentanza, ambienti abitativi, cortili e strutture difensive raccontano le sue diverse funzioni. Osserva come torri e mura si riflettono nel lago: la bellezza del paesaggio convive con una precisa storia militare. Gli ambienti sotterranei, coperti da volte, custodiscono un'altra parte del suo passato. Qui fu imprigionato François Bonivard, la cui vicenda ispirò il poeta Lord Byron. Nei secoli il castello cambiò proprietari e destinazioni d'uso, conservando però gran parte del suo carattere medievale. Oggi è uno dei monumenti storici più visitati della Svizzera. Fermati vicino all'acqua e immagina i viaggiatori che passarono da questo luogo centinaia di anni fa. La posizione del castello permetteva di controllare il passaggio lungo il lago e riscuotere pedaggi sulle merci che percorrevano questa importante via commerciale. Le sale dimostrano che Chillon non era soltanto una fortezza: era anche una residenza e un centro amministrativo. Le finestre incorniciano il paesaggio alpino, ricordandoci quanto geografia e storia siano legate in questo luogo."
+    },
+    "curiosity": {
+     "es": "François Bonivard estuvo preso aquí; su historia inspiró a Lord Byron.",
+     "en": "François Bonivard was imprisoned here and inspired Lord Byron.",
+     "it": "François Bonivard fu imprigionato qui e ispirò Lord Byron."
+    },
+    "architecture": {
+     "es": [
+      "El castillo ocupa un islote rocoso junto al lago Lemán.",
+      "Los edificios históricos se distribuyen alrededor de patios interiores.",
+      "Conserva salas abovedadas, torres y murallas defensivas."
+     ],
+     "en": [
+      "The castle occupies a rocky islet on Lake Geneva.",
+      "Its historic buildings are arranged around inner courtyards.",
+      "It retains vaulted halls, towers and defensive walls."
+     ],
+     "it": [
+      "Il castello occupa un isolotto roccioso sul lago Lemano.",
+      "Gli edifici storici si dispongono intorno a cortili interni.",
+      "Conserva sale voltate, torri e mura difensive."
+     ]
+    },
+    "sources": [
+     "https://www.chillon.ch/en/"
+    ]
+   },
+   "practical": {
+    "visit": [
+     90,
+     120
+    ],
+    "entry": "ticket",
+    "go": "Tren o bus 201 · Veytaux-Chillon / Chillon",
+    "tip": [
+     "Se puede llegar caminando por la orilla del lago desde Montreux, en unos 45 minutos.",
+     "You can walk there along the lakeshore from Montreux in about 45 minutes.",
+     "Ci si può arrivare a piedi lungo il lago da Montreux, in circa 45 minuti."
+    ]
+   },
+   "visitMinutes": 120,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Chillon_Castle_01.jpg/1920px-Chillon_Castle_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Chillon Castle 01.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Chillon_Castle_01.jpg",
+     "artist": "SimonWaldherr",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "width": 5472,
+     "height": 3078,
+     "sha1": "881fc1787097e050db785c6069e09b3c740ad0af"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Chillon_Castle_03.jpg/1920px-Chillon_Castle_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Chillon Castle 03.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Chillon_Castle_03.jpg",
+     "artist": "SimonWaldherr",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "width": 6400,
+     "height": 3600,
+     "sha1": "7d7424d6ce611a0bf8b6c360250ad22e80c2b2df"
+    }
+   ],
+   "audio": {
+    "id": "chillon-castle"
+   }
+  }
+ ]
+}

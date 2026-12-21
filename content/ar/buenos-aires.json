@@ -1,0 +1,742 @@
+{
+ "id": "ar/buenos-aires",
+ "country": "ar",
+ "names": {
+  "es": "Buenos Aires",
+  "en": "Buenos Aires",
+  "it": "Buenos Aires"
+ },
+ "listPhoto": "photo-1774186184390-95ef9902a779",
+ "cover": {
+  "url": "./assets/images/cities/buenos-aires.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Puerto_Madero_13.jpg",
+  "artist": "Andrzej Otrębski",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "guide": {
+  "es": [
+   "Buenos Aires se encuentra sobre la orilla occidental del Río de la Plata, un enorme estuario formado principalmente por los ríos Paraná y Uruguay. Su nombre está relacionado con la advocación de Nuestra Señora del Buen Aire, vinculada a tradiciones de navegantes; la ciudad tuvo distintas denominaciones en sus primeros tiempos. Pedro de Mendoza encabezó un primer asentamiento español en 1536, que fue abandonado. Juan de Garay realizó una nueva fundación en 1580. Durante la época colonial, el puerto adquirió creciente importancia y en 1776 la ciudad se convirtió en capital del Virreinato del Río de la Plata. Después de la independencia, el siglo XIX estuvo marcado por conflictos políticos y transformaciones económicas. La inmigración masiva y la expansión urbana de fines del XIX y comienzos del XX impulsaron grandes avenidas, teatros, palacios y barrios residenciales. Arquitectos locales y extranjeros reinterpretaron estilos europeos en un contexto rioplatense. El Teatro Colón, el Congreso y numerosos edificios de la Avenida de Mayo recuerdan aquella ambición metropolitana. Aunque no está atravesada por un río en su centro, Buenos Aires debe su existencia al estuario: su puerto, sus barrios y su relación con el agua marcaron su desarrollo.",
+   [
+    "El Teatro Colón está entre las mejores salas de ópera del mundo por su acústica; abrió su edificio actual en 1908 con Aida, de Verdi.",
+    "El Palacio Barolo fue en 1923 el edificio más alto de Sudamérica, y su diseño se inspira en la Divina Comedia de Dante."
+   ]
+  ],
+  "en": [
+   "Buenos Aires stands on the western shore of the Río de la Plata, a vast estuary formed mainly by the Paraná and Uruguay rivers. Its name is associated with the devotion to Our Lady of Good Air, linked to seafaring traditions; the settlement had several names in its early history. Pedro de Mendoza led an initial Spanish settlement in 1536, which was later abandoned. Juan de Garay established a new settlement in 1580. During colonial rule, the port grew in importance, and in 1776 the city became capital of the Viceroyalty of the Río de la Plata. After independence, the nineteenth century brought political conflict and economic change. Mass immigration and urban expansion in the late nineteenth and early twentieth centuries produced grand avenues, theatres, palaces and residential neighbourhoods. Local and foreign architects reinterpreted European styles in a River Plate setting. Teatro Colón, the Congress building and Avenida de Mayo reflect those metropolitan ambitions. Although no river runs through its centre, Buenos Aires owes its existence to the estuary: the port and the city's relationship with the water shaped its development.",
+   [
+    "The Teatro Colón is ranked among the best opera houses in the world for its acoustics; its current building opened in 1908 with Verdi's Aida.",
+    "In 1923 the Palacio Barolo was the tallest building in South America, and its design is inspired by Dante's Divine Comedy."
+   ]
+  ],
+  "it": [
+   "Buenos Aires si trova sulla riva occidentale del Río de la Plata, un vasto estuario formato soprattutto dai fiumi Paraná e Uruguay. Il nome è legato alla devozione per Nostra Signora del Buon Aria, associata alle tradizioni marinare; l'insediamento ebbe diverse denominazioni nei primi tempi. Pedro de Mendoza guidò un primo insediamento spagnolo nel 1536, poi abbandonato. Juan de Garay fondò un nuovo centro nel 1580. Durante il periodo coloniale, il porto acquistò importanza e nel 1776 la città divenne capitale del Vicereame del Río de la Plata. Dopo l'indipendenza, l'Ottocento fu segnato da conflitti politici e cambiamenti economici. L'immigrazione di massa e l'espansione urbana tra la fine dell'Ottocento e l'inizio del Novecento portarono grandi viali, teatri, palazzi e quartieri residenziali. Architetti locali e stranieri reinterpretarono stili europei nel contesto rioplatense. Il Teatro Colón, il Congresso e Avenida de Mayo ricordano quelle ambizioni metropolitane. Pur non essendo attraversata da un fiume nel centro, Buenos Aires deve la propria esistenza all'estuario: porto e rapporto con l'acqua ne segnarono lo sviluppo.",
+   [
+    "Il Teatro Colón è tra i migliori teatri d'opera del mondo per l'acustica; l'edificio attuale fu inaugurato nel 1908 con l'Aida di Verdi.",
+    "Nel 1923 il Palacio Barolo era l'edificio più alto del Sud America, e il suo progetto si ispira alla Divina Commedia di Dante."
+   ]
+  ]
+ },
+ "food": [
+  [
+   "Asado",
+   "Grilled beef and other cuts cooked over embers",
+   "Carne y otros cortes cocidos a las brasas",
+   "Carne e altri tagli cotti alla brace"
+  ],
+  [
+   "Empanadas criollas",
+   "Stuffed savory pastry, often with beef",
+   "Masa rellena salada, a menudo de carne",
+   "Fagottini salati ripieni, spesso di carne"
+  ],
+  [
+   "Milanesa a la napolitana",
+   "Breaded cutlet topped with tomato, ham and cheese",
+   "Milanesa con tomate, jamón y queso",
+   "Cotoletta impanata con pomodoro, prosciutto e formaggio"
+  ]
+ ],
+ "foodCatalog": {
+  "groups": [
+   [
+    "Mate"
+   ],
+   [
+    "Asado",
+    "Fugazzeta rellena",
+    "Milanesa",
+    "Provoleta"
+   ]
+  ],
+  "descriptions": [
+   [
+    "El mate es una infusión de hojas secas y trituradas de yerba mate (Ilex paraguariensis). Se prepara en un recipiente llamado mate, con agua caliente, no hirviendo, y se bebe mediante una bombilla metálica con filtro. Es una bebida tradicional de raíces guaraníes.",
+    "Mate is an infusion of dried, ground yerba mate leaves (Ilex paraguariensis). It is prepared in a vessel called a mate with hot, not boiling, water and sipped through a filtered metal straw called a bombilla. This traditional drink has Guarani roots.",
+    "Il mate è un infuso di foglie essiccate e macinate di yerba mate (Ilex paraguariensis). Si prepara in un recipiente chiamato mate con acqua calda, non bollente, e si beve attraverso una cannuccia metallica con filtro, detta bombilla. È una bevanda tradizionale di origine guaraní."
+   ],
+   [
+    "El asado es una parrillada tradicional argentina que reúne cortes de carne, como el costillar, y embutidos, como chorizos y morcillas. Se cocina sobre brasas de leña o carbón y suele compartirse en reuniones familiares o con amigos, acompañado de ensaladas y pan.",
+    "Asado is a traditional Argentine barbecue featuring cuts of meat such as ribs, along with sausages and blood sausages. Cooked over wood or charcoal embers, it is often shared with family and friends, accompanied by salads and bread.",
+    "L'asado è una grigliata tradizionale argentina con tagli di carne come le costine, oltre a salsicce e sanguinacci. Si cuoce sulle braci di legna o carbone e si condivide spesso con familiari e amici, accompagnato da insalate e pane."
+   ],
+   [
+    "La fugazzeta rellena es una pizza típica de Buenos Aires, formada por dos capas de masa rellenas de queso, generalmente mozzarella, y cubiertas con cebolla en rodajas. Al hornearse, la masa se dora y el queso se funde.",
+    "Fugazzeta rellena is a typical Buenos Aires pizza made with two layers of dough filled with cheese, usually mozzarella, and topped with sliced onions. Baking produces a golden crust and a melted cheese filling.",
+    "La fugazzeta rellena è una pizza tipica di Buenos Aires, composta da due strati di impasto farciti di formaggio, solitamente mozzarella, e ricoperti di cipolle affettate. Durante la cottura la crosta si dora e il formaggio si fonde."
+   ],
+   [
+    "La milanesa es un filete de carne, generalmente vacuna, pasado por huevo batido y pan rallado antes de freírse. Se sirve habitualmente con papas fritas o ensalada. Una variante porteña es la milanesa napolitana, cubierta con tomate, jamón y queso.",
+    "Milanesa is a meat cutlet, usually beef, dipped in beaten egg and breadcrumbs before frying. It is commonly served with fries or salad. A Buenos Aires variation, milanesa napolitana, is topped with tomato, ham and cheese.",
+    "La milanesa è una fettina di carne, generalmente bovina, passata nell'uovo sbattuto e nel pangrattato prima di essere fritta. Si serve spesso con patatine fritte o insalata. Una variante di Buenos Aires, la milanesa napolitana, è ricoperta di pomodoro, prosciutto e formaggio."
+   ],
+   [
+    "La provoleta es una rodaja gruesa de queso provolone, a menudo condimentada con orégano y ají molido. Se cocina a la parrilla hasta dorarse por fuera y quedar fundida por dentro. Se sirve caliente, generalmente como entrada del asado.",
+    "Provoleta is a thick slice of provolone cheese, often seasoned with oregano and crushed chili. It is grilled until golden outside and melted inside, and usually served hot as a starter at an asado.",
+    "La provoleta è una fetta spessa di provolone, spesso condita con origano e peperoncino. Si cuoce sulla griglia fino a dorarsi all'esterno e fondersi all'interno. Si serve calda, generalmente come antipasto dell'asado."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "./assets/images/food/buenos-aires/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Del_amerikai_yerba_mate_tea.jpg",
+    "author": "Lexspion",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "src": "./assets/images/food/buenos-aires/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Argentinean_asado.jpg",
+    "author": "Thesaintar",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+   },
+   {
+    "src": "./assets/images/food/buenos-aires/3.webp",
+    "original": "https://commons.wikimedia.org/w/index.php?curid=180632729",
+    "author": "Horacio Cambeiro",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   {
+    "src": "./assets/images/food/buenos-aires/4.webp",
+    "original": "https://commons.wikimedia.org/w/index.php?curid=2658978",
+    "author": "Marcelo Teson",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+   },
+   {
+    "src": "./assets/images/food/buenos-aires/5.webp",
+    "original": "https://www.flickr.com/photos/22662305@N04/3476356479",
+    "author": "Javier Lastras",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+   }
+  ],
+  "sources": [
+   [
+    "https://www.argentina.gob.ar/pais/mate",
+    "https://www.cultura.gob.ar/historia-mitos-y-secretos-del-mate_6821/"
+   ],
+   [
+    "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/asado"
+   ],
+   [
+    "https://tn.com.ar/cocina/2024/01/21/como-hacer-fugazzeta-rellena-receta-paso-a-paso-para-que-sea-rapido-y-facil/?outputType=amp",
+    "https://www.universoturadio.com.ar/articulo/fugazzeta-de-exportacion-la-variedad-mas-argentina-le-compite-de-igual-a-igual-a-las-mejores-pizzas-del-mundo.php"
+   ],
+   [
+    "https://turismo.buenosaires.gob.ar/es/article/la-verdad-de-la-milanesa",
+    "https://www.clarin.com/ciudades/verdadera-historia-milanesa-napolitana_0_rkuhrllU-.html"
+   ],
+   [
+    "https://www.clarin.com/gourmet/primera-provoleta-argentina-historia-inmigrante-creo-hace-hoy-aseguran-rica-pais_0_uta3eBBhPH.html",
+    "https://www.eltrecetv.com.ar/cucinare/2023/02/16/la-desconocida-historia-del-inmigrante-italiano-que-invento-la-provoleta/?outputType=amp"
+   ]
+  ],
+  "variableGroups": true,
+  "venues": [],
+  "tags": [],
+  "fixed": [],
+  "city": "Buenos Aires",
+  "address": "Buenos Aires, Argentina",
+  "cache": "archi-food-buenos-aires-v4"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=294",
+  "label": "OMM / WMO · Buenos Aires Observatorio · 1981–2010",
+  "min": [
+   20.1,
+   19.2,
+   17.7,
+   13.8,
+   10.7,
+   8.1,
+   7.4,
+   8.8,
+   10.3,
+   13.3,
+   15.9,
+   18.4
+  ],
+  "max": [
+   30.1,
+   28.7,
+   26.8,
+   22.9,
+   19.3,
+   16,
+   15.3,
+   17.7,
+   19.3,
+   22.7,
+   25.6,
+   28.5
+  ],
+  "rain": [
+   138.7,
+   127.2,
+   140.1,
+   118.9,
+   92.3,
+   58.7,
+   60.5,
+   64.4,
+   72.2,
+   127.2,
+   117.5,
+   118.9
+  ]
+ },
+ "monuments": [
+  {
+   "id": "obelisco",
+   "names": {
+    "es": "Obelisco",
+    "en": "Obelisk",
+    "it": "Obelisco"
+   },
+   "listPhoto": "photo-1589909202802-8f4aadce1849",
+   "meta": {
+    "es": "Monumento · 1936",
+    "en": "Monument · 1936",
+    "it": "Monumento · 1936"
+   },
+   "coordinates": [
+    -34.6037,
+    -58.3816
+   ],
+   "official": "https://turismo.buenosaires.gob.ar/en",
+   "editorial": {
+    "history": {
+     "es": "El Obelisco de Buenos Aires se levanta en la Plaza de la República, en el cruce de las avenidas Corrientes y 9 de Julio. Fue inaugurado el 23 de mayo de 1936 para conmemorar el cuarto centenario de la primera fundación española de la ciudad. El arquitecto Alberto Prebisch diseñó una forma geométrica sencilla y monumental, vinculada a las tendencias modernas de la época. El emplazamiento tenía un significado histórico particular: allí había estado la iglesia de San Nicolás de Bari, en cuya torre se izó por primera vez la bandera argentina en Buenos Aires en 1812. La construcción transformó una zona urbana que estaba cambiando con la apertura de grandes avenidas. Al principio, el monumento provocó críticas y debates sobre su apariencia y su conveniencia. Con los años, sin embargo, terminó convirtiéndose en una imagen inseparable de la capital. Su silueta aparece en celebraciones deportivas, manifestaciones públicas y fotografías de la vida porteña. El interior, originalmente accesible mediante una escalera, fue adaptado posteriormente para incorporar un ascensor destinado al mirador. El monumento demuestra cómo una obra concebida para una conmemoración específica puede adquirir significados mucho más amplios. Hoy representa tanto la historia urbana como la identidad visual de Buenos Aires.",
+     "en": "The Obelisk of Buenos Aires stands in Plaza de la República at the intersection of Corrientes and 9 de Julio avenues. It was inaugurated on 23 May 1936 to commemorate the four-hundredth anniversary of the city's first Spanish foundation. Architect Alberto Prebisch designed a simple, monumental geometric form associated with modern architectural trends of the period. The location carried particular historical meaning: the church of San Nicolás de Bari had previously stood there, and the Argentine flag was first raised in Buenos Aires from its tower in 1812. Construction transformed an urban area already changing through the creation of broad avenues. At first, the monument provoked criticism and debate about its appearance and purpose. Over the years, however, it became an inseparable part of the capital's image. Its silhouette appears during sporting celebrations, public demonstrations and photographs of everyday city life. The interior, originally reached by stairs, was later adapted to incorporate a lift serving the observation area. The monument demonstrates how a structure conceived for a specific commemoration can acquire much wider meanings. Today it represents both urban history and the visual identity of Buenos Aires. Its continued presence also illustrates how public opinion about modern architecture can change across generations.",
+     "it": "L'Obelisco di Buenos Aires sorge nella Plaza de la República, all'incrocio tra le avenidas Corrientes e 9 de Julio. Fu inaugurato il 23 maggio 1936 per commemorare il quarto centenario della prima fondazione spagnola della città. L'architetto Alberto Prebisch progettò una forma geometrica semplice e monumentale, legata alle tendenze moderne dell'epoca. Il luogo aveva un particolare significato storico: qui sorgeva la chiesa di San Nicolás de Bari, dalla cui torre la bandiera argentina fu issata per la prima volta a Buenos Aires nel 1812. La costruzione trasformò una zona urbana già interessata dall'apertura di grandi viali. Inizialmente il monumento suscitò critiche e dibattiti sull'aspetto e sull'utilità. Con gli anni, tuttavia, divenne un'immagine inseparabile della capitale. La sua sagoma compare durante feste sportive, manifestazioni pubbliche e fotografie della vita cittadina. L'interno, originariamente raggiungibile tramite una scala, fu successivamente adattato per incorporare un ascensore destinato al belvedere. Il monumento dimostra come una struttura concepita per una commemorazione specifica possa acquisire significati molto più ampi. Oggi rappresenta sia la storia urbana sia l'identità visiva di Buenos Aires. La sua presenza mostra inoltre come l'opinione pubblica sull'architettura moderna possa cambiare attraverso le generazioni. Il suo profilo rimane immediatamente riconoscibile."
+    },
+    "curiosity": {
+     "es": "En 2025 se habilitó un ascensor interior para facilitar el acceso al mirador.",
+     "en": "An internal lift was introduced in 2025 to improve access to the viewing platform.",
+     "it": "Nel 2025 fu introdotto un ascensore interno per facilitare l'accesso al belvedere."
+    },
+    "architecture": {
+     "es": [
+      "Alcanza una altura de 67,5 metros.",
+      "Su base mide 6,8 metros por lado.",
+      "El mirador superior dispone de cuatro ventanas."
+     ],
+     "en": [
+      "It rises 67.5 metres.",
+      "Its base measures 6.8 metres on each side.",
+      "The upper observation area has four windows."
+     ],
+     "it": [
+      "Raggiunge un'altezza di 67,5 metri.",
+      "La base misura 6,8 metri per lato.",
+      "Il belvedere superiore dispone di quattro finestre."
+     ]
+    },
+    "sources": [
+     "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/obelisco",
+     "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco"
+    ]
+   },
+   "practical": {
+    "visit": [
+     10,
+     20
+    ],
+    "entry": "open",
+    "go": "Subte B · Carlos Pellegrini · C · Diagonal Norte · D · 9 de Julio"
+   },
+   "visitMinutes": 20,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Obelisk_of_Buenos_Aires_%28Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_%285269817318%29.jpg/1920px-Obelisk_of_Buenos_Aires_%28Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_%285269817318%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Obelisk of Buenos Aires (Obelisco de Buenos Aires - Buenos Aires Argentina (5269817318).jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Obelisk_of_Buenos_Aires_(Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_(5269817318).jpg",
+     "artist": "David Berkowitz  from New York, NY, USA",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "width": 4320,
+     "height": 3240,
+     "sha1": "2e888f2842bfffd4a0825987930c520d862d68ea"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Obelisk_of_Buenos_Aires_%28Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_%285269209835%29.jpg/1920px-Obelisk_of_Buenos_Aires_%28Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_%285269209835%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Obelisk of Buenos Aires (Obelisco de Buenos Aires - Buenos Aires Argentina (5269209835).jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Obelisk_of_Buenos_Aires_(Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_(5269209835).jpg",
+     "artist": "David Berkowitz  from New York, NY, USA",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "width": 4320,
+     "height": 3240,
+     "sha1": "2707634814953155a1b97b5dbab0d7fd05a656a4"
+    }
+   ],
+   "photoTitle": "Obelisco de Buenos Aires"
+  },
+  {
+   "id": "teatro-colon",
+   "names": {
+    "es": "Teatro Colón",
+    "en": "Teatro Colón",
+    "it": "Teatro Colón"
+   },
+   "listPhoto": "photo-1589909202802-8f4aadce1849",
+   "meta": {
+    "es": "Teatro de ópera · 1908",
+    "en": "Opera house · 1908",
+    "it": "Teatro d'opera · 1908"
+   },
+   "coordinates": [
+    -34.6011,
+    -58.383
+   ],
+   "official": "https://teatrocolon.org.ar/en",
+   "editorial": {
+    "history": {
+     "es": "El Teatro Colón es una de las instituciones musicales más importantes de Buenos Aires y ocupa un edificio inaugurado el 25 de mayo de 1908. La función de apertura presentó la ópera Aida, de Giuseppe Verdi. Antes había existido otro Teatro Colón, situado cerca de la Plaza de Mayo, que funcionó entre 1857 y 1888. El nuevo proyecto surgió del deseo de construir una sala de ópera acorde con el crecimiento económico y cultural de la ciudad. Su diseño inicial estuvo a cargo de Francesco Tamburini, pero la obra atravesó cambios de dirección. Tras su muerte, Víctor Meano continuó el trabajo y, después de 1904, Jules Dormal asumió la terminación del edificio. La larga construcción incorporó diferentes influencias europeas y produjo una arquitectura ecléctica de gran riqueza decorativa. La sala principal adoptó una disposición en herradura, vinculada a la tradición de los teatros líricos italianos. Con el tiempo, el Colón desarrolló orquesta, coro, ballet y talleres propios para producir sus espectáculos. Sus escenarios recibieron artistas internacionales y figuras destacadas de la música argentina. Una importante restauración culminó en 2010. Hoy el teatro sigue combinando representaciones, formación artística y conservación patrimonial. Su historia muestra cómo una institución cultural puede convertirse también en un símbolo arquitectónico de la ciudad.",
+     "en": "Teatro Colón is one of Buenos Aires's leading musical institutions and occupies a building inaugurated on 25 May 1908. Its opening performance presented Giuseppe Verdi's opera Aida. An earlier Teatro Colón had stood near Plaza de Mayo and operated between 1857 and 1888. The new project emerged from the ambition to create an opera house reflecting the city's economic and cultural growth. Francesco Tamburini prepared the initial design, but construction passed through several changes of leadership. After his death, Víctor Meano continued the work, and Jules Dormal took responsibility for completing the building after 1904. The lengthy construction brought together different European influences and produced a richly decorated eclectic architecture. The main auditorium adopted a horseshoe arrangement associated with the tradition of Italian opera houses. Over time, the Colón developed its own orchestra, choir, ballet and workshops for producing performances. Its stages welcomed international artists and leading figures in Argentine music. A major restoration programme concluded in 2010. Today the theatre continues to combine performances, artistic education and heritage conservation. Its history shows how a cultural institution can also become an architectural symbol of a city. The building embodies the ambitions of generations who invested in music and public cultural life.",
+     "it": "Il Teatro Colón è una delle principali istituzioni musicali di Buenos Aires e occupa un edificio inaugurato il 25 maggio 1908. Lo spettacolo di apertura presentò l'opera Aida di Giuseppe Verdi. In precedenza esisteva un altro Teatro Colón, vicino alla Plaza de Mayo, attivo tra il 1857 e il 1888. Il nuovo progetto nacque dall'ambizione di costruire un teatro d'opera adeguato alla crescita economica e culturale della città. Francesco Tamburini preparò il disegno iniziale, ma la costruzione attraversò diversi cambiamenti di direzione. Dopo la sua morte, Víctor Meano continuò i lavori e Jules Dormal assunse il compito di completare l'edificio dopo il 1904. Il lungo cantiere riunì influenze europee differenti e produsse un'architettura eclettica riccamente decorata. La sala principale adottò una disposizione a ferro di cavallo, legata alla tradizione dei teatri lirici italiani. Nel tempo il Colón sviluppò una propria orchestra, un coro, un corpo di ballo e laboratori per realizzare gli spettacoli. I suoi palcoscenici accolsero artisti internazionali e figure importanti della musica argentina. Un grande intervento di restauro terminò nel 2010. Oggi il teatro continua a unire rappresentazioni, formazione artistica e conservazione del patrimonio. La sua storia mostra come un'istituzione culturale possa diventare anche un simbolo architettonico della città."
+    },
+    "curiosity": {
+     "es": "El edificio actual reemplazó una sala anterior que funcionó junto a Plaza de Mayo.",
+     "en": "The current building replaced an earlier theatre near Plaza de Mayo.",
+     "it": "L'edificio attuale sostituì un teatro precedente vicino alla Plaza de Mayo."
+    },
+    "architecture": {
+     "es": [
+      "La sala principal tiene una planta en herradura.",
+      "La decoración combina referencias italianas y francesas.",
+      "El edificio incluye talleres escenográficos y espacios de ensayo."
+     ],
+     "en": [
+      "The main auditorium has a horseshoe plan.",
+      "The decoration combines Italian and French references.",
+      "The building includes stage workshops and rehearsal spaces."
+     ],
+     "it": [
+      "La sala principale presenta una pianta a ferro di cavallo.",
+      "La decorazione combina riferimenti italiani e francesi.",
+      "L'edificio comprende laboratori scenografici e sale prova."
+     ]
+    },
+    "sources": [
+     "https://teatrocolon.org.ar/el-teatro/",
+     "https://www.argentina.gob.ar/teatro-colon"
+    ]
+   },
+   "practical": {
+    "visit": [
+     50,
+     60
+    ],
+    "entry": "book",
+    "go": "Subte D · Tribunales · B · Carlos Pellegrini",
+    "tip": [
+     "Se conoce por dentro con una visita guiada; ver una función es la mejor forma de oír su acústica.",
+     "You see the inside on a guided tour; going to a performance is the best way to hear its acoustics.",
+     "Si visita dentro con una visita guidata; assistere a uno spettacolo è il modo migliore per sentire l'acustica."
+    ]
+   },
+   "visitMinutes": 60,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Teatro_Col%C3%B3n%2C_Buenos_Aires_%285423806862%29.jpg/1920px-Teatro_Col%C3%B3n%2C_Buenos_Aires_%285423806862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Teatro Colón, Buenos Aires (5423806862).jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Teatro_Col%C3%B3n,_Buenos_Aires_(5423806862).jpg",
+     "artist": "Liam Quinn  from Canada",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "width": 5616,
+     "height": 3744,
+     "sha1": "300c63aa09b1ede34b40a5c9f76a9fc765346d14"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Argentina_-_Buenos_Aires_-_Teatro_Col%C3%B3n_%28Editat%C3%B3n%29.JPG/1920px-Argentina_-_Buenos_Aires_-_Teatro_Col%C3%B3n_%28Editat%C3%B3n%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Argentina - Buenos Aires - Teatro Colón (Editatón).JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Argentina_-_Buenos_Aires_-_Teatro_Col%C3%B3n_(Editat%C3%B3n).JPG",
+     "artist": "Leandro Kibisz",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "width": 6000,
+     "height": 4000,
+     "sha1": "d78e70ecf73e319d6c9a0762d2ef091f8725f11e"
+    }
+   ],
+   "photoTitle": "Teatro Colón"
+  },
+  {
+   "id": "casa-rosada",
+   "names": {
+    "es": "Casa Rosada",
+    "en": "Casa Rosada",
+    "it": "Casa Rosada"
+   },
+   "listPhoto": "photo-1589909202802-8f4aadce1849",
+   "meta": {
+    "es": "Sede de gobierno · 1898",
+    "en": "Seat of government · 1898",
+    "it": "Sede del governo · 1898"
+   },
+   "coordinates": [
+    -34.6081,
+    -58.3702
+   ],
+   "official": "https://www.casarosada.gob.ar/",
+   "editorial": {
+    "history": {
+     "es": "La Casa Rosada ocupa uno de los lugares de mayor continuidad política de Buenos Aires, frente a la Plaza de Mayo. Desde el periodo colonial, este sector estuvo asociado con fortificaciones y edificios destinados a las autoridades. Tras la independencia, las instituciones de gobierno continuaron utilizando el entorno del antiguo fuerte. Durante el siglo XIX, los cambios administrativos y el crecimiento de la ciudad impulsaron nuevas construcciones. En 1873 se inició un edificio para Correos y Telégrafos, proyectado por Carlos Kihlberg. Posteriormente, Julio Argentino Roca promovió la construcción de una sede gubernamental vecina, con participación del arquitecto Enrique Aberg. Para unificar ambos cuerpos, Francisco Tamburini diseñó un gran arco central que dio al conjunto una imagen reconocible. La unión se realizó en 1886 y el edificio resultante fue inaugurado oficialmente en 1898. Su color rosado, asociado a intervenciones del periodo de Domingo Faustino Sarmiento, terminó dando nombre a la sede presidencial. A lo largo del tiempo, la Casa Rosada fue escenario de discursos, decisiones políticas y manifestaciones ciudadanas. En el entorno se conservan restos de estructuras anteriores, que ayudan a comprender la evolución del lugar. Su arquitectura no responde a una sola etapa: reúne diferentes proyectos y muestra cómo el poder político transformó sucesivamente el centro de Buenos Aires.",
+     "en": "Casa Rosada occupies one of Buenos Aires's most enduring political sites, facing Plaza de Mayo. Since colonial times, the area had been associated with fortifications and buildings used by governing authorities. After independence, political institutions continued to occupy the surroundings of the former fort. During the nineteenth century, administrative changes and urban growth encouraged new construction. In 1873, work began on a Post and Telegraph building designed by Carlos Kihlberg. Later, Julio Argentino Roca promoted a neighbouring government headquarters, with architect Enrique Aberg involved in its design. To unite the two structures, Francisco Tamburini designed a monumental central arch that gave the complex its recognisable appearance. The buildings were joined in 1886, and the resulting government house was officially inaugurated in 1898. Its pink colour, associated with alterations during Domingo Faustino Sarmiento's presidency, eventually gave the presidential headquarters its name. Over time, Casa Rosada became a setting for speeches, political decisions and public demonstrations. Remains of earlier structures survive nearby, helping explain the site's development. Its architecture does not belong to a single period: it combines different projects and shows how political authority repeatedly transformed central Buenos Aires. The building continues to connect the country's institutional history with the public life of the square.",
+     "it": "La Casa Rosada occupa uno dei luoghi di maggiore continuità politica di Buenos Aires, di fronte alla Plaza de Mayo. Fin dall'epoca coloniale, la zona era associata a fortificazioni ed edifici utilizzati dalle autorità. Dopo l'indipendenza, le istituzioni governative continuarono a occupare l'area dell'antico forte. Nell'Ottocento, cambiamenti amministrativi e crescita urbana favorirono nuove costruzioni. Nel 1873 iniziarono i lavori per un edificio delle Poste e dei Telegrafi progettato da Carlos Kihlberg. Successivamente Julio Argentino Roca promosse una sede governativa vicina, con la partecipazione dell'architetto Enrique Aberg. Per unire i due corpi, Francisco Tamburini progettò un grande arco centrale che diede al complesso il suo aspetto riconoscibile. Gli edifici furono collegati nel 1886 e la sede risultante venne inaugurata ufficialmente nel 1898. Il colore rosa, associato agli interventi durante la presidenza di Domingo Faustino Sarmiento, finì per dare il nome alla sede presidenziale. Nel tempo la Casa Rosada divenne scenario di discorsi, decisioni politiche e manifestazioni pubbliche. Nelle vicinanze sopravvivono resti di strutture precedenti, utili per comprendere lo sviluppo del luogo. La sua architettura non appartiene a un unico periodo: riunisce progetti differenti e mostra come il potere politico abbia trasformato ripetutamente il centro di Buenos Aires."
+    },
+    "curiosity": {
+     "es": "La fachada actual une dos edificios originalmente separados mediante un arco central.",
+     "en": "The present façade unites two originally separate buildings through a central arch.",
+     "it": "La facciata attuale unisce due edifici originariamente separati mediante un arco centrale."
+    },
+    "architecture": {
+     "es": [
+      "El gran arco central fue proyectado por Francisco Tamburini.",
+      "La composición reúne sectores construidos en distintas etapas.",
+      "Sus espacios interiores se organizan alrededor de patios y galerías."
+     ],
+     "en": [
+      "The large central arch was designed by Francisco Tamburini.",
+      "The composition brings together sections built at different times.",
+      "Its interiors are arranged around courtyards and galleries."
+     ],
+     "it": [
+      "Il grande arco centrale fu progettato da Francisco Tamburini.",
+      "La composizione riunisce parti costruite in epoche differenti.",
+      "Gli spazi interni si organizzano attorno a cortili e gallerie."
+     ]
+    },
+    "sources": [
+     "https://www.casarosada.gob.ar/informacion/actividad-oficial/13-nuestro-pais/acerca-de-argentina/13-historia-de-la-casa-rosada"
+    ]
+   },
+   "practical": {
+    "visit": [
+     60,
+     90
+    ],
+    "entry": "free",
+    "go": "Subte A · Plaza de Mayo · D · Catedral",
+    "tip": [
+     "Hay visitas guiadas gratuitas los fines de semana, con reserva previa en la web del gobierno.",
+     "There are free guided tours at weekends, booked in advance on the government website.",
+     "Ci sono visite guidate gratuite nel fine settimana, con prenotazione sul sito del governo."
+    ]
+   },
+   "visitMinutes": 60,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Casa_Rosada%2C_Buenos_Aires.JPG/1920px-Casa_Rosada%2C_Buenos_Aires.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Casa Rosada, Buenos Aires.JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Casa_Rosada,_Buenos_Aires.JPG",
+     "artist": "Nathália Buzetto",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "width": 4896,
+     "height": 3672,
+     "sha1": "7fc5ee456f7cf6311a34e9352a0c0c163af91dda"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Casa_Rosada_%287815334616%29.jpg/1920px-Casa_Rosada_%287815334616%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Casa Rosada (7815334616).jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Casa_Rosada_(7815334616).jpg",
+     "artist": "Chris Pickel",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "width": 5472,
+     "height": 3648,
+     "sha1": "f19b81b19ef357e2862599c915205f5981c17dad"
+    }
+   ],
+   "photoTitle": "Casa Rosada"
+  },
+  {
+   "id": "palacio-barolo",
+   "names": {
+    "es": "Palacio Barolo",
+    "en": "Barolo Palace",
+    "it": "Palazzo Barolo"
+   },
+   "listPhoto": "photo-1589909202802-8f4aadce1849",
+   "meta": {
+    "es": "Edificio de oficinas · 1923",
+    "en": "Office building · 1923",
+    "it": "Palazzo per uffici · 1923"
+   },
+   "coordinates": [
+    -34.6098,
+    -58.3857
+   ],
+   "official": "https://palaciobarolo.com.ar/",
+   "editorial": {
+    "history": {
+     "es": "El Palacio Barolo se encuentra sobre la Avenida de Mayo de Buenos Aires y representa una de las expresiones más singulares de la arquitectura de comienzos del siglo XX. Fue encargado por el empresario italiano Luigi Barolo y diseñado por el arquitecto Mario Palanti. El edificio se inauguró en 1923, en una ciudad que experimentaba un rápido crecimiento y recibía numerosas influencias culturales de la inmigración europea. Palanti combinó soluciones técnicas modernas con un lenguaje ornamental difícil de encasillar en un solo estilo. La construcción alcanzó aproximadamente 100 metros de altura y se convirtió temporalmente en una de las más elevadas de Sudamérica. Una parte importante de su identidad proviene de las referencias a la Divina Comedia de Dante Alighieri. La distribución simbólica de los espacios y la presencia de un faro en la parte superior forman parte de esa interpretación literaria. El palacio fue concebido principalmente para albergar oficinas, no como residencia privada. Su estructura de hormigón armado permitió desarrollar una altura poco habitual para la ciudad de la época. Con el paso de los años, el edificio se convirtió en un punto de referencia del centro porteño. Hoy atrae visitantes interesados tanto en su arquitectura como en los significados culturales que inspiraron su diseño.",
+     "en": "Palacio Barolo stands on Avenida de Mayo in Buenos Aires and represents one of the city's most distinctive examples of early twentieth-century architecture. It was commissioned by Italian businessman Luigi Barolo and designed by architect Mario Palanti. The building opened in 1923, when the city was growing rapidly and absorbing cultural influences brought by European immigration. Palanti combined modern technical solutions with an ornamental language difficult to place within a single style. The structure reached approximately 100 metres in height and temporarily became one of the tallest buildings in South America. Much of its identity comes from references to Dante Alighieri's Divine Comedy. The symbolic arrangement of spaces and the lighthouse at the top belong to this literary interpretation. The palace was designed primarily for offices rather than as a private residence. Its reinforced concrete structure made possible a height unusual for Buenos Aires at the time. Over the years, the building became a landmark of the city's central district. Today it attracts visitors interested in both its architecture and the cultural meanings that inspired its design. Its history illustrates how literature, technology and commercial ambition could converge in a single urban building during a period of profound transformation.",
+     "it": "Il Palacio Barolo sorge sull'Avenida de Mayo di Buenos Aires e rappresenta uno degli esempi più singolari dell'architettura cittadina del primo Novecento. Fu commissionato dall'imprenditore italiano Luigi Barolo e progettato dall'architetto Mario Palanti. L'edificio venne inaugurato nel 1923, quando la città cresceva rapidamente e accoglieva influenze culturali portate dall'immigrazione europea. Palanti combinò soluzioni tecniche moderne con un linguaggio ornamentale difficile da classificare in un solo stile. La costruzione raggiunse circa 100 metri di altezza e divenne temporaneamente uno degli edifici più alti del Sudamerica. Una parte importante della sua identità deriva dai riferimenti alla Divina Commedia di Dante Alighieri. La disposizione simbolica degli spazi e il faro sulla sommità appartengono a questa interpretazione letteraria. Il palazzo fu concepito principalmente per ospitare uffici, non come residenza privata. La struttura in cemento armato rese possibile un'altezza insolita per la Buenos Aires dell'epoca. Nel corso degli anni l'edificio divenne un punto di riferimento del centro cittadino. Oggi attira visitatori interessati sia all'architettura sia ai significati culturali che ne ispirarono il progetto. La sua storia mostra come letteratura, tecnologia e ambizione commerciale potessero convergere in un unico edificio urbano durante un periodo di profonde trasformazioni."
+    },
+    "curiosity": {
+     "es": "En 1923, el faro del palacio se utilizó para señalar el resultado del combate de boxeo entre Firpo y Dempsey.",
+     "en": "The lighthouse was used in 1923 to signal the result of the Firpo–Dempsey boxing match.",
+     "it": "Il faro del palazzo fu usato nel 1923 per segnalare il risultato dell'incontro di pugilato Firpo-Dempsey."
+    },
+    "architecture": {
+     "es": [
+      "El edificio alcanza aproximadamente 100 metros de altura.",
+      "Utiliza una estructura de hormigón armado.",
+      "Un faro corona su parte superior."
+     ],
+     "en": [
+      "The building reaches approximately 100 metres.",
+      "It uses a reinforced concrete structure.",
+      "A lighthouse crowns the uppermost level."
+     ],
+     "it": [
+      "L'edificio raggiunge circa 100 metri di altezza.",
+      "Utilizza una struttura in cemento armato.",
+      "Un faro corona la parte superiore."
+     ]
+    },
+    "sources": [
+     "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/palacio-barolo"
+    ]
+   },
+   "practical": {
+    "visit": [
+     60,
+     90
+    ],
+    "entry": "book",
+    "go": "Subte A · Sáenz Peña · Piedras",
+    "tip": [
+     "Solo se visita con guía; la visita nocturna termina con el faro encendido.",
+     "It can only be visited with a guide; the night tour ends with the lighthouse lit.",
+     "Si visita solo con guida; il tour serale finisce con il faro acceso."
+    ]
+   },
+   "visitMinutes": 90,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Palacio_Barolo_7.jpg/1920px-Palacio_Barolo_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Palacio Barolo 7.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Barolo_7.jpg",
+     "artist": "Eugenio Hansen, OFS",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "width": 5152,
+     "height": 3864,
+     "sha1": "e533f0396fc2dee5f029a8dcf62488ec2aeea9d5"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Palacio_Barolo_18.jpg/1920px-Palacio_Barolo_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Palacio Barolo 18.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Barolo_18.jpg",
+     "artist": "Eugenio Hansen, OFS",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "width": 5152,
+     "height": 3864,
+     "sha1": "c8bde99a2341c93befbdc928bfae2e55def7d9b4"
+    }
+   ],
+   "photoTitle": "Palacio Barolo"
+  },
+  {
+   "id": "congreso-de-la-nacion-argentina",
+   "names": {
+    "es": "Congreso de la Nación Argentina",
+    "en": "Palace of the Argentine National Congress",
+    "it": "Palazzo del Congresso argentino"
+   },
+   "listPhoto": "photo-1589909202802-8f4aadce1849",
+   "meta": {
+    "es": "Palacio legislativo · 1906",
+    "en": "Legislative palace · 1906",
+    "it": "Palazzo legislativo · 1906"
+   },
+   "coordinates": [
+    -34.6093,
+    -58.3926
+   ],
+   "official": "https://www.congreso.gob.ar/",
+   "editorial": {
+    "history": {
+     "es": "El Palacio del Congreso de la Nación Argentina ocupa un lugar destacado en el extremo occidental de la Avenida de Mayo, en Buenos Aires. Su construcción respondió a la necesidad de dar una sede definitiva al Poder Legislativo. En 1889, el presidente Miguel Juárez Celman propuso el emplazamiento actual, frente a la futura Plaza del Congreso. Un concurso internacional celebrado en 1895 eligió el proyecto del arquitecto italiano Víctor Meano. Su propuesta combinaba academicismo, eclecticismo y referencias clásicas para expresar la importancia de las instituciones republicanas. Los trabajos comenzaron a finales del siglo XIX y continuaron bajo la dirección de Jules Dormal después de la muerte de Meano. El edificio fue inaugurado oficialmente el 12 de mayo de 1906, aunque todavía estaba en obras. La construcción no quedó completamente terminada hasta 1946. Desde entonces, el palacio ha sido escenario de debates legislativos, ceremonias institucionales y acontecimientos centrales de la historia política argentina. En 1993 fue declarado Monumento Histórico y Artístico Nacional, reconociendo tanto su arquitectura como su significado público. El conjunto organiza salas, galerías y recintos parlamentarios alrededor de una composición monumental. Su presencia urbana conecta simbólicamente el Congreso con la Casa de Gobierno, situada al otro extremo de la Avenida de Mayo.",
+     "en": "Argentina's National Congress Palace occupies a prominent position at the western end of Avenida de Mayo in Buenos Aires. Its construction answered the need for a permanent home for the national legislature. In 1889, President Miguel Juárez Celman proposed the present location, facing what would become Plaza del Congreso. An international competition held in 1895 selected a design by Italian architect Víctor Meano. His proposal combined academic, eclectic and classical references to express the importance of republican institutions. Building work began in the late nineteenth century and continued under Jules Dormal after Meano's death. The palace was officially inaugurated on 12 May 1906, although construction was still underway. The building was not fully completed until 1946. Since then, it has hosted legislative debates, institutional ceremonies and major events in Argentine political history. In 1993 it was declared a National Historic and Artistic Monument, recognising both its architectural qualities and its public significance. The complex brings together halls, galleries and parliamentary chambers within a monumental composition. Its urban position symbolically connects Congress with the government headquarters at the opposite end of Avenida de Mayo. The building remains an active centre of democratic life, where architectural heritage and contemporary political activity meet every day.",
+     "it": "Il Palazzo del Congresso della Nazione Argentina occupa una posizione importante all'estremità occidentale dell'Avenida de Mayo, a Buenos Aires. La costruzione rispondeva alla necessità di dare una sede permanente al potere legislativo nazionale. Nel 1889 il presidente Miguel Juárez Celman propose l'attuale posizione, davanti alla futura Plaza del Congreso. Un concorso internazionale del 1895 scelse il progetto dell'architetto italiano Víctor Meano. La proposta combinava riferimenti accademici, eclettici e classici per esprimere l'importanza delle istituzioni repubblicane. I lavori iniziarono alla fine dell'Ottocento e continuarono sotto la direzione di Jules Dormal dopo la morte di Meano. Il palazzo fu inaugurato ufficialmente il 12 maggio 1906, quando il cantiere era ancora aperto. La costruzione fu completata soltanto nel 1946. Da allora ha ospitato dibattiti legislativi, cerimonie istituzionali e avvenimenti centrali della storia politica argentina. Nel 1993 fu dichiarato Monumento Storico e Artistico Nazionale, riconoscendone sia le qualità architettoniche sia il significato pubblico. Il complesso riunisce sale, gallerie e aule parlamentari in una composizione monumentale. La sua posizione urbana collega simbolicamente il Congresso alla sede del governo, all'altra estremità dell'Avenida de Mayo. L'edificio rimane un centro attivo della vita democratica, dove patrimonio architettonico e attività politica contemporanea si incontrano quotidianamente."
+    },
+    "curiosity": {
+     "es": "La inauguración de 1906 se realizó cuando el recinto todavía carecía de bancas.",
+     "en": "The 1906 inauguration took place while the chamber still lacked its benches.",
+     "it": "L'inaugurazione del 1906 avvenne quando l'aula era ancora priva dei banchi."
+    },
+    "architecture": {
+     "es": [
+      "La cúpula alcanza aproximadamente 80 metros de altura.",
+      "La fachada tiene un pórtico de columnas corintias.",
+      "El edificio reúne dos recintos legislativos y salas ceremoniales."
+     ],
+     "en": [
+      "The dome reaches approximately 80 metres in height.",
+      "The façade has a portico of Corinthian columns.",
+      "The building contains two legislative chambers and ceremonial halls."
+     ],
+     "it": [
+      "La cupola raggiunge circa 80 metri di altezza.",
+      "La facciata presenta un portico con colonne corinzie.",
+      "L'edificio comprende due aule legislative e sale cerimoniali."
+     ]
+    },
+    "sources": [
+     "https://www.congreso.gob.ar/palacio.php",
+     "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/congreso-nacional"
+    ]
+   },
+   "practical": {
+    "visit": [
+     60,
+     90
+    ],
+    "entry": "free",
+    "go": "Subte A · Congreso"
+   },
+   "visitMinutes": 60,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Congreso_de_la_Naci%C3%B3n_Argentina_-_National_Congress_of_Argentina_%2824825135872%29.jpg/1920px-Congreso_de_la_Naci%C3%B3n_Argentina_-_National_Congress_of_Argentina_%2824825135872%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Congreso de la Nación Argentina - National Congress of Argentina (24825135872).jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Congreso_de_la_Naci%C3%B3n_Argentina_-_National_Congress_of_Argentina_(24825135872).jpg",
+     "artist": "Nicolas Solop",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "width": 6000,
+     "height": 4000,
+     "sha1": "2930b76e63a802dc8c9b1f8a33de631a3e7eac5d"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Palacio_del_Congreso_de_la_Naci%C3%B3n_Argentina_%282014%29.JPG/1920px-Palacio_del_Congreso_de_la_Naci%C3%B3n_Argentina_%282014%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Palacio del Congreso de la Nación Argentina (2014).JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_del_Congreso_de_la_Naci%C3%B3n_Argentina_(2014).JPG",
+     "artist": "Lars Curfs  ( Grashoofd )",
+     "license": "CC BY-SA 3.0 nl",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+     "width": 5184,
+     "height": 3456,
+     "sha1": "d9ef0d9c2f08e21e70c442046fc4ee40ff680d28"
+    }
+   ],
+   "photoTitle": "Palace of the Argentine National Congress"
+  },
+  {
+   "id": "puente-de-la-mujer",
+   "names": {
+    "es": "Puente de la Mujer",
+    "en": "Women's Bridge",
+    "it": "Ponte della Donna"
+   },
+   "listPhoto": "photo-1589909202802-8f4aadce1849",
+   "meta": {
+    "es": "Puente giratorio · 2001",
+    "en": "Swing bridge · 2001",
+    "it": "Ponte girevole · 2001"
+   },
+   "coordinates": [
+    -34.6078,
+    -58.3648
+   ],
+   "official": "https://turismo.buenosaires.gob.ar/en",
+   "editorial": {
+    "history": {
+     "es": "El Puente de la Mujer atraviesa uno de los diques de Puerto Madero, un antiguo sector portuario transformado en barrio contemporáneo de Buenos Aires. Fue diseñado por el arquitecto e ingeniero español Santiago Calatrava y se inauguró el 20 de diciembre de 2001. Su presencia introduce una imagen escultórica en un paisaje donde conviven depósitos históricos, edificios modernos y espacios públicos junto al agua. El puente está destinado a los peatones y permite conectar ambos lados del dique sin interrumpir definitivamente la circulación de embarcaciones. Para conseguirlo, incorpora un mecanismo que hace girar parte de su estructura y abre el paso a los barcos. El proyecto se asocia simbólicamente con una pareja que baila tango: el mástil inclinado representa al hombre y la curva del puente evoca a la mujer. Esa interpretación vincula una obra de ingeniería contemporánea con una expresión cultural característica de Buenos Aires. La estructura fue fabricada en España y llegó a la ciudad mediante una iniciativa privada. Con los años se convirtió en uno de los puntos más fotografiados de Puerto Madero. En 2018 recibió reconocimiento como patrimonio cultural de la ciudad. Su historia muestra cómo una infraestructura peatonal puede transformar la experiencia de un espacio urbano y convertirse en un emblema local.",
+     "en": "The Women's Bridge crosses one of the docks in Puerto Madero, a former port district transformed into a contemporary neighbourhood of Buenos Aires. It was designed by Spanish architect and engineer Santiago Calatrava and inaugurated on 20 December 2001. Its sculptural appearance stands out in a landscape combining historic warehouses, modern buildings and public spaces beside the water. The bridge is intended for pedestrians and connects both sides of the dock without permanently blocking the movement of vessels. To achieve this, a mechanism rotates part of the structure and opens a passage for boats. The design is symbolically associated with a couple dancing tango: the inclined mast represents the man, while the curved bridge evokes the woman. This interpretation connects contemporary engineering with a cultural expression strongly associated with Buenos Aires. The structure was manufactured in Spain and brought to the city through a private initiative. Over time it became one of Puerto Madero's most photographed landmarks. In 2018 it received recognition as part of the city's cultural heritage. Its story shows how pedestrian infrastructure can change the experience of urban space and become a local emblem. It remains a practical crossing as well as a distinctive work of architectural design.",
+     "it": "Il Puente de la Mujer attraversa uno dei bacini di Puerto Madero, un'antica zona portuale trasformata in quartiere contemporaneo di Buenos Aires. Fu progettato dall'architetto e ingegnere spagnolo Santiago Calatrava e inaugurato il 20 dicembre 2001. Il suo aspetto scultoreo emerge in un paesaggio che combina vecchi magazzini, edifici moderni e spazi pubblici accanto all'acqua. Il ponte è destinato ai pedoni e collega i due lati del bacino senza bloccare definitivamente il passaggio delle imbarcazioni. Per questo dispone di un meccanismo che fa ruotare parte della struttura, aprendo un varco per le barche. Il progetto è simbolicamente associato a una coppia che balla il tango: l'albero inclinato rappresenta l'uomo, mentre la curva del ponte evoca la donna. Questa interpretazione collega l'ingegneria contemporanea a un'espressione culturale caratteristica di Buenos Aires. La struttura fu fabbricata in Spagna e portata in città attraverso un'iniziativa privata. Con il tempo divenne uno dei monumenti più fotografati di Puerto Madero. Nel 2018 ricevette un riconoscimento come patrimonio culturale cittadino. La sua storia mostra come un'infrastruttura pedonale possa trasformare l'esperienza dello spazio urbano e diventare un simbolo locale. Rimane un attraversamento pratico e un'opera riconoscibile di progettazione architettonica."
+    },
+    "curiosity": {
+     "es": "El mecanismo de apertura utiliza 20 motores para permitir el giro del puente.",
+     "en": "The opening mechanism uses 20 motors to rotate the bridge.",
+     "it": "Il meccanismo di apertura utilizza 20 motori per far ruotare il ponte."
+    },
+    "architecture": {
+     "es": [
+      "Un mástil blanco inclinado sostiene cables de la pasarela.",
+      "La estructura móvil gira para permitir el paso de embarcaciones.",
+      "El puente utiliza acero y hormigón blanco."
+     ],
+     "en": [
+      "An inclined white mast supports cables for the walkway.",
+      "The movable structure rotates to allow boats to pass.",
+      "The bridge uses steel and white concrete."
+     ],
+     "it": [
+      "Un albero bianco inclinato sostiene i cavi della passerella.",
+      "La struttura mobile ruota per consentire il passaggio delle imbarcazioni.",
+      "Il ponte utilizza acciaio e cemento bianco."
+     ]
+    },
+    "sources": [
+     "https://turismo.buenosaires.gob.ar/es/node/49882",
+     "https://buenosaires.gob.ar/gcaba_historico/espaciopublicoehigieneurbana/noticias/la-ciudad-pone-en-valor-el-puente-de-la-mujer"
+    ]
+   },
+   "practical": {
+    "visit": [
+     15,
+     30
+    ],
+    "entry": "open",
+    "go": "Puerto Madero · Subte B · L. N. Alem"
+   },
+   "visitMinutes": 30,
+   "photos": [
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Puente_de_la_Mujer_-_Puerto_Madero.jpg/1920px-Puente_de_la_Mujer_-_Puerto_Madero.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Puente de la Mujer - Puerto Madero.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Puente_de_la_Mujer_-_Puerto_Madero.jpg",
+     "artist": "Norberto Kolus",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "width": 5868,
+     "height": 2781,
+     "sha1": "4208dd3efc5298353613d46fa5213154f1838ba2"
+    },
+    {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Buenos_Aires_Puente_de_la_Mujer_1030985.jpg/1920px-Buenos_Aires_Puente_de_la_Mujer_1030985.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "file": "File:Buenos Aires Puente de la Mujer 1030985.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Puente_de_la_Mujer_1030985.jpg",
+     "artist": "Ermell",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "width": 4528,
+     "height": 3396,
+     "sha1": "43900b9a37f53bd1d82b5072bcdb4297f7d46a23"
+    }
+   ],
+   "photoTitle": "Puente de la Mujer"
+  }
+ ]
+}
