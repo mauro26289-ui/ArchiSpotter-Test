@@ -24,7 +24,7 @@ jobs:
         env:
           URLS: ${{ inputs.urls }}
         run: |
-          agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          agent="travel-guide-linkcheck/1.0"
           bad=0
           for u in $URLS; do
             [[ "$u" =~ ^https?:// ]] || { echo "SKIP $u"; continue; }
