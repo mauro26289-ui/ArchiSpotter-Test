@@ -67,5 +67,5 @@
         var user = sessionUser();
         if (previewDirectAccess || user) enter(user);
         else showScreen(auth);
-      }, previewDirectAccess ? 250 : 2000);
+      }, 2500);   // the splash stays visible 2.5 seconds
     })();
