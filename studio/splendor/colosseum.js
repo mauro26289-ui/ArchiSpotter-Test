@@ -12,9 +12,12 @@ const ARENA_OFF = -51;                    // arena edge: 43.5 x 27 m semi-axes
 
 export const COLORS = {
   splendor: {p1: 0xeee8da, p2: 0x9c5a4c, p3: 0xbfa070, p4: 0x6f7d92, skin: 0xb88a68, stone: 0xead8b4, stone2: 0xdccdae, marble: 0xf4f1ea, dark: 0x4a4038, brick: 0xb07a5c, sand: 0xdcc28e,
-    bronze: 0xb98a3c, sailA: 0xf1e6cc, sailB: 0xa83a2c, wood: 0x8a6440, ground: 0x9ba47a, paving: 0xd8cfbb, pit: 0x3d342c},
-  today: {stone: 0xc4b9a4, stone2: 0xb3a892, marble: 0xd2ccc0, dark: 0x6e6152, brick: 0x9e7c64, sand: 0xc8b58f,
-    bronze: 0x7d6a4a, sailA: 0, sailB: 0, wood: 0x8a7458, ground: 0x9a9b82, paving: 0xbdb7aa, pit: 0x7f6c58}
+    bronze: 0xb98a3c, sailA: 0xf1e6cc, sailB: 0xa83a2c, wood: 0x8a6440, ground: 0x9ba47a, paving: 0xd8cfbb, pit: 0x3d342c,
+    road: 0x8f8570, water: 0x6f9fb0, leaf: 0x4f6234, bark: 0x5b4534, house: 0xdcc39a, house2: 0xcf9a66, roof: 0xa65a3c},
+  today: {stone: 0xc4b9a4, stone2: 0xb3a892, marble: 0xd2ccc0, dark: 0x6e6152, brick: 0xa38c78, sand: 0xc8b58f,
+    bronze: 0x7d6a4a, sailA: 0, sailB: 0, wood: 0x8a7458, ground: 0x9a9b82, paving: 0xbdb7aa, pit: 0x7f6c58,
+    p1: 0x2f3e5c, p2: 0xe8e4da, p3: 0xb2413a, p4: 0x8c8466, skin: 0xb88a68,
+    road: 0x58554f, leaf: 0x46592e, bark: 0x5b4534, house: 0xd8b88a, house2: 0xc98f5e, roof: 0xa8553a}
 };
 
 function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
@@ -161,6 +164,13 @@ export function build(variant, opts = {}) {
   for (const y of LEVELS.slice(1)) ringStrip('dark', -0.5, -6.5, y, y, RING, 0, 1, standsAt, 'both');
   ringStrip('dark', -7.4, -7.4, 0, LEVELS[3], RING, 0, 1, standsAt, 'out');               // back wall of the corridors
 
+  /* A person: body and head; seated in the stands, standing outside. */
+  function person(x, y, z, c, standing) {
+    const h = standing ? 1.25 : 0.78, key = c < 0.45 ? 'p1' : c < 0.65 ? 'p2' : c < 0.85 ? 'p3' : 'p4';
+    put(key, new THREE.CylinderGeometry(0.16, 0.25, h, 6), new THREE.Matrix4().makeTranslation(x, y + h / 2, z));
+    put('skin', new THREE.SphereGeometry(0.12, 6, 4), new THREE.Matrix4().makeTranslation(x, y + h + 0.13, z));
+  }
+
   /* ---- seating (cavea) ---- */
   const rows = lite ? 16 : 30, inner = ARENA_OFF, outer = -6.5, yStart = 4.2, yEnd = 37.5;
   const dh = (outer - inner) / rows, dv = (yEnd - yStart) / rows;
@@ -179,9 +189,7 @@ export function build(variant, opts = {}) {
       for (let q = 0; q < n; q++) {
         if (R() < 0.18) continue;
         const t = (q + R() * 0.6) / n * Math.PI * 2, p = E(o, t, y);
-        const c = R(), m = new THREE.Matrix4().makeRotationY(-t).setPosition(p.x, y - 0.1, p.z);
-        box(c < 0.5 ? 'p1' : c < 0.68 ? 'p2' : c < 0.86 ? 'p3' : 'p4', 0.44, 0.85, 0.4, m);
-        box('skin', 0.24, 0.26, 0.24, new THREE.Matrix4().makeRotationY(-t).setPosition(p.x, y + 0.48, p.z));
+        person(p.x, y - 0.55, p.z, R(), false);
       }
     }
   }
@@ -258,12 +266,107 @@ export function build(variant, opts = {}) {
   const ground = new THREE.ShapeGeometry(gs, 64); ground.rotateX(-Math.PI / 2); ground.translate(0, -0.05, 0);
   put('ground', ground);   // open over the arena, so the underground can be seen today
 
+  if (opts.surroundings) surroundings();
+
   /* ---- the awning (velarium), in alternating stripes ---- */
   if (!ruin) {
     const segs = BAYS;
     for (let k = 0; k < segs; k++) {
       const from = k / segs, to = (k + 1) / segs;
       ringStrip(k % 2 ? 'sailA' : 'sailB', 1.0, -20, CORNICE_TOP + 4.5, CORNICE_TOP - 4, 1, from, to, null, 'both');
+    }
+  }
+
+  /* ---- the neighbourhood, for the pictures: today the Arch of Constantine (AD 315), roads and pines;
+     in AD 80 the Colossus of Nero and the Meta Sudans fountain. ---- */
+  function surroundings() {
+    const at = (x, y, z, ry = 0) => new THREE.Matrix4().makeRotationY(ry).setPosition(x, y, z);
+    const flat = (key, x0, z0, x1, z1, w, y = 0.03) => {
+      const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz);
+      const g = new THREE.PlaneGeometry(len, w); g.rotateX(-Math.PI / 2);
+      put(key, g, at((x0 + x1) / 2, y, (z0 + z1) / 2, -Math.atan2(dz, dx)));
+    };
+    ringStrip('paving', 18, ruin ? 34 : 48, 0.01, 0.01, 80);
+    if (ruin) {
+      flat('road', -110, -70, -700, -330, 24);   // Via dei Fori Imperiali
+      flat('road', -112, 125, -150, 700, 18);    // Via di San Gregorio
+      flat('road', 105, -35, 700, -120, 18);     // Via Labicana
+      flat('road', 70, 70, 520, 520, 14);        // Via di San Giovanni in Laterano
+      // Arch of Constantine
+      const ax = -112, az = 118, wA = 25.9, hA = 21, dA = 7.4;
+      const s = new THREE.Shape(); s.moveTo(-wA / 2, 0);
+      const opening = (cx, w, h) => { s.lineTo(cx - w / 2, 0); s.lineTo(cx - w / 2, h - w / 2);
+        for (let k = 1; k < 8; k++) { const a = Math.PI - k / 8 * Math.PI; s.lineTo(cx + w / 2 * Math.cos(a), h - w / 2 + w / 2 * Math.sin(a)); }
+        s.lineTo(cx + w / 2, h - w / 2); s.lineTo(cx + w / 2, 0); };
+      opening(-8.2, 3.4, 7.4); opening(0, 6.5, 11.5); opening(8.2, 3.4, 7.4);
+      s.lineTo(wA / 2, 0); s.lineTo(wA / 2, 15); s.lineTo(-wA / 2, 15); s.closePath();
+      const g = new THREE.ExtrudeGeometry(s, {depth: dA, bevelEnabled: false}); g.translate(0, 0, -dA / 2);
+      put('marble', g, at(ax, 0, az));
+      box('marble', wA + 0.6, 1.0, dA + 0.8, at(ax, 15.3, az));
+      box('stone', wA, hA - 15.8, dA, at(ax, 15.8 + (hA - 15.8) / 2, az));
+      for (const side of [-1, 1]) for (const cx of [-11.2, -5.0, 5.0, 11.2]) {
+        box('marble', 1.6, 3.6, 1.6, at(ax + cx, 1.8, az + side * (dA / 2 + 0.9)));
+        put('marble', new THREE.CylinderGeometry(0.42, 0.46, 9.6, 10), at(ax + cx, 3.6 + 4.8, az + side * (dA / 2 + 0.9)));
+        box('marble', 1.4, 1.2, 1.4, at(ax + cx, 15.1 + 0.6, az + side * (dA / 2 + 0.9)));
+        put('marble', new THREE.CylinderGeometry(0.3, 0.4, 2.4, 8), at(ax + cx, 17.5, az + side * (dA / 2 + 0.9)));
+        put('marble', new THREE.SphereGeometry(0.28, 8, 6), at(ax + cx, 18.95, az + side * (dA / 2 + 0.9)));
+      }
+      // what is left of the Meta Sudans is only its outline on the ground
+      put('brick', new THREE.CylinderGeometry(8.5, 8.5, 0.5, 32), at(-86, 0.25, 92));
+    } else {
+      flat('paving', -110, -70, -700, -330, 30);  // the street towards the Forum
+      flat('paving', -112, 125, -150, 700, 22);
+      // Colossus of Nero, remade as the Sun god: a 30 m bronze on a high base
+      const cx = -118, cz = -52;
+      box('stone', 15, 7, 15, at(cx, 3.5, cz)); box('marble', 16.5, 1.2, 16.5, at(cx, 7.6, cz));
+      put('bronze', new THREE.CylinderGeometry(1.2, 1.5, 13, 10), at(cx - 1.3, 8.2 + 6.5, cz));
+      put('bronze', new THREE.CylinderGeometry(1.2, 1.5, 13, 10), at(cx + 1.3, 8.2 + 6.5, cz));
+      put('bronze', new THREE.CylinderGeometry(2.5, 2.1, 10, 12), at(cx, 21.2 + 5, cz));
+      put('bronze', new THREE.SphereGeometry(1.9, 12, 10), at(cx, 33.2, cz));
+      put('bronze', new THREE.CylinderGeometry(0.55, 0.6, 9, 8).rotateZ(-0.5), at(cx + 4.4, 33.5, cz));
+      put('bronze', new THREE.CylinderGeometry(0.55, 0.6, 9, 8).rotateZ(0.15), at(cx - 3.1, 26.5, cz));
+      for (let k = 0; k < 7; k++) { const a = (k / 6 - 0.5) * 2.4;
+        put('bronze', new THREE.CylinderGeometry(0.1, 0.25, 3.4, 5), new THREE.Matrix4().makeRotationZ(a).setPosition(cx + Math.sin(-a) * 2.6, 33.2 + Math.cos(a) * 2.6, cz)); }
+      // Meta Sudans: a cone of brick faced in marble, water running down into a round basin
+      const mx = -86, mz = 92;
+      put('marble', new THREE.CylinderGeometry(8.5, 8.5, 1.1, 32, 1, true), at(mx, 0.55, mz));
+      const water = new THREE.CircleGeometry(8.4, 32); water.rotateX(-Math.PI / 2); put('water', water, at(mx, 0.8, mz));
+      put('stone', new THREE.CylinderGeometry(1.6, 4.6, 17, 24), at(mx, 8.5, mz));
+      put('bronze', new THREE.SphereGeometry(1.2, 10, 8), at(mx, 17.6, mz));
+      // Ludus Magnus, the gladiators' school with its own small arena
+      const lx = 165, lz = -40;
+      for (const [w, d, ox, oz] of [[110, 8, 0, -37], [110, 8, 0, 37], [8, 66, -51, 0], [8, 66, 51, 0]])
+        box('house', w, 12, d, at(lx + ox, 6, lz + oz));
+      const sa = new THREE.Shape(); sa.absellipse(0, 0, 31, 21, 0, Math.PI * 2, false, 0);
+      const sg = new THREE.ShapeGeometry(sa, 32); sg.rotateX(-Math.PI / 2); put('sand', sg, at(lx, 0.06, lz));
+    }
+    // trees on the Palatine, the Caelian and the Oppian hills
+    for (const [x0, z0, x1, z1, n] of [[-330, 150, -150, 420, 38], [110, -330, 330, -130, 30], [130, 140, 330, 360, 26], [-300, -330, -150, -150, 14], [150, 60, 260, 140, 10]]) {
+      for (let q = 0; q < n * (ruin ? 1 : 0.7); q++) {
+        const x = x0 + R() * (x1 - x0), z = z0 + R() * (z1 - z0), h = 9 + R() * 7, pine = R() < 0.6;
+        put('bark', new THREE.CylinderGeometry(0.3, 0.45, h, 5), at(x, h / 2, z));
+        const crown = new THREE.SphereGeometry(pine ? 6.5 : 4.8, 10, 6); crown.scale(1, pine ? 0.42 : 0.9, 1);
+        put('leaf', crown, at(x, h + (pine ? 1.2 : 2.8), z));
+      }
+    }
+    // the city around: blocks of houses with tiled roofs
+    const near = (x, z, cx, cz, r) => Math.hypot(x - cx, z - cz) < r;
+    for (let q = 0; q < 1100; q++) {
+      const a = R() * Math.PI * 2, r = 150 + R() * 750, x = Math.cos(a) * r, z = Math.sin(a) * r;
+      if ((x / A) ** 2 + (z / B) ** 2 < 2.9) continue;                                                     // the square around
+      if (z > 120 && x > -230 && x < 140) continue;                                                        // open view from the south
+      if ((x < -140 && z > 120 && x > -360) || (x > 100 && z < -130 && x < 360 && z > -360)) continue;     // hills kept green
+      if (Math.abs((z + 70) - (x + 110) * 0.46) < 26 && x < -90) continue;                                 // the avenue to the Forum
+      if (x > 100 && Math.abs(z - (-35 - (x - 105) * 0.143)) < 20) continue;                               // Via Labicana
+      if (near(x, z, -118, -52, 40) || near(x, z, 165, -40, 80)) continue;
+      const w = 18 + R() * 22, d = 14 + R() * 20, h = (ruin ? 14 : 9) + R() * (ruin ? 14 : 10), ry = R() * 0.6;
+      box(R() < 0.5 ? 'house' : 'house2', w, h, d, at(x, h / 2, z, ry));
+      box('roof', w + 0.6, 1.2, d + 0.6, at(x, h + 0.6, z, ry));
+    }
+    // people walking around
+    for (let q = 0; q < 420; q++) {
+      const t = R() * Math.PI * 2, o = 2 + R() * (ruin ? 30 : 44), p = E(o, t);
+      person(p.x, 0, p.z, R(), true);
     }
   }
 
@@ -274,7 +377,7 @@ export function build(variant, opts = {}) {
     const mat = new THREE.MeshStandardMaterial({color: C[key], roughness: key === 'bronze' ? 0.45 : 0.92,
       metalness: key === 'bronze' ? 0.6 : 0, side: THREE.DoubleSide, name: key});
     const mesh = new THREE.Mesh(g, mat); mesh.name = key;
-    mesh.castShadow = !['ground', 'paving', 'sailA', 'sailB'].includes(key); mesh.receiveShadow = true;
+    mesh.castShadow = !['ground', 'paving', 'road', 'water', 'sailA', 'sailB'].includes(key); mesh.receiveShadow = true;
     group.add(mesh);
   }
   return group;

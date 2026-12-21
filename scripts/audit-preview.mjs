@@ -169,7 +169,7 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
 {
  const ctx={window:{}};vm.createContext(ctx);
  vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/splendor.js'),'utf8'),ctx);
- const local=u=>path.join(preview,String(u||'').replace(/^\.\//,''));
+ const local=u=>path.join(preview,String(u||'').replace(/^\.\//,'').replace(/\?.*$/,''));
  const monuments=fs.readFileSync(path.join(preview,'assets/js/monuments.js'),'utf8');
  assert(fs.existsSync(path.join(preview,'assets/vendor/model-viewer/model-viewer.min.js')),'Missing the 3D viewer (vendor/model-viewer)');
  for(const [name,entry] of Object.entries(ctx.window.ArchiSpotterSplendorData||{})){
