@@ -16,21 +16,39 @@ for(const file of scripts){
  if(!fs.existsSync(full))continue;
  try{new vm.Script(fs.readFileSync(full,'utf8'),{filename:file});}catch(e){errors.push(`JavaScript syntax: ${file}: ${e.message}`);}
 }
-// Storage regression: legacy keys, malformed data, order, and failed writes.
+// Storage: favorites, trip and itinerary are kept with the ids of content/; what older versions saved with
+// Spanish names is converted once; malformed data and failed writes are safe.
 {
  const data=new Map();
  const localStorage={getItem:key=>data.has(key)?data.get(key):null,setItem:(key,value)=>data.set(key,value)};
- const ctx={window:{},localStorage};vm.createContext(ctx);
- vm.runInContext(fs.readFileSync(path.join(preview,'assets/js/storage.js'),'utf8'),ctx);
- const storage=ctx.window.ArchiSpotterStorage;
- assert(storage.keys.favorites==='archispotter_preview_favorites','Favorites storage key changed');
- assert(storage.keys.trip==='archispotter_preview_trip','Trip storage key changed');
- assert(storage.write(storage.keys.trip,['A|B','C|D']),'Trip write failed');
- assert(JSON.stringify(Array.from(storage.read(storage.keys.trip)))===JSON.stringify(['A|B','C|D']),'Trip order or data changed');
+ const fresh=()=>{const ctx={window:{},localStorage};vm.createContext(ctx);
+  for(const f of ['assets/data/content.js','assets/js/storage.js'])vm.runInContext(fs.readFileSync(path.join(preview,f),'utf8'),ctx);
+  return ctx.window.ArchiSpotterStorage;};
+ data.set('archispotter_preview_favorites',JSON.stringify(['Roma|Coliseo','Gone|Old',5,'it/roma/panteon-de-agripa']));
+ data.set('archispotter_preview_trip',JSON.stringify(['Atenas|Partenón','Roma|Coliseo']));
+ data.set('archispotter_preview_itinerary',JSON.stringify({pace:1,cities:[{country:'it',city:'Roma',days:[['Coliseo','Fontana di Trevi']]}],visited:[JSON.stringify(['it','Roma','Coliseo'])]}));
+ let storage=fresh();
+ assert(storage.keys.favorites==='archispotter_preview_favorites'&&storage.keys.trip==='archispotter_preview_trip','Storage keys changed');
+ assert(data.get('archispotter_preview_trip')===JSON.stringify(['gr/atenas/partenon','it/roma/coliseo']),'Old trip was not converted to ids in order: '+data.get('archispotter_preview_trip'));
+ assert(data.get('archispotter_preview_favorites')===JSON.stringify(['it/roma/coliseo','Gone|Old','it/roma/panteon-de-agripa']),'Old favorites were not converted: '+data.get('archispotter_preview_favorites'));
+ assert(JSON.stringify(storage.read(storage.keys.favorites))===JSON.stringify(['Roma|Coliseo','Gone|Old','Roma|Panteón de Agripa']),'Favorites do not read back as names');
+ const stored=JSON.parse(data.get('archispotter_preview_itinerary'));
+ assert(stored.cities[0].id==='it/roma'&&!stored.cities[0].city&&stored.cities[0].days[0].join()==='coliseo,fontana-di-trevi'&&stored.visited[0]==='it/roma/coliseo'&&stored.pace===1,'Old itinerary was not converted: '+JSON.stringify(stored));
+ const plan=JSON.parse(storage.planText());
+ assert(plan.cities[0].city==='Roma'&&plan.cities[0].days[0][1]==='Fontana di Trevi'&&plan.visited[0]===JSON.stringify(['it','Roma','Coliseo']),'Itinerary does not read back as names');
+ storage=fresh();  // a second start changes nothing
+ assert(JSON.stringify(JSON.parse(data.get('archispotter_preview_itinerary')))===JSON.stringify(stored),'Itinerary changed on a second start');
+ assert(storage.write(storage.keys.trip,['Roma|Coliseo','Atenas|Partenón']),'Trip write failed');
+ assert(data.get('archispotter_preview_trip')===JSON.stringify(['it/roma/coliseo','gr/atenas/partenon']),'Trip order not kept');
+ data.set('archispotter_preview_trip',JSON.stringify(['it/roma/coliseo','xx/nowhere/thing']));
+ assert(storage.write(storage.keys.trip,[]),'Trip write failed');
+ assert(data.get('archispotter_preview_trip')===JSON.stringify(['xx/nowhere/thing']),'An unknown saved id was lost');
  data.set(storage.keys.favorites,'{invalid');
  assert(storage.read(storage.keys.favorites).length===0,'Malformed favorites must be safe');
- data.set(storage.keys.favorites,JSON.stringify(['valid',5,null,'second']));
- assert(JSON.stringify(Array.from(storage.read(storage.keys.favorites)))===JSON.stringify(['valid','second']),'Invalid favorites were not filtered');
+ data.set('archispotter_preview_itinerary','{invalid');
+ assert(storage.planText()===null,'Malformed itinerary must be safe');
+ localStorage.setItem=()=>{throw new Error('full');};
+ assert(storage.write(storage.keys.trip,['Roma|Coliseo'])===false,'A failed write must report false');
 }
 // The travel content: the bundle built from content/ (assets/data/content.js) and the adapter that gives the
 // screens their structures (assets/js/content.js), run as the app runs them.

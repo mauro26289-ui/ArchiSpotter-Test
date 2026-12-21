@@ -57,6 +57,16 @@ for (const country of content.countries.countries) for (const id of country.citi
 const spanish = content.cities.flatMap(c => c.monuments.map(m => m.names.es));
 for (const n of new Set(spanish.filter((n, i) => spanish.indexOf(n) !== i))) bad(n, 'two monuments with this Spanish name (the app finds them by it)');
 
+// the app speaks to the traveller with "tú": no voseo in the Spanish texts
+const VOSEO = /(?<![\p{L}])(vos|podés|tenés|querés|sabés|mirás|recorrés|observás|pasás|fijate|detenete|mirá|imaginá|observá|descubrí|empezá|entrá|bajá|salí|bordeá|seguí|llevá|pensá|probá|abrí|ajustá|tocá|elegí|cruzá|subí|caminá|tomá|girá|deslizá)(?![\p{L}])/iu;
+const spanishTexts = (v, where, es) => {
+  if (Array.isArray(v)) { if (v.length === 3 && v.every(s => typeof s === 'string')) spanishTexts(v[0], where, true); else v.forEach(x => spanishTexts(x, where, es)); }
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) spanishTexts(x, where, es || k === 'es');
+  else if (es && typeof v === 'string' && VOSEO.test(v)) bad(where, `voseo in a Spanish text ("${v.match(VOSEO)[0]}"): use tú`);
+};
+for (const c of content.cities) spanishTexts(c, c.id, false);
+spanishTexts(content.routes, 'routes.json', false);
+
 // 2. the app's adapter
 const sandbox = {};
 vm.createContext(sandbox);

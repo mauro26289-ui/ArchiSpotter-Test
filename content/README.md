@@ -30,7 +30,7 @@ monuments    lista, en el orden de la app; cada monumento:
 
 Una ciudad que ningún país lista (Viena) solo aparece en la guía gastronómica.
 
-## Cómo llega a la app (paso 2 de 4)
+## Cómo llega a la app
 
 La app carga `preview/assets/data/content.js`, un paquete con todo `content/`, y
 `preview/assets/js/content.js` lo convierte en lo que leen las pantallas. Después de cambiar algo acá:
@@ -44,4 +44,13 @@ La integración continua falla si el paquete no está al día. Los programas de 
 fotos de monumentos, portadas, fotos propias, fotos de platos) y `scripts/food-coordinates.mjs` escriben
 directamente acá y rearman el paquete solos.
 
-Próximos pasos: 3) favoritos y viaje pasan a usar los ids; 4) carga por ciudad y descarga sin conexión.
+## Lo que guarda cada teléfono
+
+Favoritos, Mi viaje y el itinerario se guardan con los ids: `it/roma/coliseo`, ciudad `it/roma`. Si cambia el
+nombre de un monumento, nadie pierde lo guardado; pero **un id no se cambia nunca** (si hace falta, hay que
+convertir lo guardado en `preview/assets/js/storage.js`). Lo que guardaban las versiones anteriores, por nombre,
+se convierte solo la primera vez que se abre la app.
+
+Los textos en español tutean: `check.mjs` falla si encuentra voseo.
+
+Próximo paso: 4) carga por ciudad y descarga sin conexión.
