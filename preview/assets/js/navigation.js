@@ -133,12 +133,13 @@ window.ArchiSpotterNavigation = (function () {
       key='travel:'+(window.ArchiSpotterTravel&&window.ArchiSpotterTravel.active?window.ArchiSpotterTravel.active():'')+':'+level;depth=1+level;
     }else{key=currentTab;depth=1;if(currentTab==='settings'&&shown('settings-page')){key+=':page';depth=2;}}
     if(shown('splendor-view')){key+='+splendor';depth++;}
+    if(window.ArchiSpotterSplendor&&window.ArchiSpotterSplendor.isFull&&window.ArchiSpotterSplendor.isFull()){key+='+full';depth++;}
     if(shown('photo-viewer')){key+='+photo';depth++;}
     return {key:key,depth:depth};
   }
   function back(){
     if(shown('photo-viewer')){document.getElementById('photo-viewer-close').click();return true;}
-    if(shown('splendor-view')){window.ArchiSpotterSplendor.close();return true;}
+    if(shown('splendor-view')){if(window.ArchiSpotterSplendor.isFull())window.ArchiSpotterSplendor.exitFull();else window.ArchiSpotterSplendor.close();return true;}
     if(currentTab==='settings'&&shown('settings-page')){document.getElementById('settings-page-back').click();return true;}
     if(currentTab==='settings'){closeSettings();return true;}
     if(currentTab==='travel'){

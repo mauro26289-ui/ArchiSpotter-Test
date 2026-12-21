@@ -9,19 +9,22 @@ window.ArchiSpotterSplendor = (function () {
       ar: 'Ver en tu espacio', noAr: 'Este dispositivo no abre la realidad aumentada desde la app; igual podés girar la maqueta.',
       loading: 'Cargando maqueta…', failed: 'No se pudo cargar la maqueta. Probá de nuevo con conexión.',
       note: 'Recreación aproximada hecha por Dimmi con las medidas del edificio. Colores, estatuas y público son ilustrativos.',
-      slider: 'Comparar hoy con '},
+      slider: 'Comparar hoy con ', full: 'Ver en pantalla completa', exitFull: 'Salir de pantalla completa',
+      rotate: 'Girá el teléfono para verla más grande'},
     en: {open: 'See it in its glory', badge: 'Premium · preview', back: '← Back to the monument', today: 'Today',
       compare: 'Slide to compare', model: '3D model', hint: 'Turn it with your finger, zoom with two fingers.',
       ar: 'View in your space', noAr: 'This device cannot open augmented reality from the app; you can still turn the model.',
       loading: 'Loading model…', failed: 'The model could not be loaded. Try again when online.',
       note: 'Approximate reconstruction made by Dimmi from the measurements of the building. Colours, statues and crowd are illustrative.',
-      slider: 'Compare today with '},
+      slider: 'Compare today with ', full: 'View full screen', exitFull: 'Exit full screen',
+      rotate: 'Turn your phone sideways to see it bigger'},
     it: {open: 'Vederlo nel suo splendore', badge: 'Premium · anteprima', back: '← Torna al monumento', today: 'Oggi',
       compare: 'Scorri per confrontare', model: 'Modello 3D', hint: 'Giralo con il dito e ingrandiscilo con due dita.',
       ar: 'Vedi nel tuo spazio', noAr: 'Questo dispositivo non apre la realtà aumentata dall’app; puoi comunque girare il modello.',
       loading: 'Caricamento del modello…', failed: 'Impossibile caricare il modello. Riprova con la connessione.',
       note: 'Ricostruzione approssimativa realizzata da Dimmi con le misure dell’edificio. Colori, statue e pubblico sono illustrativi.',
-      slider: 'Confronta oggi con '}
+      slider: 'Confronta oggi con ', full: 'Vedi a schermo intero', exitFull: 'Esci dallo schermo intero',
+      rotate: 'Gira il telefono per vederla più grande'}
   };
   var current = null, viewIndex = 0, viewerReady = null, returnFocus = null;
 
@@ -95,6 +98,16 @@ window.ArchiSpotterSplendor = (function () {
     box.addEventListener('pointerdown', function (e) { dragging = true; box.setPointerCapture(e.pointerId); follow(e); });
     box.addEventListener('pointermove', function (e) { if (dragging) follow(e); });
     ['pointerup', 'pointercancel'].forEach(function (type) { box.addEventListener(type, function () { dragging = false; }); });
+    // Full screen: the comparison fills the screen (keeping its 3:2 shape); on phones that allow it the
+    // browser bars are hidden too and the screen turns sideways.
+    var full = el('button', 'splendor-full-open', '⤢', box); full.type = 'button';
+    full.setAttribute('aria-label', t.full); full.title = t.full;
+    full.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    full.addEventListener('click', function () { enterFull(root); });
+    var exit = el('button', 'splendor-full-close', '✕', root); exit.type = 'button';
+    exit.setAttribute('aria-label', t.exitFull); exit.title = t.exitFull;
+    exit.addEventListener('click', exitFull);
+    el('p', 'splendor-rotate', t.rotate, root);
     el('p', 'splendor-hint', t.compare, root);
     el('p', 'splendor-text', null, root);
 
@@ -148,6 +161,29 @@ window.ArchiSpotterSplendor = (function () {
     }, function () { status.textContent = t.failed; });
   }
 
+  function isFull() { var root = document.getElementById('splendor-view'); return !!(root && !root.hidden && root.classList.contains('is-full')); }
+  function enterFull(root) {
+    if (root.classList.contains('is-full')) return;
+    root.classList.add('is-full');
+    root.querySelector('.splendor-full-close').focus({preventScroll: true});
+    if (root.requestFullscreen && !document.fullscreenElement) {
+      root.requestFullscreen({navigationUI: 'hide'}).then(function () {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
+      }).catch(function () {});
+    }
+    document.dispatchEvent(new CustomEvent('archispotter:tab'));
+  }
+  function exitFull() {
+    var root = document.getElementById('splendor-view'); if (!root || !root.classList.contains('is-full')) return;
+    root.classList.remove('is-full');
+    if (document.fullscreenElement && document.exitFullscreen) {
+      if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+      document.exitFullscreen().catch(function () {});
+    }
+    var open = root.querySelector('.splendor-full-open'); if (open) open.focus({preventScroll: true});
+    document.dispatchEvent(new CustomEvent('archispotter:tab'));
+  }
+
   function open() {
     if (!current) return;
     var root = document.getElementById('splendor-view'); if (!root) return;
@@ -162,6 +198,7 @@ window.ArchiSpotterSplendor = (function () {
   }
   function close() {
     var root = document.getElementById('splendor-view'); if (!root || root.hidden) return;
+    exitFull();
     root.hidden = true;
     root.replaceChildren();   // stops the 3D view
     document.body.classList.remove('splendor-open');
@@ -173,8 +210,10 @@ window.ArchiSpotterSplendor = (function () {
   function init() {
     var button = document.getElementById('monument-splendor');
     if (button) button.addEventListener('click', open);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { if (isFull()) exitFull(); else close(); } });
+    // Leaving the browser's full screen by itself (system back, swipe) also leaves ours.
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && isFull()) exitFull(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  return {update: update, open: open, close: close, isOpen: isOpen};
+  return {update: update, open: open, close: close, isOpen: isOpen, isFull: isFull, exitFull: exitFull};
 })();
