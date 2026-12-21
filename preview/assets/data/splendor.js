@@ -27,5 +27,53 @@ window.ArchiSpotterSplendorData = {
         }
       }
     ]
+  },
+  "Partenón": {
+    "year": {
+      "es": "Hacia el 400 a. C.",
+      "en": "Around 400 BC",
+      "it": "Intorno al 400 a.C."
+    },
+    "model": {
+      "glb": "./assets/models/partenon.glb",
+      "orbit": "-55deg 68deg auto",
+      "exposure": "0.9",
+      "usdz": "./assets/models/partenon.usdz",
+      "scale": {
+        "es": "Escala 1:150, unos 48 cm de largo",
+        "en": "Scale 1:150, about 48 cm long",
+        "it": "Scala 1:150, circa 48 cm di lunghezza"
+      }
+    },
+    "views": [
+      {
+        "label": {
+          "es": "Exterior",
+          "en": "Outside",
+          "it": "Esterno"
+        },
+        "today": "./assets/images/splendor/partenon-hoy-exterior.webp?v=1",
+        "then": "./assets/images/splendor/partenon-400-exterior.webp?v=1",
+        "text": {
+          "es": "Así se veía unos treinta años después de terminado: se consagró en 438 a. C. y las esculturas de los frontones se completaron en 432. Es casi todo de mármol del monte Pentélico, con 46 columnas dóricas alrededor (8 en cada frente y 17 en cada lado). Las esculturas y las molduras estaban pintadas de azul, rojo y dorado. En 1687, durante el asedio veneciano, los otomanos guardaban pólvora adentro y un cañonazo la hizo estallar: se perdieron el techo, la sala interior y buena parte de los lados largos. Muchas de sus esculturas están hoy en el Museo Británico de Londres y en el Museo de la Acrópolis. A la izquierda se ve el Erecteión, con el pórtico de las Cariátides.",
+          "en": "This is how it looked some thirty years after it was finished: it was dedicated in 438 BC and the pediment sculptures were completed in 432. It is almost entirely Pentelic marble, with 46 Doric columns around it (8 on each front and 17 on each side). The sculptures and mouldings were painted blue, red and gold. In 1687, during the Venetian siege, the Ottomans stored gunpowder inside and a cannonball set it off: the roof, the inner hall and much of the long sides were lost. Many of its sculptures are now in the British Museum in London and in the Acropolis Museum. On the left is the Erechtheion, with the porch of the Caryatids.",
+          "it": "Così appariva una trentina d'anni dopo la fine dei lavori: fu consacrato nel 438 a.C. e le sculture dei frontoni furono completate nel 432. È quasi tutto di marmo pentelico, con 46 colonne doriche intorno (8 su ogni fronte e 17 su ogni lato). Le sculture e le modanature erano dipinte di blu, rosso e oro. Nel 1687, durante l'assedio veneziano, gli ottomani tenevano polvere da sparo all'interno e una cannonata la fece esplodere: andarono perduti il tetto, la sala interna e buona parte dei lati lunghi. Molte sculture sono oggi al British Museum di Londra e al Museo dell'Acropoli. A sinistra si vede l'Eretteo, con la loggia delle Cariatidi."
+        }
+      },
+      {
+        "label": {
+          "es": "Ante la Atenea",
+          "en": "Before Athena",
+          "it": "Davanti ad Atena"
+        },
+        "today": "./assets/images/splendor/partenon-hoy-interior.webp?v=1",
+        "then": "./assets/images/splendor/partenon-400-interior.webp?v=1",
+        "text": {
+          "es": "Al entrar por la puerta del este se llegaba a la Atenea Pártenos de Fidias: unos 12 metros de oro y marfil sobre un armazón de madera. En la mano derecha sostenía una Nike, la Victoria, y con la izquierda apoyaba el gran escudo, con la serpiente sagrada a su lado. Delante había un estanque poco profundo; según Pausanias, el agua ayudaba a conservar el marfil en el aire seco de la Acrópolis. Una columnata de dos pisos rodeaba la estatua en forma de U. La estatua desapareció en la Antigüedad tardía y hoy se la conoce por copias pequeñas, como la Atenea del Varvakeion. Hoy la sala está a cielo abierto y la grúa forma parte de la restauración que empezó en 1975.",
+          "en": "Through the east door you came face to face with Phidias' Athena Parthenos: about 12 metres of gold and ivory over a wooden frame. In her right hand she held a Nike, the goddess of Victory, and her left rested on the great shield, with the sacred serpent beside it. In front lay a shallow pool; according to Pausanias, the water helped preserve the ivory in the dry air of the Acropolis. A two-storey colonnade wrapped around the statue in a U. The statue vanished in late antiquity and is known today from small copies such as the Varvakeion Athena. Today the hall is open to the sky, and the crane is part of the restoration that began in 1975.",
+          "it": "Entrando dalla porta est ci si trovava davanti all'Atena Parthenos di Fidia: circa 12 metri d'oro e d'avorio su un'anima di legno. Nella mano destra teneva una Nike, la Vittoria, e con la sinistra si appoggiava al grande scudo, con il serpente sacro accanto. Davanti c'era una vasca poco profonda; secondo Pausania l'acqua aiutava a conservare l'avorio nell'aria secca dell'Acropoli. Un colonnato a due piani circondava la statua a forma di U. La statua scomparve nella tarda antichità ed è nota oggi da piccole copie, come l'Atena del Varvakeion. Oggi la sala è a cielo aperto e la gru fa parte del restauro iniziato nel 1975."
+        }
+      }
+    ]
   }
 };

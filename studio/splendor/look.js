@@ -8,7 +8,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
-const KIND = {stone: 1, stone2: 1, brick: 2, sand: 3, ground: 4, paving: 5, marble: 6, wood: 7, road: 8, pit: 9, leaf: 10, bronze: 11};
+const KIND = {stone: 1, stone2: 1, brick: 2, sand: 3, ground: 4, paving: 5, marble: 6, wood: 7, road: 8, pit: 9, leaf: 10, bronze: 11, rock: 12, plateau: 14, pmarble: 13, gold: 11};
 
 const NOISE = /* glsl */`
 float hash31(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -70,6 +70,24 @@ vec3 pattern(vec3 p, vec3 n){
     c=vec3(0.75+0.45*fine);
   } else if(uKind==11){                           // bronze with patina
     c=mix(vec3(1.0),vec3(0.55,0.95,0.8),uWear*smoothstep(0.4,0.7,mottle));
+  } else if(uKind==12){                           // limestone of the Acropolis rock: strata and cracks
+    float strata=fbm(vec3(p.x*0.02,p.y*0.35,p.z*0.02));
+    c=vec3(0.78+0.3*strata)*(0.8+0.3*fbm(p*0.12))*(0.88+0.2*fine);
+    c*=mix(0.7,1.0,smoothstep(0.08,0.18,abs(fbm(p*0.06)-0.5)));
+    c=mix(c,c*vec3(0.85,0.9,0.7),smoothstep(0.55,0.75,fbm(p*0.03+3.0))*step(0.3,n.y));
+  } else if(uKind==14){                           // top of the rock: bare limestone, worn smooth, dust in the hollows
+    c=vec3(0.92+0.14*fbm(p*0.08))*(0.9+0.14*fine);
+    c=mix(c,c*vec3(1.05,0.97,0.86),smoothstep(0.45,0.7,fbm(p*0.03+7.0)));
+    c*=mix(0.93,1.0,smoothstep(0.02,0.06,abs(fbm(p*0.15)-0.5)));
+  } else if(uKind==13){                           // Pentelic marble blocks: thin joints, warm patina when old
+    float along=mix(p.x+p.z,p.x,horiz), by=mix(p.y,p.z,horiz);
+    float course=floor(by/0.9);
+    float joints=line(by/0.9,0.02)*line((along+course*0.7)/1.6,0.012);
+    float block=hash31(vec3(floor((along+course*0.7)/1.6),course,5.0));
+    c=vec3(0.95+0.08*block)*(0.92+0.1*mottle)*mix(0.8,1.0,joints);
+    vec3 patina=mix(vec3(1.0),vec3(1.02,0.9,0.72),smoothstep(0.3,0.7,fbm(p*0.35+1.0)));
+    c*=mix(vec3(1.0),patina*(0.8+0.25*fine),uWear);
+    c*=mix(1.0,0.72+0.28*smoothstep(0.0,3.0,p.y),uWear);
   }
   return c;
 }`;
@@ -95,7 +113,7 @@ export function texturize(group, wear) {
   });
 }
 
-export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv = false, nosky = false} = {}) {
+export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv = false, nosky = false, shadow = 260} = {}) {
   const sky = new Sky(); sky.scale.setScalar(20000);
   const u = sky.material.uniforms;
   u.turbidity.value = 3; u.rayleigh.value = 2.2; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.82;
@@ -109,8 +127,11 @@ export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv
   const gr = cx.createLinearGradient(0, 0, 0, 256);
   gr.addColorStop(0, '#3f72b4'); gr.addColorStop(0.3, '#6f9bcf'); gr.addColorStop(0.42, '#94b6da'); gr.addColorStop(0.48, '#c4d6e6'); gr.addColorStop(0.5, '#e6e0d2'); gr.addColorStop(0.53, '#8a7a62'); gr.addColorStop(1, '#5c5042');
   cx.fillStyle = gr; cx.fillRect(0, 0, 512, 256);
-  const sx = (azimuth / 360) * 512, sy = (0.5 - elevation / 180) * 256, glow = cx.createRadialGradient(sx, sy, 0, sx, sy, 90);
-  glow.addColorStop(0, 'rgba(255,236,200,0.95)'); glow.addColorStop(1, 'rgba(255,236,200,0)'); cx.fillStyle = glow; cx.fillRect(0, 0, 512, 256);
+  const sx = (azimuth / 360) * 512, sy = (0.5 - elevation / 180) * 256;
+  for (const shift of [-512, 0, 512]) {   // drawn three times so the glow wraps around the seam
+    const glow = cx.createRadialGradient(sx + shift, sy, 0, sx + shift, sy, 90);
+    glow.addColorStop(0, 'rgba(255,236,200,0.95)'); glow.addColorStop(1, 'rgba(255,236,200,0)'); cx.fillStyle = glow; cx.fillRect(0, 0, 512, 256);
+  }
   const tex = new THREE.CanvasTexture(cv); tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace;
   scene.environment = pmrem.fromEquirectangular(tex).texture;
   if (!nosky) scene.background = tex;
@@ -121,7 +142,7 @@ export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv
   const light = new THREE.DirectionalLight(0xffe2bd, 3.4);
   light.position.copy(sun).multiplyScalar(400);
   light.castShadow = true;
-  Object.assign(light.shadow.camera, {left: -260, right: 260, top: 260, bottom: -260, near: 10, far: 1200});
+  Object.assign(light.shadow.camera, {left: -shadow, right: shadow, top: shadow, bottom: -shadow, near: 10, far: 1200});
   light.shadow.mapSize.set(4096, 4096); light.shadow.bias = -0.0003; light.shadow.normalBias = 0.5;
   scene.add(light);
   scene.add(new THREE.HemisphereLight(0xcfdcec, 0x7a6650, 0.35));

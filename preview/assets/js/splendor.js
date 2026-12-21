@@ -134,9 +134,9 @@ window.ArchiSpotterSplendor = (function () {
       mv.setAttribute('auto-rotate', '');
       mv.setAttribute('auto-rotate-delay', '1500');
       mv.setAttribute('rotation-per-second', '12deg');
-      mv.setAttribute('camera-orbit', '30deg 62deg auto');
+      mv.setAttribute('camera-orbit', entry.model.orbit || '30deg 62deg auto');
       mv.setAttribute('shadow-intensity', '0.9');
-      mv.setAttribute('exposure', '1.05');
+      mv.setAttribute('exposure', entry.model.exposure || '1.05');
       mv.setAttribute('interaction-prompt', 'none');
       var ar = el('button', 'splendor-ar', '◎ ' + t.ar, mv); ar.type = 'button'; ar.slot = 'ar-button';
       mv.addEventListener('load', function () {

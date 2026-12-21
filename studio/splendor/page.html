@@ -3,31 +3,38 @@
 </head><body style="margin:0">
 <script type="module">
 import * as THREE from 'three';
-import {build} from './colosseum.js';
+import * as colosseum from './colosseum.js';
+import * as parthenon from './parthenon.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {USDZExporter} from './USDZExporter4.js';
 import {texturize, sceneLook, draw} from './look.js';
-const VIEWS={
-  aerial:{pos:[-62,66,252],look:[-30,14,-20],fov:42},
-  inside:{pos:[-72,30,6],look:[40,8,-2],fov:66},
+/* For each monument: its model, the two camera views, the sun and the weathering of the stone. */
+const MONUMENTS={
+  coliseo:{build:colosseum.build,wear:{today:1,splendor:0.12},look:{},views:{
+    exterior:{pos:[-62,66,252],look:[-30,14,-20],fov:42},
+    interior:{pos:[-72,30,6],look:[40,8,-2],fov:66}}},
+  partenon:{build:parthenon.build,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:305,shadow:130},views:{
+    exterior:{pos:[-128,50,-84],look:[-10,2,-6],fov:38},
+    interior:{pos:[21,5.5,0],look:[-2,8.2,0],fov:66}}},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-window.render=async function(variant,view,w,h,dbg={}){
+window.render=async function(name,variant,view,w,h,dbg={}){
+  const M=MONUMENTS[name];
   const k=2;   // drawn at twice the size and reduced, for clean edges
   const r=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(w*k,h*k);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
   r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.9;r.outputColorSpace=THREE.SRGBColorSpace;
   document.body.innerHTML='';document.body.appendChild(r.domElement);
   const s=new THREE.Scene();
-  const g=build(variant,{crowd:true,surroundings:true});if(!dbg.notex)texturize(g,variant==='today'?1:0.12);s.add(g);
-  sceneLook(s,r,dbg);
-  const v=VIEWS[view],cam=new THREE.PerspectiveCamera(v.fov,w/h,1,40000);cam.position.set(...v.pos);cam.lookAt(...v.look);
+  const g=M.build(variant,{crowd:true,surroundings:true,view});if(!dbg.notex)texturize(g,M.wear[variant]);(dbg.hide||[]).forEach(n=>g.remove(g.getObjectByName(n)));s.add(g);
+  sceneLook(s,r,{...M.look,...dbg});
+  const v=M.views[view],cam=new THREE.PerspectiveCamera(v.fov,w/h,1,40000);cam.position.set(...v.pos);cam.lookAt(...v.look);
   if(dbg.noao)r.render(s,cam);else draw(r,s,cam,w*k,h*k);
   const out=document.createElement('canvas');out.width=w;out.height=h;const c=out.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(r.domElement,0,0,w,h);
   let tris=0;s.traverse(o=>{if(o.isMesh&&o.geometry.index)tris+=o.geometry.index.count/3;});
   return {url:out.toDataURL('image/webp',0.86),tris};
 };
-window.exportModel=async function(variant,scale){
-  const g=build(variant,{lite:true});g.remove(g.getObjectByName('ground'));g.scale.setScalar(scale);
+window.exportModel=async function(name,variant,scale){
+  const g=MONUMENTS[name].build(variant,{lite:true});g.remove(g.getObjectByName('ground'));g.scale.setScalar(scale);
   const s=new THREE.Scene();s.add(g);
   let tris=0;g.children.forEach(m=>tris+=m.geometry.index.count/3);console.log('lite tris',tris);
   const glb=await new GLTFExporter().parseAsync(s,{binary:true});

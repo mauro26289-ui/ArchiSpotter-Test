@@ -173,7 +173,7 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
  const monuments=fs.readFileSync(path.join(preview,'assets/js/monuments.js'),'utf8');
  assert(fs.existsSync(path.join(preview,'assets/vendor/model-viewer/model-viewer.min.js')),'Missing the 3D viewer (vendor/model-viewer)');
  for(const [name,entry] of Object.entries(ctx.window.ArchiSpotterSplendorData||{})){
-  assert(monuments.includes(`'${name}'`),`Splendor for an unknown monument: ${name}`);
+  assert(monuments.includes(`'${name}'`)||monuments.includes(`"${name}"`),`Splendor for an unknown monument: ${name}`);
   for(const lang of ['es','en','it'])assert(entry.year?.[lang]&&entry.model?.scale?.[lang],`Splendor ${name}: missing year or scale in ${lang}`);
   for(const f of [entry.model?.glb,entry.model?.usdz])assert(f&&fs.existsSync(local(f)),`Splendor ${name}: missing model ${f}`);
   assert(entry.views?.length,`Splendor ${name}: no views`);
