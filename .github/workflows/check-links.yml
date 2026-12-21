@@ -1,0 +1,36 @@
+name: Check links
+# Checks that web pages answer (for example official sites before adding them to a monument).
+# Input: URLs separated by spaces. Prints the HTTP status, the final address and the page title of each.
+run-name: "Check ${{ inputs.label }}"
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: Short name for this run
+        required: true
+        type: string
+      urls:
+        description: URLs separated by spaces
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          bad=0
+          for u in $URLS; do
+            [[ "$u" =~ ^https?:// ]] || { echo "SKIP $u"; continue; }
+            out=$(curl -sL --max-time 25 -A "$agent" -o /tmp/page -w '%{http_code} %{url_effective}' "$u" || echo "000 $u")
+            title=$(grep -o -i -m1 '<title[^>]*>[^<]*' /tmp/page 2>/dev/null | sed 's/<title[^>]*>//I' | tr -s ' \n' ' ' | cut -c1-90)
+            echo "RESULT $out | $title | $u"
+            case "$out" in 2*) ;; *) bad=$((bad+1));; esac
+          done
+          echo "Not answering: $bad"
