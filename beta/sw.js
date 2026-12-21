@@ -8,9 +8,9 @@
      limit per kind.
    On install it saves index.html and every local file it links, plus the splash photos. */
 var VERSION = 'v1';
-var SHELL = 'dimmi-shell-' + VERSION;
-var REMOTE = 'dimmi-remote-' + VERSION;
-var TILES = 'dimmi-tiles-' + VERSION;
+var SHELL = 'dimmibeta-shell-' + VERSION;
+var REMOTE = 'dimmibeta-remote-' + VERSION;
+var TILES = 'dimmibeta-tiles-' + VERSION;
 var LIMITS = {}; LIMITS[REMOTE] = 400; LIMITS[TILES] = 600;
 var NETWORK_WAIT = 4000;
 var REMOTE_HOSTS = /(^|\.)(unsplash\.com|wikimedia\.org|pexels\.com|googleapis\.com|gstatic\.com)$/;
@@ -46,7 +46,7 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   var keep = [SHELL, REMOTE, TILES];
   event.waitUntil(caches.keys().then(function (names) {
-    return Promise.all(names.filter(function (n) { return n.indexOf('dimmi-') === 0 && keep.indexOf(n) < 0; })
+    return Promise.all(names.filter(function (n) { return n.indexOf('dimmibeta-') === 0 && keep.indexOf(n) < 0; })
       .map(function (n) { return caches.delete(n); }));
   }).then(function () { return self.clients.claim(); }));
 });
