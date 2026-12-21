@@ -75,5 +75,53 @@ window.ArchiSpotterSplendorData = {
         }
       }
     ]
+  },
+  "Panteón de Agripa": {
+    "year": {
+      "es": "Hacia el 125 d. C.",
+      "en": "Around AD 125",
+      "it": "Intorno al 125 d.C."
+    },
+    "model": {
+      "glb": "./assets/models/panteon.glb",
+      "orbit": "-150deg 70deg auto",
+      "exposure": "0.9",
+      "usdz": "./assets/models/panteon.usdz",
+      "scale": {
+        "es": "Escala 1:150, unos 56 cm de largo",
+        "en": "Scale 1:150, about 56 cm long",
+        "it": "Scala 1:150, circa 56 cm di lunghezza"
+      }
+    },
+    "views": [
+      {
+        "label": {
+          "es": "Exterior",
+          "en": "Outside",
+          "it": "Esterno"
+        },
+        "today": "./assets/images/splendor/panteon-hoy-exterior.webp?v=1",
+        "then": "./assets/images/splendor/panteon-125-exterior.webp?v=1",
+        "text": {
+          "es": "Así se veía hacia el 125, cuando Adriano terminó de reconstruirlo en el lugar del templo de Agripa (27-25 a. C.), que se había quemado dos veces. Por eso la inscripción del frente todavía nombra a Agripa. La cúpula estaba cubierta de tejas de bronce dorado, que el emperador bizantino Constante II se llevó en 663, y delante se abría una plaza larga rodeada de pórticos; se subía al templo por escalones, porque el suelo estaba más bajo que hoy. Las 16 columnas del pórtico son de granito egipcio, cada una de una sola pieza. En 1625 el papa Urbano VIII Barberini quitó el bronce del techo del pórtico, de ahí el dicho «lo que no hicieron los bárbaros, lo hicieron los Barberini». Hoy delante está la fuente de Giacomo della Porta (1575), con un obelisco egipcio agregado en 1711.",
+          "en": "This is how it looked around 125, when Hadrian finished rebuilding it on the site of Agrippa's temple (27-25 BC), which had burned down twice. That is why the inscription on the front still names Agrippa. The dome was covered with gilded bronze tiles, which the Byzantine emperor Constans II took away in 663, and in front lay a long square lined with porticoes; you climbed steps to the temple, because the ground was lower than today. The 16 columns of the portico are Egyptian granite, each one a single piece. In 1625 Pope Urban VIII Barberini removed the bronze from the portico ceiling, hence the saying \"what the barbarians did not do, the Barberini did\". Today the fountain by Giacomo della Porta (1575) stands in front, with an Egyptian obelisk added in 1711.",
+          "it": "Così appariva intorno al 125, quando Adriano finì di ricostruirlo sul luogo del tempio di Agrippa (27-25 a.C.), bruciato due volte. Per questo l'iscrizione sulla facciata nomina ancora Agrippa. La cupola era coperta di tegole di bronzo dorato, che l'imperatore bizantino Costante II portò via nel 663, e davanti si apriva una lunga piazza circondata da portici; si saliva al tempio per alcuni gradini, perché il suolo era più basso di oggi. Le 16 colonne del pronao sono di granito egiziano, ognuna di un solo pezzo. Nel 1625 papa Urbano VIII Barberini tolse il bronzo dal soffitto del pronao, da cui il detto «quod non fecerunt barbari, fecerunt Barberini». Oggi davanti c'è la fontana di Giacomo della Porta (1575), con un obelisco egizio aggiunto nel 1711."
+        }
+      },
+      {
+        "label": {
+          "es": "Bajo la cúpula",
+          "en": "Under the dome",
+          "it": "Sotto la cupola"
+        },
+        "today": "./assets/images/splendor/panteon-hoy-interior.webp?v=1",
+        "then": "./assets/images/splendor/panteon-125-interior.webp?v=1",
+        "text": {
+          "es": "La cúpula mide 43,3 metros de diámetro, lo mismo que la altura hasta el piso: adentro cabría una esfera perfecta. Sigue siendo la cúpula de hormigón sin armar más grande del mundo; hacia arriba el hormigón lleva piedra pómez para pesar menos. La única luz entra por el óculo, de casi 9 metros, y un círculo de sol recorre las paredes a lo largo del día; cuando llueve, el agua sale por agujeros del piso. Se cree que en los nichos había estatuas de dioses, y es posible que los casetones tuvieran rosetas de bronce dorado. En 609 se convirtió en la iglesia de Santa María de los Mártires, y eso lo salvó. Hoy guarda la tumba de Rafael (1520) y las de los reyes Víctor Manuel II y Humberto I.",
+          "en": "The dome is 43.3 metres across, the same as its height above the floor: a perfect sphere would fit inside. It is still the largest unreinforced concrete dome in the world; towards the top the concrete is mixed with pumice to make it lighter. The only light comes through the oculus, almost 9 metres wide, and a disc of sunlight moves across the walls during the day; when it rains, the water drains through holes in the floor. The niches are believed to have held statues of the gods, and the coffers may have had gilded bronze rosettes. In 609 it became the church of Santa Maria ad Martyres, which saved it. Today it holds the tomb of Raphael (1520) and those of the kings Victor Emmanuel II and Umberto I.",
+          "it": "La cupola misura 43,3 metri di diametro, quanto l'altezza dal pavimento: dentro ci starebbe una sfera perfetta. È ancora la più grande cupola in calcestruzzo non armato del mondo; verso l'alto il calcestruzzo contiene pomice per pesare meno. L'unica luce entra dall'oculo, largo quasi 9 metri, e un disco di sole percorre le pareti durante il giorno; quando piove, l'acqua esce da fori nel pavimento. Si ritiene che nelle nicchie ci fossero statue di dèi, e forse i lacunari avevano rosette di bronzo dorato. Nel 609 divenne la chiesa di Santa Maria ad Martyres, e questo lo salvò. Oggi custodisce la tomba di Raffaello (1520) e quelle dei re Vittorio Emanuele II e Umberto I."
+        }
+      }
+    ]
   }
 };

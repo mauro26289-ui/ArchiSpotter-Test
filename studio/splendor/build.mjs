@@ -32,7 +32,7 @@ await page.waitForFunction(() => window.ready, null, {timeout: 60000});
 
 fs.mkdirSync(path.join(app, 'images/splendor'), {recursive: true});
 fs.mkdirSync(path.join(app, 'models'), {recursive: true});
-const MONUMENTS = {coliseo: {then: '80', scale: 1 / 400}, partenon: {then: '400', scale: 1 / 150}};
+const MONUMENTS = {coliseo: {then: '80', scale: 1 / 400}, partenon: {then: '400', scale: 1 / 150}, panteon: {then: '125', scale: 1 / 150}};
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(MONUMENTS);
 for (const monument of names) {
   const M = MONUMENTS[monument];

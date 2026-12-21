@@ -8,7 +8,8 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
-const KIND = {stone: 1, stone2: 1, brick: 2, sand: 3, ground: 4, paving: 5, marble: 6, wood: 7, road: 8, pit: 9, leaf: 10, bronze: 11, rock: 12, plateau: 14, pmarble: 13, gold: 11};
+const KIND = {stone: 1, stone2: 1, brick: 2, sand: 3, ground: 4, paving: 5, marble: 6, wood: 7, road: 8, pit: 9, leaf: 10, bronze: 11, rock: 12, plateau: 14, pmarble: 13, gold: 11,
+  pfloor: 15, coffer: 16, domeskin: 17, granite: 18, granite2: 18, porphyry: 18, stucco: 16, giallo: 6, tile: 19};
 
 const NOISE = /* glsl */`
 float hash31(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -88,6 +89,32 @@ vec3 pattern(vec3 p, vec3 n){
     vec3 patina=mix(vec3(1.0),vec3(1.02,0.9,0.72),smoothstep(0.3,0.7,fbm(p*0.35+1.0)));
     c*=mix(vec3(1.0),patina*(0.8+0.25*fine),uWear);
     c*=mix(1.0,0.72+0.28*smoothstep(0.0,3.0,p.y),uWear);
+  } else if(uKind==15){                           // Pantheon floor: squares and circles of porphyry, granite and giallo antico
+    vec2 q=p.xz/2.45, cell=floor(q), f=fract(q)-0.5;
+    float checker=mod(cell.x+cell.y,2.0), alt=mod(cell.x,2.0);
+    vec3 giallo=vec3(0.95,0.84,0.62), porph=vec3(0.66,0.36,0.33), gran=vec3(0.66,0.65,0.63), pav=vec3(1.0,0.97,0.94);
+    float inner=checker>0.5?step(length(f),0.34):step(max(abs(f.x),abs(f.y)),0.3);
+    vec3 mid=checker>0.5?mix(porph,gran,alt):mix(pav,porph,alt);
+    c=mix(checker>0.5?pav:giallo,mid,inner);
+    c*=mix(0.78,1.0,line(q.x,0.012)*line(q.y,0.012))*(0.92+0.12*fine);
+    c*=mix(1.0,0.88+0.12*mottle,uWear);
+  } else if(uKind==16){                           // concrete and stucco: fine grain, stains when old
+    c=vec3(0.94+0.08*fine)*(0.92+0.12*mottle);
+    c*=mix(1.0,0.78+0.22*smoothstep(0.3,0.75,fbm(p*0.12+4.0)),uWear);
+  } else if(uKind==17){                           // dome sheets (lead today, gilded bronze tiles then): seams
+    float ang=atan(p.z,p.x)*length(p.xz);
+    c=vec3(0.9+0.14*fine)*mix(0.72,1.0,line(ang/1.4,0.03)*line(p.y/1.8,0.03));
+    c*=mix(1.0,0.82+0.25*mottle,uWear);
+  } else if(uKind==18){                           // granite and porphyry: speckled, polished
+    float sp=hash31(floor(p*28.0));
+    c=vec3(0.82+0.32*sp)*(0.94+0.1*mottle);
+    c*=mix(1.0,0.85+0.15*fbm(vec3(p.x,p.y*0.2,p.z)*0.8),uWear);
+  } else if(uKind==19){                           // roof tiles: rows of cover tiles running down the slope
+    vec2 h=n.xz; float across=length(h)>0.05?dot(p.xz,normalize(vec2(-h.y,h.x))):p.x;
+    float down=length(h)>0.05?dot(p.xz,normalize(h)):p.z;
+    float ridge=0.5+0.5*cos(across*6.2832/0.42);
+    c=vec3(0.78+0.3*ridge)*(0.9+0.14*hash31(floor(vec3(across/0.42,down/0.5,1.0))))*(0.88+0.2*mottle);
+    c*=mix(0.8,1.0,line(down/0.5,0.08));
   }
   return c;
 }`;
@@ -113,7 +140,7 @@ export function texturize(group, wear) {
   });
 }
 
-export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv = false, nosky = false, shadow = 260} = {}) {
+export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv = false, nosky = false, shadow = 260, env = 0.55} = {}) {
   const sky = new Sky(); sky.scale.setScalar(20000);
   const u = sky.material.uniforms;
   u.turbidity.value = 3; u.rayleigh.value = 2.2; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.82;
@@ -136,7 +163,7 @@ export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv
   scene.environment = pmrem.fromEquirectangular(tex).texture;
   if (!nosky) scene.background = tex;
   scene.backgroundIntensity = 1.0;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = env;
   }
   scene.fog = new THREE.Fog(0xd9dcd8, 420, 1500);
   const light = new THREE.DirectionalLight(0xffe2bd, 3.4);
