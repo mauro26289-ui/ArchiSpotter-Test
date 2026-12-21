@@ -39,7 +39,7 @@ await page.waitForTimeout(300);
 const pause = ms => page.waitForTimeout(ms);
 const run = async fn => { await page.evaluate(fn); await pause(350); };
 const tap = async selector => run(new Function(`document.querySelector(${JSON.stringify(selector)}).click();`));
-const pick = async label => run(new Function(`[...document.querySelectorAll('#travel-preview button')].find(b => b.textContent.replace(' ›','').trim() === ${JSON.stringify(label)})?.click();`));
+const pick = async label => run(new Function(`[...document.querySelectorAll('#travel-preview button')].find(b => (b.dataset.name || b.textContent.replace(' ›','').trim()) === ${JSON.stringify(label)})?.click();`));
 const systemBack = async () => {
   await page.goBack({waitUntil: 'commit'}).catch(() => {}); await pause(450);
   if (!page.url().startsWith(base)) { console.error('ERROR: the system back left the app instead of going back one screen'); process.exit(1); }
@@ -65,6 +65,17 @@ const expect = async (label, want) => {
 // Food guide: one level per tap, back by the top button, the system back and the swipe; starts again after closing.
 await tap('[data-travel="food"]');
 await expect('Food guide opened', {tab: 'travel', food: 0, back: '← Volver al inicio'});
+{
+  const start = await page.evaluate(() => ({today: document.querySelector('#travel-preview .food-today .food-today-name')?.textContent,
+    cards: [...document.querySelectorAll('#travel-preview .food-cards .food-card')].map(b => ({name: b.dataset.name, meta: b.querySelector('.food-card-meta')?.textContent, img: !!b.querySelector('img')}))}));
+  if (!start.today) errors.push('The food guide has no dish of the day');
+  if (start.cards.length < 10 || start.cards.some(c => !c.img || !/\d+ ciudad(es)? · \d+ platos?/.test(c.meta || ''))) errors.push(`Food country cards: ${JSON.stringify(start.cards.slice(0, 3))}`);
+  await tap('#travel-preview .food-today');
+  const opened = await page.evaluate(() => document.querySelector('#travel-preview .food-dish.is-open strong')?.textContent);
+  if (opened !== start.today) errors.push(`The dish of the day opened ${opened}, expected ${start.today}`);
+  await tap('#travel-preview-close'); await tap('#travel-preview-close');
+}
+await expect('Food guide back at the start', {tab: 'travel', food: 0});
 await pick('Italia'); await pick('Roma');
 await expect('Food guide city', {food: 2, back: '← Volver a ciudades'});
 // Dish rows: category chips and the search box filter them; a tap opens one (sources and credit inside).

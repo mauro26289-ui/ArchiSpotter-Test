@@ -16,9 +16,46 @@ function render(host,lang,reveal){
  backAction=function(){if(selectedCity&&returnTo){var r=returnTo;returnTo=null;selectedCity='';selectedCountry='';r.fn();return;}if(selectedCity)selectedCity='';else if(selectedCountry)selectedCountry='';else return;refresh();if(reveal)reveal(document.getElementById('travel-preview'));};
  function button(label,fn,parent){var b=add('button',label,parent,'food-choice');b.type='button';b.onclick=fn;return b;}
  function countryName(code){return (names[code]||[code,code,code])[i]||code;}
- if(!selectedCountry){add('p',['Selecciona un país y descubre sus sabores, platos típicos y tradiciones culinarias.','Choose a country and discover its flavours, traditional dishes and culinary heritage.','Scegli un paese e scopri i suoi sapori, piatti tipici e tradizioni culinarie.'][i],root,'food-intro');var list=add('div','',root,'food-choices');Object.keys(data).filter(function(c){return data[c].length;}).forEach(function(c){button(countryName(c)+' ›',function(){selectedCountry=c;selectedCity='';refresh();},list);});return;}
+ /* Start screen: dish of the day, the cities of the saved trip, and a photo card per country. */
+ var foodCatalog=window.ArchiSpotterFoodCatalog||{};
+ function dishesOf(key){var e=foodCatalog[key];if(!e)return [];var out=[];e.groups.forEach(function(g,j){g.forEach(function(d,k){var n=e.variableGroups?out.length:j*5+k;out.push({key:key,name:d,photo:(e.photos||[])[n],text:((e.descriptions||[])[n]||[])[i]||''});});});return out;}
+ function cityLabel(code,city){var c=(data[code]||[]).find(function(x){return x[0]===city;});return c?c[i]:city;}
+ function local(d){return d.photo&&d.photo.src&&d.photo.src.indexOf('./')===0;}
+ var ICONIC={it:'Ossobuco',es:'Churros con chocolate',fr:'Croissant',gr:'Souvlaki',gb:'Fish and Chips',ar:'Asado',at:'Wiener Schnitzel',pt:'Pastéis de Nata',de:'Currywurst',cz:'Svíčková na smetaně',hu:'Gulyás',ch:'Fondue moitié-moitié'};
+ var todayName='';
+ function cover(list,prefer){var withPhoto=list.filter(function(d){return d.photo&&d.photo.src&&d.name!==todayName;});return withPhoto.find(function(d){return d.name===prefer;})||withPhoto.find(local)||withPhoto[0]||null;}
+ function photoCard(parent,name,meta,dish,onclick,cls){var b=add('button','',parent,'food-choice food-card'+(cls?' '+cls:''));b.type='button';b.dataset.name=name;var pic=add('span','',b,'food-card-photo');if(dish&&dish.photo&&dish.photo.src){var img=add('img','',pic);img.src=dish.photo.src;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=function(){img.remove();};}add('span',name,b,'food-card-name');if(meta)add('span',meta,b,'food-card-meta');b.onclick=onclick;return b;}
+ function plural(n,one,many){return n+' '+(n===1?one:many);}
+ var W={city:[['ciudad','ciudades'],['city','cities'],['città','città']][i],dish:[['plato','platos'],['dish','dishes'],['piatto','piatti']][i]};
+ function openCity(code,city,dish){selectedCountry=code;selectedCity=city;focusDish=dish||'';refresh();if(reveal)reveal(document.getElementById('travel-preview'));}
+ if(!selectedCountry){
+  var all=[];Object.keys(foodCatalog).forEach(function(k){dishesOf(k).forEach(function(d){if(d.photo&&d.photo.src&&d.text)all.push(d);});});
+  if(all.length){
+   var now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5),today=all[(day*7919)%all.length];
+   todayName=today.name;var tcode=today.key.split('|')[0],tcity=today.key.slice(tcode.length+1);
+   var hero=add('button','',root,'food-today');hero.type='button';hero.dataset.name=today.name;
+   var hp=add('span','',hero,'food-today-photo');var himg=add('img','',hp);himg.src=today.photo.src;himg.alt='';himg.onerror=function(){himg.remove();};
+   var ht=add('span','',hero,'food-today-text');add('span',['Plato del día','Dish of the day','Piatto del giorno'][i],ht,'food-today-kicker');add('span',today.name,ht,'food-today-name');add('span',today.text,ht,'food-today-desc');add('span',['Pruébalo en ','Try it in ','Assaggialo a '][i]+cityLabel(tcode,tcity)+' ›',ht,'food-today-go');
+   hero.onclick=function(){openCity(tcode,tcity,today.name);};
+  }
+  var plan=null;try{plan=JSON.parse(localStorage.getItem('archispotter_preview_itinerary')||'null');}catch(e){}
+  var tripCities=(plan&&Array.isArray(plan.cities)?plan.cities:[]).filter(function(c){return c&&foodCatalog[c.country+'|'+c.city];});
+  if(tripCities.length){
+   var trip=add('section','',root,'food-trip');add('h5',['Para tu viaje','For your trip','Per il tuo viaggio'][i],trip);
+   var row=add('div','',trip,'food-trip-row');
+   tripCities.forEach(function(c){var list=dishesOf(c.country+'|'+c.city);photoCard(row,cityLabel(c.country,c.city),plural(list.length,W.dish[0],W.dish[1]),cover(list,''),function(){openCity(c.country,c.city);},'is-small');});
+  }
+  add('h5',['Elige un país','Choose a country','Scegli un paese'][i],root,'food-section-title');
+  var list=add('div','',root,'food-choices food-cards');
+  Object.keys(data).filter(function(c){return data[c].length;}).forEach(function(c){
+   var keys=data[c].map(function(x){return c+'|'+x[0];}).filter(function(k){return foodCatalog[k];});
+   var dishes=[].concat.apply([],keys.map(dishesOf));
+   photoCard(list,countryName(c),keys.length?plural(keys.length,W.city[0],W.city[1])+' · '+plural(dishes.length,W.dish[0],W.dish[1]):w[9],cover(dishes,ICONIC[c]),function(){selectedCountry=c;selectedCity='';refresh();});
+  });
+  return;
+ }
 
- if(!selectedCity){add('h4',countryName(selectedCountry)+' · '+w[1]);var grid=add('div','',root,'food-choices');(data[selectedCountry]||[]).forEach(function(c){button(c[i]+' ›',function(){selectedCity=c[0];refresh();},grid);});return;}
+ if(!selectedCity){add('h4',countryName(selectedCountry)+' · '+w[1]);var grid=add('div','',root,'food-choices food-cards');(data[selectedCountry]||[]).forEach(function(c){var dl=dishesOf(selectedCountry+'|'+c[0]);photoCard(grid,c[i],dl.length?plural(dl.length,W.dish[0],W.dish[1]):w[9],cover(dl,''),function(){selectedCity=c[0];refresh();});});return;}
 
  var city=(data[selectedCountry]||[]).find(function(c){return c[0]===selectedCity;});
  if(!city){selectedCity='';refresh();return;}
