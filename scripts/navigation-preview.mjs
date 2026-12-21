@@ -13,7 +13,7 @@ try { ({chromium, devices} = require('playwright')); } catch { ({chromium, devic
 
 const root = path.resolve(process.argv[2] || 'preview');
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.jpg': 'image/jpeg',
-  '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json'};
+  '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.glb': 'model/gltf-binary'};
 const server = http.createServer((req, res) => {
   let name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (name.endsWith('/')) name += 'index.html';
@@ -154,6 +154,34 @@ await expect('Monument opened from the country', {explore: 'monument-detail'});
 await systemBack(); await expect('System back from a monument', {explore: 'country-detail', top});
 await systemBack(); await expect('System back from a country', {explore: 'country-overview'});
 
+// "Esplendor": only for monuments with a reconstruction; opens over the monument and the system back closes it.
+await tap('[data-country="it"]');
+{
+  const open = name => run(new Function(`[...document.querySelectorAll('#country-cities .landmark-card')].find(c => c.querySelector('h4')?.textContent === ${JSON.stringify(name)})?.click();`));
+  await open('Fontana di Trevi');
+  if (await page.evaluate(() => !document.getElementById('monument-splendor').hidden)) errors.push('The splendor button shows on a monument without reconstruction');
+  await systemBack();
+  await open('Coliseo');
+  await expect('Coliseo opened', {explore: 'monument-detail'});
+  if (await page.evaluate(() => document.getElementById('monument-splendor').hidden)) errors.push('The Coliseo has no splendor button');
+  await tap('#monument-splendor');
+  const view = await page.evaluate(() => ({open: !document.getElementById('splendor-view').hidden, tabs: document.querySelectorAll('.splendor-tabs button').length,
+    then: document.querySelector('.splendor-then')?.getAttribute('src'), text: document.querySelector('.splendor-text')?.textContent.length || 0}));
+  if (!view.open || view.tabs !== 2 || !/coliseo-80-exterior/.test(view.then || '') || view.text < 100) errors.push(`Splendor screen: ${JSON.stringify(view)}`);
+  const box = await page.locator('.splendor-compare').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.85, box.y + box.height / 2, {steps: 4}); await page.mouse.up();
+  const split = await page.evaluate(() => parseInt(document.querySelector('.splendor-compare').style.getPropertyValue('--split'), 10));
+  if (!(split > 75)) errors.push(`Dragging the comparison moved it to ${split}%`);
+  await tap('.splendor-tabs button:nth-child(2)');
+  if (!/coliseo-80-interior/.test(await page.evaluate(() => document.querySelector('.splendor-then').getAttribute('src')))) errors.push('The second splendor view did not change the pictures');
+  await systemBack();
+  if (await page.evaluate(() => !document.getElementById('splendor-view').hidden)) errors.push('The system back did not close the splendor screen');
+  await expect('Back from the splendor screen', {explore: 'monument-detail'});
+  await systemBack(); await systemBack();
+  await expect('Back home after the splendor screen', {explore: 'country-overview'});
+}
+
 // Tabs keep their place; tapping the current tab goes to its start; the system back returns to Explore.
 await tap('[data-country="fr"]');
 await run(() => document.querySelector('#country-cities .city-open').click());
@@ -176,7 +204,7 @@ const credits = await page.evaluate(() => {
   const want = count(window.ArchiSpotterPhotoPairs) + (window.ArchiSpotterSplash || []).length + Object.keys(window.ArchiSpotterCityCovers || {}).length + Object.keys(window.ArchiSpotterCountryCovers || {}).length +
     Object.values(window.ArchiSpotterMonumentCatalog || {}).filter(e => e.countryPhoto).length + food;
   const lines = [...document.querySelectorAll('#settings-page .info-list li')];
-  return {want, got: lines.length - 3, empty: lines.filter(li => !li.textContent.replace(/[·\s]/g, '')).length};
+  return {want, got: lines.length - 6 /* fonts and programs */, empty: lines.filter(li => !li.textContent.replace(/[·\s]/g, '')).length};
 });
 if (credits.got !== credits.want) errors.push(`Credits list ${credits.got} photos, the app carries ${credits.want}`);
 if (credits.empty) errors.push(`${credits.empty} empty credit lines`);

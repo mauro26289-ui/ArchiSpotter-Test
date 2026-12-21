@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body style="margin:0">
+<script type="module">
+import * as THREE from 'three';
+import {build} from './colosseum.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {USDZExporter} from './USDZExporter4.js';
+const VIEWS={
+  aerial:{pos:[95,150,245],look:[0,4,-12],fov:38},
+  inside:{pos:[-72,30,6],look:[40,8,-2],fov:66},
+};
+function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+window.render=async function(variant,view,w,h){
+  const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(w,h);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+  document.body.innerHTML='';document.body.appendChild(r.domElement);
+  const s=new THREE.Scene();s.background=sky();s.fog=new THREE.Fog(0xdfe3e0,350,1100);
+  if(variant.endsWith('-lite')){const g=build(variant.slice(0,-5),{lite:true});g.children.forEach(m=>m.material.side=THREE.FrontSide);s.add(g);}else s.add(build(variant,{crowd:true}));
+  s.add(new THREE.HemisphereLight(0xe6e4dc,0x6b5a40,1.15));
+  const sun=new THREE.DirectionalLight(0xfff1dc,2.6);sun.position.set(160,230,190);sun.castShadow=true;
+  Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:10,far:700});sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.4;
+  s.add(sun);
+  const v=VIEWS[view],cam=new THREE.PerspectiveCamera(v.fov,w/h,1,3000);cam.position.set(...v.pos);cam.lookAt(...v.look);
+  r.render(s,cam);
+  let tris=0;s.traverse(o=>{if(o.isMesh)tris+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;});
+  return {url:r.domElement.toDataURL('image/webp',0.86),tris};
+};
+window.exportModel=async function(variant,scale){
+  const g=build(variant,{lite:true});g.remove(g.getObjectByName('ground'));g.scale.setScalar(scale);
+  const s=new THREE.Scene();s.add(g);
+  let tris=0;g.children.forEach(m=>tris+=m.geometry.index.count/3);console.log('lite tris',tris);
+  const glb=await new GLTFExporter().parseAsync(s,{binary:true});
+  g.children.forEach(m=>m.material.side=THREE.FrontSide);
+  const usdz=await new USDZExporter().parseAsync(s);
+  const b64=u=>{let str='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=32768)str+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(str);};
+  return {glb:b64(glb),usdz:b64(usdz)};
+};
+window.ready=true;
+</script></body></html>

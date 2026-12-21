@@ -37,7 +37,10 @@ window.ArchiSpotterInfo = (function () {
   var SOFTWARE = [
     ['Fraunces', 'The Fraunces Project Authors', 'SIL Open Font License 1.1', 'https://openfontlicense.org'],
     ['Inter', 'The Inter Project Authors', 'SIL Open Font License 1.1', 'https://openfontlicense.org'],
-    ['Leaflet 1.9.4', 'Volodymyr Agafonkin', 'BSD 2-Clause', 'https://github.com/Leaflet/Leaflet/blob/main/LICENSE']
+    ['Leaflet 1.9.4', 'Volodymyr Agafonkin', 'BSD 2-Clause', 'https://github.com/Leaflet/Leaflet/blob/main/LICENSE'],
+    ['model-viewer 4.4', 'Google LLC', 'Apache License 2.0', 'https://github.com/google/model-viewer/blob/master/LICENSE'],
+    ['three.js', 'three.js authors', 'MIT', 'https://github.com/mrdoob/three.js/blob/dev/LICENSE'],
+    ['Lit', 'Google LLC', 'BSD 3-Clause', 'https://github.com/lit/lit/blob/main/LICENSE']
   ];
   function lang() { return T[document.documentElement.lang] ? document.documentElement.lang : 'es'; }
   function el(tag, text, cls, parent) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; if (parent) parent.append(e); return e; }
