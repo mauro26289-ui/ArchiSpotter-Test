@@ -173,6 +173,13 @@ await tap('[data-country="it"]');
   await page.mouse.move(box.x + box.width * 0.85, box.y + box.height / 2, {steps: 4}); await page.mouse.up();
   const split = await page.evaluate(() => parseInt(document.querySelector('.splendor-compare').style.getPropertyValue('--split'), 10));
   if (!(split > 75)) errors.push(`Dragging the comparison moved it to ${split}%`);
+  // full screen: the comparison fills the screen and the system back leaves full screen, not the splendor screen
+  await tap('.splendor-full-open');
+  const full = await page.locator('.splendor-compare').boundingBox();
+  if (!(full && full.width >= 380)) errors.push(`Full screen comparison is ${JSON.stringify(full)}`);
+  await systemBack();
+  if (await page.evaluate(() => document.getElementById('splendor-view').classList.contains('is-full') || document.getElementById('splendor-view').hidden))
+    errors.push('The system back from full screen did not return to the splendor screen');
   await tap('.splendor-tabs button:nth-child(2)');
   if (!/coliseo-80-interior/.test(await page.evaluate(() => document.querySelector('.splendor-then').getAttribute('src')))) errors.push('The second splendor view did not change the pictures');
   await systemBack();
