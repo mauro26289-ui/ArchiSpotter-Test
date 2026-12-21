@@ -14,7 +14,7 @@ const MONUMENTS={
     exterior:{pos:[-62,66,252],look:[-30,14,-20],fov:42},
     interior:{pos:[-72,30,6],look:[40,8,-2],fov:66}}},
   partenon:{build:parthenon.build,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:305,shadow:130},views:{
-    exterior:{pos:[-128,50,-84],look:[-10,2,-6],fov:38},
+    exterior:{pos:[-92,36,-66],look:[-4,4,-4],fov:38},
     interior:{pos:[21,5.5,0],look:[-2,8.2,0],fov:66}}},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
