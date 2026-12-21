@@ -371,6 +371,26 @@ try {
   if (!(await fresh.evaluate(() => location.pathname.endsWith('index.html') || location.pathname.endsWith('/')))) errors.push('Quick taps left the app');
 } catch (e) { errors.push(`Quick taps left the app: ${e.message.split('\n')[0]}`); }
 
+// Ajustes > Enviar comentarios: an email to Dimmi that says where the tester was before Ajustes.
+{
+  const fb = await context.newPage();
+  await fb.goto(base + 'index.html');
+  await fb.waitForFunction(() => document.body.classList.contains('is-in-app'), null, {timeout: 15000});
+  const step = async fn => { await fb.evaluate(fn); await fb.waitForTimeout(350); };
+  await step(() => document.querySelector('[data-country="it"]').click());
+  await step(() => [...document.querySelectorAll('#country-cities .landmark-card')].find(c => c.querySelector('h4')?.textContent === 'Panteón de Agripa')?.click());
+  await step(() => document.getElementById('monument-splendor').click());
+  await step(() => document.querySelector('[data-tab="settings"]').click());
+  const mail = await fb.evaluate(() => ({shown: !!document.getElementById('feedback-link')?.offsetParent,
+    label: document.getElementById('feedback-link')?.textContent, url: window.ArchiSpotterFeedback?.url() || ''}));
+  const body = decodeURIComponent(mail.url.split('&body=')[1] || '');
+  if (!mail.shown || mail.label !== 'Enviar comentarios ›') errors.push(`Feedback button in Ajustes: ${JSON.stringify(mail)}`);
+  if (!mail.url.startsWith('mailto:contact.dimmi.dev@gmail.com?subject=')) errors.push(`Feedback email address: ${mail.url.slice(0, 60)}`);
+  if (!/Pantalla: Monumento · Panteón de Agripa · Esplendor/.test(body) || !/Versión: Dimmi/.test(body) || !/Dispositivo: iPhone/.test(body))
+    errors.push(`Feedback email body: ${JSON.stringify(body)}`);
+  await fb.close();
+}
+
 await browser.close();
 server.close();
 for (const e of errors) console.error('ERROR:', e);

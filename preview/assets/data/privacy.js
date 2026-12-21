@@ -3,7 +3,7 @@
    `contact` is the address for privacy questions; the line is left out while it is empty. */
 window.ArchiSpotterPrivacy = {
   updated: '2026-12-20',
-  contact: 'contact-dimmi@gmail.com',
+  contact: 'contact.dimmi.dev@gmail.com',
   es: {
     title: 'Política de privacidad',
     updatedLabel: 'Última actualización',
