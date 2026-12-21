@@ -171,5 +171,53 @@ window.ArchiSpotterSplendorData = {
         }
       }
     ]
+  },
+  "Templo de Zeus Olímpico": {
+    "year": {
+      "es": "Hacia el 132 d. C.",
+      "en": "Around AD 132",
+      "it": "Intorno al 132 d.C."
+    },
+    "model": {
+      "glb": "./assets/models/zeus.glb",
+      "orbit": "-55deg 68deg auto",
+      "exposure": "0.9",
+      "usdz": "./assets/models/zeus.usdz",
+      "scale": {
+        "es": "Escala 1:200, unos 60 cm de largo",
+        "en": "Scale 1:200, about 60 cm long",
+        "it": "Scala 1:200, circa 60 cm di lunghezza"
+      }
+    },
+    "views": [
+      {
+        "label": {
+          "es": "Exterior",
+          "en": "Outside",
+          "it": "Esterno"
+        },
+        "today": "./assets/images/splendor/zeus-hoy-exterior.webp?v=1",
+        "then": "./assets/images/splendor/zeus-132-exterior.webp?v=1",
+        "text": {
+          "es": "Así se veía hacia el 132, cuando el emperador Adriano lo inauguró. Fue la obra más larga de Atenas: la empezaron los hijos del tirano Pisístrato hacia el 520 a. C., quedó abandonada, el rey Antíoco IV de Siria la retomó en el 174 a. C. con columnas corintias de mármol y Adriano la terminó unos 650 años después de empezada. Con unos 108 por 41 metros, fue el templo más grande de Grecia. Lo rodeaba un recinto amurallado lleno de estatuas de Adriano, regaladas por las ciudades del Imperio. Probablemente quedó dañado en la invasión de los hérulos, en 267, y después se usó como cantera. Hoy quedan 15 columnas en pie; una decimosexta cayó en una tormenta en 1852 y sigue en el suelo.",
+          "en": "This is how it looked around 132, when Emperor Hadrian dedicated it. It was the longest building project in Athens: the sons of the tyrant Peisistratos began it around 520 BC, it was abandoned, King Antiochus IV of Syria resumed it in 174 BC with Corinthian marble columns, and Hadrian finished it some 650 years after it was begun. At about 108 by 41 metres it was the largest temple in Greece. It stood in a walled precinct full of statues of Hadrian, gifts from the cities of the Empire. It was probably damaged in the Herulian invasion of 267 and later used as a quarry. Today 15 columns stand; a sixteenth fell in a storm in 1852 and still lies on the ground.",
+          "it": "Così appariva intorno al 132, quando l'imperatore Adriano lo inaugurò. Fu il cantiere più lungo di Atene: lo iniziarono i figli del tiranno Pisistrato verso il 520 a.C., fu abbandonato, il re Antioco IV di Siria lo riprese nel 174 a.C. con colonne corinzie di marmo e Adriano lo terminò circa 650 anni dopo l'inizio. Con circa 108 metri per 41 fu il tempio più grande della Grecia. Lo circondava un recinto murato pieno di statue di Adriano, donate dalle città dell'Impero. Probabilmente fu danneggiato durante l'invasione degli Eruli, nel 267, e poi usato come cava. Oggi restano in piedi 15 colonne; una sedicesima cadde durante una tempesta nel 1852 ed è ancora a terra."
+        }
+      },
+      {
+        "label": {
+          "es": "Entre las columnas",
+          "en": "Among the columns",
+          "it": "Tra le colonne"
+        },
+        "today": "./assets/images/splendor/zeus-hoy-interior.webp?v=1",
+        "then": "./assets/images/splendor/zeus-132-interior.webp?v=1",
+        "text": {
+          "es": "Las 104 columnas corintias medían unos 17 metros de alto y casi 2 de diámetro en la base. Rodeaban el templo en doble fila a los lados y en triple fila en los frentes, como un bosque de mármol del monte Pentélico. Adentro, Adriano hizo poner una gran estatua de Zeus de oro y marfil y otra suya. Según Plinio, en el 86 a. C. el general romano Sila se llevó a Roma columnas del templo inconcluso para el templo de Júpiter en el Capitolio. Hoy, desde el mismo lugar, se ven las columnas del rincón sureste, que todavía sostienen parte del arquitrabe, y a lo lejos las dos que quedan sobre el lado sur.",
+          "en": "The 104 Corinthian columns were about 17 metres tall and almost 2 metres across at the base. They surrounded the temple in a double row along the sides and a triple row across the ends, like a forest of marble from Mount Pentelicus. Inside, Hadrian set up a great statue of Zeus in gold and ivory and one of himself. According to Pliny, in 86 BC the Roman general Sulla took columns from the unfinished temple to Rome for the Temple of Jupiter on the Capitol. Today, from the same spot, you see the columns of the south-east corner, which still carry part of the architrave, and in the distance the two left on the south side.",
+          "it": "Le 104 colonne corinzie erano alte circa 17 metri e larghe quasi 2 alla base. Circondavano il tempio in doppia fila sui lati e in tripla fila sulle fronti, come una foresta di marmo del monte Pentelico. Dentro, Adriano fece collocare una grande statua di Zeus d'oro e d'avorio e una propria. Secondo Plinio, nell'86 a.C. il generale romano Silla portò a Roma colonne del tempio incompiuto per il tempio di Giove sul Campidoglio. Oggi, dallo stesso punto, si vedono le colonne dell'angolo sud-est, che reggono ancora parte dell'architrave, e in lontananza le due rimaste sul lato sud."
+        }
+      }
+    ]
   }
 };

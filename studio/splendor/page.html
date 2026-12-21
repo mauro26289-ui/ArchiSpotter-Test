@@ -7,6 +7,7 @@ import * as colosseum from './colosseum.js';
 import * as parthenon from './parthenon.js';
 import * as pantheon from './pantheon.js';
 import * as forum from './forum.js';
+import * as zeus from './zeus.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {USDZExporter} from './USDZExporter4.js';
 import {texturize, sceneLook, draw} from './look.js';
@@ -24,6 +25,9 @@ const MONUMENTS={
   foro:{build:forum.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:36,azimuth:300,shadow:220},views:{
     exterior:{pos:[-112,58,-20],look:[60,0,10],fov:46},
     interior:{pos:[25,1.7,8],look:[-80,9,6],fov:62,sun:{elevation:35,azimuth:60,shadow:120}}}},
+  zeus:{build:zeus.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:60,shadow:160},views:{
+    exterior:{pos:[96,15,58],look:[-30,13,-18],fov:50},
+    interior:{pos:[49,3.9,16.1],look:[-60,13,16.1],fov:64}}},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 window.render=async function(name,variant,view,w,h,dbg={}){
