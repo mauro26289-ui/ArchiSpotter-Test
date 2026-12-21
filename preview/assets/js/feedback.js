@@ -48,7 +48,7 @@ window.ArchiSpotterFeedback = (function () {
   }
   function url() {
     var t = T[lang()], to = (window.ArchiSpotterPrivacy && window.ArchiSpotterPrivacy.contact) || FALLBACK;
-    var channel = document.getElementById('dev-city-panel') ? 'Dimmi Dev' : 'Dimmi Beta';
+    var channel = document.getElementById('dev-city-panel') ? 'Dimmi Dev' : /\/beta\//.test(location.pathname) ? 'Dimmi Beta' : 'Dimmi';
     var date = new Date(document.lastModified), published = isNaN(date) ? '' : ' (' + date.toISOString().slice(0, 10) + ')';
     var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     var body = [t.write, '', '', '', t.data,

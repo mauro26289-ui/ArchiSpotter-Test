@@ -30,7 +30,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Build the beta and test it
         run: |
-          node scripts/build-public.mjs preview beta
+          node scripts/build-public.mjs preview beta --cache=dimmibeta
           node scripts/audit-preview.mjs beta
           node scripts/smoke-preview.mjs beta
           node scripts/offline-preview.mjs beta
