@@ -2,6 +2,7 @@ name: Preview smoke test
 # Opens every country, city, monument and food-guide city of the preview in Chromium, then checks
 # that the app opens without internet and shows a new version at once. Then builds the public app
 # (dist/public, without the developer mode), tests it the same way and keeps it as an artifact.
+# Also checks text contrast in the light and the dark theme.
 on:
   push:
     paths:
@@ -9,6 +10,8 @@ on:
       - 'scripts/smoke-preview.mjs'
       - 'scripts/offline-preview.mjs'
       - 'scripts/navigation-preview.mjs'
+      - 'scripts/contrast-preview.mjs'
+      - 'scripts/theme-tokens.py'
       - 'scripts/build-public.mjs'
       - '.github/workflows/preview-smoke.yml'
   pull_request:
@@ -18,9 +21,8 @@ on:
       - 'scripts/offline-preview.mjs'
       - 'scripts/navigation-preview.mjs'
       - 'scripts/build-public.mjs'
-      - 'scripts/offline-preview.mjs'
-      - 'scripts/navigation-preview.mjs'
-      - 'scripts/build-public.mjs'
+      - 'scripts/contrast-preview.mjs'
+      - 'scripts/theme-tokens.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,6 +45,10 @@ jobs:
         run: node scripts/offline-preview.mjs preview
       - name: Navigation test (system back, swipe, tabs)
         run: node scripts/navigation-preview.mjs preview
+      - name: Every stylesheet colour has a dark-theme value
+        run: python3 scripts/theme-tokens.py --check
+      - name: Text contrast, light and dark theme (WCAG AA)
+        run: node scripts/contrast-preview.mjs preview
       - name: Build the public app (no developer mode) and test it
         run: |
           node scripts/build-public.mjs preview dist/public
