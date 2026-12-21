@@ -245,7 +245,7 @@ const credits = await page.evaluate(() => {
   const count = obj => Object.values(obj || {}).reduce((n, list) => n + list.length, 0);
   const food = Object.values(window.ArchiSpotterFoodCatalog || {}).reduce((n, e) => n + (e.photos || []).filter(Boolean).length, 0);
   const want = count(window.ArchiSpotterPhotoPairs) + (window.ArchiSpotterSplash || []).length + Object.keys(window.ArchiSpotterCityCovers || {}).length + Object.keys(window.ArchiSpotterCountryCovers || {}).length +
-    Object.values(window.ArchiSpotterMonumentCatalog || {}).filter(e => e.countryPhoto).length + food;
+    Object.keys(window.ArchiSpotterCountryCardPhotos || {}).length + food;
   const lines = [...document.querySelectorAll('#settings-page .info-list li')];
   return {want, got: lines.length - 6 /* fonts and programs */, empty: lines.filter(li => !li.textContent.replace(/[·\s]/g, '')).length};
 });

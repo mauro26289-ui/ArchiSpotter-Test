@@ -20,7 +20,7 @@ window.ArchiSpotterDevCity = (function () {
   var POLL_MS = 15000;
   var FIND_TIMEOUT_MS = 3 * 60 * 1000;   // the run must appear within 3 minutes
   var DEPLOY_TIMEOUT_MS = 10 * 60 * 1000; // after that, offer the restart anyway
-  var DATA_FILES = ['./assets/data/food-catalog.js', './assets/data/monument-catalog.js'];
+  var DATA_FILES = ['./assets/data/content.js'];
   var pollTimer = null, clockTimer = null;
   var LOCKED = 'Ingresá con tu usuario y contraseña de desarrollador.';
 

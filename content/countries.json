@@ -232,7 +232,15 @@
    },
    "cities": [
     "cz/praga"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/cz.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Prague_%286365119737%29.jpg",
+    "artist": "Moyan Brenn from Italy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   },
   {
    "code": "hu",
@@ -248,7 +256,15 @@
    },
    "cities": [
     "hu/budapest"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/hu.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Budapest_Evening_Panorama_from_Gellert_Hill.jpg",
+    "artist": "Mgimelfarb",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [

@@ -610,14 +610,6 @@
      "stage": 1
     },
     {
-     "url": "./assets/images/monuments/own/coliseo-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
      "url": "./assets/photos/pexels/14683046.jpg",
      "file": "Pexels:14683046",
      "source": "https://www.pexels.com/photo/14683046/",
@@ -1231,28 +1223,12 @@
      "modifications": "Resized and converted to WebP"
     },
     {
-     "url": "./assets/images/monuments/own/arco-de-constantino-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
      "url": "./assets/images/monuments/manual/roma/1-2.webp",
      "source": "https://commons.wikimedia.org/wiki/File:Colosseum_and_Arch_of_Constantine_seen_from_Palatine.jpg",
      "artist": "Livioandronico2013",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
-    },
-    {
-     "url": "./assets/images/monuments/own/arco-de-constantino-2.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     }
    ],
    "ownPhotos": [
@@ -1266,7 +1242,8 @@
      "artist": "Dimmi",
      "at": 3
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "monte-palatino",
@@ -1344,7 +1321,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "circo-maximo",
@@ -1422,7 +1400,8 @@
      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "teatro-de-marcelo",
@@ -1500,7 +1479,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   }
  ]
 }

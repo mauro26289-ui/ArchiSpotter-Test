@@ -1,21 +1,22 @@
-/* Looks up once the map position of every food-guide place (preview/assets/data/food-catalog.js) and
-   writes preview/assets/data/food-places.js, so the phone never asks a geocoding service.
+/* Looks up once the map position of every food-guide place ("foodCatalog" of the cities in content/) and
+   writes it to the city's "foodPlaces", so the phone never asks a geocoding service. Then rebuilds the bundle.
    Uses OpenStreetMap Nominatim politely: one request per second, only for addresses not done yet,
    and keeps a position only if it falls inside the city's bounds.
-   Run: node scripts/food-coordinates.mjs [preview folder] */
+   Run: node scripts/food-coordinates.mjs [preview folder] (content/ is next to it) */
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
-import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {read, save} from './content/store.mjs';
 
 const preview = path.resolve(process.argv[2] || 'preview');
-const out = path.join(preview, 'assets/data/food-places.js');
-const PREFIX = 'window.ArchiSpotterFoodPlaces=';
-const ctx = {window: {}};
-vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(preview, 'assets/data/food-catalog.js'), 'utf8'), ctx);
-const catalog = ctx.window.ArchiSpotterFoodCatalog || {};
-const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8').split(PREFIX)[1].trim().replace(/;$/, '')) : {};
+const dir = path.join(path.dirname(preview), 'content');
+const content = read(dir);
+const catalog = {}, old = {}, cityOf = {};
+for (const c of content.cities) if (c.foodCatalog) {
+  const key = c.country + '|' + c.names.es;
+  catalog[key] = c.foodCatalog; old[key] = c.foodPlaces || {}; cityOf[key] = c;
+}
 const inside = (pos, b) => pos[0] > b[0] && pos[0] < b[1] && pos[1] > b[2] && pos[1] < b[3];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -40,12 +41,11 @@ for (const [key, entry] of Object.entries(catalog)) {
     else { missing.push(`${key} ${venue[0]} (${address})`); }
   }
 }
-fs.writeFileSync(out, '/* Map positions of the food-guide places, by city and address. Written by\n' +
-  '   scripts/food-coordinates.mjs from food-catalog.js; do not edit by hand. */\n' + PREFIX + JSON.stringify(places, null, 1) + ';\n');
-// New cache key in index.html, so phones load the new positions at once.
-const text = fs.readFileSync(out);
-const index = path.join(preview, 'index.html');
-const key = crypto.createHash('sha1').update(text).digest('hex').slice(0, 8);
-fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace(/food-places\.js\?v=[\w-]+/, `food-places.js?v=${key}`));
+for (const [key, city] of Object.entries(cityOf)) {
+  const before = JSON.stringify(city.foodPlaces);
+  if (places[key]) city.foodPlaces = places[key]; else delete city.foodPlaces;
+  if (JSON.stringify(city.foodPlaces) !== before) save(path.join(dir, city.id + '.json'), city);
+}
+execFileSync('node', [path.join(path.dirname(fileURLToPath(import.meta.url)), 'content/build.mjs'), dir, preview], {stdio: 'inherit'});
 for (const m of missing) console.warn('No position found:', m);
 console.log(`${Object.values(places).reduce((n, p) => n + Object.keys(p).length, 0)} places with a position, ${missing.length} without`);

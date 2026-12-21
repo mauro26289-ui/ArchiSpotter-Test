@@ -344,14 +344,6 @@
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",
      "pexelsId": 15939547
-    },
-    {
-     "url": "./assets/images/monuments/own/catedral-de-milan-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     }
    ],
    "ownPhotos": [
@@ -440,14 +432,6 @@
      "modifications": "Resized and converted to WebP"
     },
     {
-     "url": "./assets/images/monuments/own/castillo-sforzesco-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
      "url": "./assets/images/monuments/manual/milan/1-2.webp",
      "source": "https://commons.wikimedia.org/wiki/File:Veduta_della_Torre_del_Filarete_dall%27interno_del_cortile_del_Castello_Sforzesco_di_Milano.jpg",
      "artist": "Paolobon140",
@@ -462,7 +446,8 @@
      "artist": "Dimmi",
      "at": 1
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "galeria-vittorio-emanuele-ii",
@@ -539,7 +524,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "santa-maria-delle-grazie",
@@ -621,7 +607,9 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   }
- ]
+ ],
+ "foodBy": "manual"
 }

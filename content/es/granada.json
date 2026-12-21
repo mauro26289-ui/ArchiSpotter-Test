@@ -418,7 +418,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "albaicin",
@@ -500,7 +501,9 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   }
- ]
+ ],
+ "foodBy": "manual"
 }

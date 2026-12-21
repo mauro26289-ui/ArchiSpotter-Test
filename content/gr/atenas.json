@@ -814,7 +814,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "teatro-de-dioniso",
@@ -897,7 +898,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "agora-antigua",
@@ -975,7 +977,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "torre-de-los-vientos",
@@ -1053,7 +1056,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "biblioteca-de-adriano",
@@ -1131,7 +1135,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   }
  ]
 }

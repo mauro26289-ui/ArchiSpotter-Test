@@ -45,7 +45,7 @@ const saved = await page.evaluate(async () => {
   const names = await caches.keys(), shell = names.find(n => /^[a-z]+-shell-/.test(n));
   return shell ? (await (await caches.open(shell)).keys()).map(r => r.url) : [];
 });
-for (const needed of ['/index.html', '/assets/js/app.js', '/assets/data/cities.js', '/assets/data/splash.js', '/assets/images/splash/01.webp'])
+for (const needed of ['/index.html', '/assets/js/app.js', '/assets/data/content.js', '/assets/data/splash.js', '/assets/images/splash/01.webp'])
   if (!saved.some(u => new URL(u).pathname === needed)) fail(`Not saved for offline use: ${needed}`);
 console.log(`Saved for offline use: ${saved.length} files`);
 

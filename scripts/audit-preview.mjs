@@ -32,11 +32,16 @@ for(const file of scripts){
  data.set(storage.keys.favorites,JSON.stringify(['valid',5,null,'second']));
  assert(JSON.stringify(Array.from(storage.read(storage.keys.favorites)))===JSON.stringify(['valid','second']),'Invalid favorites were not filtered');
 }
-const sandbox={window:{ArchiSpotterData:{},ArchiSpotterEditorial:{},ArchiSpotterCityGuides:{},ArchiSpotterCityFood:{}}};
+// The travel content: the bundle built from content/ (assets/data/content.js) and the adapter that gives the
+// screens their structures (assets/js/content.js), run as the app runs them.
+const sandbox={window:{},document:{querySelector:()=>null}};
 vm.createContext(sandbox);
 const load=(file)=>vm.runInContext(fs.readFileSync(path.join(preview,file),'utf8'),sandbox,{filename:file,timeout:3000});
-for(const file of ['assets/data/countries.js','assets/data/cities.js','assets/data/editorial.js','assets/data/restored-monuments.js','assets/data/city-guides.js','assets/data/city-food.js','assets/data/veytaux-guide.js'])load(file);
-const data=sandbox.window.ArchiSpotterData.countryCitySamples;
+for(const file of ['assets/data/content.js','assets/js/content.js'])load(file);
+const W=sandbox.window, content=W.DimmiContent;
+const allMonuments=content.cities.flatMap(c=>c.monuments.map(m=>({...m,city:c})));
+const byName=Object.fromEntries(allMonuments.map(m=>[m.names.es,m]));
+const data=W.ArchiSpotterData.countryCitySamples;
 const editorial=sandbox.window.ArchiSpotterEditorial;
 const names=Object.values(data).flatMap(cities=>cities.flatMap(city=>city[4].map(monument=>monument[0])));
 assert(names.length===new Set(names).size,'Duplicate monument keys');
@@ -52,9 +57,9 @@ for(const name of names){
 }
 for(const name of Object.keys(editorial))assert(names.includes(name),`Orphan editorial entry: ${name}`);
 // Gallery coverage and local-file integrity; visual review remains a separate acceptance check.
-const pairsContext={window:{}};vm.createContext(pairsContext);
-vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/photo-pairs.js'),'utf8'),pairsContext);
-const pairs=pairsContext.window.ArchiSpotterPhotoPairs;
+// (monuments written by hand; the photos of city-bot and hand-added ones are checked further down)
+const handNames=names.filter(n=>!byName[n]?.by);
+const pairs=Object.fromEntries(handNames.filter(n=>byName[n].photos).map(n=>[n,byName[n].photos]));
 for(const [name,photos] of Object.entries(pairs)){
  assert(names.includes(name),`Photo pair not in catalog: ${name}`);
  assert(Array.isArray(photos)&&photos.length>=1,`Gallery must contain at least one photo: ${name}`);
@@ -74,8 +79,7 @@ for(const [name,photos] of Object.entries(pairs)){
   if(!localPexels)assert(Boolean(photo.artist),`Missing image attribution: ${name}`);
  }
 }
-assert(Object.keys(pairs).length===names.length,`Expected gallery records for all ${names.length} monuments`);
-for(const name of names)assert(Boolean(pairs[name]),`Missing gallery record: ${name}`);
+for(const name of handNames)assert(Boolean(pairs[name]),`Missing gallery record: ${name}`);
 const seenPhotoHashes=new Map();
 for(const [name,photos] of Object.entries(pairs)){
  for(const photo of photos){
@@ -84,42 +88,30 @@ for(const [name,photos] of Object.entries(pairs)){
   seenPhotoHashes.set(photoKey,name);
  }
 }
-const audio=fs.readFileSync(path.join(preview,'assets/js/monuments.js'),'utf8');
-const ids=Object.fromEntries([...audio.matchAll(/^\s*['"]([^'"]+)['"]\s*:\s*'([a-z0-9-]+)'\s*,?$/gm)].map(m=>[m[1],m[2]]));
-const localIds=['trevi-fountain','castel-sant-angelo','ponte-vecchio','palazzo-vecchio','casa-batllo'];
+const localIds=Object.keys(W.ArchiSpotterContentTables.newAudioIds);
 for(const id of localIds)for(const lang of ['es','en','it']){
  const f=path.join(preview,'audio',`${id}-${lang}.mp3`);
  if(!fs.existsSync(f))warnings.push(`Missing local MP3: ${id}-${lang}.mp3`);
 }
-// Catalog monuments (city bot and hand-added) and Dimmi's own photos.
-const catalogCtx={window:{}};vm.createContext(catalogCtx);
-for(const file of ['assets/data/monument-catalog.js','assets/data/manual-monuments.js','assets/data/own-photos.js'])
- vm.runInContext(fs.readFileSync(path.join(preview,file),'utf8'),catalogCtx,{filename:file});
-const catalog=catalogCtx.window.ArchiSpotterMonumentCatalog||{};
-const catalogNames=[];
-for(const [key,entry] of Object.entries(catalog)){
- for(const m of entry.monuments||[]){
-  const name=m.names?.[0];catalogNames.push(name);
-  if(!key.endsWith('|manual'))continue;
-  assert(Array.isArray(m.names)&&m.names.length===3&&m.names.every(Boolean),`Hand-added monument needs 3 names: ${key}`);
-  assert(!names.includes(name),`Hand-added monument already exists: ${name}`);
-  for(const lang of ['es','en','it']){
-   assert(typeof m.editorial?.history?.[lang]==='string'&&m.editorial.history[lang].trim(),`Missing history ${name} ${lang}`);
-   assert(typeof m.editorial?.curiosity?.[lang]==='string'&&m.editorial.curiosity[lang].trim(),`Missing curiosity ${name} ${lang}`);
-   assert(Array.isArray(m.editorial?.architecture?.[lang])&&m.editorial.architecture[lang].length===3,`Architecture must have 3 details: ${name} ${lang}`);
-  }
-  assert(Array.isArray(m.meta)&&m.meta.length===3,`Missing meta: ${name}`);
+// Monuments of the city bot and hand-added ones (by), and Dimmi's own photos.
+const catalogNames=allMonuments.filter(m=>m.by).map(m=>m.names.es);
+for(const m of allMonuments){
+ const name=m.names.es;
+ if(m.by!==undefined)assert(['city-bot','manual'].includes(m.by),`Unknown author mark "${m.by}": ${name}`);
+ if(m.by==='manual'){
+  for(const lang of ['es','en','it'])assert(typeof m.meta?.[lang]==='string'&&m.meta[lang].trim(),`Missing meta: ${name} ${lang}`);
   assert(Array.isArray(m.coordinates)&&m.coordinates.length===2,`Missing coordinates: ${name}`);
  }
- for(const m of entry.monuments||[])for(const photo of m.photos||[]){
-  if(photo.url?.startsWith('./'))assert(fs.existsSync(path.join(preview,photo.url)),`Missing catalog photo: ${m.names?.[0]} (${photo.url})`);
-  assert(Boolean(photo.source&&photo.license&&photo.artist),`Catalog photo without credit: ${m.names?.[0]}`);
+ if(m.by)for(const photo of m.photos||[]){
+  if(photo.url?.startsWith('./'))assert(fs.existsSync(path.join(preview,photo.url)),`Missing catalog photo: ${name} (${photo.url})`);
+  assert(Boolean(photo.source&&photo.license&&photo.artist),`Catalog photo without credit: ${name}`);
  }
 }
-assert(catalogNames.length===new Set(catalogNames).size,'Duplicate catalog monument names');
-const own=catalogCtx.window.ArchiSpotterOwnPhotos||{};
+for(const c of content.cities)for(const k of ['guideBy','foodBy'])
+ if(c[k]!==undefined)assert(['city-bot','manual'].includes(c[k]),`Unknown author mark ${k}="${c[k]}": ${c.id}`);
+const own=W.ArchiSpotterOwnPhotos||{};
 for(const [name,photos] of Object.entries(own)){
- assert(names.includes(name)||catalogNames.includes(name),`Own photo for an unknown monument: ${name}`);
+ assert(names.includes(name),`Own photo for an unknown monument: ${name}`);
  for(const photo of photos){
   assert(/^\.\/assets\/images\/monuments\/own\/[a-z0-9-]+\.webp$/.test(photo.url||''),`Invalid own photo path: ${name}`);
   assert(Number.isInteger(photo.at)&&photo.at>=0,`Own photo needs a position: ${name}`);
@@ -131,24 +123,24 @@ for(const [name,photos] of Object.entries(own)){
  }
 }
 // City covers saved in the app: a known city, the file and a credit.
-const coverFile=path.join(preview,'assets/data/city-covers.js');
-if(fs.existsSync(coverFile)){
- const cityCtx={window:{ArchiSpotterData:{}}};vm.createContext(cityCtx);
- vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/cities.js'),'utf8'),cityCtx);
- vm.runInContext(fs.readFileSync(coverFile,'utf8'),cityCtx);
- const knownCities=new Set([...Object.values(cityCtx.window.ArchiSpotterData.countryCitySamples||{}).flat().map(c=>c[0]),
-  ...Object.values(catalog).map(e=>e.city?.[0]).filter(Boolean)]);
- for(const [city,cover] of Object.entries(cityCtx.window.ArchiSpotterCityCovers||{})){
+{
+ const knownCities=new Set(Object.values(data).flat().map(c=>c[0]));
+ for(const [city,cover] of Object.entries(W.ArchiSpotterCityCovers||{})){
   assert(knownCities.has(city),`Cover for an unknown city: ${city}`);
   assert(/^\.\/assets\/images\/cities\/[a-z0-9-]+\.webp$/.test(cover.url||''),`Invalid city cover path: ${city}`);
   assert(fs.existsSync(path.join(preview,cover.url||'')),`Missing city cover: ${cover.url}`);
   assert(Boolean(cover.source&&cover.artist&&cover.license),`City cover without credit: ${city}`);
  }
- for(const [code,cover] of Object.entries(cityCtx.window.ArchiSpotterCountryCovers||{})){
+ for(const [code,cover] of Object.entries(W.ArchiSpotterCountryCovers||{})){
   assert(html.includes(`data-country="${code}"`),`Cover for a country without a card: ${code}`);
   assert(cover.url===`./assets/images/countries/${code}.webp`,`Invalid country cover path: ${code}`);
   assert(fs.existsSync(path.join(preview,cover.url||'')),`Missing country cover: ${cover.url}`);
   assert(Boolean(cover.source&&cover.artist&&cover.license),`Country cover without credit: ${code}`);
+ }
+ for(const [code,cover] of Object.entries(W.ArchiSpotterCountryCardPhotos||{})){
+  assert(!html.includes(`data-country="${code}"`),`Card photo for a country whose card is in index.html: ${code}`);
+  assert(fs.existsSync(path.join(preview,cover.url||'')),`Missing country card photo: ${cover.url}`);
+  assert(Boolean(cover.source&&cover.artist&&cover.license),`Country card photo without credit: ${code}`);
  }
 }
 // The app must open offline and not tell other sites who opens it: no scripts, styles or fonts from
@@ -157,23 +149,18 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
  errors.push(`Loaded from another site (breaks offline use): ${m[1]}`);
 // Food-guide places: a map position looked up once (scripts/food-coordinates.mjs).
 {
- const foodCtx={window:{}};vm.createContext(foodCtx);
- for(const file of ['assets/data/food-catalog.js','assets/data/food-places.js'])
-  vm.runInContext(fs.readFileSync(path.join(preview,file),'utf8'),foodCtx,{filename:file});
- const places=foodCtx.window.ArchiSpotterFoodPlaces||{};
- for(const [key,entry] of Object.entries(foodCtx.window.ArchiSpotterFoodCatalog||{}))
+ const places=W.ArchiSpotterFoodPlaces||{};
+ for(const [key,entry] of Object.entries(W.ArchiSpotterFoodCatalog||{}))
   for(const [n,venue] of (entry.venues||[]).entries())
    if(!(entry.fixed||[])[n]&&!places[key]?.[venue[1]])warnings.push(`Food place without map position: ${key} ${venue[0]}`);
 }
 // "Esplendor": every reconstruction is a monument of the app, with its pictures, 3D model and texts in three languages.
 {
- const ctx={window:{}};vm.createContext(ctx);
- vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/splendor.js'),'utf8'),ctx);
+ const ctx={window:W};
  const local=u=>path.join(preview,String(u||'').replace(/^\.\//,'').replace(/\?.*$/,''));
- const monuments=fs.readFileSync(path.join(preview,'assets/js/monuments.js'),'utf8');
  assert(fs.existsSync(path.join(preview,'assets/vendor/model-viewer/model-viewer.min.js')),'Missing the 3D viewer (vendor/model-viewer)');
  for(const [name,entry] of Object.entries(ctx.window.ArchiSpotterSplendorData||{})){
-  assert(monuments.includes(`'${name}'`)||monuments.includes(`"${name}"`),`Splendor for an unknown monument: ${name}`);
+  assert(names.includes(name),`Splendor for an unknown monument: ${name}`);
   for(const lang of ['es','en','it'])assert(entry.year?.[lang]&&entry.model?.scale?.[lang],`Splendor ${name}: missing year or scale in ${lang}`);
   for(const f of [entry.model?.glb,entry.model?.usdz])assert(f&&fs.existsSync(local(f)),`Splendor ${name}: missing model ${f}`);
   assert(entry.views?.length,`Splendor ${name}: no views`);
@@ -198,9 +185,7 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
 {
 // Climate (Planear mi viaje): 12 months of min/max temperature and rain, a source page and a label for every city.
 {
- const ctx={window:{}};vm.createContext(ctx);
- vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/travel-climate.js'),'utf8'),ctx);
- for(const [key,c] of Object.entries(ctx.window.ArchiSpotterClimate||{})){
+ for(const [key,c] of Object.entries(W.ArchiSpotterClimate||{})){
   const twelve=v=>Array.isArray(v)&&v.length===12&&v.every(n=>typeof n==='number'&&Number.isFinite(n));
   assert(twelve(c.min)&&twelve(c.max)&&twelve(c.rain),`Climate ${key}: min, max and rain need 12 numbers`);
   if(twelve(c.min)&&twelve(c.max))c.min.forEach((n,m)=>assert(n<=c.max[m]&&n>-40&&c.max[m]<50,`Climate ${key}: month ${m+1} min ${n} / max ${c.max[m]}`));
@@ -209,10 +194,8 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
  }
 }
 
- const ctx={window:{ArchiSpotterData:{}}};vm.createContext(ctx);
- vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/cities.js'),'utf8'),ctx);
- vm.runInContext(fs.readFileSync(path.join(preview,'assets/data/routes.js'),'utf8'),ctx);
- const mapCoords=Object.fromEntries([...fs.readFileSync(path.join(preview,'assets/js/map.js'),'utf8').matchAll(/"([^"]+)":\[(-?[\d.]+),(-?[\d.]+)\]/g)].map(m=>[m[1],[+m[2],+m[3]]]));
+ const ctx={window:W};
+ const mapCoords=W.ArchiSpotterMonumentCoordinates||{};
  const loose=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const metres=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371000;};
  const tri=v=>Array.isArray(v)&&v.length===3&&v.every(t=>typeof t==='string'&&t.trim());
@@ -226,8 +209,7 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
   assert(Array.isArray(route.themes)&&route.themes.length&&route.themes.every(t=>themes.includes(t)),`Route ${id} has an unknown theme`);
   const city=(ctx.window.ArchiSpotterData.countryCitySamples?.[route.country]||[]).find(c=>c[0]===route.city);
   assert(city,`Route ${id}: unknown city ${route.country}|${route.city}`);
-  const known=[...(city?.[4]||[]).map(p=>({names:p.slice(0,3)})),
-   ...Object.entries(catalog).filter(([k])=>k===`${route.country}|${route.city}`||k===`${route.country}|${route.city}|manual`).flatMap(([,e])=>e.monuments||[])];
+  const known=(city?.[4]||[]).map(p=>({names:p.slice(0,3)}));
   assert(Array.isArray(route.stops)&&route.stops.length>=3,`Route ${id} needs at least 3 stops`);
   (route.stops||[]).forEach((stop,n)=>{
    const m=known.find(k=>(k.names||[]).some(x=>loose(x)===loose(stop.monument)));

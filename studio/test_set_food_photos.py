@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import content_store
 import set_food_photos as sfp
 
 ENTRY = {"names": ["Milán", "Milan", "Milano"], "groups": [["Panettone"], ["Ossobuco", "Risotto alla milanese"]],
@@ -11,11 +12,12 @@ ENTRY = {"names": ["Milán", "Milan", "Milano"], "groups": [["Panettone"], ["Oss
 
 
 def preview_with(entry):
-    root = Path(tempfile.mkdtemp())
-    (root / "assets" / "data").mkdir(parents=True)
-    line = sfp.MARK + sfp.marker("it|Milán") + json.dumps(entry, ensure_ascii=False) + ";"
-    (root / sfp.CATALOG).write_text("(function(){\n" + line + "\n})();\n", encoding="utf-8")
-    (root / "index.html").write_text('<script src="./assets/data/food-catalog.js?v=4"></script>', encoding="utf-8")
+    """A bare preview folder (no index.html, so no bundle is rebuilt) next to a content/ folder with Milan."""
+    root = Path(tempfile.mkdtemp()) / "preview"
+    root.mkdir()
+    city = {"id": "it/milan", "country": "it", "names": {"es": "Milán", "en": "Milan", "it": "Milano"},
+            "foodCatalog": entry, "monuments": [], "foodBy": "manual"}
+    content_store.write_city(root, city)
     return root
 
 
@@ -27,11 +29,18 @@ class FoodPhotos(unittest.TestCase):
         with mock.patch.object(sfp, "photo_info", return_value=info), mock.patch.object(sfp, "fetch", return_value=b""), \
                 mock.patch.object(sfp, "to_webp", return_value=b"RIFFdata"):
             sfp.set_photos(root, "it|Milán", [("risotto alla Milanese", "https://commons.wikimedia.org/wiki/File:R.jpg")], True)
-        entry = sfp.read(root, "it|Milán")[3]
+        entry = sfp.read(root, "it|Milán")[1]
         self.assertIsNone(entry["photos"][0])
         self.assertEqual(entry["photos"][2]["src"], "./assets/images/food/milan/3.webp")
         self.assertTrue((root / "assets/images/food/milan/3.webp").exists())
-        self.assertIn("food-catalog.js?v=5", (root / "index.html").read_text())
+
+    def test_only_hand_written_guides(self):
+        root = preview_with(ENTRY)
+        city = content_store.read_city(root, "it|Milán")
+        city["foodBy"] = "city-bot"
+        content_store.write_city(root, city)
+        with self.assertRaises(ValueError):
+            sfp.read(root, "it|Milán")
 
     def test_unknown_dish_is_refused(self):
         root = preview_with(ENTRY)

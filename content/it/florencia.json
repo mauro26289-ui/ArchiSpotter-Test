@@ -689,7 +689,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "basilica-de-santa-croce",
@@ -766,7 +767,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   }
  ]
 }

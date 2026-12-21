@@ -1,5 +1,4 @@
-"""Photos and source checks for a food guide written by hand (lines marked /*manual-food*/ in
-preview/assets/data/food-catalog.js).
+"""Photos and source checks for a food guide written by hand (cities with "foodBy": "manual" in content/).
 
     python studio/set_food_photos.py photos --key "it|Milán" \\
         --photo "Risotto alla milanese=https://commons.wikimedia.org/wiki/File:A.jpg" [--photo ...] [--publish]
@@ -12,43 +11,24 @@ the guide. sources: every source link of the guide must answer HTTP 200 (after r
 import argparse
 import json
 import sys
-import unicodedata
 import urllib.request
 from pathlib import Path
 
-import publish_city
+import content_store
 from set_country_cover import USER_AGENT, fetch, photo_info, to_webp
 
-MARK = "/*manual-food*/"
-CATALOG = Path("assets") / "data" / "food-catalog.js"
-
-
-def loose(text):
-    text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().lower()
-    return " ".join("".join(c if c.isalnum() else " " for c in text).split())
-
-
-def marker(key):
-    return "window.ArchiSpotterFoodCatalog[" + json.dumps(key, ensure_ascii=False).replace('"', "'") + "]="
+loose = content_store.loose
 
 
 def read(preview, key):
-    path = Path(preview) / CATALOG
-    lines = path.read_text(encoding="utf-8").rstrip("\n").split("\n")
-    found = [i for i, l in enumerate(lines) if l.startswith(MARK + marker(key))]
-    if len(found) != 1:
-        raise ValueError(f"{key} must appear once as a hand-written guide ({MARK}) in {path.name}")
-    entry = json.loads(lines[found[0]].split(marker(key), 1)[1].rstrip().rstrip(";"))
-    return path, lines, found[0], entry
-
-
-def write(path, lines, i, key, entry):
-    lines[i] = MARK + marker(key) + json.dumps(entry, ensure_ascii=False) + ";"
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    city = content_store.read_city(preview, key)
+    if not city or city.get("foodBy") != "manual" or not city.get("foodCatalog"):
+        raise ValueError(f"{key} is not a hand-written food guide (\"foodBy\": \"manual\") in content/")
+    return city, city["foodCatalog"]
 
 
 def set_photos(preview, key, pairs, publish):
-    path, lines, i, entry = read(preview, key)
+    city, entry = read(preview, key)
     dishes = [d for g in entry["groups"] for d in g]
     photos = list(entry.get("photos") or [None] * len(dishes))
     photos += [None] * (len(dishes) - len(photos))
@@ -72,12 +52,12 @@ def set_photos(preview, key, pairs, publish):
                      "licenseUrl": info["licenseUrl"], "modifications": "Resized and converted to WebP"}
     if publish:
         entry["photos"] = photos
-        write(path, lines, i, key, entry)
-        publish_city.bump_cache(Path(preview) / "index.html", "food-catalog.js")
+        content_store.write_city(preview, city)
+        content_store.rebuild(preview)
 
 
 def check_sources(preview, key):
-    _, _, _, entry = read(preview, key)
+    _, entry = read(preview, key)
     bad = []
     for dish, links in zip([d for g in entry["groups"] for d in g], entry.get("sources") or []):
         for url in links or []:

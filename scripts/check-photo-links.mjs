@@ -1,9 +1,8 @@
 /* Network health check for 102 photo URLs, including stage 1 Unsplash Free. Does not validate visual subject. */
 import fs from 'node:fs';
-import vm from 'node:vm';
-const context={window:{}};vm.createContext(context);
-vm.runInContext(fs.readFileSync('preview/assets/data/photo-pairs.js','utf8'),context);
-const items=Object.entries(context.window.ArchiSpotterPhotoPairs).flatMap(([name,photos])=>photos.map((p,i)=>({name,index:i+1,...p})));
+import {read} from './content/store.mjs';
+const pairs=Object.fromEntries(read('content').cities.flatMap(c=>c.monuments.filter(m=>m.photos).map(m=>[m.names.es,m.photos])));
+const items=Object.entries(pairs).flatMap(([name,photos])=>photos.map((p,i)=>({name,index:i+1,...p})));
 const results=[];
 let cursor=0;
 async function check(item){

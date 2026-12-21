@@ -299,7 +299,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "catedral-de-san-vito",
@@ -378,22 +379,6 @@
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
-    },
-    {
-     "url": "./assets/images/monuments/own/catedral-de-san-vito-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
-     "url": "./assets/images/monuments/own/catedral-de-san-vito-2.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     }
    ],
    "ownPhotos": [
@@ -407,7 +392,8 @@
      "artist": "Dimmi",
      "at": 3
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "puente-de-carlos",
@@ -493,14 +479,6 @@
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
-    },
-    {
-     "url": "./assets/images/monuments/own/puente-de-carlos-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     }
    ],
    "ownPhotos": [
@@ -509,7 +487,8 @@
      "artist": "Dimmi",
      "at": 2
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "reloj-astronomico-de-praga",
@@ -593,7 +572,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "iglesia-de-nuestra-senora-de-tyn",
@@ -674,28 +654,12 @@
      "modifications": "Resized and converted to WebP"
     },
     {
-     "url": "./assets/images/monuments/own/iglesia-de-nuestra-senora-de-tyn-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
      "url": "./assets/images/monuments/prague/5-2.webp",
      "source": "https://commons.wikimedia.org/wiki/File:Our_Lady_before_Tyn_Prague_September_2016-1.jpg",
      "artist": "Alvesgaspar",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
-    },
-    {
-     "url": "./assets/images/monuments/own/iglesia-de-nuestra-senora-de-tyn-2.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     }
    ],
    "ownPhotos": [
@@ -709,7 +673,8 @@
      "artist": "Dimmi",
      "at": 3
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "torre-de-la-polvora",
@@ -779,28 +744,12 @@
      "modifications": "Resized and converted to WebP"
     },
     {
-     "url": "./assets/images/monuments/own/torre-de-la-polvora-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
      "url": "./assets/images/monuments/manual/praga/1-2.webp",
      "source": "https://commons.wikimedia.org/wiki/File:Praha_Pra%C5%A1n%C3%A1_br%C3%A1na_03.jpg",
      "artist": "Uoaei1",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
-    },
-    {
-     "url": "./assets/images/monuments/own/torre-de-la-polvora-2.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     }
    ],
    "ownPhotos": [
@@ -814,7 +763,10 @@
      "artist": "Dimmi",
      "at": 3
     }
-   ]
+   ],
+   "by": "manual"
   }
- ]
+ ],
+ "guideBy": "city-bot",
+ "foodBy": "city-bot"
 }

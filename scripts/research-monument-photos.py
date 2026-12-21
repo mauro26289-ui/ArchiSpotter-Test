@@ -4,15 +4,12 @@ Does not certify that the depicted building is correct: human visual review is r
 """
 import json, re, time, urllib.parse, urllib.request, html, pathlib, random
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-SOURCE=ROOT/'preview/assets/data/cities.js'
-PHOTOS=ROOT/'preview/assets/js/photos.js'
 OUT=ROOT/'docs/audits/photo-candidates.json'
-raw=SOURCE.read_text()
-catalog=json.loads(raw.split('countryCitySamples = ',1)[1].strip().rstrip(';'))
-names=[m[0] for cities in catalog.values() for city in cities for m in city[4]]
-src=PHOTOS.read_text()
-titles=json.loads(re.search(r'var titles=(\{.*?\});',src,re.S).group(1))
-curated=re.findall(r"(?m)^\s*['\"]([^'\"]+)['\"]\s*:\s*\[\s*['\"]https?://",src)
+cities=[json.loads(p.read_text()) for p in sorted((ROOT/'content').glob('*/*.json'))]
+monuments=[m for c in cities for m in c.get('monuments',[])]
+names=[m['names']['es'] for m in monuments]
+titles={m['names']['es']:m['photoTitle'] for m in monuments if m.get('photoTitle')}
+curated=[]
 search_override={
 "Coliseo":"Colosseum Rome Italy",
 "Partenón":"Parthenon Acropolis Athens",

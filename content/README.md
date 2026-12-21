@@ -1,9 +1,9 @@
 # Contenido por ciudad
 
-Un archivo por ciudad con todo lo que la app muestra de ella: `content/<país>/<ciudad>.json`
-(por ejemplo `content/it/roma.json`). Además:
+**Esta carpeta es la fuente de todo el contenido de viaje de la app.** Un archivo por ciudad con todo lo
+que la app muestra de ella: `content/<país>/<ciudad>.json` (por ejemplo `content/it/roma.json`). Además:
 
-- `countries.json`: países (nombres, texto, portada) y el orden de sus ciudades.
+- `countries.json`: países (nombres, texto, portada, foto de tarjeta) y el orden de sus ciudades.
 - `routes.json`: rutas de Historia y patrimonio, que cruzan ciudades.
 
 ## Formato de una ciudad
@@ -12,6 +12,8 @@ Un archivo por ciudad con todo lo que la app muestra de ella: `content/<país>/<
 id           "it/roma"                  país/ciudad, sin acentos
 names        {es, en, it}
 cover, caption, guide, food, foodCatalog, foodPlaces, climate, hotelPrices, …   (los que tenga)
+guideBy      "city-bot" o "manual" si la guía la escribió el bot o se agregó a mano (sin marca: escrita a mano)
+foodBy       lo mismo para la guía gastronómica
 monuments    lista, en el orden de la app; cada monumento:
   id           "coliseo"
   names        {es, en, it}
@@ -21,21 +23,25 @@ monuments    lista, en el orden de la app; cada monumento:
   editorial    historia, curiosidad, arquitectura, fuentes
   practical    "Antes de ir"
   photos       fotos con autor y licencia
+  ownPhotos    fotos propias de Dimmi ({url, artist, at}: at = lugar en la galería)
+  by           "city-bot" o "manual" (sin marca: escrito a mano)
   splendor, audio, visitMinutes, …          (los que tenga)
 ```
 
-## Estado: paso 1 de 4
+Una ciudad que ningún país lista (Viena) solo aparece en la guía gastronómica.
 
-La app todavía lee sus archivos de siempre (`preview/assets/data/…`). Esta carpeta se genera desde ellos:
+## Cómo llega a la app (paso 2 de 4)
+
+La app carga `preview/assets/data/content.js`, un paquete con todo `content/`, y
+`preview/assets/js/content.js` lo convierte en lo que leen las pantallas. Después de cambiar algo acá:
 
 ```bash
-node scripts/content/extract.mjs     # vuelve a escribir content/ desde la app
-node scripts/content/check.mjs       # reglas + compara content/ con la app, campo por campo
-node scripts/content/build.mjs       # genera índice y archivos por ciudad (dist/content), con tamaños
+node scripts/content/build.mjs       # rearma el paquete y su versión en index.html
+node scripts/content/check.mjs       # reglas + que el paquete esté al día
 ```
 
-Si cambias un dato de la app, vuelve a correr `extract.mjs`: la integración continua falla si
-`content/` y la app no coinciden.
+La integración continua falla si el paquete no está al día. Los programas de `studio/` (bot de ciudades,
+fotos de monumentos, portadas, fotos propias, fotos de platos) y `scripts/food-coordinates.mjs` escriben
+directamente acá y rearman el paquete solos.
 
-Próximos pasos: 2) la app lee este formato; 3) favoritos y viaje pasan a usar los ids;
-4) carga por ciudad y descarga sin conexión, y `content/` pasa a ser la fuente única.
+Próximos pasos: 3) favoritos y viaje pasan a usar los ids; 4) carga por ciudad y descarga sin conexión.

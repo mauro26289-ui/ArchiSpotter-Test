@@ -85,8 +85,9 @@ jobs:
       - name: Instalar herramientas
         run: |
           pip install Pillow
-          # The bot skips monuments and guides the app already has: give it the app's current data.
-          cp app/preview/assets/data/cities.js app/preview/assets/data/city-guides.js app/preview/assets/data/veytaux-guide.js bot/preview/assets/data/
+          # The bot skips monuments and guides the app already has: give it the app's current data
+          # (the content bundle and its adapter, which fill the structures the bot reads).
+          cat app/preview/assets/data/content.js app/preview/assets/js/content.js > bot/preview/assets/data/cities.js
       - name: Investigar platos, monumentos, guía y fotos
         env:
           CITY: ${{ inputs.city }}
@@ -120,8 +121,7 @@ jobs:
           cd app
           python -m unittest discover -s studio -p 'test_publish_city.py'
           python studio/publish_city.py ../run/package --replace | tee ../published.txt
-          node --check preview/assets/data/food-catalog.js
-          node --check preview/assets/data/monument-catalog.js
+          node scripts/content/check.mjs
       - name: Probar la app con la ciudad nueva
         run: |
           cd app
@@ -135,7 +135,7 @@ jobs:
           cd app
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add preview/assets/data/food-catalog.js preview/assets/data/monument-catalog.js preview/assets/images/food preview/index.html
+          git add content preview/assets/data/content.js preview/assets/images/food preview/index.html
           if [ -d preview/assets/images/monuments ]; then git add preview/assets/images/monuments; fi
           if [ -d preview/assets/images/countries ]; then git add preview/assets/images/countries; fi
           git commit -m "$(cat ../published.txt) to mobile preview (city pipeline run $RUN_ID)"

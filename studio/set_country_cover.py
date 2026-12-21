@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-import publish_city
+import content_store
 
 FREE = re.compile(r"https?://creativecommons\.org/(?:licenses/(?:by|by-sa)/\d\.\d|publicdomain/(?:zero/1\.0|mark/1\.0))(?:/(?:deed\.\w+)?)?$")
 COMMONS = re.compile(r"https://commons\.wikimedia\.org/wiki/(File:[^?#]+)$")
@@ -92,22 +92,22 @@ def to_webp(data):
 
 
 def apply(key, info, preview, image_bytes):
+    """Set the card photo of a country the home page does not list in its HTML (one the city bot added)."""
     preview = Path(preview)
-    catalog = preview / "assets" / "data" / "monument-catalog.js"
-    marker = publish_city.MONUMENT_PREFIX + json.dumps(key, ensure_ascii=False).replace('"', "'") + "]="
-    line = next((l for l in catalog.read_text(encoding="utf-8").splitlines() if marker in l), None)
-    if not line or not line.startswith(publish_city.BOT_MARK):
-        raise ValueError(f"{key} is not a city-bot country in monument-catalog.js")
-    entry = json.loads(line.split(marker, 1)[1].rstrip().rstrip(";"))
-    code = key.split("|")[0]
-    entry["countryPhoto"] = {"url": f"./assets/images/countries/{code}.webp", "source": info["source"],
-                             "artist": info["artist"], "license": info["license"], "licenseUrl": info["licenseUrl"],
-                             "modifications": "Resized and converted to WebP"}
+    code = content_store.split_key(key)[0]
+    countries = content_store.read_countries(preview)
+    country = next((c for c in countries["countries"] if c["code"] == code), None)
+    html = (preview / "index.html").read_text(encoding="utf-8") if (preview / "index.html").exists() else ""
+    if country is None or f'data-country="{code}"' in html:
+        raise ValueError(f"{code} is not a country added by the city bot (its card is written in index.html)")
+    country["cardPhoto"] = {"url": f"./assets/images/countries/{code}.webp", "source": info["source"],
+                            "artist": info["artist"], "license": info["license"], "licenseUrl": info["licenseUrl"],
+                            "modifications": "Resized and converted to WebP"}
     folder = preview / "assets" / "images" / "countries"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{code}.webp").write_bytes(image_bytes)
-    catalog.write_text(publish_city.write_line(catalog, publish_city.MONUMENT_PREFIX, key, entry, True), encoding="utf-8")
-    publish_city.bump_cache(preview / "index.html", "monument-catalog.js")
+    content_store.write_countries(preview, countries)
+    content_store.rebuild(preview)
 
 
 def main(argv=None):
