@@ -205,6 +205,15 @@ await tap('[data-country="it"]');
   if (!/panteon-125-exterior/.test(await page.evaluate(() => document.querySelector('.splendor-then')?.getAttribute('src') || ''))) errors.push('The Panteón splendor screen shows other pictures');
   await systemBack(); await systemBack(); await systemBack();
   await expect('Back home after the Panteón', {explore: 'country-overview'});
+  // and the Roman Forum
+  await tap('[data-country="it"]');
+  await open('Foro Romano');
+  await expect('Foro Romano opened', {explore: 'monument-detail'});
+  if (await page.evaluate(() => document.getElementById('monument-splendor').hidden)) errors.push('The Foro Romano has no splendor button');
+  await tap('#monument-splendor');
+  if (!/foro-320-exterior/.test(await page.evaluate(() => document.querySelector('.splendor-then')?.getAttribute('src') || ''))) errors.push('The Foro Romano splendor screen shows other pictures');
+  await systemBack(); await systemBack(); await systemBack();
+  await expect('Back home after the Foro Romano', {explore: 'country-overview'});
 }
 
 // Tabs keep their place; tapping the current tab goes to its start; the system back returns to Explore.

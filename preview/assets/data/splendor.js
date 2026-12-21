@@ -123,5 +123,53 @@ window.ArchiSpotterSplendorData = {
         }
       }
     ]
+  },
+  "Foro Romano": {
+    "year": {
+      "es": "Hacia el 320 d. C.",
+      "en": "Around AD 320",
+      "it": "Intorno al 320 d.C."
+    },
+    "model": {
+      "glb": "./assets/models/foro.glb",
+      "orbit": "80deg 58deg auto",
+      "exposure": "0.9",
+      "usdz": "./assets/models/foro.usdz",
+      "scale": {
+        "es": "Escala 1:500, unos 50 cm de largo",
+        "en": "Scale 1:500, about 50 cm long",
+        "it": "Scala 1:500, circa 50 cm di lunghezza"
+      }
+    },
+    "views": [
+      {
+        "label": {
+          "es": "Desde el Capitolio",
+          "en": "From the Capitol",
+          "it": "Dal Campidoglio"
+        },
+        "today": "./assets/images/splendor/foro-hoy-exterior.webp?v=1",
+        "then": "./assets/images/splendor/foro-320-exterior.webp?v=1",
+        "text": {
+          "es": "Así se veía hacia el 320, desde el Capitolio. Durante siglos el Foro fue el centro de la vida pública de Roma: aquí se votaba, se juzgaba, se daban discursos desde los Rostra y pasaban los desfiles triunfales por la Vía Sacra. Adelante están el arco de Septimio Severo (203) y los templos de Vespasiano y de Saturno, donde se guardaba el tesoro del Estado. A los lados, las basílicas Julia y Emilia, salas para tribunales y negocios, y al fondo la basílica de Majencio, recién terminada, y el Coliseo. Cuando cayó el Imperio, los edificios se volvieron iglesias o canteras y el lugar quedó enterrado bajo metros de tierra: en la Edad Media lo llamaban Campo Vaccino, el campo de las vacas. Las excavaciones sistemáticas empezaron en el siglo XIX.",
+          "en": "This is how it looked around 320, seen from the Capitol. For centuries the Forum was the heart of Rome's public life: people voted and stood trial here, speeches were given from the Rostra and triumphal processions passed along the Sacred Way. In front are the Arch of Septimius Severus (203) and the temples of Vespasian and of Saturn, where the state treasury was kept. On either side are the Basilica Julia and the Basilica Aemilia, halls for courts and business, and at the far end the newly finished Basilica of Maxentius and the Colosseum. When the Empire fell, the buildings became churches or quarries and the place was buried under metres of earth: in the Middle Ages it was called Campo Vaccino, the cow field. Systematic excavations began in the 19th century.",
+          "it": "Così appariva intorno al 320, visto dal Campidoglio. Per secoli il Foro fu il centro della vita pubblica di Roma: qui si votava, si tenevano i processi, si parlava dai Rostri e passavano i trionfi lungo la Via Sacra. Davanti ci sono l'arco di Settimio Severo (203) e i templi di Vespasiano e di Saturno, dove si custodiva il tesoro dello Stato. Ai lati, la Basilica Giulia e la Basilica Emilia, sale per tribunali e affari, e in fondo la Basilica di Massenzio, appena finita, e il Colosseo. Con la caduta dell'Impero gli edifici divennero chiese o cave e il luogo finì sepolto sotto metri di terra: nel Medioevo lo chiamavano Campo Vaccino. Gli scavi sistematici cominciarono nell'Ottocento."
+        }
+      },
+      {
+        "label": {
+          "es": "En la Vía Sacra",
+          "en": "On the Sacred Way",
+          "it": "Sulla Via Sacra"
+        },
+        "today": "./assets/images/splendor/foro-hoy-interior.webp?v=1",
+        "then": "./assets/images/splendor/foro-320-interior.webp?v=1",
+        "text": {
+          "es": "Desde la Vía Sacra, mirando hacia el Capitolio. La plaza estaba llena de monumentos: columnas honoríficas con estatuas doradas y la tribuna de los Rostra, que tomó su nombre de los espolones de barcos enemigos que la adornaban. Al fondo estaban el templo de la Concordia y el Tabulario, el archivo del Estado. A la derecha, la Curia, donde se reunía el Senado; se conservó porque en el siglo VII se convirtió en iglesia, y sus puertas de bronce originales están hoy en San Juan de Letrán. Hoy se ve la columna de Focas, el último monumento del Foro, levantada en 608, y sobre el Tabulario el Palazzo Senatorio, sede del ayuntamiento de Roma, con una fachada hecha según un proyecto de Miguel Ángel.",
+          "en": "From the Sacred Way, looking towards the Capitol. The square was full of monuments: honorary columns with gilded statues and the Rostra platform, named after the rams of enemy ships that decorated it. At the far end stood the Temple of Concord and the Tabularium, the state archive. On the right is the Curia, where the Senate met; it survived because it became a church in the 7th century, and its original bronze doors are now at St John Lateran. Today you see the Column of Phocas, the last monument of the Forum, set up in 608, and above the Tabularium the Palazzo Senatorio, Rome's city hall, with a facade built to a design by Michelangelo.",
+          "it": "Dalla Via Sacra, guardando verso il Campidoglio. La piazza era piena di monumenti: colonne onorarie con statue dorate e la tribuna dei Rostri, che prese il nome dai rostri delle navi nemiche che la ornavano. In fondo c'erano il tempio della Concordia e il Tabularium, l'archivio dello Stato. A destra, la Curia, dove si riuniva il Senato; si è conservata perché nel VII secolo divenne una chiesa, e le sue porte di bronzo originali sono oggi a San Giovanni in Laterano. Oggi si vede la colonna di Foca, l'ultimo monumento del Foro, eretta nel 608, e sopra il Tabularium il Palazzo Senatorio, sede del Comune di Roma, con una facciata realizzata su progetto di Michelangelo."
+        }
+      }
+    ]
   }
 };
