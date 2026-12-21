@@ -85,7 +85,7 @@ const report = await page.evaluate(async () => {
     window.ArchiSpotterFood.render(host, 'es');
     window.ArchiSpotterFood.back(); window.ArchiSpotterFood.back(); // start from the country list
     window.ArchiSpotterFood.render(host, 'es');
-    const pick = label => [...host.querySelectorAll('button')].find(b => b.textContent.replace(' ›', '') === label);
+    const pick = label => [...host.querySelectorAll('button')].find(b => (b.dataset.name || b.textContent.replace(' ›', '')) === label);
     const country = (window.ArchiSpotterData.countryNames[code] || entry.countryNames || {at: ['Austria']}[code] || [code])[0];
     const label = Array.isArray(entry.names) ? entry.names[0] : cityName;
     if (!pick(country)) { problems.push(`${key}: no ${country} button in the food guide`); host.remove(); continue; }
