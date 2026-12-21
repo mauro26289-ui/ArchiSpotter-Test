@@ -357,6 +357,7 @@ window.ArchiSpotterMonuments = (function () {
         if(official){var url=officialSites[place[0]]||(window.ArchiSpotterOfficialSites||{})[place[0]];official.hidden=!url;if(url)official.href=url;
           document.getElementById('monument-official-label').textContent=({es:'Sitio oficial / información institucional',en:'Official site / institutional information',it:'Sito ufficiale / informazioni istituzionali'})[language];}
         if(window.ArchiSpotterSplendor)window.ArchiSpotterSplendor.update(place[0]);
+        if(window.ArchiSpotterPracticalView)window.ArchiSpotterPracticalView.update(place[0]);
         updateMonumentActions();
       }
       document.getElementById('monument-back').addEventListener('click',function(){
