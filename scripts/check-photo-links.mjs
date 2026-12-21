@@ -6,6 +6,7 @@ const items=Object.entries(pairs).flatMap(([name,photos])=>photos.map((p,i)=>({n
 const results=[];
 let cursor=0;
 async function check(item){
+ if(item.url?.startsWith('./assets/images/')){const f='preview/'+item.url.slice(2);const ok=fs.existsSync(f);return {monument:item.name,index:item.index,file:item.url,url:item.url,status:ok?200:404,contentType:ok?'image/webp':'',contentLength:ok?String(fs.statSync(f).size):'0',ok};}
  if(item.pexelsId){const f='preview/'+item.url.replace(/^\.\//,'');const ok=fs.existsSync(f)&&fs.statSync(f).size===item.bytes;return {monument:item.name,index:item.index,file:item.file,url:item.url,status:ok?200:404,contentType:ok?'image/jpeg':'',contentLength:ok?String(item.bytes):'0',ok};}
  let last={status:0,error:'unknown'};
  for(let attempt=0;attempt<3;attempt++){

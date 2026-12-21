@@ -1,10 +1,7 @@
 name: Research 51 monument photographs
+# Run by hand only: it commits its report to main.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'scripts/research-monument-photos.py'
-      - '.github/workflows/research-monument-photos.yml'
 permissions:
   contents: write
 jobs:
