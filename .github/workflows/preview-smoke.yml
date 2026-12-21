@@ -12,6 +12,8 @@ on:
       - 'scripts/navigation-preview.mjs'
       - 'scripts/contrast-preview.mjs'
       - 'scripts/theme-tokens.py'
+      - 'scripts/content/**'
+      - 'content/**'
       - 'scripts/build-public.mjs'
       - '.github/workflows/preview-smoke.yml'
   pull_request:
@@ -23,6 +25,8 @@ on:
       - 'scripts/build-public.mjs'
       - 'scripts/contrast-preview.mjs'
       - 'scripts/theme-tokens.py'
+      - 'scripts/content/**'
+      - 'content/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,6 +53,10 @@ jobs:
         run: python3 scripts/theme-tokens.py --check
       - name: Text contrast, light and dark theme (WCAG AA)
         run: node scripts/contrast-preview.mjs preview
+      - name: Content by city matches the app (data restructuring, step 1)
+        run: |
+          node scripts/content/check.mjs preview content
+          node scripts/content/build.mjs content dist/content
       - name: Build the public app (no developer mode) and test it
         run: |
           node scripts/build-public.mjs preview dist/public
