@@ -214,6 +214,15 @@ await tap('[data-country="it"]');
   if (!/foro-320-exterior/.test(await page.evaluate(() => document.querySelector('.splendor-then')?.getAttribute('src') || ''))) errors.push('The Foro Romano splendor screen shows other pictures');
   await systemBack(); await systemBack(); await systemBack();
   await expect('Back home after the Foro Romano', {explore: 'country-overview'});
+  // and the Temple of Olympian Zeus, in Athens
+  await tap('[data-country="gr"]');
+  await open('Templo de Zeus Olímpico');
+  await expect('Templo de Zeus opened', {explore: 'monument-detail'});
+  if (await page.evaluate(() => document.getElementById('monument-splendor').hidden)) errors.push('The Templo de Zeus has no splendor button');
+  await tap('#monument-splendor');
+  if (!/zeus-132-exterior/.test(await page.evaluate(() => document.querySelector('.splendor-then')?.getAttribute('src') || ''))) errors.push('The Templo de Zeus splendor screen shows other pictures');
+  await systemBack(); await systemBack(); await systemBack();
+  await expect('Back home after the Templo de Zeus', {explore: 'country-overview'});
 }
 
 // Tabs keep their place; tapping the current tab goes to its start; the system back returns to Explore.
