@@ -401,6 +401,9 @@ try {
   const got = await sh.evaluate(() => ({open: !document.getElementById('monument-detail').hidden, name: document.getElementById('monument-name').textContent,
     query: location.search, share: !!document.getElementById('monument-share')}));
   if (!got.open || got.name !== 'Partenón' || got.query || !got.share) errors.push(`Shared monument link: ${JSON.stringify(got)}`);
+  const practical = await sh.evaluate(() => { const e = document.getElementById('monument-practical'); return e.hidden ? '' : e.innerText; });
+  if (!/Antes de ir/.test(practical) || !/2–3 h/.test(practical) || !/Reserva imprescindible/.test(practical) || !/Akropoli/.test(practical))
+    errors.push(`Antes de ir on the Partenón: ${JSON.stringify(practical.slice(0, 200))}`);
   const sent = await sh.evaluate(() => { let d = null; navigator.share = x => { d = x; return Promise.resolve(); }; document.getElementById('monument-share').click(); return d; });
   if (!sent || !/\?m=gr\/Atenas\/Partenón|\?m=gr\/Atenas\/Partenón|\?m=gr\/Atenas\/Parten%C3%B3n/.test(sent.url) || !/Partenón/.test(sent.text)) errors.push(`Share data: ${JSON.stringify(sent)}`);
   await sh.goBack({waitUntil: 'commit'}).catch(() => {}); await sh.waitForTimeout(500);
