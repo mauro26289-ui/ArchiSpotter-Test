@@ -1,15 +1,18 @@
-/* Checks content/ (one file per city):
-   1. every file follows the rules: names in es/en/it, unique ids, coordinates and photos where the app needs them;
-   2. nothing is lost or changed: the old structures rebuilt from content/ (legacy.mjs) are compared, field by field,
-      with the data of the live app; the order of countries and cities is compared too.
-   Run: node scripts/content/check.mjs [preview folder] [content folder]   (needs the playwright package) */
+/* Checks content/ (one file per city), the source of the app's travel content:
+   1. every file follows the rules: names in es/en/it, unique ids, coordinates and photos where the app needs them,
+      author marks (by, guideBy, foodBy) the studio scripts understand;
+   2. the adapter of the app (preview/assets/js/content.js) builds its structures from it without an error;
+   3. the bundle the app loads (preview/assets/data/content.js) is up to date.
+   Run: node scripts/content/check.mjs [content folder] [preview folder] */
+import fs from 'node:fs';
 import path from 'node:path';
-import {readApp} from './runtime.mjs';
-import {toLegacy, LANGS} from './legacy.mjs';
-import {read} from './extract.mjs';
+import vm from 'node:vm';
+import {read} from './store.mjs';
+import {bundle} from './build.mjs';
 
-const [root = 'preview', dir = 'content'] = process.argv.slice(2);
+const [dir = 'content', root = 'preview'] = process.argv.slice(2);
 const content = read(path.resolve(dir));
+const LANGS = ['es', 'en', 'it'], MARKS = ['city-bot', 'manual'];
 const problems = [];
 const bad = (where, what) => problems.push(`${where}: ${what}`);
 const full = (o, where, what) => { if (!o || LANGS.some(l => typeof o[l] !== 'string' || !o[l].trim())) bad(where, `${what} needs es, en and it`); };
@@ -17,11 +20,20 @@ const km = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos
 
 // 1. rules
 const listed = new Set(content.countries.countries.flatMap(c => c.cities));
-const cityIds = new Set();
+const cityIds = new Set(), codes = new Set();
+for (const country of content.countries.countries) {
+  if (codes.has(country.code)) bad(country.code, 'two countries with this code');
+  codes.add(country.code);
+  full(country.names, country.code, 'country name');
+}
+for (const code of content.countries.listOrder) if (!codes.has(code)) bad('countries.json', `listOrder names ${code}, which is not a country`);
+for (const code of codes) if (!content.countries.listOrder.includes(code)) bad('countries.json', `${code} is missing from listOrder`);
 for (const c of content.cities) {
   if (cityIds.has(c.id)) bad(c.id, 'two files with this id');
   cityIds.add(c.id);
   if (c.id !== `${c.country}/${c.id.split('/')[1]}` || !/^[a-z]{2}\/[a-z0-9-]+$/.test(c.id)) bad(c.id, 'id must be country/city-slug');
+  for (const k of ['guideBy', 'foodBy']) if (c[k] !== undefined && !MARKS.includes(c[k])) bad(c.id, `${k} must be ${MARKS.join(' or ')}`);
+  if (!Array.isArray(c.monuments)) { bad(c.id, 'monuments must be a list (empty for a food guide only)'); continue; }
   if (!listed.has(c.id)) { if (c.monuments.length) bad(c.id, 'has monuments but no country lists it'); continue; }
   full(c.names, c.id, 'city name');
   const ids = new Set(), points = c.monuments.map(m => m.coordinates).filter(Boolean);
@@ -32,49 +44,31 @@ for (const c of content.cities) {
     ids.add(m.id);
     if (!/^[a-z0-9-]+$/.test(m.id)) bad(where, 'id must be a slug');
     full(m.names, where, 'name');
+    if (m.by !== undefined && !MARKS.includes(m.by)) bad(where, `by must be ${MARKS.join(' or ')}`);
     if (!Array.isArray(m.coordinates) || m.coordinates.length !== 2 || m.coordinates.some(v => typeof v !== 'number')) bad(where, 'no coordinates');
     else if (middle && km(middle, m.coordinates) > 40) bad(where, `coordinates ${km(middle, m.coordinates).toFixed(0)} km from the rest of the city`);
     if (m.editorial) { full(m.editorial.history, where, 'history'); full(m.editorial.curiosity, where, 'curiosity'); }
+    else bad(where, 'no texts (editorial)');
     for (const p of m.photos || []) if (!p.url) bad(where, 'photo without url');
+    for (const p of m.ownPhotos || []) if (!/^\.\/assets\/images\/monuments\/own\/[a-z0-9-]+\.webp$/.test(p.url || '') || !Number.isInteger(p.at)) bad(where, 'own photo needs its file and position (at)');
   }
 }
 for (const country of content.countries.countries) for (const id of country.cities) if (!cityIds.has(id)) bad(country.code, `lists ${id}, which has no file`);
+const spanish = content.cities.flatMap(c => c.monuments.map(m => m.names.es));
+for (const n of new Set(spanish.filter((n, i) => spanish.indexOf(n) !== i))) bad(n, 'two monuments with this Spanish name (the app finds them by it)');
 
-// 2. nothing lost or changed
-const live = await readApp(path.resolve(root));
-let rebuilt;
-try { rebuilt = toLegacy(content.countries, content.cities, content.routes); } catch (e) { bad('content', e.message); }
-const differences = [];
-function compare(a, b, where) {
-  if (differences.length > 40) return;
-  if (Array.isArray(a) || Array.isArray(b)) {
-    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) { differences.push(`${where}: ${JSON.stringify(a)?.slice(0, 80)} ≠ ${JSON.stringify(b)?.slice(0, 80)}`); return; }
-    a.forEach((v, i) => compare(v, b[i], `${where}[${i}]`)); return;
-  }
-  if (a && b && typeof a === 'object' && typeof b === 'object') {
-    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
-      if (!(k in b)) differences.push(`${where}.${k}: lost (not in content/)`);
-      else if (!(k in a)) differences.push(`${where}.${k}: in content/ but not in the app`);
-      else compare(a[k], b[k], `${where}.${k}`);
-    }
-    return;
-  }
-  if (a !== b) differences.push(`${where}: ${JSON.stringify(a)?.slice(0, 80)} ≠ ${JSON.stringify(b)?.slice(0, 80)}`);
-}
-if (rebuilt) {
-  compare(live, rebuilt, 'app');
-  for (const k of ['countryNames', 'countryCitySamples']) {
-    const x = Object.keys(live[k]).join(' '), y = Object.keys(rebuilt[k]).join(' ');
-    if (x !== y) differences.push(`order of ${k}: app ${x} ≠ content ${y}`);
-  }
-}
+// 2. the app's adapter
+const sandbox = {};
+vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.join(root, 'assets/js/content.js'), 'utf8'), sandbox);
+try { sandbox.DimmiContentAdapter.toLegacy(content.countries, content.cities, content.routes); } catch (e) { bad('content', e.message); }
+
+// 3. the bundle
+const file = path.join(root, 'assets/data/content.js');
+const stale = !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== bundle(content);
 
 const monuments = content.cities.reduce((n, c) => n + c.monuments.length, 0);
 problems.forEach(p => console.error('CONTENT:', p));
-differences.forEach(d => console.error('DIFFERENT:', d));
-if (problems.length || differences.length) {
-  console.error(`FAIL: ${problems.length} rule problems, ${differences.length}${differences.length > 40 ? '+' : ''} differences with the app`);
-  console.error('If the old data files changed on purpose, run: node scripts/content/extract.mjs');
-  process.exit(1);
-}
-console.log(`PASS: content/ holds all the app's data (${content.cities.length} cities, ${monuments} monuments) and follows the rules`);
+if (stale) console.error('BUNDLE: preview/assets/data/content.js is not up to date. Run: node scripts/content/build.mjs');
+if (problems.length || stale) { console.error(`FAIL: ${problems.length} rule problems${stale ? ', old bundle' : ''}`); process.exit(1); }
+console.log(`PASS: content/ follows the rules and the app bundle is up to date (${content.cities.length} cities, ${monuments} monuments)`);

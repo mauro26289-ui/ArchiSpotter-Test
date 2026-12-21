@@ -366,7 +366,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "royal-crescent",
@@ -446,7 +447,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "puente-pulteney",
@@ -521,7 +523,9 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   }
- ]
+ ],
+ "foodBy": "manual"
 }

@@ -298,7 +298,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "catedral-de-siracusa",
@@ -371,14 +372,6 @@
      "license": "CC BY 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
      "modifications": "Resized and converted to WebP"
-    },
-    {
-     "url": "./assets/images/monuments/own/catedral-de-siracusa-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     }
    ],
    "ownPhotos": [
@@ -387,7 +380,8 @@
      "artist": "Dimmi",
      "at": 1
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "castillo-maniace",
@@ -467,7 +461,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "palacio-bellomo",
@@ -548,7 +543,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "city-bot"
   }
- ]
+ ],
+ "guideBy": "city-bot",
+ "foodBy": "city-bot"
 }

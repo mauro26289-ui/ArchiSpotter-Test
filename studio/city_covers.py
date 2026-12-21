@@ -1,14 +1,14 @@
 """Download the city cover photos listed in studio/city-covers.json, crop them to 3:2 and write
-preview/assets/images/cities/<slug>.webp plus preview/assets/data/city-covers.js (credits).
+preview/assets/images/cities/<slug>.webp; the credits go to the city's "cover" in content/.
 
     python studio/city_covers.py            # check the licenses only
     python studio/city_covers.py --publish  # download, crop and write
 
-Each entry: {"city": name as in cities.js (Spanish), "page": Commons file page or Flickr photo page,
+Each entry: {"city": the city's Spanish name, "page": Commons file page or Flickr photo page,
 "focus": 0..1 horizontal point kept when a wide photo is cropped, "artist": optional override}.
-Cities not listed keep the cover from cities.js. An entry with "country" (a country code such as "it")
+Cities not listed keep their list photo (listPhoto). An entry with "country" (a country code such as "it")
 in place of "city" sets the photo of that country's card on the home screen
-(preview/assets/images/countries/<code>.webp, credits in window.ArchiSpotterCountryCovers).
+(preview/assets/images/countries/<code>.webp, credits in the country's "cover" in content/countries.json).
 """
 import argparse
 import io
@@ -18,16 +18,14 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import content_store
 from set_country_cover import fetch, photo_info
 from splash_photos import STANDARD_WIDTHS, patient
 
 MANIFEST = Path(__file__).with_name("city-covers.json")
 FOLDER = "assets/images/cities"
 COUNTRY_FOLDER = "assets/images/countries"
-DATA = "assets/data/city-covers.js"
 WIDTH, HEIGHT = 1200, 800
-HEADER = ("/* City cover photos with their credits (see assets/js/city-covers.js). Written by\n"
-          "   studio/city_covers.py from studio/city-covers.json; do not edit by hand. */\n")
 
 
 def slug(name):
@@ -66,25 +64,36 @@ def thumb(image, width, height):
     return re.sub(r"/\d+px-([^/]+)$", lambda m: f"/{size}px-{m.group(1)}", image)
 
 
-COUNTRY_MARK = "window.ArchiSpotterCountryCovers="
-
-
 def write_data(preview, covers, countries=None):
-    path = Path(preview) / DATA
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = HEADER + "window.ArchiSpotterCityCovers=" + json.dumps(covers, ensure_ascii=False, indent=1) + ";\n"
-    if countries:
-        text += COUNTRY_MARK + json.dumps(countries, ensure_ascii=False, indent=1) + ";\n"
-    path.write_text(text, encoding="utf-8")
+    """Store the covers in content/: "cover" of each city (by Spanish name) and of each country (by code).
+    Cities and countries not listed lose their cover."""
+    countries = countries or {}
+    for path, city in content_store.cities(preview):
+        cover = covers.get(city["names"]["es"])
+        if cover != city.get("cover"):
+            if cover:
+                city["cover"] = cover
+            else:
+                city.pop("cover", None)
+            content_store.save(path, city)
+    known = {city["names"]["es"] for _, city in content_store.cities(preview)}
+    missing = [name for name in covers if name not in known]
+    if missing:
+        raise ValueError("No city in content/ called: " + ", ".join(missing))
+    data = content_store.read_countries(preview)
+    for country in data["countries"]:
+        if countries.get(country["code"]):
+            country["cover"] = countries[country["code"]]
+        else:
+            country.pop("cover", None)
+    content_store.write_countries(preview, data)
+    content_store.rebuild(preview)
 
 
 def _read(preview):
-    path = Path(preview) / DATA
-    if not path.exists():
-        return {}, {}
-    text = path.read_text(encoding="utf-8").split("window.ArchiSpotterCityCovers=", 1)[1]
-    cities, _, rest = text.partition(COUNTRY_MARK)
-    return json.loads(cities.strip().rstrip(";")), (json.loads(rest.strip().rstrip(";")) if rest.strip() else {})
+    cities = {c["names"]["es"]: c["cover"] for _, c in content_store.cities(preview) if c.get("cover")}
+    countries = {c["code"]: c["cover"] for c in content_store.read_countries(preview)["countries"] if c.get("cover")}
+    return cities, countries
 
 
 def read_data(preview):

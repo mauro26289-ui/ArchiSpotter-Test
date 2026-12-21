@@ -46,10 +46,7 @@ jobs:
           python studio/publish_city.py "${args[@]}" | tee published.txt
       - name: Check the catalog still loads
         run: |
-          node --check preview/assets/data/food-catalog.js
-          node -e "global.window={};require('./preview/assets/data/food-catalog.js');const c=window.ArchiSpotterFoodCatalog;for(const k of ['it|Roma','at|Viena'])if(!c[k])throw Error('Missing '+k);console.log(Object.keys(c).length+' cities in catalog')"
-          node --check preview/assets/data/monument-catalog.js
-          node -e "global.window={};require('./preview/assets/data/monument-catalog.js');console.log(Object.keys(window.ArchiSpotterMonumentCatalog).length+' bot cities with monuments')"
+          node scripts/content/check.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -64,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add preview/assets/data/food-catalog.js preview/assets/data/monument-catalog.js preview/assets/images/food preview/index.html
+          git add content preview/assets/data/content.js preview/assets/images/food preview/index.html
           if [ -d preview/assets/images/monuments ]; then git add preview/assets/images/monuments; fi
           if [ -d preview/assets/images/countries ]; then git add preview/assets/images/countries; fi
           git commit -m "$(cat published.txt) to mobile preview (city bot run $RUN_ID)"

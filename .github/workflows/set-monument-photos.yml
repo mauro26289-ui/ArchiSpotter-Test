@@ -64,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A preview/assets/data/monument-catalog.js preview/assets/data/manual-monuments.js preview/assets/images/monuments preview/index.html
+          git add -A content preview/assets/data/content.js preview/assets/images/monuments preview/index.html
           git commit -m "Monument photos for $KEY: $MONUMENT"
           for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase; done
           exit 1

@@ -1,10 +1,7 @@
 name: Check 102 monument photo URLs
+# Run by hand only: it commits its report to main.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'scripts/check-photo-links.mjs'
-      - '.github/workflows/check-photo-links.yml'
 permissions:
   contents: write
 jobs:

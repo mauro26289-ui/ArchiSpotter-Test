@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import content_store
 import publish_city
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,9 +61,8 @@ const html=fs.readFileSync(dir+'/index.html','utf8');
 const grid={querySelector:s=>html.includes(s.slice(1,-1))||cards.some(c=>s.includes('"'+c.attrs['data-country']+'"'))||null,appendChild(c){cards.push(c);},addEventListener(){}};
 function el(tag){return {tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},appendChild(c){this.children.push(c);}};}
 global.document={createElement:el,querySelector:s=>s==='.countries-grid'?grid:null};
-for(const f of ['countries.js','cities.js','photo-pairs.js','editorial.js','restored-monuments.js','city-guides.js','veytaux-guide.js','monument-catalog.js'])
-  eval(fs.readFileSync(dir+'/assets/data/'+f,'utf8'));
-eval(fs.readFileSync(dir+'/assets/js/monument-catalog.js','utf8'));
+eval(fs.readFileSync(dir+'/assets/data/content.js','utf8'));
+eval(fs.readFileSync(dir+'/assets/js/content.js','utf8'));
 const D=window.ArchiSpotterData;
 console.log(JSON.stringify({si:D.countryCitySamples.si,siNames:D.countryNames.si,lisboa:D.countryCitySamples.pt.find(c=>c[0]==='Lisboa')[4].map(p=>p[0]),
   cards:cards.map(c=>c.attrs['data-country']),coords:window.ArchiSpotterMonumentCoordinates,meta:window.ArchiSpotterMonumentMeta,
@@ -72,30 +72,42 @@ console.log(JSON.stringify({si:D.countryCitySamples.si,siNames:D.countryNames.si
 """
 
 
+def copy_app(tmp):
+    """A copy of the app's page, scripts and bundle in tmp/preview, next to a copy of content/ in tmp/content."""
+    preview = tmp / "preview"
+    shutil.copytree(ROOT / "preview" / "assets" / "js", preview / "assets" / "js")
+    (preview / "assets" / "data").mkdir(parents=True)
+    shutil.copy(ROOT / "preview" / "assets" / "data" / "content.js", preview / "assets" / "data" / "content.js")
+    shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
+    shutil.copytree(ROOT / "content", tmp / "content")
+    return preview
+
+
+def city(preview, key):
+    return content_store.read_city(preview, key)
+
+
 class PublishTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        self.preview = self.tmp / "preview"
-        shutil.copytree(ROOT / "preview" / "assets" / "data", self.preview / "assets" / "data")
-        shutil.copytree(ROOT / "preview" / "assets" / "js", self.preview / "assets" / "js")
-        shutil.copy(ROOT / "preview" / "index.html", self.preview / "index.html")
+        self.preview = copy_app(self.tmp)
         self.package = self.tmp / "package"
         self.package.mkdir()
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
 
-    def catalog(self):
-        return (self.preview / "assets" / "data" / "food-catalog.js").read_text()
-
-    def test_publishes_entry_photos_and_bumps_cache(self):
+    def test_publishes_entry_photos_and_rebuilds_the_bundle(self):
         make_package(self.package)
         before = (self.preview / "index.html").read_text()
         self.assertEqual(publish_city.apply(self.package, self.preview), "si|Liubliana")
-        self.assertIn("/*city-bot*/window.ArchiSpotterFoodCatalog['si|Liubliana']=", self.catalog())
-        self.assertTrue(self.catalog().rstrip().endswith("})();"))
+        c = city(self.preview, "si|Liubliana")
+        self.assertEqual((c["id"], c["foodBy"], c["foodCatalog"]["cache"]), ("si/liubliana", "city-bot", "archi-food-ljubljana-bot-v1"))
+        self.assertEqual(c["monuments"], [])
         self.assertTrue((self.preview / "assets" / "images" / "food" / "ljubljana" / "1.webp").exists())
-        self.assertNotEqual(before, (self.preview / "index.html").read_text())
+        self.assertNotEqual(before, (self.preview / "index.html").read_text())  # content.js?v= changed
+        self.assertIn('"id":"si/liubliana"', (self.preview / "assets" / "data" / "content.js").read_text())
+        self.assertNotIn("si/liubliana", json.dumps(content_store.read_countries(self.preview)))  # food only: not in the lists
 
     def test_refuses_unready_packages_bad_photos_and_hand_written_cities(self):
         make_package(self.package, ready=False)
@@ -113,29 +125,37 @@ class PublishTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             publish_city.apply(vienna, self.preview, replace=True)
 
-    def test_republishing_requires_replace_and_keeps_one_line(self):
+    def test_republishing_requires_replace(self):
         make_package(self.package)
         publish_city.apply(self.package, self.preview)
         with self.assertRaises(ValueError):
             publish_city.apply(self.package, self.preview)
         publish_city.apply(self.package, self.preview, replace=True)
-        self.assertEqual(self.catalog().count("['si|Liubliana']="), 1)
+        self.assertEqual(len(list((self.tmp / "content" / "si").glob("*.json"))), 1)
 
     def test_publishes_monuments_photos_and_guide(self):
         make_package(self.package)
         add_monuments(self.package)
-        version = int(re.search(r"monument-catalog\.js\?v=(\d+)", (self.preview / "index.html").read_text())[1])
         publish_city.apply(self.package, self.preview)
-        text = (self.preview / "assets" / "data" / "monument-catalog.js").read_text()
-        self.assertIn("/*city-bot*/window.ArchiSpotterMonumentCatalog['si|Liubliana']=", text)
+        c = city(self.preview, "si|Liubliana")
+        self.assertEqual([(m["id"], m["by"]) for m in c["monuments"]], [("castillo-de-liubliana", "city-bot"), ("puente-triple", "city-bot")])
+        self.assertEqual(c["monuments"][0]["names"]["en"], "Castillo de Liubliana EN")
+        self.assertEqual((c["guideBy"], c["guide"]["en"][0]), ("city-bot", "Guide en"))
+        countries = content_store.read_countries(self.preview)
+        self.assertEqual(countries["listOrder"][-1], "si")
+        self.assertEqual(next(x for x in countries["countries"] if x["code"] == "si")["cities"], ["si/liubliana"])
         self.assertTrue((self.preview / "assets" / "images" / "monuments" / "ljubljana" / "2-1.webp").exists())
         self.assertFalse((self.preview / "assets" / "images" / "food" / "ljubljana" / "monuments").exists())
-        self.assertIn(f"monument-catalog.js?v={version + 1}", (self.preview / "index.html").read_text())
         with self.assertRaises(ValueError):
             publish_city.apply(self.package, self.preview)
+        # a person adds practical info to a bot monument: a republish keeps it
+        c["monuments"][1]["practical"] = {"es": "x"}
+        content_store.write_city(self.preview, c)
         publish_city.apply(self.package, self.preview, replace=True)
-        text = (self.preview / "assets" / "data" / "monument-catalog.js").read_text()
-        self.assertEqual(text.count("['si|Liubliana']="), 1)
+        c = city(self.preview, "si|Liubliana")
+        self.assertEqual(len(c["monuments"]), 2)
+        self.assertEqual(c["monuments"][1]["practical"], {"es": "x"})
+        self.assertEqual(content_store.read_countries(self.preview)["listOrder"].count("si"), 1)
 
     def test_refuses_incomplete_monuments_and_hand_written_names(self):
         make_package(self.package)
@@ -148,7 +168,7 @@ class PublishTests(unittest.TestCase):
         (self.package / "monument-entry.json").write_text(json.dumps(data))
         with self.assertRaises(ValueError):
             publish_city.apply(self.package, self.preview)
-        self.assertNotIn("Liubliana", (self.preview / "assets" / "data" / "monument-catalog.js").read_text())
+        self.assertIsNone(city(self.preview, "si|Liubliana"))
 
     def test_publishes_a_country_cover_with_credit(self):
         make_package(self.package)
@@ -163,6 +183,8 @@ class PublishTests(unittest.TestCase):
         publish_city.apply(self.package, self.preview)
         self.assertTrue((self.preview / "assets" / "images" / "countries" / "si.webp").exists())
         self.assertFalse((self.preview / "assets" / "images" / "food" / "ljubljana" / "country.webp").exists())
+        si = next(x for x in content_store.read_countries(self.preview)["countries"] if x["code"] == "si")
+        self.assertEqual(si["cardPhoto"]["artist"], "Ana")
         data["entry"]["countryPhoto"]["url"] = "./assets/images/countries/pt.webp"
         (self.package / "monument-entry.json").write_text(json.dumps(data))
         with self.assertRaises(ValueError):
@@ -187,7 +209,7 @@ class PublishTests(unittest.TestCase):
             publish_city.apply(self.package, self.preview)
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
-    def test_loader_adds_new_country_and_extends_existing_city_without_overwriting(self):
+    def test_app_shows_new_country_and_extends_existing_city_without_overwriting(self):
         make_package(self.package)
         add_monuments(self.package)
         publish_city.apply(self.package, self.preview)
@@ -231,7 +253,8 @@ class PublishTests(unittest.TestCase):
         global.window=global;global.sessionStorage={getItem(){return null;},setItem(){}};
         global.document={createElement:el,getElementById:()=>el('div'),createTextNode:t=>({textContent:t}),
           querySelector:()=>null,addEventListener(){}};
-        for(const f of ['cities.js','countries.js','food-catalog.js'])eval(fs.readFileSync(dir+'/assets/data/'+f,'utf8'));
+        eval(fs.readFileSync(dir+'/assets/data/content.js','utf8'));
+        eval(fs.readFileSync(dir+'/assets/js/content.js','utf8'));
         eval(fs.readFileSync(dir+'/assets/js/food-guide.js','utf8'));
         const host=el('div');
         function click(label){const b=els.find(e=>e.tag==='button'&&(e.dataset.name===label||e.textContent===label));if(!b)throw Error('missing button '+label);els.length=0;b.onclick();}
@@ -250,13 +273,11 @@ class PublishTests(unittest.TestCase):
 
 
 class MonumentPhotoTests(unittest.TestCase):
-    def test_photos_of_a_bot_monument_are_replaced(self):
+    def test_photos_of_a_monument_are_replaced(self):
         import set_monument_photos as s
         tmp = Path(tempfile.mkdtemp())
         try:
-            preview = tmp / "preview"
-            shutil.copytree(ROOT / "preview" / "assets" / "data", preview / "assets" / "data")
-            shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
+            preview = copy_app(tmp)
             package = tmp / "package"
             package.mkdir()
             make_package(package)
@@ -267,22 +288,25 @@ class MonumentPhotoTests(unittest.TestCase):
             name = s.apply("si|Liubliana", "puente triple", [info, dict(info, artist="Bea")], preview,
                            [b"RIFFaaaaWEBP", b"RIFFbbbbWEBP"])
             self.assertEqual(name, "Puente Triple")
-            catalog = (preview / "assets" / "data" / "monument-catalog.js").read_text()
-            entry = s.bot_entry(preview / "assets" / "data" / "monument-catalog.js", "si|Liubliana")
-            photos = entry["monuments"][1]["photos"]
-            self.assertEqual([p["url"] for p in photos], ["./assets/images/monuments/ljubljana/2-1.webp",
-                                                          "./assets/images/monuments/ljubljana/2-2.webp"])
+            photos = city(preview, "si|Liubliana")["monuments"][1]["photos"]
+            self.assertEqual([p["url"] for p in photos], ["./assets/images/monuments/ljubljana/puente-triple-1.webp",
+                                                          "./assets/images/monuments/ljubljana/puente-triple-2.webp"])
             self.assertEqual(photos[1]["artist"], "Bea")
-            self.assertEqual((preview / "assets/images/monuments/ljubljana/2-2.webp").read_bytes(), b"RIFFbbbbWEBP")
-            self.assertEqual(catalog.count("si|Liubliana"), 1)
-            s.apply("si|Liubliana", "Puente Triple", ["keep", dict(info, artist="Cleo")], preview, [b"", b"RIFFccccWEBP"])
-            photos = s.bot_entry(preview / "assets" / "data" / "monument-catalog.js", "si|Liubliana")["monuments"][1]["photos"]
+            self.assertEqual((preview / "assets/images/monuments/ljubljana/puente-triple-2.webp").read_bytes(), b"RIFFbbbbWEBP")
+            self.assertFalse((preview / "assets/images/monuments/ljubljana/2-1.webp").exists())  # the old file is gone
+            s.apply("si|Liubliana", "Puente Triple EN", ["keep", dict(info, artist="Cleo")], preview, [b"", b"RIFFccccWEBP"])
+            photos = city(preview, "si|Liubliana")["monuments"][1]["photos"]
             self.assertEqual([p["artist"] for p in photos], ["Ana", "Cleo"])
-            self.assertEqual((preview / "assets/images/monuments/ljubljana/2-1.webp").read_bytes(), b"RIFFaaaaWEBP")
+            self.assertEqual((preview / "assets/images/monuments/ljubljana/puente-triple-1.webp").read_bytes(), b"RIFFaaaaWEBP")
+            self.assertIn("puente-triple-2.webp", (preview / "assets/data/content.js").read_text())
             with self.assertRaises(ValueError):
-                s.apply("si|Liubliana", "Coliseo", [info], preview, [b"RIFFxxxxWEBP"])
+                s.apply("si|Liubliana", "Coliseo", [info], preview, [b"RIFFxxxxWEBP"])  # not in this city
             with self.assertRaises(ValueError):
-                s.apply("it|Roma", "Coliseo", [info], preview, [b"RIFFxxxxWEBP"])  # hand-written city
+                s.apply("xx|Nowhere", "Coliseo", [info], preview, [b"RIFFxxxxWEBP"])
+            # a hand-written monument works too; its photos go to the city's folder
+            s.apply("ch|Montreux|manual", "Casino de Montreux", [info], preview, [b"RIFFddddWEBP"])
+            casino = content_store.find_monument(city(preview, "ch|Montreux"), "Casino de Montreux")
+            self.assertEqual(casino["photos"][0]["url"].rsplit("/", 1)[1], "casino-de-montreux-1.webp")
         finally:
             shutil.rmtree(tmp)
 
@@ -303,9 +327,15 @@ class CityCoverTests(unittest.TestCase):
                     "url": "https://upload.wikimedia.org/a.jpg", "thumburl": "https://upload.wikimedia.org/a.jpg",
                     "width": 2000, "height": 3000, "extmetadata": meta}]}}}}).encode()
             return tall.getvalue()
-        tmp = Path(tempfile.mkdtemp())
+        base = Path(tempfile.mkdtemp())
+        tmp = base / "preview"
         try:
-            manifest = tmp / "m.json"
+            tmp.mkdir()
+            content_store.write_countries(tmp, {"countries": [{"code": "it", "names": {"es": "Italia", "en": "Italy", "it": "Italia"},
+                                                               "cities": ["it/milan"]}], "listOrder": ["it"]})
+            content_store.write_city(tmp, {"id": "it/milan", "country": "it", "names": {"es": "Milán", "en": "Milan", "it": "Milano"},
+                                           "monuments": []})
+            manifest = base / "m.json"
             page = "https://commons.wikimedia.org/wiki/File:A.jpg"
             manifest.write_text(json.dumps([{"city": "Milán", "page": page}]))
             (tmp / "assets" / "images" / "cities").mkdir(parents=True)
@@ -336,8 +366,9 @@ class CityCoverTests(unittest.TestCase):
                 manifest.write_text(json.dumps(bad))
                 with self.assertRaises(ValueError):
                     city_covers.run(tmp, False, get, manifest)
+            self.assertEqual(content_store.read_city(tmp, "it|Milán")["cover"]["artist"], "Ana")
         finally:
-            shutil.rmtree(tmp)
+            shutil.rmtree(base)
 
 
 if __name__ == "__main__":
@@ -365,9 +396,7 @@ class FlickrCoverTests(unittest.TestCase):
         import set_country_cover as s
         tmp = Path(tempfile.mkdtemp())
         try:
-            preview = tmp / "preview"
-            shutil.copytree(ROOT / "preview" / "assets" / "data", preview / "assets" / "data")
-            shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
+            preview = copy_app(tmp)
             package = tmp / "package"
             package.mkdir()
             make_package(package)
@@ -375,11 +404,9 @@ class FlickrCoverTests(unittest.TestCase):
             publish_city.apply(package, preview)
             info = s.flickr_info("https://www.flickr.com/photos/someone/1", self.answer("https://creativecommons.org/licenses/by/2.0/"))
             s.apply("si|Liubliana", info, preview, b"RIFF0000WEBP")
-            line = [l for l in (preview / "assets" / "data" / "monument-catalog.js").read_text().splitlines() if "si|Liubliana" in l]
-            self.assertEqual(len(line), 1)
-            self.assertIn('"countryPhoto": {"url": "./assets/images/countries/si.webp"', line[0])
-            self.assertIn('"artist": "Miquel"', line[0])
-            with self.assertRaises(ValueError):  # hand-written countries are never touched
+            si = next(x for x in content_store.read_countries(preview)["countries"] if x["code"] == "si")
+            self.assertEqual((si["cardPhoto"]["url"], si["cardPhoto"]["artist"]), ("./assets/images/countries/si.webp", "Miquel"))
+            with self.assertRaises(ValueError):  # countries with a card in index.html are never touched
                 s.apply("pt|Lisboa", info, preview, b"RIFF0000WEBP")
         finally:
             shutil.rmtree(tmp)
@@ -412,9 +439,7 @@ class OwnPhotoTests(unittest.TestCase):
         from PIL import Image
         tmp = Path(tempfile.mkdtemp())
         try:
-            preview = tmp / "preview"
-            (preview / "assets" / "data").mkdir(parents=True)
-            (preview / "index.html").write_text('<script src="./assets/data/own-photos.js?v=3"></script>')
+            preview = copy_app(tmp)
             exif = Image.Exif()
             exif[0x010F] = "PhoneMaker"
             source = io.BytesIO()
@@ -423,16 +448,21 @@ class OwnPhotoTests(unittest.TestCase):
             self.assertNotIn(b"EXIF", image)
             self.assertNotIn(b"PhoneMaker", image)
             self.assertEqual(Image.open(io.BytesIO(image)).size, (1600, 1200))
-            first = own_photos.add(preview, "Coliseo", image, 1)
-            second = own_photos.add(preview, "Coliseo", image, 3)
-            self.assertEqual((first, second), ("./assets/images/monuments/own/coliseo-1.webp",
-                                               "./assets/images/monuments/own/coliseo-2.webp"))
-            self.assertEqual([e["at"] for e in own_photos.read(preview)["Coliseo"]], [1, 3])
-            self.assertIn("own-photos.js?v=5", (preview / "index.html").read_text())
+            first = own_photos.add(preview, "Casino de Montreux", image, 1)
+            second = own_photos.add(preview, "Casino de Montreux", image, 3)
+            self.assertEqual((first, second), ("./assets/images/monuments/own/casino-de-montreux-1.webp",
+                                               "./assets/images/monuments/own/casino-de-montreux-2.webp"))
+            self.assertEqual([e["at"] for e in own_photos.read(preview)["Casino de Montreux"]], [1, 3])
+            casino = content_store.find_monument(city(preview, "ch|Montreux"), "Casino de Montreux")
+            self.assertEqual(len(casino["ownPhotos"]), 2)
+            self.assertNotIn("casino-de-montreux-1", json.dumps(casino.get("photos")))  # kept apart
+            self.assertIn("casino-de-montreux-2.webp", (preview / "assets/data/content.js").read_text())
             with self.assertRaises(ValueError):
                 own_photos.to_webp(source.getvalue(), blur=[(0, 0, 9999, 10)])
             with self.assertRaises(ValueError):
-                own_photos.add(preview, "Coliseo", b"JPEG", 0)
+                own_photos.add(preview, "Casino de Montreux", b"JPEG", 0)
+            with self.assertRaises(ValueError):
+                own_photos.add(preview, "Nothing at all", image, 0)
         finally:
             shutil.rmtree(tmp)
 
@@ -451,22 +481,15 @@ class ManualMonumentPhotoTests(unittest.TestCase):
         import set_monument_photos as s
         tmp = Path(tempfile.mkdtemp())
         try:
-            preview = tmp / "preview"
-            shutil.copytree(ROOT / "preview" / "assets" / "data", preview / "assets" / "data")
-            shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
-            before = int(re.search(r"manual-monuments\.js\?v=(\d+)", (preview / "index.html").read_text())[1])
+            preview = copy_app(tmp)
             info = {"source": "https://commons.wikimedia.org/wiki/File:Arco.jpg", "artist": "Ana", "license": "CC BY 4.0",
                     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"}
             name = s.apply("it|Roma|manual", "arch of constantine", [info], preview, [b"RIFFaaaaWEBP"])
             self.assertEqual(name, "Arco de Constantino")
-            catalog, mark = s.target(preview, "it|Roma|manual")
-            photos = s.read_entry(catalog, "it|Roma|manual", mark)["monuments"][0]["photos"]
-            self.assertEqual(photos[0]["url"], "./assets/images/monuments/manual/roma/1-1.webp")
-            self.assertEqual((preview / "assets/images/monuments/manual/roma/1-1.webp").read_bytes(), b"RIFFaaaaWEBP")
-            self.assertEqual(catalog.read_text().count("it|Roma|manual"), 1)
-            self.assertIn(f"manual-monuments.js?v={before + 1}", (preview / "index.html").read_text())
-            with self.assertRaises(ValueError):  # the bot catalog has no such key
-                s.apply("it|Roma", "Arco de Constantino", [info], preview, [b"RIFFaaaaWEBP"])
+            photos = content_store.find_monument(city(preview, "it|Roma"), "Arco de Constantino")["photos"]
+            self.assertEqual(photos[0]["url"], "./assets/images/monuments/manual/roma/arco-de-constantino-1.webp")
+            self.assertEqual((preview / "assets/images/monuments/manual/roma/arco-de-constantino-1.webp").read_bytes(), b"RIFFaaaaWEBP")
+            self.assertEqual(len(photos), 1)
         finally:
             shutil.rmtree(tmp)
 

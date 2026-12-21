@@ -325,7 +325,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "tesoro-de-los-atenienses",
@@ -402,7 +403,8 @@
      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "tholos-de-atenea-pronaia",
@@ -484,7 +486,9 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   }
- ]
+ ],
+ "foodBy": "manual"
 }

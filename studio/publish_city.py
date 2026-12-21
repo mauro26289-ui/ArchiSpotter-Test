@@ -2,12 +2,12 @@
 
     python studio/publish_city.py <package-folder> [--preview preview] [--replace] [--allow-unverified]
 
-Copies the photos to preview/assets/images/food/<slug>/ and writes the catalog entry
-as one line in preview/assets/data/food-catalog.js. When the package has monuments
-(monument-entry.json), their photos go to preview/assets/images/monuments/<slug>/ and the
-city, its monuments and its guide become one line in preview/assets/data/monument-catalog.js.
-Refuses a package the bot did not mark ready unless --allow-unverified is given, and never
-overwrites a city that was not written by this script.
+Copies the photos to preview/assets/images/food/<slug>/ and writes the food guide into the city's file in
+content/ ("foodCatalog", "foodBy": "city-bot"). When the package has monuments (monument-entry.json), their photos
+go to preview/assets/images/monuments/<slug>/ and the monuments ("by": "city-bot") and the city guide
+("guideBy": "city-bot") join the same file; a new city or country is added to content/countries.json.
+Then the app bundle is rebuilt. Refuses a package the bot did not mark ready unless --allow-unverified is given,
+and never replaces what was written by hand: hand-written monuments, guides and food guides stay.
 """
 import argparse
 import json
@@ -16,9 +16,11 @@ import shutil
 import sys
 from pathlib import Path
 
-LINE_PREFIX = "window.ArchiSpotterFoodCatalog["
-BOT_MARK = "/*city-bot*/"
-FOOTER = "})();"
+import content_store
+
+BOT = "city-bot"
+# fields a person may add to a bot monument by hand (practical info, own photos...): kept on republish
+BOT_FIELDS = ("id", "names", "meta", "coordinates", "official", "editorial", "photos", "by")
 
 
 def validate(package, allow_unverified):
@@ -50,8 +52,6 @@ def validate(package, allow_unverified):
 
 
 LANGS = ("es", "en", "it")
-MONUMENT_PREFIX = "window.ArchiSpotterMonumentCatalog["
-HAND_WRITTEN = ("editorial.js", "restored-monuments.js")
 
 
 def texts(value, count=None):
@@ -90,13 +90,12 @@ def validate_monuments(package, key, slug, preview):
                                      and guide[k][0].strip() and texts(guide[k][1]) for k in LANGS):
         raise ValueError("City guide needs a text and facts in es, en and it")
     plain_texts(guide, "City guide")
-    hand = "".join((preview / "assets" / "data" / f).read_text(encoding="utf-8")
-                   for f in HAND_WRITTEN if (preview / "assets" / "data" / f).exists())
+    hand = {m["names"]["es"] for _, c in content_store.cities(preview) for m in c.get("monuments", []) if m.get("by") != BOT}
     for m in entry["monuments"]:
         name = m["names"][0] if texts(m.get("names"), 3) else None
         if not name:
             raise ValueError("Every monument needs es, en and it names")
-        if json.dumps(name, ensure_ascii=False) + ":" in hand or "'" + name + "':" in hand:
+        if name in hand:
             raise ValueError(f"{name} already has a hand-written card; the bot must not replace it")
         ed = m.get("editorial") or {}
         if not all(isinstance(ed.get(f, {}).get(k), str) and ed[f][k].strip() for f in ("history", "curiosity") for k in LANGS):
@@ -130,42 +129,71 @@ def validate_monuments(package, key, slug, preview):
     return entry
 
 
-def write_line(path, prefix, key, entry, replace, footer=None):
-    """Insert or replace the bot's one-line entry for `key` in a catalog file."""
-    text = path.read_text(encoding="utf-8")
-    marker = prefix + json.dumps(key, ensure_ascii=False).replace('"', "'") + "]="
-    line = BOT_MARK + marker + json.dumps(entry, ensure_ascii=False) + ";"
-    lines = text.rstrip().split("\n")
-    existing = [i for i, l in enumerate(lines) if marker in l]
-    if existing:
-        if not replace:
-            raise ValueError(f"{key} is already in {path.name}; use --replace to update it")
-        if len(existing) != 1 or not lines[existing[0]].startswith(BOT_MARK):
-            raise ValueError(f"{key} was not written by the city bot; edit it by hand")
-        lines[existing[0]] = line
-    elif footer:
-        if lines[-1].strip() != footer:
-            raise ValueError(f"Unexpected end of {path.name}")
-        lines.insert(len(lines) - 1, line)
-    else:
-        lines.append(line)
-    return "\n".join(lines) + "\n"
+def merge(preview, key, slug, food, monuments, replace):
+    """The new content of the city (and of countries.json) with the bot's package in it; nothing is written."""
+    code, name = content_store.split_key(key)
+    city = content_store.read_city(preview, key)
+    names = monuments["city"] if monuments else food["names"]
+    if city is None:
+        city = {"id": f"{code}/{content_store.slug(name)}", "country": code, "names": content_store.langs(names), "monuments": []}
+    if city.get("foodCatalog") and city.get("foodBy") != BOT:
+        raise ValueError(f"{key} has a food guide written by hand; edit it by hand")
+    if city.get("foodCatalog") and not replace:
+        raise ValueError(f"{key} already has a food guide; use --replace to update it")
+    city["foodCatalog"], city["foodBy"] = food, BOT
+    countries = content_store.read_countries(preview)
+    if monuments:
+        old = [m for m in city["monuments"] if m.get("by") == BOT]
+        if old and not replace:
+            raise ValueError(f"{key} already has city-bot monuments; use --replace to update them")
+        kept = {m["id"]: m for m in old}
+        taken = {m["id"] for m in city["monuments"] if m.get("by") != BOT}
+        new = []
+        for m in monuments["monuments"]:
+            item = {"id": content_store.slug(m["names"][0]), "names": content_store.langs(m["names"]),
+                    "meta": content_store.langs(m["meta"]), "coordinates": m["coordinates"]}
+            if item["id"] in taken or item["id"] in {n["id"] for n in new}:
+                raise ValueError(f"{m['names'][0]}: another monument of {name} has the same id")
+            if m.get("official"):
+                item["official"] = m["official"]
+            item["editorial"] = m["editorial"]
+            if m.get("photos"):
+                item["photos"] = m["photos"]
+            for k, v in kept.get(item["id"], {}).items():  # what was added by hand to the old one
+                if k not in BOT_FIELDS:
+                    item[k] = v
+            item["by"] = BOT
+            new.append(item)
+        at = next((i for i, m in enumerate(city["monuments"]) if m.get("by") == BOT), len(city["monuments"]))
+        rest = [m for m in city["monuments"] if m.get("by") != BOT]
+        city["monuments"] = rest[:at] + new + rest[at:]
+        if monuments.get("guide") and (not city.get("guide") or city.get("guideBy") == BOT):
+            city["guide"], city["guideBy"] = monuments["guide"], BOT
+        country = next((c for c in countries["countries"] if c["code"] == code), None)
+        if country is None:
+            country = {"code": code, "names": content_store.langs(monuments["countryNames"]), "cities": []}
+            countries["countries"].append(country)
+            countries["listOrder"].append(code)
+        if city["id"] not in country["cities"]:
+            country["cities"].append(city["id"])
+        if monuments.get("countryPhoto"):
+            html = (preview / "index.html").read_text(encoding="utf-8") if (preview / "index.html").exists() else ""
+            if f'data-country="{code}"' not in html:  # countries with a card in index.html keep their photo
+                country["cardPhoto"] = monuments["countryPhoto"]
+    return city, countries
 
 
 def apply(package, preview, replace=False, allow_unverified=False):
     package, preview = Path(package), Path(preview)
     key, slug, entry = validate(package, allow_unverified)
     monuments = validate_monuments(package, key, slug, preview)
-    monument_file = preview / "assets" / "data" / "monument-catalog.js"
-    monument_text = write_line(monument_file, MONUMENT_PREFIX, key, monuments, replace) if monuments else None
-    catalog = preview / "assets" / "data" / "food-catalog.js"
-    text = write_line(catalog, LINE_PREFIX, key, entry, replace, FOOTER)
+    if monuments and monuments.get("countryPhoto") and not (package / "images" / slug / "country.webp").exists():
+        raise FileNotFoundError("The package has no country.webp for its country photo")
+    city, countries = merge(preview, key, slug, entry, monuments, replace)
     target = preview / "assets" / "images" / "food" / slug
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(package / "images" / slug, target, ignore=shutil.ignore_patterns("monuments", "country.webp"))
-    catalog.write_text(text, encoding="utf-8")
-    bump_cache(preview / "index.html", "food-catalog.js")
     if monuments:
         target = preview / "assets" / "images" / "monuments" / slug
         if target.exists():
@@ -176,20 +204,10 @@ def apply(package, preview, replace=False, allow_unverified=False):
             covers = preview / "assets" / "images" / "countries"
             covers.mkdir(parents=True, exist_ok=True)
             shutil.copy(package / "images" / slug / "country.webp", covers / f"{monuments['country']}.webp")
-        monument_file.write_text(monument_text, encoding="utf-8")
-        bump_cache(preview / "index.html", "monument-catalog.js")
+    content_store.write_city(preview, city)
+    content_store.write_countries(preview, countries)
+    content_store.rebuild(preview)
     return key
-
-
-def bump_cache(index, name="food-catalog.js"):
-    """Raise the ?v= of a data file so installed phones fetch the new version."""
-    if not index.exists():
-        return
-    html = index.read_text(encoding="utf-8")
-    pattern = r"(assets/data/" + re.escape(name) + r"\?v=)(\d+)"
-    html, n = re.subn(pattern, lambda m: f"{m.group(1)}{int(m.group(2)) + 1}", html)
-    if n:
-        index.write_text(html, encoding="utf-8")
 
 
 def main(argv=None):

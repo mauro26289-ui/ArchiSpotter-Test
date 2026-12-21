@@ -14,6 +14,7 @@ on:
       - 'scripts/theme-tokens.py'
       - 'scripts/content/**'
       - 'content/**'
+      - 'studio/*.py'
       - 'scripts/build-public.mjs'
       - '.github/workflows/preview-smoke.yml'
   pull_request:
@@ -27,6 +28,7 @@ on:
       - 'scripts/theme-tokens.py'
       - 'scripts/content/**'
       - 'content/**'
+      - 'studio/*.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,10 +55,13 @@ jobs:
         run: python3 scripts/theme-tokens.py --check
       - name: Text contrast, light and dark theme (WCAG AA)
         run: node scripts/contrast-preview.mjs preview
-      - name: Content by city matches the app (data restructuring, step 1)
+      - name: Content by city follows the rules and the app bundle is up to date
+        run: node scripts/content/check.mjs content preview
+      - name: Studio scripts write content/ (city bot, photos, covers)
         run: |
-          node scripts/content/check.mjs preview content
-          node scripts/content/build.mjs content dist/content
+          pip install -q Pillow
+          python3 -m unittest discover -s studio -p 'test_publish_city.py'
+          python3 -m unittest discover -s studio -p 'test_set_food_photos.py'
       - name: Build the public app (no developer mode) and test it
         run: |
           node scripts/build-public.mjs preview dist/public

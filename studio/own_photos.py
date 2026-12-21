@@ -3,8 +3,8 @@
     python studio/own_photos.py --monument "Coliseo" --file foto.jpg --at 1
     python studio/own_photos.py --monument "Arco del Triunfo" --file foto.jpg --at 2 --blur 215,1488,335,1530
 
-Own photos live in preview/assets/data/own-photos.js and preview/assets/images/monuments/own/, apart
-from the city bot's catalog, so republishing a city never drops them. assets/js/own-photos.js puts
+Own photos are listed in the monument's "ownPhotos" in content/ (files in preview/assets/images/monuments/own/),
+apart from its other photos, so republishing a city never drops them. assets/js/own-photos.js puts
 each one into the monument's gallery at position `at` (0 = main photo). The image is turned upright,
 resized and saved as WebP without EXIF (no GPS, no camera data); --blur hides areas such as number
 plates or faces (pixel box x0,y0,x1,y1 of the original image).
@@ -17,13 +17,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
-import publish_city
+import content_store
 
-DATA = Path("assets/data/own-photos.js")
 FOLDER = "assets/images/monuments/own"
-PREFIX = "window.ArchiSpotterOwnPhotos="
-HEADER = ("/* Photos taken by Dimmi itself, added with studio/own_photos.py. Kept apart from the city bot's\n"
-          "   catalog so republishing a city never drops them; at = position in the gallery (0 = main photo). */\n")
 MAX_SIDE = 1600
 ARTIST = "Dimmi"
 
@@ -34,17 +30,9 @@ def slug(text):
 
 
 def read(preview):
-    path = Path(preview) / DATA
-    if not path.exists():
-        return {}
-    text = path.read_text(encoding="utf-8")
-    return json.loads(text.split(PREFIX, 1)[1].strip().rstrip(";"))
-
-
-def write(preview, photos):
-    path = Path(preview) / DATA
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(HEADER + PREFIX + json.dumps(photos, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    """{monument's Spanish name: [own photos]} for every monument that has some."""
+    return {m["names"]["es"]: m["ownPhotos"] for _, c in content_store.cities(preview)
+            for m in c.get("monuments", []) if m.get("ownPhotos")}
 
 
 def to_webp(data, blur=()):
@@ -70,19 +58,21 @@ def add(preview, monument, image, at):
     if not isinstance(at, int) or at < 0:
         raise ValueError("at must be 0 or more")
     preview = Path(preview)
-    photos = read(preview)
-    entries = photos.setdefault(monument, [])
+    found = [(c, m) for _, c in content_store.cities(preview) for m in c.get("monuments", []) if m["names"]["es"] == monument]
+    if len(found) != 1:
+        raise ValueError(f"No monument called {monument!r} (use its Spanish name, as the app shows it)")
+    city, item = found[0]
+    used = {e["url"] for entries in read(preview).values() for e in entries}
     base = slug(monument)
-    used = {e["url"] for entries_ in photos.values() for e in entries_}
     n = 1
     while f"./{FOLDER}/{base}-{n}.webp" in used or (preview / FOLDER / f"{base}-{n}.webp").exists():
         n += 1
     url = f"./{FOLDER}/{base}-{n}.webp"
     (preview / FOLDER).mkdir(parents=True, exist_ok=True)
     (preview / url[2:]).write_bytes(image)
-    entries.append({"url": url, "artist": ARTIST, "at": at})
-    write(preview, photos)
-    publish_city.bump_cache(preview / "index.html", DATA.name)  # phones fetch the new list
+    item.setdefault("ownPhotos", []).append({"url": url, "artist": ARTIST, "at": at})
+    content_store.write_city(preview, city)
+    content_store.rebuild(preview)
     return url
 
 

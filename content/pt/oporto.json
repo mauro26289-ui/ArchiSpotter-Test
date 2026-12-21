@@ -367,7 +367,8 @@
      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "catedral-de-oporto",
@@ -449,7 +450,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   },
   {
    "id": "estacion-de-sao-bento",
@@ -526,7 +528,9 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "manual"
   }
- ]
+ ],
+ "foodBy": "manual"
 }

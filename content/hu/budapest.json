@@ -305,14 +305,6 @@
      "modifications": "Resized and converted to WebP"
     },
     {
-     "url": "./assets/images/monuments/own/parlamento-de-budapest-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
      "url": "./assets/images/monuments/budapest/1-2.webp",
      "source": "https://commons.wikimedia.org/wiki/File:Orsz%C3%A1gh%C3%A1z_(Hungarian_Parliament_Building)(1).jpg",
      "artist": "Lynx1211",
@@ -327,7 +319,8 @@
      "artist": "Dimmi",
      "at": 1
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "castillo-de-buda",
@@ -414,7 +407,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "bastion-de-los-pescadores",
@@ -494,14 +488,6 @@
      "modifications": "Resized and converted to WebP"
     },
     {
-     "url": "./assets/images/monuments/own/bastion-de-los-pescadores-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
      "url": "./assets/images/monuments/budapest/3-2.webp",
      "source": "https://commons.wikimedia.org/wiki/File:Budapest_Fisherman%27s_Bastion-20080321-RM-102153.jpg",
      "artist": "Ermell",
@@ -516,7 +502,8 @@
      "artist": "Dimmi",
      "at": 1
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "iglesia-de-matias",
@@ -596,7 +583,8 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "city-bot"
   },
   {
    "id": "puente-de-las-cadenas-szechenyi",
@@ -681,7 +669,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "by": "city-bot"
   }
- ]
+ ],
+ "guideBy": "city-bot",
+ "foodBy": "city-bot"
 }

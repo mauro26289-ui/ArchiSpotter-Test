@@ -357,28 +357,12 @@
      "pexelsId": 18436942
     },
     {
-     "url": "./assets/images/monuments/own/torre-eiffel-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
-    },
-    {
      "url": "./assets/photos/pexels/pexels-blazearth-30379456.jpg",
      "file": "pexels-blazearth-30379456.jpg",
      "source": "https://www.pexels.com/photo/30379456/",
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",
      "pexelsId": 30379456
-    },
-    {
-     "url": "./assets/images/monuments/own/torre-eiffel-2.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     }
    ],
    "ownPhotos": [
@@ -468,14 +452,6 @@
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",
      "pexelsId": 2412595
-    },
-    {
-     "url": "./assets/images/monuments/own/arco-del-triunfo-1.webp",
-     "source": "",
-     "artist": "Dimmi",
-     "license": "",
-     "licenseUrl": "",
-     "own": true
     },
     {
      "url": "./assets/photos/pexels/pexels-aabdou-ch-304108527-18308445.jpg",

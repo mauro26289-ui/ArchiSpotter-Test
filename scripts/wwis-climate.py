@@ -3,7 +3,7 @@
   python scripts/wwis-climate.py list COUNTRIES OUT_DIR   -> OUT_DIR/city-list.txt (cities of those countries)
   python scripts/wwis-climate.py fetch IDS OUT_DIR        -> OUT_DIR/<id>.json (the service's own JSON, unchanged)
 
-The data stays as the service publishes it; preview/assets/data/travel-climate.js is written from it after
+The data stays as the service publishes it; the "climate" of each city in content/ is written from it after
 review, so every number in the app can be traced to its WMO page."""
 import json
 import os
