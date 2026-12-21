@@ -6,25 +6,25 @@ import * as THREE from 'three';
 import {build} from './colosseum.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {USDZExporter} from './USDZExporter4.js';
+import {texturize, sceneLook, draw} from './look.js';
 const VIEWS={
-  aerial:{pos:[95,150,245],look:[0,4,-12],fov:38},
+  aerial:{pos:[-62,66,252],look:[-30,14,-20],fov:42},
   inside:{pos:[-72,30,6],look:[40,8,-2],fov:66},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-window.render=async function(variant,view,w,h){
-  const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(w,h);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
-  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+window.render=async function(variant,view,w,h,dbg={}){
+  const k=2;   // drawn at twice the size and reduced, for clean edges
+  const r=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(w*k,h*k);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.9;r.outputColorSpace=THREE.SRGBColorSpace;
   document.body.innerHTML='';document.body.appendChild(r.domElement);
-  const s=new THREE.Scene();s.background=sky();s.fog=new THREE.Fog(0xdfe3e0,350,1100);
-  if(variant.endsWith('-lite')){const g=build(variant.slice(0,-5),{lite:true});g.children.forEach(m=>m.material.side=THREE.FrontSide);s.add(g);}else s.add(build(variant,{crowd:true}));
-  s.add(new THREE.HemisphereLight(0xe6e4dc,0x6b5a40,1.15));
-  const sun=new THREE.DirectionalLight(0xfff1dc,2.6);sun.position.set(160,230,190);sun.castShadow=true;
-  Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:10,far:700});sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.4;
-  s.add(sun);
-  const v=VIEWS[view],cam=new THREE.PerspectiveCamera(v.fov,w/h,1,3000);cam.position.set(...v.pos);cam.lookAt(...v.look);
-  r.render(s,cam);
-  let tris=0;s.traverse(o=>{if(o.isMesh)tris+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;});
-  return {url:r.domElement.toDataURL('image/webp',0.86),tris};
+  const s=new THREE.Scene();
+  const g=build(variant,{crowd:true,surroundings:true});if(!dbg.notex)texturize(g,variant==='today'?1:0.12);s.add(g);
+  sceneLook(s,r,dbg);
+  const v=VIEWS[view],cam=new THREE.PerspectiveCamera(v.fov,w/h,1,40000);cam.position.set(...v.pos);cam.lookAt(...v.look);
+  if(dbg.noao)r.render(s,cam);else draw(r,s,cam,w*k,h*k);
+  const out=document.createElement('canvas');out.width=w;out.height=h;const c=out.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(r.domElement,0,0,w,h);
+  let tris=0;s.traverse(o=>{if(o.isMesh&&o.geometry.index)tris+=o.geometry.index.count/3;});
+  return {url:out.toDataURL('image/webp',0.86),tris};
 };
 window.exportModel=async function(variant,scale){
   const g=build(variant,{lite:true});g.remove(g.getObjectByName('ground'));g.scale.setScalar(scale);
