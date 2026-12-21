@@ -35,6 +35,15 @@
         window.ArchiSpotterNavigation.showTab('explore');
         openMonument(place,city);
       };
+      /* Open a city page in Explorar from another section (the food guide links here). */
+      window.ArchiSpotterExplore.openCityPage=function(country,city){
+        var countryButton=document.querySelector('.countries-grid [data-country="'+country+'"]')||document.querySelector('[data-country="'+country+'"]');
+        if(!countryButton)return;
+        if(window.ArchiSpotterTravel)window.ArchiSpotterTravel.close();
+        window.ArchiSpotterNavigation.showTab('explore');
+        countryButton.click();
+        exploreModule.openCity(city);
+      };
       var renderMonument = monumentModule.renderMonument;
       var exploreModule = window.ArchiSpotterExplore.init(currentLang,strings,openMonument);
       var renderCountryCities = exploreModule.renderCountryCities;

@@ -156,6 +156,8 @@ window.ArchiSpotterNavigation = (function () {
     var level=window.ArchiSpotterTravel&&window.ArchiSpotterTravel.level&&currentTab==='travel'?window.ArchiSpotterTravel.level():0;
     var routes=window.ArchiSpotterTravel&&window.ArchiSpotterTravel.active()==='history';
     var words={es:['Volver al inicio','Volver a países','Volver a ciudades','Volver a las rutas'],en:['Back to home','Back to countries','Back to cities','Back to routes'],it:['Torna alla home','Torna ai paesi','Torna alle città','Torna agli itinerari']}[document.documentElement.lang]||null;
+    var lang=document.documentElement.lang,ret=!routes&&window.ArchiSpotterFood&&window.ArchiSpotterFood.returnLabel?window.ArchiSpotterFood.returnLabel(lang):'';
+    if(ret){b.textContent='← '+ret;return;}
     if(words)b.textContent='← '+words[routes&&level?3:level];
   }
   function sync(){
