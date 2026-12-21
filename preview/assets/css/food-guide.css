@@ -32,3 +32,6 @@
 .food-guide .food-dish.is-open .food-dish-body{grid-column:1/-1}
 .food-guide .food-dish.is-open .food-dish-chevron{top:16px;right:16px;margin:0;width:30px;height:30px;box-sizing:border-box;border:0;border-radius:50%;background:rgba(255,248,239,.92);transform:none;display:grid;place-items:center}
 .food-guide .food-dish.is-open .food-dish-chevron::after{content:"";width:8px;height:8px;margin-top:4px;border-left:2px solid #543b2b;border-top:2px solid #543b2b;transform:rotate(45deg)}
+#travel-preview .food-guide button.food-explore-link{display:grid;gap:2px;width:100%;margin:0;padding:12px 14px;border:1px solid #d9c8b2;border-radius:12px;background:#fff8ef;color:#543b2b;font:inherit;text-align:start}
+.food-guide .food-explore-title{font-weight:600;font-size:.95rem}
+.food-guide .food-explore-sub{font-size:.8rem;color:#75634f}

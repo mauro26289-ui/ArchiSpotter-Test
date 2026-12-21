@@ -180,6 +180,30 @@ if ((await page.evaluate(() => document.querySelectorAll('#settings-page-body h4
 await systemBack(); await systemBack(); await expect('System back from Ajustes', {tab: 'explore'});
 if (await page.evaluate(() => history.state?.archispotter) !== 0) errors.push('History is not back at the first screen');
 
+// Explorar <-> Gastronomía: a dish on a city page opens it in the food guide; back returns to the city.
+await tap('[data-tab="explore"]');
+await tap('.countries-grid [data-country="pt"]'); await tap('#country-cities .city-open');
+const cityFood = await page.evaluate(() => ({rows: document.querySelectorAll('#city-food .city-food-dish').length, more: !!document.querySelector('#city-food .city-food-more'),
+  name: document.querySelectorAll('#city-food .city-food-dish strong')[1]?.textContent}));
+if (cityFood.rows < 2 || !cityFood.more) errors.push(`City page food from the guide: ${JSON.stringify(cityFood)}`);
+await tap('#city-food .city-food-dish:nth-of-type(2)');
+await expect('Dish from a city page', {tab: 'travel', food: 2, back: '← Volver a Lisboa'});
+const openDish = await page.evaluate(() => document.querySelector('#travel-preview .food-dish.is-open strong')?.textContent);
+if (openDish !== cityFood.name) errors.push(`The food guide opened ${openDish}, expected ${cityFood.name}`);
+await systemBack(); await expect('System back to the city page', {tab: 'explore', explore: 'city-detail'});
+await tap('#city-food .city-food-more'); await tap('#travel-preview-close');
+await expect('Top back to the city page', {tab: 'explore', explore: 'city-detail'});
+await tap('[data-tab="explore"]'); await tap('[data-travel="food"]'); await pick('España'); await pick('Granada');
+await tap('#travel-preview .food-explore-link');
+await expect('Food guide to the city page', {tab: 'explore', explore: 'city-detail'});
+if (await page.evaluate(() => document.getElementById('city-detail-name').textContent) !== 'Granada') errors.push('The food guide link did not open Granada');
+await tap('[data-tab="explore"]');
+// The home search placeholder fits in its box on a phone.
+const fits = await page.evaluate(() => { const el = document.getElementById('travel-search'), st = getComputedStyle(el), ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+  return ctx.measureText(el.placeholder).width <= el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight); });
+if (!fits) errors.push('The home search placeholder does not fit in the box');
+
 // Home search: dishes, civilizations and monuments are found, and each result opens its page.
 const searchFor = async q => { await page.fill('#travel-search', q); await pause(250);
   return page.evaluate(() => [...document.querySelectorAll('#travel-search-results .search-group')].map(g => ({title: g.querySelector('h3').textContent,

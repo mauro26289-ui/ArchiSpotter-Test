@@ -65,11 +65,35 @@ window.ArchiSpotterExplore = (function () {
           utterance.onend=function(){audio.textContent=labels[1];};
           speechSynthesis.speak(utterance);audio.textContent=labels[2];
         };
+        /* Local flavours: the food guide's dishes (with photos) when the city has a guide, each opening
+           that dish in Gastronomía; otherwise the short list of the city guide. */
+        var countryCode=document.getElementById('country-detail').getAttribute('data-selected')||'';
+        var guideEntry=(window.ArchiSpotterFoodCatalog||{})[countryCode+'|'+city[0]];
         var food=window.ArchiSpotterCityFood&&window.ArchiSpotterCityFood[city[0]];
         var foodSection=document.getElementById('city-food'),foodList=document.getElementById('city-food-list');
-        foodList.replaceChildren();foodSection.hidden=!food;
-        if(food){
-          document.getElementById('city-food-title').textContent=({es:'Sabores locales',en:'Local flavors',it:'Sapori locali'})[currentLang()];
+        foodList.replaceChildren();foodSection.hidden=!food&&!guideEntry;
+        var li=({es:0,en:1,it:2})[currentLang()]||0;
+        document.getElementById('city-food-title').textContent=['Sabores locales','Local flavors','Sapori locali'][li];
+        function openGuide(dish){
+          if(!window.ArchiSpotterFood||!window.ArchiSpotterTravel)return;
+          window.ArchiSpotterFood.select(countryCode,city[0],{dish:dish||'',back:{label:['Volver a '+city[0],'Back to '+city[1],'Torna a '+city[2]],fn:function(){
+            window.ArchiSpotterTravel.close();window.ArchiSpotterNavigation.showTab('explore');
+          }}});
+          window.ArchiSpotterTravel.open('food');
+        }
+        if(guideEntry){
+          var dishes=[];guideEntry.groups.forEach(function(g,j){g.forEach(function(d,k){dishes.push({name:d,index:guideEntry.variableGroups?dishes.length:j*5+k});});});
+          dishes.slice(0,4).forEach(function(d){
+            var row=document.createElement('button');row.type='button';row.className='city-food-dish';
+            var thumb=document.createElement('span');thumb.className='city-food-thumb';var photo=(guideEntry.photos||[])[d.index];
+            if(photo&&photo.src){var img=document.createElement('img');img.src=photo.src;img.alt='';img.loading='lazy';img.onerror=function(){img.remove();};thumb.appendChild(img);}
+            var text=document.createElement('span');text.className='city-food-text';var name=document.createElement('strong');name.textContent=d.name;var desc=document.createElement('span');desc.textContent=((guideEntry.descriptions||[])[d.index]||[])[li]||'';text.appendChild(name);text.appendChild(desc);
+            row.appendChild(thumb);row.appendChild(text);row.addEventListener('click',function(){openGuide(d.name);});foodList.appendChild(row);
+          });
+          var more=document.createElement('button');more.type='button';more.className='city-food-more';
+          more.textContent=(guideEntry.venues&&guideEntry.venues.length?['Ver la guía gastronómica: platos, mapa y dónde comer','See the food guide: dishes, map and where to eat','Vedi la guida gastronomica: piatti, mappa e dove mangiare']:['Ver la guía gastronómica ('+dishes.length+' platos)','See the food guide ('+dishes.length+' dishes)','Vedi la guida gastronomica ('+dishes.length+' piatti)'])[li]+' ›';
+          more.addEventListener('click',function(){openGuide('');});foodList.appendChild(more);
+        }else if(food){
           food.forEach(function(dish){var item=document.createElement('article');item.className='city-food-item';var name=document.createElement('h3');name.textContent=dish[0];var description=document.createElement('p');description.textContent=dish[({es:2,en:1,it:3}[currentLang()]||2)];item.appendChild(name);item.appendChild(description);foodList.appendChild(item);});
         }
         document.getElementById('country-detail').hidden=true;
