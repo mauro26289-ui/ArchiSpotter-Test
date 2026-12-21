@@ -1,0 +1,48 @@
+name: Publish beta
+# Publishes the version for testers (friends, before the App Store and Google Play): the app of preview/
+# without the developer mode, built by scripts/build-public.mjs into beta/ and served by GitHub Pages at
+# /ArchiSpotter-Test/beta/. Run it by hand when the development version is ready to be shared: the beta
+# only changes when this runs, so testers always get a version that was meant for them.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'What changed (goes in the commit message)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: city-pipeline
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Build the beta and test it
+        run: |
+          node scripts/build-public.mjs preview beta
+          node scripts/audit-preview.mjs beta
+          node scripts/smoke-preview.mjs beta
+          node scripts/offline-preview.mjs beta
+          node scripts/navigation-preview.mjs beta
+      - name: Commit beta/
+        env:
+          NOTE: ${{ inputs.note }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A beta
+          if git diff --cached --quiet; then echo "The beta is already up to date"; exit 0; fi
+          git commit -m "Beta: publish from preview (${GITHUB_SHA::7})${NOTE:+ - $NOTE}"
+          for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase; done
+          exit 1
