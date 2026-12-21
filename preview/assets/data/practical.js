@@ -178,5 +178,14 @@ window.ArchiSpotterPractical = {
   'Iglesia de Gran San Martín': {visit: [20, 45], entry: 'free', go: 'Köln Hbf (10 min a pie)'},
   'Puente Hohenzollern': {visit: [20, 40], entry: 'open', go: 'Köln Hbf (al lado de la estación)'},
   'Ayuntamiento de Colonia': {visit: [15, 30], entry: 'open', go: 'U-Bahn 5 · Rathaus',
-    tip: ['El exterior y la plaza se ven libremente; las salas históricas solo abren en visitas guiadas ocasionales.', 'The outside and the square are open to all; the historic halls only open on occasional guided tours.', "L'esterno e la piazza sono liberi; le sale storiche aprono solo in visite guidate occasionali."]}
+    tip: ['El exterior y la plaza se ven libremente; las salas históricas solo abren en visitas guiadas ocasionales.', 'The outside and the square are open to all; the historic halls only open on occasional guided tours.', "L'esterno e la piazza sono liberi; le sale storiche aprono solo in visite guidate occasionali."]},
+  // Montreux
+  'Estatua de Freddie Mercury': {visit: [10, 20], entry: 'open', go: 'Montreux (5 min a pie)',
+    tip: ['Al atardecer, el sol se pone detrás de la estatua sobre el lago.', 'At sunset, the sun goes down behind the statue over the lake.', 'Al tramonto, il sole cala dietro la statua sopra il lago.']},
+  'Casino de Montreux': {visit: [20, 45], entry: 'free', go: 'Montreux (10 min a pie)',
+    tip: ['La exposición de Queen es gratuita; para las salas de juego hay que ser mayor de edad y llevar documento.', "The Queen exhibition is free; the gaming rooms require you to be an adult and carry ID.", "La mostra dei Queen è gratuita; per le sale da gioco bisogna essere maggiorenni e avere un documento."]},
+  'Montreux Palace': {visit: [15, 30], entry: 'open', go: 'Montreux (10 min a pie)',
+    tip: ['La fachada y los jardines se ven desde el paseo del lago; el interior es un hotel en funcionamiento.', 'The façade and gardens can be seen from the lakeside promenade; inside is a working hotel.', "La facciata e i giardini si vedono dalla passeggiata sul lago; l'interno è un albergo in funzione."]},
+  'Mercado cubierto de Montreux': {visit: [15, 45], entry: 'open', go: 'Montreux (5 min a pie)',
+    tip: ['El mercado se hace los viernes por la mañana.', 'The market is held on Friday mornings.', 'Il mercato si tiene il venerdì mattina.']}
 };
