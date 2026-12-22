@@ -9,7 +9,7 @@ dest="$(cd "${1:?production checkout}" && pwd)"
 [ -d "$dest/.git" ] && [ -d "$dest/audio" ] || { echo "Not the production checkout: $dest" >&2; exit 1; }
 build="$(mktemp -d)"
 node scripts/build-public.mjs preview "$build/app" --cache=dimmi --local-audio
-rsync -a --delete --exclude=/.git/ --exclude=/.github/ --exclude=/audio/ --exclude=/narrations/ --exclude=/scripts/ \
+rsync -a --delete --exclude=/.git/ --exclude=/.gitignore --exclude=/.github/ --exclude=/audio/ --exclude=/narrations/ --exclude=/scripts/ \
   --exclude=/README.md "$build/app/" "$dest/"
 rsync -a "$build/app/audio/" "$dest/audio/"
 rm -rf "$build"
