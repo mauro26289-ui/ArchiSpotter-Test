@@ -60,3 +60,9 @@ se convierte solo la primera vez que se abre la app.
 
 Los textos en español tutean: `check.mjs` falla si encuentra voseo.
 
+
+## Fotos propias
+
+Las fotos guardadas en la app (`preview/assets/photos`, `preview/assets/images`) no pasan de 1600 px ni de
+450 KB (700 KB en WebP). Para achicar las que se agreguen: `python3 scripts/optimize-photos.py`, que las pasa a
+WebP sin metadatos y actualiza las referencias. La auditoría falla si queda alguna más pesada.

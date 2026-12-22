@@ -322,16 +322,16 @@
    "visitMinutes": 210,
    "photos": [
     {
-     "url": "./assets/photos/pexels/pexels-enrique72-13341148.jpg",
-     "file": "pexels-enrique72-13341148.jpg",
+     "url": "./assets/photos/pexels/pexels-enrique72-13341148.webp",
+     "file": "pexels-enrique72-13341148.webp",
      "source": "https://www.pexels.com/photo/13341148/",
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",
      "pexelsId": 13341148
     },
     {
-     "url": "./assets/photos/pexels/pexels-dirk-pothen-2149332904-34369631.jpg",
-     "file": "pexels-dirk-pothen-2149332904-34369631.jpg",
+     "url": "./assets/photos/pexels/pexels-dirk-pothen-2149332904-34369631.webp",
+     "file": "pexels-dirk-pothen-2149332904-34369631.webp",
      "source": "https://www.pexels.com/photo/34369631/",
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",
