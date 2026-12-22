@@ -273,7 +273,25 @@
    "by": "manual",
    "audio": {
     "id": "barrio-de-al-fahidi"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dubai/barrio-de-al-fahidi-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Bastakiya_18.jpg",
+     "artist": "EditQ",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dubai/barrio-de-al-fahidi-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Fahidi_Historical_Neighbourhood_%28Bastakiya%29_-_30965960757.jpg",
+     "artist": "Ankur Panchbudhe",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "mezquita-de-jumeirah",
