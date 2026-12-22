@@ -443,7 +443,25 @@
    "by": "manual",
    "audio": {
     "id": "burj-al-arab"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dubai/burj-al-arab-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Madinat_Jumeirah-Dubai3303.JPG",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dubai/burj-al-arab-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Burj_Al_Arab_and_Jumeirah_Beach_%289601659067%29.jpg",
+     "artist": "Yacine Hary",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
