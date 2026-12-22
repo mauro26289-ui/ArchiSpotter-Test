@@ -437,7 +437,25 @@
    "by": "manual",
    "audio": {
     "id": "santa-maria-della-salute"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/venecia/santa-maria-della-salute-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Venice_Ponte_dell%27Accademia_Grand_Canal_santa_Maria_della_Salute_2.jpg",
+     "artist": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/venecia/santa-maria-della-salute-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%28Venice%29_-_Santa_Maria_della_Salute_-_Le_due_cupole_e_i_due_campanili.jpg",
+     "artist": "Didier Descouens",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
