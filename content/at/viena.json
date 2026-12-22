@@ -413,5 +413,12 @@
     "id": "palacio-belvedere"
    }
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/viena.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Wien%2C_Stephansdom%2C_Blick_vom_S%C3%BCdturm_--_2018_--_3274-6.jpg",
+  "artist": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }
