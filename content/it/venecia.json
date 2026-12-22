@@ -410,7 +410,17 @@
    "by": "manual",
    "audio": {
     "id": "puente-de-rialto"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/venecia/puente-de-rialto-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Canal_Grande_and_Ponte_di_Rialto%2C_Venice_-_September_2017.jpg",
+     "artist": "Martin Falbisoner",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "santa-maria-della-salute",
