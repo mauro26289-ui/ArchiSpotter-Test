@@ -238,7 +238,25 @@
    "by": "manual",
    "audio": {
     "id": "santa-sofia"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/estambul/santa-sofia-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_2017.jpg",
+     "artist": "Nserrano",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/estambul/santa-sofia-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Hagia_Sophia_%287%29_-_Istanbul_%282022%29.jpg",
+     "artist": "ImanFakhri",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "mezquita-azul",
