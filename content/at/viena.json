@@ -293,7 +293,25 @@
    "by": "manual",
    "audio": {
     "id": "palacio-de-schonbrunn"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/viena/palacio-de-schonbrunn-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Sch%C3%B6nbrunn%2C_Viena%2C_Austria%2C_2020-02-02%2C_DD_28.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/viena/palacio-de-schonbrunn-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wien%2C_Schloss_Sch%C3%B6nbrunn_--_2018_--_3258.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "hofburg",
