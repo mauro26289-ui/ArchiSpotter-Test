@@ -689,7 +689,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "galeria-uffizi"
+   }
   },
   {
    "id": "basilica-de-santa-croce",
@@ -767,7 +770,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "basilica-de-santa-croce"
+   }
   }
  ]
 }

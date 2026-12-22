@@ -296,7 +296,10 @@
      "sha1": "e42238028e5b6d3ad5af957e54accffe77dddc7d"
     }
    ],
-   "photoTitle": "Cologne Cathedral"
+   "photoTitle": "Cologne Cathedral",
+   "audio": {
+    "id": "catedral-de-colonia"
+   }
   },
   {
    "id": "iglesia-de-gran-san-martin",
@@ -372,7 +375,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "iglesia-de-gran-san-martin"
+   }
   },
   {
    "id": "puente-hohenzollern",
@@ -448,7 +454,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "puente-hohenzollern"
+   }
   },
   {
    "id": "ayuntamiento-de-colonia",
@@ -529,7 +538,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "ayuntamiento-de-colonia"
+   }
   }
  ],
  "foodBy": "manual"

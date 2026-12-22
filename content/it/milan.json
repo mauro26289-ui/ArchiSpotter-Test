@@ -447,7 +447,10 @@
      "at": 1
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "castillo-sforzesco"
+   }
   },
   {
    "id": "galeria-vittorio-emanuele-ii",
@@ -525,7 +528,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "galeria-vittorio-emanuele-ii"
+   }
   },
   {
    "id": "santa-maria-delle-grazie",
@@ -608,7 +614,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "santa-maria-delle-grazie"
+   }
   }
  ],
  "foodBy": "manual"

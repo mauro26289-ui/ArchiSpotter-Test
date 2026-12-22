@@ -304,7 +304,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "estatua-de-freddie-mercury"
+   }
   },
   {
    "id": "casino-de-montreux",
@@ -386,7 +389,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "casino-de-montreux"
+   }
   },
   {
    "id": "montreux-palace",
@@ -468,7 +474,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "montreux-palace"
+   }
   },
   {
    "id": "mercado-cubierto-de-montreux",
@@ -550,7 +559,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "mercado-cubierto-de-montreux"
+   }
   }
  ],
  "foodBy": "manual"

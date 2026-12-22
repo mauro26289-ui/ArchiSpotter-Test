@@ -320,7 +320,10 @@
      "at": 1
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "parlamento-de-budapest"
+   }
   },
   {
    "id": "castillo-de-buda",
@@ -408,7 +411,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "castillo-de-buda"
+   }
   },
   {
    "id": "bastion-de-los-pescadores",
@@ -503,7 +509,10 @@
      "at": 1
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "bastion-de-los-pescadores"
+   }
   },
   {
    "id": "iglesia-de-matias",
@@ -584,7 +593,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "iglesia-de-matias"
+   }
   },
   {
    "id": "puente-de-las-cadenas-szechenyi",
@@ -670,7 +682,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "puente-de-las-cadenas-szechenyi"
+   }
   }
  ],
  "guideBy": "city-bot",

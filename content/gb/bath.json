@@ -284,7 +284,10 @@
      "sha1": "f7ceb74aaf4ea22c124485395606821eea06cc32"
     }
    ],
-   "photoTitle": "Roman Baths (Bath)"
+   "photoTitle": "Roman Baths (Bath)",
+   "audio": {
+    "id": "termas-romanas"
+   }
   },
   {
    "id": "abadia-de-bath",
@@ -367,7 +370,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "abadia-de-bath"
+   }
   },
   {
    "id": "royal-crescent",
@@ -448,7 +454,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "royal-crescent"
+   }
   },
   {
    "id": "puente-pulteney",
@@ -524,7 +533,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "puente-pulteney"
+   }
   }
  ],
  "foodBy": "manual"

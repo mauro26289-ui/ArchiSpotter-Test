@@ -575,7 +575,10 @@
      "sha1": "7cf5bd8111ba4b4994300b32a67988e009fe595c"
     }
    ],
-   "photoTitle": "Park Güell"
+   "photoTitle": "Park Güell",
+   "audio": {
+    "id": "parque-guell"
+   }
   },
   {
    "id": "casa-mila",
@@ -661,7 +664,10 @@
      "sha1": "e1e214b9431a7a0304b1f72900db1acaf7300360"
     }
    ],
-   "photoTitle": "Casa Milà"
+   "photoTitle": "Casa Milà",
+   "audio": {
+    "id": "casa-mila"
+   }
   }
  ],
  "foodBy": "manual"

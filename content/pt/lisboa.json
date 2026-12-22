@@ -331,7 +331,10 @@
      "sha1": "f4d7b16a3407435e77bab2104634b4d8969aa277"
     }
    ],
-   "photoTitle": "Belém Tower"
+   "photoTitle": "Belém Tower",
+   "audio": {
+    "id": "torre-de-belem"
+   }
   },
   {
    "id": "monasterio-de-los-jeronimos",
@@ -421,7 +424,10 @@
      "sha1": "2dce3e511797708140ab8cc551190d5cd819a55c"
     }
    ],
-   "photoTitle": "Jerónimos Monastery"
+   "photoTitle": "Jerónimos Monastery",
+   "audio": {
+    "id": "monasterio-de-los-jeronimos"
+   }
   },
   {
    "id": "castillo-de-san-jorge",
@@ -506,7 +512,10 @@
      "sha1": "390447581d81033e0bc0c7ddfba1c089b5370333"
     }
    ],
-   "photoTitle": "São Jorge Castle"
+   "photoTitle": "São Jorge Castle",
+   "audio": {
+    "id": "castillo-de-san-jorge"
+   }
   },
   {
    "id": "elevador-de-santa-justa",
@@ -596,7 +605,10 @@
      "sha1": "277676d89e07e54bb7c759e505c52f2ee757cd13"
     }
    ],
-   "photoTitle": "Santa Justa Lift"
+   "photoTitle": "Santa Justa Lift",
+   "audio": {
+    "id": "elevador-de-santa-justa"
+   }
   }
  ],
  "foodBy": "city-bot"

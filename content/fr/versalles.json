@@ -282,7 +282,10 @@
      "pexelsId": 24407123
     }
    ],
-   "photoTitle": "Palace of Versailles"
+   "photoTitle": "Palace of Versailles",
+   "audio": {
+    "id": "palacio-de-versalles"
+   }
   },
   {
    "id": "grand-trianon",
@@ -365,7 +368,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "grand-trianon"
+   }
   },
   {
    "id": "petit-trianon",
@@ -443,7 +449,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "petit-trianon"
+   }
   },
   {
    "id": "aldea-de-la-reina",
@@ -521,7 +530,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "aldea-de-la-reina"
+   }
   }
  ],
  "foodBy": "manual"

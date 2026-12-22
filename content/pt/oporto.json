@@ -290,7 +290,10 @@
      "sha1": "0950c529c34f06aff94674955a468f21c2a3b231"
     }
    ],
-   "photoTitle": "Dom Luís I Bridge"
+   "photoTitle": "Dom Luís I Bridge",
+   "audio": {
+    "id": "puente-don-luis-i"
+   }
   },
   {
    "id": "torre-de-los-clerigos",
@@ -368,7 +371,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "torre-de-los-clerigos"
+   }
   },
   {
    "id": "catedral-de-oporto",
@@ -451,7 +457,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "catedral-de-oporto"
+   }
   },
   {
    "id": "estacion-de-sao-bento",
@@ -529,7 +538,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "estacion-de-sao-bento"
+   }
   }
  ],
  "foodBy": "manual"

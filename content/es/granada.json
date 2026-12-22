@@ -419,7 +419,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "catedral-de-granada"
+   }
   },
   {
    "id": "albaicin",
@@ -502,7 +505,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "albaicin"
+   }
   }
  ],
  "foodBy": "manual"
