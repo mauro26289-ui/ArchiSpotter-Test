@@ -89,7 +89,48 @@
     "Fegato di vitello tagliato a strisce sottili e saltato con molta cipolla. Si accompagna con la polenta."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/venice/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Cicchetti_Venezia_%281%29.jpg",
+    "author": "Benreis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/venice/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Baccal%C3%A0_mantecato_con_polenta_La_Nuova_Perla.jpg",
+    "author": "Benreis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/venice/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Sarde_in_saor_dans_un_restaurant_v%C3%A9nitien_%28d%C3%A9cembre_2022%29.JPG",
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/venice/4.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Risotto_al_nero_di_seppia.jpg",
+    "author": "Micaela &amp; Massimo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/venice/5.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Fegato_alla_veneziana.jpg",
+    "author": "Xaura",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Cicchetti"
