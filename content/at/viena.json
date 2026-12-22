@@ -465,7 +465,25 @@
    "by": "manual",
    "audio": {
     "id": "palacio-belvedere"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/viena/palacio-belvedere-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Belvedere%2C_oberes_%281%29.JPG",
+     "artist": "C.Stadler/Bwag",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/viena/palacio-belvedere-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Belvedere_2009-07-21.jpg",
+     "artist": "Stjepko Krehula",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "cover": {
