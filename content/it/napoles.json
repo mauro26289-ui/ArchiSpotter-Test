@@ -1,0 +1,449 @@
+{
+ "id": "it/napoles",
+ "country": "it",
+ "names": {
+  "es": "Nápoles",
+  "en": "Naples",
+  "it": "Napoli"
+ },
+ "monuments": [
+  {
+   "id": "castillo-del-huevo",
+   "names": {
+    "es": "Castillo del Huevo",
+    "en": "Egg Castle",
+    "it": "Castel dell'Ovo"
+   },
+   "meta": {
+    "es": "Castillo medieval · siglo I a.C.–siglo XII",
+    "en": "Medieval castle · 1st century BC–12th century",
+    "it": "Castello medievale · I secolo a.C.–XII secolo"
+   },
+   "coordinates": [
+    40.8353,
+    14.2464
+   ],
+   "editorial": {
+    "history": {
+     "es": "Bienvenido al Castel dell'Ovo, el castillo más antiguo de Nápoles, situado en el islote de Megaride. Este lugar tiene una rica historia que se remonta al siglo VIII a.C., cuando los colonos de Cumas fundaron la ciudad de Parthenope en este islote. Durante la época romana, en el siglo I a.C., el general Lucio Licinio Luculo construyó una villa marítima aquí, conocida como Castrum Lucullanum. Tras la caída del Imperio Romano, en el siglo V d.C., monjes basilianos establecieron un monasterio en el sitio. En el siglo XII, los normandos transformaron el lugar en una fortaleza real, y con el tiempo, el castillo pasó por diversas manos, incluyendo los angevinos y los aragoneses. A lo largo de los siglos, el Castel dell'Ovo ha sido testigo de numerosos eventos históricos, desde asedios hasta restauraciones, y ha desempeñado un papel crucial en la defensa de la ciudad. Su nombre, \"Castillo del Huevo\", proviene de una leyenda medieval que dice que el poeta Virgilio escondió un huevo mágico en sus cimientos; mientras permaneciera intacto, la ciudad estaría protegida. Hoy en día, el castillo es un símbolo de la resiliencia de Nápoles y un testimonio de su rica herencia histórica.",
+     "en": "Welcome to Castel dell'Ovo, the oldest castle in Naples, located on the islet of Megaride. This site has a rich history dating back to the 8th century BC, when the Greeks founded the city of Parthenope on this islet. During the Roman era, in the 1st century BC, General Lucius Licinius Lucullus built a maritime villa here, known as Castrum Lucullanum. After the fall of the Roman Empire, in the 5th century AD, Basilian monks established a monastery on the site. In the 12th century, the Normans transformed the area into a royal fortress, and over time, the castle passed through various hands, including the Angevins and the Aragonese. Over the centuries, Castel dell'Ovo has witnessed numerous historical events, from sieges to restorations, and has played a crucial role in defending the city. Its name, \"Egg Castle,\" comes from a medieval legend that says the poet Virgil hid a magical egg in its foundations; as long as it remained intact, the city would be protected. Today, the castle stands as a symbol of Naples' resilience and a testament to its rich historical heritage.",
+     "it": "Benvenuti al Castel dell'Ovo, il castello più antico di Napoli, situato sull'isolotto di Megaride. Questo sito ha una ricca storia che risale all'VIII secolo a.C., quando i Greci fondarono la città di Parthenope su questo isolotto. Durante l'era romana, nel I secolo a.C., il generale Lucio Licinio Lucullo costruì qui una villa marittima, nota come Castrum Lucullanum. Dopo la caduta dell'Impero Romano, nel V secolo d.C., i monaci basiliani stabilirono un monastero sul sito. Nel XII secolo, i Normanni trasformarono l'area in una fortezza reale, e nel corso del tempo, il castello passò attraverso varie mani, tra cui gli Angioini e gli Aragonesi. Nei secoli, il Castel dell'Ovo ha assistito a numerosi eventi storici, da assedi a restauri, e ha svolto un ruolo cruciale nella difesa della città. Il suo nome, \"Castello dell'Uovo\", deriva da una leggenda medievale secondo cui il poeta Virgilio nascose un uovo magico nelle sue fondamenta; finché rimaneva intatto, la città sarebbe stata protetta. Oggi, il castello è un simbolo della resilienza di Napoli e una testimonianza della sua ricca eredità storica."
+    },
+    "curiosity": {
+     "es": "Una curiosidad sorprendente sobre el Castel dell'Ovo es que, según la leyenda medieval, el poeta Virgilio escondió un huevo mágico en sus cimientos; mientras permaneciera intacto, la ciudad estaría protegida.",
+     "en": "A surprising fact about Castel dell'Ovo is that, according to medieval legend, the poet Virgil hid a magical egg in its foundations; as long as it remained intact, the city would be protected.",
+     "it": "Un fatto sorprendente sul Castel dell'Ovo è che, secondo la leggenda medievale, il poeta Virgilio nascose un uovo magico nelle sue fondamenta; finché rimaneva intatto, la città sarebbe stata protetta."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: Medieval, con influencias normandas y aragonesas.",
+      "Material: Piedra de toba volcánica, característica de la región.",
+      "Elemento específico: Torre Normandia, una de las estructuras más antiguas del castillo."
+     ],
+     "en": [
+      "Style: Medieval, with Norman and Aragonese influences.",
+      "Material: Volcanic tuff stone, characteristic of the region.",
+      "Specific element: Normandia Tower, one of the castle's oldest structures."
+     ],
+     "it": [
+      "Stile: Medievale, con influenze normanne e aragonesi.",
+      "Materiale: Pietra di tufo vulcanico, tipica della regione.",
+      "Elemento specifico: Torre Normandia, una delle strutture più antiche del castello."
+     ]
+    },
+    "sources": [
+     "https://www.campaniacrbc.it/portal/generaDettaglio.do?idPagina=20H1444&tipoScheda=LC",
+     "https://www.italia.it/en/campania/naples/castel-dell-ovo",
+     "https://tour.naples.it/naples/what-to-see/details/castel-dell-ovo",
+     "https://discovercampania.it/en/explore-campania/territory/naples/go-see-naples/castles-naples/360-castel-dell-ovo",
+     "https://www.visitnaples.eu/en/neapolitanity/walk-naples/castel-dell-ovo-history-and-magic-between-land-and-sea"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/naples/1-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Castel_dell%27_Ovo.jpg",
+     "artist": "PaestumPaestum",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/naples/1-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Castel_dell%27Ovo_west_exterior_wall,_September_2022.jpg",
+     "artist": "Richard Nevell",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ],
+   "by": "city-bot"
+  },
+  {
+   "id": "palacio-real-de-napoles",
+   "names": {
+    "es": "Palacio Real de Nápoles",
+    "en": "Royal Palace of Naples",
+    "it": "Palazzo Reale di Napoli"
+   },
+   "meta": {
+    "es": "Palacio renacentista · siglo XVI–siglo XIX",
+    "en": "Renaissance palace · 16th–19th centuries",
+    "it": "Palazzo rinascimentale · XVI–XIX secolo"
+   },
+   "coordinates": [
+    40.8369,
+    14.247
+   ],
+   "editorial": {
+    "history": {
+     "es": "Bienvenido al Palacio Real de Nápoles, una joya arquitectónica que ha sido testigo de siglos de historia. Fundado en 1600 por el virrey Fernando Ruiz de Castro, con el diseño del arquitecto Domenico Fontana, este palacio fue concebido como residencia real para el rey Felipe III de España. Su ubicación estratégica, junto al antiguo Palacio Vicereale Vecchio y los jardines de Castel Nuovo, refleja la tradición de situar las residencias reales en el margen sur de la ciudad antigua. A lo largo de los siglos, el palacio ha sido ampliado y renovado por diversas dinastías, incluyendo los Borbones y los Savoia, quienes han dejado su huella en su arquitectura y decoración. Hoy en día, el Palacio Real de Nápoles no solo es un símbolo de la riqueza histórica de la ciudad, sino también un centro cultural que alberga museos y colecciones que narran la evolución de Nápoles a través del tiempo.",
+     "en": "Welcome to the Royal Palace of Naples, an architectural gem that has witnessed centuries of history. Founded in 1600 by Viceroy Fernando Ruiz de Castro, with the design by architect Domenico Fontana, this palace was conceived as a royal residence for King Philip III of Spain. Its strategic location, adjacent to the former Old Viceroyalty Palace and the gardens of Castel Nuovo, reflects the tradition of placing royal residences on the southern edge of the ancient city. Over the centuries, the palace has been expanded and renovated by various dynasties, including the Bourbons and the Savoys, who have left their mark on its architecture and decoration. Today, the Royal Palace of Naples is not only a symbol of the city's rich history but also a cultural center housing museums and collections that narrate Naples' evolution over time.",
+     "it": "Benvenuti al Palazzo Reale di Napoli, un gioiello architettonico che ha assistito a secoli di storia. Fondato nel 1600 dal viceré Fernando Ruiz de Castro, con il progetto dell'architetto Domenico Fontana, questo palazzo fu concepito come residenza reale per il re Filippo III di Spagna. La sua posizione strategica, adiacente al vecchio Palazzo Vicereale e ai giardini di Castel Nuovo, riflette la tradizione di collocare le residenze reali sul margine meridionale della città antica. Nel corso dei secoli, il palazzo è stato ampliato e rinnovato da varie dinastie, tra cui i Borboni e i Savoia, che hanno lasciato il loro segno sulla sua architettura e decorazione. Oggi, il Palazzo Reale di Napoli non è solo un simbolo della ricca storia della città, ma anche un centro culturale che ospita musei e collezioni che narrano l'evoluzione di Napoli nel tempo."
+    },
+    "curiosity": {
+     "es": "Una curiosidad interesante es que el Palacio Real de Nápoles alberga una estatua de una sirena que fue añadida en el siglo XIX como soporte de una pila pompeyana para la colección de Carolina Murat.",
+     "en": "An interesting curiosity is that the Royal Palace of Naples houses a statue of a siren that was added in the 19th century as a support for a Pompeian basin for the collection of Carolina Murat.",
+     "it": "Un'curiosità interessante è che il Palazzo Reale di Napoli ospita una statua di una sirena che è stata aggiunta nel XIX secolo come supporto per una vasca pompeiana per la collezione di Carolina Murat."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: Renacimiento tardío con elementos clásicos.",
+      "Material: Fachada de ladrillo y piperno.",
+      "Elemento específico: Logia interna en el primer piso."
+     ],
+     "en": [
+      "Style: Late Renaissance with classical elements.",
+      "Material: Facade of brick and piperno.",
+      "Specific element: Internal loggia on the first floor."
+     ],
+     "it": [
+      "Stile: Tardo Rinascimento con elementi classici.",
+      "Materiale: Facciata in mattoni e piperno.",
+      "Elemento specifico: Loggia interna al primo piano."
+     ]
+    },
+    "sources": [
+     "https://cultura.regione.campania.it/-/palazzo-reale-di-napoli/1.4",
+     "https://palazzorealedinapoli.org/en/sedi/palazzo-reale/",
+     "https://catalogo.beniculturali.it/CulturalInstituteOrSite/1481624370983",
+     "https://fcrc.it/palazzo-reale-di-napoli/",
+     "https://cultura.gov.it/index.php/luogo/palazzo-reale-di-napoli-1?page=1",
+     "https://ponculturaesviluppo.cultura.gov.it/opportunita/attrattori-culturali/campania/palazzo-reale-di-napoli/",
+     "https://napoli.discovercampania.it/en/to-visit/palazzo-reale-the-17h-century-palace-next-to-the-sea",
+     "https://bibliotecauniversitarianapoli.cultura.gov.it/it/458/palazzo-reale",
+     "https://www.introducingnaples.com/piazza-plebiscito"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/naples/2-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Royal_Palace_(Naples)_-_Facade.jpg",
+     "artist": "PaestumPaestum",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/naples/2-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Royal_Palace_(Naples).jpg",
+     "artist": "Bernard Gagnon",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ],
+   "by": "city-bot"
+  },
+  {
+   "id": "teatro-de-san-carlos",
+   "names": {
+    "es": "Teatro de San Carlos",
+    "en": "San Carlo Theatre",
+    "it": "Teatro di San Carlo"
+   },
+   "meta": {
+    "es": "Teatro de ópera barroco · desde 1737",
+    "en": "Baroque opera house · from 1737",
+    "it": "Teatro d'opera barocco · dal 1737"
+   },
+   "coordinates": [
+    40.8522,
+    14.2544
+   ],
+   "editorial": {
+    "history": {
+     "es": "Bienvenido al Teatro di San Carlo, el teatro de ópera más antiguo del mundo que sigue en funcionamiento. Fundado en 1737 por el rey Carlos III de Borbón, este teatro fue concebido para reflejar el poder regio y la magnificencia de Nápoles. El arquitecto Giovanni Antonio Medrano y el ingeniero Angelo Carasale completaron su construcción en solo ocho meses. A lo largo de los siglos, el teatro ha sido escenario de innumerables estrenos de óperas y ballets, consolidándose como un símbolo de la cultura napolitana y europea. Su importancia radica en su capacidad para preservar y promover la tradición operística, siendo un referente para artistas y amantes de la música clásica.",
+     "en": "Welcome to the Teatro di San Carlo, the world's oldest continuously operating opera house. Founded in 1737 by King Charles III of Bourbon, this theater was conceived to reflect royal power and the magnificence of Naples. Architect Giovanni Antonio Medrano and engineer Angelo Carasale completed its construction in just eight months. Over the centuries, the theater has been the venue for countless opera and ballet premieres, establishing itself as a symbol of Neapolitan and European culture. Its significance lies in its ability to preserve and promote operatic tradition, serving as a benchmark for artists and classical music enthusiasts.",
+     "it": "Benvenuti al Teatro di San Carlo, il più antico teatro d'opera del mondo ancora in attività. Fondato nel 1737 dal re Carlo III di Borbone, questo teatro fu concepito per riflettere il potere regio e la magnificenza di Napoli. L'architetto Giovanni Antonio Medrano e l'ingegnere Angelo Carasale completarono la sua costruzione in soli otto mesi. Nel corso dei secoli, il teatro è stato il palcoscenico per innumerevoli prime di opere e balletti, consolidandosi come simbolo della cultura napoletana ed europea. La sua importanza risiede nella capacità di preservare e promuovere la tradizione operistica, fungendo da punto di riferimento per artisti e appassionati di musica classica."
+    },
+    "curiosity": {
+     "es": "Una característica sorprendente del Teatro di San Carlo es su acústica casi perfecta, que permite que el sonido se distribuya uniformemente en todas las áreas del teatro.",
+     "en": "A surprising feature of the Teatro di San Carlo is its almost perfect acoustics, allowing sound to be evenly distributed throughout the theater.",
+     "it": "Una caratteristica sorprendente del Teatro di San Carlo è la sua acustica quasi perfetta, che permette al suono di distribuirsi uniformemente in tutto il teatro."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: Barroco, con una fachada que combina elementos clásicos y decoraciones helenísticas.",
+      "Material: Principalmente piedra y madera, con detalles en oro y terciopelo rojo.",
+      "Elemento específico: El reloj sobre el escenario, que simboliza el paso del tiempo en la cultura operística."
+     ],
+     "en": [
+      "Style: Baroque, with a facade combining classical elements and Hellenistic decorations.",
+      "Material: Mainly stone and wood, with details in gold and red velvet.",
+      "Specific element: The clock above the stage, symbolizing the passage of time in operatic culture."
+     ],
+     "it": [
+      "Stile: Barocco, con una facciata che combina elementi classici e decorazioni ellenistiche.",
+      "Materiale: Principalmente pietra e legno, con dettagli in oro e velluto rosso.",
+      "Elemento specifico: L'orologio sopra il palcoscenico, che simboleggia il passaggio del tempo nella cultura operistica."
+     ]
+    },
+    "sources": [
+     "https://cultura.gov.it/luogo/teatro-san-carlo",
+     "https://www.visitnaples.eu/en/attractions-and-places-in-naples/theaters-in-naples/teatro-di-san-carlo",
+     "https://www.introducingnaples.com/piazza-plebiscito"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/naples/3-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Teatro_de_San_Carlos,_N%C3%A1poles,_Italia,_2023-03-25,_DD_184-186_HDR.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/naples/3-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Napoli_-_Teatro_San_CarlodaViaSanCarlo.jpg",
+     "artist": "Armando Mancini",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ],
+   "by": "city-bot"
+  },
+  {
+   "id": "castillo-nuevo",
+   "names": {
+    "es": "Castillo Nuevo",
+    "en": "New Castle",
+    "it": "Castel Nuovo"
+   },
+   "meta": {
+    "es": "Castillo medieval y renacentista · siglo XIII–siglo XV",
+    "en": "Medieval and Renaissance castle · 13th–15th centuries",
+    "it": "Castello medievale e rinascimentale · XIII–XV secolo"
+   },
+   "coordinates": [
+    40.849,
+    14.2531
+   ],
+   "editorial": {
+    "history": {
+     "es": "Bienvenido al Castel Nuovo, conocido también como Maschio Angioino. Este castillo medieval y renacentista, situado en Nápoles, fue construido entre 1279 y 1282 por orden de Carlos I de Anjou, quien deseaba una residencia real fortificada junto al mar. El arquitecto francés Pierre de Chaulnes fue el encargado de su diseño. A lo largo de los siglos, el castillo ha sido testigo de numerosos eventos históricos, incluyendo la renuncia del Papa Celestino V en 1294. Durante el reinado de Alfonso V de Aragón en el siglo XV, el castillo fue ampliado y reforzado, incorporando elementos renacentistas como el Arco de Triunfo. A lo largo de su historia, el Castel Nuovo ha servido como residencia real, fortaleza y centro cultural, reflejando la evolución de Nápoles a través de los siglos.",
+     "en": "Welcome to Castel Nuovo, also known as Maschio Angioino. This medieval and Renaissance castle, located in Naples, was built between 1279 and 1282 under the orders of Charles I of Anjou, who desired a fortified royal residence by the sea. The French architect Pierre de Chaulnes was responsible for its design. Over the centuries, the castle has witnessed numerous historical events, including the resignation of Pope Celestine V in 1294. During the reign of Alfonso V of Aragon in the 15th century, the castle was expanded and reinforced, incorporating Renaissance elements such as the Triumph Arch. Throughout its history, Castel Nuovo has served as a royal residence, fortress, and cultural center, reflecting the evolution of Naples over the centuries.",
+     "it": "Benvenuti al Castel Nuovo, noto anche come Maschio Angioino. Questo castello medievale e rinascimentale, situato a Napoli, fu costruito tra il 1279 e il 1282 per ordine di Carlo I d'Angiò, che desiderava una residenza reale fortificata vicino al mare. L'architetto francese Pierre de Chaulnes fu responsabile del suo design. Nel corso dei secoli, il castello ha assistito a numerosi eventi storici, tra cui le dimissioni di Papa Celestino V nel 1294. Durante il regno di Alfonso V d'Aragona nel XV secolo, il castello fu ampliato e rinforzato, incorporando elementi rinascimentali come l'Arco di Trionfo. Nel corso della sua storia, il Castel Nuovo ha servito come residenza reale, fortezza e centro culturale, riflettendo l'evoluzione di Napoli nel corso dei secoli."
+    },
+    "curiosity": {
+     "es": "¿Sabías que en 1494 una bala de cañón francesa impactó en la puerta de bronce del castillo?",
+     "en": "Did you know that in 1494 a French cannonball struck the castle's bronze door?",
+     "it": "Sapevi che nel 1494 una palla di cannone francese colpì la porta di bronzo del castello?"
+    },
+    "architecture": {
+     "es": [
+      "Estilo: medieval y renacentista.",
+      "Material: piedra caliza.",
+      "Elemento específico: Arco de Triunfo."
+     ],
+     "en": [
+      "Style: medieval and Renaissance.",
+      "Material: limestone.",
+      "Specific element: Triumph Arch."
+     ],
+     "it": [
+      "Stile: medievale e rinascimentale.",
+      "Materiale: pietra calcarea.",
+      "Elemento specifico: Arco di Trionfo."
+     ]
+    },
+    "sources": [
+     "https://www.italia.it/en/campania/naples/castel-nuovo-maschio-angioino",
+     "https://www.opencampania.it/en/poi/Maschio-Angioino/",
+     "https://discovercampania.com/en/explore-campania/territory/naples/go-see-naples/castles-naples/377-castel-nuovo-or-maschio-angioino",
+     "https://tour.naples.it/naples/what-to-see/details/castelnuovo-maschio-angioino",
+     "https://www.visitnaples.eu/en/neapolitanity/walk-naples/the-castel-nuovo-or-maschio-angioino-of-naples-what-to-see-how-to-visit-it-timetables-and-info-on-a-castle-symbol-of-the-city",
+     "https://www.italia.it/en/campania/naples/things-to-do/naples-historic-centre"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/naples/4-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Castel_Nuovo_(Maschio_Angioino),_Entrance,_Naples_(5257).jpg",
+     "artist": "Marco Ober",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/naples/4-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Castel_Nuovo,_N%C3%A1poles,_Italia,_2023-03-25,_DD_147.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ],
+   "by": "city-bot"
+  }
+ ],
+ "foodCatalog": {
+  "groups": [
+   [
+    "Sfogliatella",
+    "Pizza a Portafoglio"
+   ],
+   [
+    "Pizza Margherita",
+    "Spaghetti alle Vongole"
+   ]
+  ],
+  "descriptions": [
+   [
+    "La Sfogliatella es un dulce tradicional napolitano que consiste en una masa fina y crujiente rellena de una mezcla de ricotta, semolina, azúcar y frutas confitadas. Se hornea hasta obtener una textura crujiente y se disfruta caliente, espolvoreada con azúcar glas.",
+    "Sfogliatella is a traditional Neapolitan pastry made of thin, flaky layers filled with a mixture of ricotta, semolina, sugar, and candied fruits. It is baked until crispy and enjoyed warm, dusted with powdered sugar.",
+    "La sfogliatella è un dolce tradizionale napoletano composto da sottili strati di pasta sfoglia ripieni di una miscela di ricotta, semolino, zucchero e frutta candita. Viene cotta fino a diventare croccante e gustata calda, spolverata con zucchero a velo."
+   ],
+   [
+    "La Pizza a Portafoglio es una versión compacta de la pizza napolitana, ideal para comer mientras caminas. Se prepara con una masa suave y elástica, cubierta con tomate, mozzarella y albahaca, luego se dobla en cuatro partes para facilitar su consumo en la calle.",
+    "Pizza a Portafoglio is a compact version of Neapolitan pizza, perfect for eating on the go. It's made with soft, elastic dough topped with tomato, mozzarella, and basil, then folded into four parts for easy street consumption.",
+    "La Pizza a Portafoglio è una versione compatta della pizza napoletana, ideale per mangiare mentre si cammina. Si prepara con un impasto morbido ed elastico, condita con pomodoro, mozzarella e basilico, poi piegata in quattro parti per facilitarne il consumo in strada."
+   ],
+   [
+    "La Pizza Margherita es una pizza tradicional napolitana que combina tomate, mozzarella y albahaca fresca sobre una base de masa fina. Se hornea en horno de leña a alta temperatura, resultando en una corteza crujiente y un sabor equilibrado.",
+    "Pizza Margherita is a traditional Neapolitan pizza featuring tomato, mozzarella, and fresh basil atop a thin dough base. It's baked in a wood-fired oven at high temperature, yielding a crispy crust and balanced flavor.",
+    "La Pizza Margherita è una tradizionale pizza napoletana con pomodoro, mozzarella e basilico fresco su una base di impasto sottile. Viene cotta in forno a legna ad alta temperatura, ottenendo una crosta croccante e un sapore equilibrato."
+   ],
+   [
+    "Los espaguetis con almejas son un plato tradicional de Nápoles, compuesto por espaguetis, almejas frescas, ajo, aceite de oliva, perejil y, opcionalmente, vino blanco. Las almejas se cocinan hasta abrirse, liberando sus jugos que se mezclan con el aceite y el ajo para crear una salsa que se emulsiona con el agua de cocción de la pasta.",
+    "Spaghetti alle Vongole is a traditional Neapolitan dish made with spaghetti, fresh clams, garlic, olive oil, parsley, and occasionally white wine. The clams are cooked until they open, releasing their juices, which combine with the oil and garlic to create a sauce that emulsifies with the pasta cooking water.",
+    "Gli spaghetti alle vongole sono un piatto tradizionale di Napoli, composto da spaghetti, vongole fresche, aglio, olio d'oliva, prezzemolo e, occasionalmente, vino bianco. Le vongole vengono cotte finché non si aprono, rilasciando i loro succhi che si mescolano con l'olio e l'aglio per creare una salsa che si emulsiona con l'acqua di cottura della pasta."
+   ]
+  ],
+  "stories": [
+   [
+    "Cuenta la leyenda que en 1681, una monja del convento de Santa Rosa en Conca dei Marini, Italia, creó la sfogliatella al mezclar semolina cocida con ricotta y frutas secas. La receta se mantuvo en secreto hasta 1818, cuando Pasquale Pintauro la popularizó en Nápoles.",
+    "According to legend, in 1681, a nun from the Santa Rosa convent in Conca dei Marini, Italy, created the sfogliatella by mixing cooked semolina with ricotta and dried fruits. The recipe remained a secret until 1818, when Pasquale Pintauro popularized it in Naples.",
+    "Secondo la leggenda, nel 1681, una monaca del convento di Santa Rosa a Conca dei Marini, Italia, creò la sfogliatella mescolando semolino cotto con ricotta e frutta secca. La ricetta rimase segreta fino al 1818, quando Pasquale Pintauro la rese popolare a Napoli."
+   ],
+   null,
+   [
+    "Cuenta la leyenda que en 1889, durante la visita de la Reina Margherita de Saboya a Nápoles, el pizzaiolo Raffaele Esposito creó una pizza con tomate, mozzarella y albahaca, representando los colores de la bandera italiana.",
+    "According to legend, in 1889, during Queen Margherita of Savoy's visit to Naples, pizzaiolo Raffaele Esposito created a pizza with tomato, mozzarella, and basil, representing the colors of the Italian flag.",
+    "Secondo la leggenda, nel 1889, durante la visita della Regina Margherita di Savoia a Napoli, il pizzaiolo Raffaele Esposito creò una pizza con pomodoro, mozzarella e basilico, rappresentando i colori della bandiera italiana."
+   ],
+   null
+  ],
+  "photos": [
+   {
+    "src": "./assets/images/food/naples/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Sfogliatella_riccia_napoletana.jpg",
+    "author": "Saggittarius A",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/naples/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Pizza_folded_for_eating_while_walking_-_2.jpg",
+    "author": "KKPCW",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/naples/4.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Margherita_pizza_on_plate.jpg",
+    "author": "Shisma",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/naples/5.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Vermicelli_alle_vongole_lupino.jpg",
+    "author": "Albarubescens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
+  "sources": [
+   [
+    "https://www.agricoltura.regione.campania.it/tipici/tradizionali/sfogliatella.htm",
+    "https://www.discovercampania.it/en/dolci/1123-the-sfogliatella-the-most-famous-dessert-of-naples"
+   ],
+   [
+    "https://www.gamberorosso.it/notizie/attualita/pizza-a-portafoglio-storia-curiosita-e-come-si-mangia/",
+    "https://www.visitnaples.eu/en/neapolitanity/flavours-of-naples/5-things-you-should-know-about-pizza-a-portafoglio"
+   ],
+   [
+    "https://www.italymagazine.com/dual-language/history-pizza-margherita-la-storia-della-pizza-margherita",
+    "https://www.lacucinaitaliana.com/italian-food/italian-dishes/the-true-story-of-pizza-margherita-a-food-fit-for-a-queen"
+   ],
+   [
+    "https://www.italymagazine.com/dual-language/quintessential-summer-pasta-dish-spaghetti-alle-vongole",
+    "https://www.italysegreta.com/spaghetti-alle-vongole/"
+   ]
+  ],
+  "variableGroups": true,
+  "venues": [],
+  "tags": [],
+  "fixed": [],
+  "city": "Nápoles",
+  "names": [
+   "Nápoles",
+   "Naples",
+   "Napoli"
+  ],
+  "country": "it",
+  "countryNames": [
+   "Italia",
+   "Italy",
+   "Italia"
+  ],
+  "address": "Nápoles, Italia",
+  "center": [
+   40.8522,
+   14.2681
+  ],
+  "cache": "archi-food-naples-bot-v1"
+ },
+ "foodBy": "city-bot",
+ "guide": {
+  "es": [
+   "Nápoles, fundada en el siglo IX a.C. como Parthenope, fue refundada como Neápolis en el 470 a.C. por colonos griegos, quienes la establecieron en la costa del golfo de Nápoles debido a su ubicación estratégica como puerto natural. El nombre \"Neápolis\" significa \"ciudad nueva\" en griego, reflejando su propósito de ser una nueva fundación. A lo largo de su historia, Nápoles ha sido influenciada por diversas culturas, incluyendo la romana, bizantina, normanda, sueva, angevina, aragonesa, española y borbónica. Estas dominaciones han dejado una huella profunda en la arquitectura y el urbanismo de la ciudad, visible en monumentos como el Castel dell'Ovo, la iglesia de Santa Chiara y el Castel Nuovo. La riqueza histórica de Nápoles se refleja en su centro histórico, reconocido como Patrimonio de la Humanidad por la UNESCO, que conserva elementos de su larga y variada historia.",
+   [
+    "Nápoles es una de las ciudades más antiguas de Europa, con más de 27 siglos de historia.",
+    "El centro histórico de Nápoles es el más grande de Europa y fue declarado Patrimonio de la Humanidad por la UNESCO en 1995."
+   ]
+  ],
+  "en": [
+   "Naples, founded in the 9th century BC as Parthenope, was refounded as Neapolis in 470 BC by Greek colonists, who established it on the coast of the Gulf of Naples due to its strategic location as a natural harbor. The name \"Neapolis\" means \"new city\" in Greek, reflecting its purpose as a new foundation. Throughout its history, Naples has been influenced by various cultures, including Roman, Byzantine, Norman, Swabian, Angevin, Aragonese, Spanish, and Bourbon. These dominations have left a deep mark on the city's architecture and urban planning, visible in monuments such as Castel dell'Ovo, the Church of Santa Chiara, and Castel Nuovo. Naples' rich history is reflected in its historic center, recognized as a UNESCO World Heritage Site, which preserves elements of its long and varied history.",
+   [
+    "Naples is one of the oldest cities in Europe, with over 27 centuries of history.",
+    "The historic center of Naples is the largest in Europe and was declared a UNESCO World Heritage Site in 1995."
+   ]
+  ],
+  "it": [
+   "Napoli, fondata nel IX secolo a.C. come Parthenope, fu rifondata come Neapolis nel 470 a.C. da coloni greci, che la stabilirono sulla costa del Golfo di Napoli grazie alla sua posizione strategica come porto naturale. Il nome \"Neapolis\" significa \"città nuova\" in greco, riflettendo il suo scopo come nuova fondazione. Nel corso della sua storia, Napoli è stata influenzata da varie culture, tra cui romana, bizantina, normanna, sveva, angioina, aragonese, spagnola e borbonica. Queste dominazioni hanno lasciato un segno profondo sull'architettura e sull'urbanistica della città, visibile in monumenti come il Castel dell'Ovo, la Chiesa di Santa Chiara e il Castel Nuovo. La ricca storia di Napoli si riflette nel suo centro storico, riconosciuto come Patrimonio dell'Umanità dall'UNESCO, che conserva elementi della sua lunga e variegata storia.",
+   [
+    "Napoli è una delle città più antiche d'Europa, con oltre 27 secoli di storia.",
+    "Il centro storico di Napoli è il più grande d'Europa ed è stato dichiarato Patrimonio dell'Umanità dall'UNESCO nel 1995."
+   ]
+  ]
+ },
+ "guideBy": "city-bot"
+}
