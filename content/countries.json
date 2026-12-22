@@ -265,6 +265,22 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "at",
+   "names": {
+    "es": "Austria",
+    "en": "Austria",
+    "it": "Austria"
+   },
+   "intro": {
+    "es": "Durante seis siglos Austria fue el corazón del imperio de los Habsburgo, y Viena todavía lo recuerda en sus palacios, sus cafés y su música. Entre los Alpes y el Danubio, es el país de Mozart, de Klimt y de los valses.",
+    "en": "For six centuries Austria was the heart of the Habsburg empire, and Vienna still remembers it in its palaces, coffee houses and music. Between the Alps and the Danube, it is the land of Mozart, Klimt and the waltz.",
+    "it": "Per sei secoli l'Austria fu il cuore dell'impero asburgico, e Vienna lo ricorda ancora nei suoi palazzi, nei suoi caffè e nella sua musica. Tra le Alpi e il Danubio, è il paese di Mozart, di Klimt e dei valzer."
+   },
+   "cities": [
+    "at/viena"
+   ]
   }
  ],
  "listOrder": [
@@ -278,6 +294,7 @@
   "ar",
   "ch",
   "cz",
-  "hu"
+  "hu",
+  "at"
  ]
 }
