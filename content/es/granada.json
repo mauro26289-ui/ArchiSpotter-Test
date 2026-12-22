@@ -576,7 +576,25 @@
    "by": "manual",
    "audio": {
     "id": "capilla-real-de-granada"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/granada/capilla-real-de-granada-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Fachada_de_la_capilla_real_de_Granada.jpg",
+     "artist": "Marianbp",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/granada/capilla-real-de-granada-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Capilla_Real_de_Granada._Portada.jpg",
+     "artist": "José Luis Filpo Cabana",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual"
