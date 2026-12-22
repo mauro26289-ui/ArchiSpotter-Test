@@ -83,7 +83,40 @@
     "Piccole palline di pasta fritte, croccanti fuori e soffici dentro, bagnate con sciroppo di datteri e sesamo. Sono il dolce tipico del Ramadan."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/dubai/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Qwaider_al_nabulsi_shwarma_%2811389669974%29.jpg",
+    "author": "Krista",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/dubai/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Arabic_coffee_being_served_during_a_wedding_in_Qatar.png",
+    "author": "This video, screenshot or audio excerpt was released under the Creative Commons license option on YouTube until 31 July 2025. (YouTube changed the license version from CC BY 3.0 to 4.0 on 1 August; this was not retroactive.) For videos uploaded or licensed after 1 August 2025 use {{YouTube CC-BY 4.0}} To the uploader: You must provide a link (URL) to the original file and the authorship information if available. This file is licensed under the Creative Commons Attribution 3.0 Unported license. You are free: to share – to copy, distribute and transmit the work to remix – to adapt the work Under the following conditions: attribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. https://creativecommons.org/licenses/by/3.0CC BY 3.0 Creative Commons Attribution 3.0 truetrue",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/dubai/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Machboos.JPG",
+    "author": "Miansari66",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/dubai/4.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:%D8%B7%D8%A8%D9%82-%D9%84%D9%82%D9%8A%D9%85%D8%A7%D8%AA.jpg",
+    "author": "Mustafa Al-Elq",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Shawarma"
