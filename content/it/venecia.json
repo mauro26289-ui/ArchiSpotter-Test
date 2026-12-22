@@ -197,7 +197,25 @@
    "by": "manual",
    "audio": {
     "id": "basilica-de-san-marcos"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/venecia/basilica-de-san-marcos-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:St._Mark%27s_Basilica_%28Venice%29-msu-5800-.jpg",
+     "artist": "Matthias Süßen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/venecia/basilica-de-san-marcos-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Domes-St-Marks-Basilica-Venice-2009.jpg",
+     "artist": "Acediscovery",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-ducal-de-venecia",
