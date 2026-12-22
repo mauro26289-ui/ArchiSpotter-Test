@@ -63,6 +63,8 @@ const report = await page.evaluate(async () => {
         const place = city[4][m];
         document.querySelectorAll('#country-cities .city-section')[c].querySelectorAll('.landmark-card')[m]?.click();
         await wait(30);
+        // the city's details file can still be loading: wait for the architecture list (up to 3 seconds)
+        for (let t = 0; t < 60 && document.querySelectorAll('#monument-architecture-list li').length !== 3; t++) await wait(50);
         const name = text('monument-name'), meta = text('monument-meta'), story = text('monument-story-text');
         if (name !== place[0]) problems.push(`${place[0]}: card shows ${name || 'nothing'}`);
         if (!meta || placeholders.includes(meta)) problems.push(`${place[0]}: no type and period`);
