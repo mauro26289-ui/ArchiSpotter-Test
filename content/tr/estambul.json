@@ -351,7 +351,25 @@
    "by": "manual",
    "audio": {
     "id": "palacio-de-topkapi"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/estambul/palacio-de-topkapi-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Topkapi_Palace.jpg",
+     "artist": "Slyronit",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/estambul/palacio-de-topkapi-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Eunuchs.jpg",
+     "artist": "Joseolgon",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "cisterna-basilica",
