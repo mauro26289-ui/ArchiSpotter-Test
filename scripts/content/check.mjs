@@ -2,13 +2,13 @@
    1. every file follows the rules: names in es/en/it, unique ids, coordinates and photos where the app needs them,
       author marks (by, guideBy, foodBy) the studio scripts understand;
    2. the adapter of the app (preview/assets/js/content.js) builds its structures from it without an error;
-   3. the bundle the app loads (preview/assets/data/content.js) is up to date.
+   3. the bundle the app loads (preview/assets/data/content.js and cities/) is up to date.
    Run: node scripts/content/check.mjs [content folder] [preview folder] */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {read} from './store.mjs';
-import {bundle} from './build.mjs';
+import {files} from './build.mjs';
 
 const [dir = 'content', root = 'preview'] = process.argv.slice(2);
 const content = read(path.resolve(dir));
@@ -74,11 +74,13 @@ vm.runInContext(fs.readFileSync(path.join(root, 'assets/js/content.js'), 'utf8')
 try { sandbox.DimmiContentAdapter.toLegacy(content.countries, content.cities, content.routes); } catch (e) { bad('content', e.message); }
 
 // 3. the bundle
-const file = path.join(root, 'assets/data/content.js');
-const stale = !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== bundle(content);
+const wanted = files(content), dataDir = path.join(root, 'assets/data');
+const citiesDir = path.join(dataDir, 'cities');
+const stale = Object.keys(wanted).some(f => { const p = path.join(dataDir, f); return !fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== wanted[f]; })
+  || (fs.existsSync(citiesDir) && fs.readdirSync(citiesDir).some(f => !wanted['cities/' + f]));
 
 const monuments = content.cities.reduce((n, c) => n + c.monuments.length, 0);
 problems.forEach(p => console.error('CONTENT:', p));
-if (stale) console.error('BUNDLE: preview/assets/data/content.js is not up to date. Run: node scripts/content/build.mjs');
+if (stale) console.error('BUNDLE: preview/assets/data (content.js, cities/) is not up to date. Run: node scripts/content/build.mjs');
 if (problems.length || stale) { console.error(`FAIL: ${problems.length} rule problems${stale ? ', old bundle' : ''}`); process.exit(1); }
 console.log(`PASS: content/ follows the rules and the app bundle is up to date (${content.cities.length} cities, ${monuments} monuments)`);

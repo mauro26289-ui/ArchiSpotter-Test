@@ -44,6 +44,10 @@ fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
 const swFile = path.join(target, 'sw.js'), sw = fs.readFileSync(swFile, 'utf8');
 if (!sw.includes("'archispotter-")) throw new Error('sw.js: cache names not found');
 fs.writeFileSync(swFile, sw.replace(/'archispotter-/g, `'${prefix}-`));
+// downloaded cities: the page writes the same cache as the service worker reads, and keeps its own list
+const offlineFile = path.join(target, 'assets/js/offline.js'), offline = fs.readFileSync(offlineFile, 'utf8');
+if (!offline.includes("'archispotter-")) throw new Error('offline.js: cache prefix not found');
+fs.writeFileSync(offlineFile, offline.replace(/'archispotter-/g, `'${prefix}-`));
 if (flags.includes('--local-audio')) {
   const file = path.join(target, 'assets/js/monuments.js'), code = fs.readFileSync(file, 'utf8');
   const remote = "'https://raw.githubusercontent.com/mauro26289-ui/ArchiSpotter/main/audio/'";

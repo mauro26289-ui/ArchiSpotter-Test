@@ -61,7 +61,7 @@ const html=fs.readFileSync(dir+'/index.html','utf8');
 const grid={querySelector:s=>html.includes(s.slice(1,-1))||cards.some(c=>s.includes('"'+c.attrs['data-country']+'"'))||null,appendChild(c){cards.push(c);},addEventListener(){}};
 function el(tag){return {tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},appendChild(c){this.children.push(c);}};}
 global.document={createElement:el,querySelector:s=>s==='.countries-grid'?grid:null};
-eval(fs.readFileSync(dir+'/assets/data/content.js','utf8'));
+eval(fs.readFileSync(dir+'/assets/data/content.js','utf8'));for(const f of fs.readdirSync(dir+'/assets/data/cities'))eval(fs.readFileSync(dir+'/assets/data/cities/'+f,'utf8'));
 eval(fs.readFileSync(dir+'/assets/js/content.js','utf8'));
 const D=window.ArchiSpotterData;
 console.log(JSON.stringify({si:D.countryCitySamples.si,siNames:D.countryNames.si,lisboa:D.countryCitySamples.pt.find(c=>c[0]==='Lisboa')[4].map(p=>p[0]),
@@ -78,6 +78,7 @@ def copy_app(tmp):
     shutil.copytree(ROOT / "preview" / "assets" / "js", preview / "assets" / "js")
     (preview / "assets" / "data").mkdir(parents=True)
     shutil.copy(ROOT / "preview" / "assets" / "data" / "content.js", preview / "assets" / "data" / "content.js")
+    shutil.copytree(ROOT / "preview" / "assets" / "data" / "cities", preview / "assets" / "data" / "cities")
     shutil.copy(ROOT / "preview" / "index.html", preview / "index.html")
     shutil.copytree(ROOT / "content", tmp / "content")
     return preview
@@ -253,7 +254,7 @@ class PublishTests(unittest.TestCase):
         global.window=global;global.sessionStorage={getItem(){return null;},setItem(){}};
         global.document={createElement:el,getElementById:()=>el('div'),createTextNode:t=>({textContent:t}),
           querySelector:()=>null,addEventListener(){}};
-        eval(fs.readFileSync(dir+'/assets/data/content.js','utf8'));
+        eval(fs.readFileSync(dir+'/assets/data/content.js','utf8'));for(const f of fs.readdirSync(dir+'/assets/data/cities'))eval(fs.readFileSync(dir+'/assets/data/cities/'+f,'utf8'));
         eval(fs.readFileSync(dir+'/assets/js/content.js','utf8'));
         eval(fs.readFileSync(dir+'/assets/js/food-guide.js','utf8'));
         const host=el('div');

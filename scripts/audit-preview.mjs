@@ -57,6 +57,28 @@ vm.createContext(sandbox);
 const load=(file)=>vm.runInContext(fs.readFileSync(path.join(preview,file),'utf8'),sandbox,{filename:file,timeout:3000});
 for(const file of ['assets/data/content.js','assets/js/content.js'])load(file);
 const W=sandbox.window, content=W.DimmiContent;
+// The long texts of each city are in its own file (assets/data/cities/), loaded when the city is opened: the main
+// bundle has none, each city has its file at the version the bundle names, and once loaded the screens see them.
+{
+ const crypto=await import('node:crypto');
+ const A=W.DimmiContentAdapter, dir=path.join(preview,'assets/data/cities');
+ assert(content.cities.every(c=>!c.guide&&(c.monuments||[]).every(m=>!m.editorial&&!m.practical)),'The main bundle must not carry the long texts');
+ assert(Object.keys(W.ArchiSpotterEditorial).length===0,'Texts present before any city was loaded');
+ const files=fs.existsSync(dir)?fs.readdirSync(dir):[];
+ assert(files.length===content.cities.length,`Expected one details file per city: ${files.length} files, ${content.cities.length} cities`);
+ for(const c of content.cities){
+  const file=c.id.replace('/','-')+'.js', full=path.join(dir,file);
+  if(!fs.existsSync(full)){errors.push(`Missing details file: ${file}`);continue;}
+  const text=fs.readFileSync(full,'utf8');
+  assert(crypto.createHash('sha256').update(text).digest('hex').slice(0,10)===c.details,`Details file out of date: ${file}`);
+  assert(A.detailsUrl(c.id)===`./assets/data/cities/${file}?v=${c.details}`,`Wrong details URL for ${c.id}`);
+ }
+ assert(A.cityId('Roma')==='it/roma'&&A.cityId('Coliseo')==='it/roma'&&A.cityId('it/roma')==='it/roma'&&A.cityId('Atlantis')===null,'cityId does not resolve names');
+ assert(!A.isLoaded('Roma'),'Roma loaded before its file');
+ load('assets/data/cities/it-roma.js');
+ assert(A.isLoaded('Roma')&&W.ArchiSpotterEditorial['Coliseo']&&W.ArchiSpotterCityGuides['Roma']&&W.ArchiSpotterPractical['Coliseo'],'Loading Roma did not give its texts to the screens');
+ for(const f of files)if(f!=='it-roma.js')load('assets/data/cities/'+f);
+}
 const allMonuments=content.cities.flatMap(c=>c.monuments.map(m=>({...m,city:c})));
 const byName=Object.fromEntries(allMonuments.map(m=>[m.names.es,m]));
 const data=W.ArchiSpotterData.countryCitySamples;

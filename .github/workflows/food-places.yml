@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content preview/assets/data/content.js preview/index.html
+          git add content preview/assets/data/content.js preview/assets/data/cities preview/index.html
           git diff --cached --quiet && { echo "Nothing changed"; exit 0; }
           git commit -m "Food-guide map positions"
           for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase; done

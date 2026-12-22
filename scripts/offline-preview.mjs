@@ -1,7 +1,9 @@
 /* Dimmi offline test in a real browser (service worker, preview/sw.js).
    1. Opens the app, waits for the service worker to save it.
-   2. Without internet: the app opens again, with its splash photo, countries, cities and monuments.
-   3. Back online: a newly published index.html shows at the first reopening (no stale copy).
+   2. Online: opens Rome (its texts are kept) and downloads Milan with "Usar sin conexión".
+   3. Without internet: the app opens again, with its splash photo, countries, cities and monuments; Rome and
+      Milan (texts and photos) work, a city never opened says it needs a connection. The download is removed.
+   4. Back online: a newly published index.html shows at the first reopening (no stale copy).
    Run: node scripts/offline-preview.mjs [preview folder]   (needs the playwright package) */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -17,7 +19,11 @@ const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
   '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json'};
 let stamp = 'first';
+// Offline for real: the browser's offline mode does not always reach the service worker's own requests, so the
+// server also stops answering while the test is offline.
+let down = false;
 const server = http.createServer((req, res) => {
+  if (down) { res.destroy(); return; }
   let name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (name.endsWith('/')) name += 'index.html';
   const file = path.join(root, name);
@@ -49,10 +55,53 @@ for (const needed of ['/index.html', '/assets/js/app.js', '/assets/data/content.
   if (!saved.some(u => new URL(u).pathname === needed)) fail(`Not saved for offline use: ${needed}`);
 console.log(`Saved for offline use: ${saved.length} files`);
 
+// Helpers in the page: open a city page or a monument as the app does, and wait for a condition.
+const inPage = `
+  window.__wait = async (test, ms = 5000) => { for (let i = 0; i < ms / 50; i++) { if (test()) return true; await new Promise(r => setTimeout(r, 50)); } return false; };
+  window.__city = name => { for (const [cc, list] of Object.entries(ArchiSpotterData.countryCitySamples)) { const c = list.find(x => x[0] === name); if (c) return [cc, c]; } };
+  window.__openCity = name => { const [cc, c] = __city(name); ArchiSpotterExplore.openCityPage(cc, c); };
+  // the public builds rename the cache and the list of downloads (dimmi-offline, dimmibeta-offline, …)
+  window.__offlineKey = () => Object.keys(localStorage).find(k => /-offline-cities$/.test(k));
+  window.__offlineCache = () => __offlineKey().replace(/-cities$/, '');
+  window.__guide = name => (ArchiSpotterCityGuides[name] || {es: []}).es[0];
+  window.__openMonument = (cityName, index = 0) => { const [cc, c] = __city(cityName); ArchiSpotterMap.openMonument(c[4][index], c, cc); return c[4][index][0]; };`;
+const setup = () => page.evaluate(inPage);
+
+// Online: a city that is opened keeps its texts; a city can be downloaded to use offline.
+await setup();
+const online = await page.evaluate(async () => {
+  const problems = [], guide = () => document.getElementById('city-guide-description').textContent;
+  __openCity('Roma');
+  if (!await __wait(() => guide() === __guide('Roma'))) problems.push('Online: the Rome guide did not load');
+  __openCity('Milán');
+  const button = await __wait(() => document.querySelector('#city-offline .city-offline-button')) && document.querySelector('#city-offline .city-offline-button');
+  if (!button) { problems.push('Online: no download button on the city page'); return {problems}; }
+  button.click();
+  if (!await __wait(() => document.getElementById('city-offline').classList.contains('is-saved'), 20000)) problems.push('Online: Milan was not downloaded');
+  const entry = ArchiSpotterOffline.list()['it/milan'], cache = await caches.open(__offlineCache());
+  const urls = ArchiSpotterOffline.urls('it/milan'), saved = await Promise.all(urls.map(u => cache.match(u)));
+  if (!entry || entry.missing) problems.push('Online: the download is not recorded or has missing files: ' + JSON.stringify(entry && entry.missing));
+  if (saved.some(r => !r)) problems.push(`Online: ${saved.filter(r => !r).length} of ${urls.length} files of Milan are not in the offline cache`);
+  if (!/assets\/data\/cities\/it-milan\.js\?v=/.test(urls[0])) problems.push('Online: the download does not include the texts of Milan');
+  // the cities of My trip are loaded while online (and so kept for offline use)
+  ArchiSpotterStorage.write(ArchiSpotterStorage.keys.trip, ['Siracusa|' + __city('Siracusa')[1][4][0][0]]);
+  const kept = await ArchiSpotterOffline.keepSaved();
+  if (kept.join() !== 'it/siracusa' || !DimmiContentAdapter.isLoaded('Siracusa')) problems.push('Online: the cities of My trip were not loaded: ' + kept.join());
+  // a downloaded city that changed in a new version of the app is downloaded again by itself
+  const list = JSON.parse(localStorage.getItem(__offlineKey()));
+  list['it/milan'].v = 'old'; localStorage.setItem(__offlineKey(), JSON.stringify(list));
+  const again = await ArchiSpotterOffline.refresh();
+  if (again.join() !== 'it/milan' || ArchiSpotterOffline.list()['it/milan'].v !== DimmiContentAdapter.city('it/milan').details) problems.push('Online: a changed downloaded city was not downloaded again');
+  return {problems, files: urls.length, text: document.getElementById('city-offline').innerText};
+});
+online.problems.forEach(fail);
+console.log(`Downloaded Milan: ${online.files} files (${(online.text || '').replace(/\s+/g, ' ')})`);
+
 // Offline: the app opens and its screens work.
-await context.setOffline(true);
+await context.setOffline(true); down = true;
 const opened = await page.reload().then(inApp).then(() => true, () => false);
 if (!opened) fail('Offline: the app did not open');
+if (opened) await setup();
 const offline = !opened ? [] : await page.evaluate(async () => {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const problems = [];
@@ -72,9 +121,40 @@ const offline = !opened ? [] : await page.evaluate(async () => {
   return problems;
 });
 offline.forEach(fail);
+const cities = !opened ? [] : await page.evaluate(async () => {
+  const problems = [], story = () => document.getElementById('monument-story-text').textContent;
+  const loading = () => /Cargando|Loading|Caricamento/.test(story());
+  for (const [city, index] of [['Roma', 0], ['Milán', 1]]) {
+    const name = __openMonument(city, index);
+    await __wait(() => !loading());
+    if (!ArchiSpotterEditorial[name] || story() !== ArchiSpotterEditorial[name].history.es) problems.push(`Offline: ${name} (${city}) has no history`);
+    const img = document.getElementById('monument-photo');
+    await __wait(() => img.complete && img.naturalWidth > 0, 3000);
+    if (city === 'Milán' && !img.naturalWidth) problems.push(`Offline: no photo for ${name}, in a downloaded city`);
+  }
+  __openCity('Milán');
+  if (!(await __wait(() => document.getElementById('city-guide-description').textContent === __guide('Milán')))) problems.push('Offline: the Milan guide is missing');
+  if (!/Milán está guardada/.test(document.getElementById('city-offline').innerText)) problems.push('Offline: Milan does not show as saved: ' + document.getElementById('city-offline').innerText.replace(/\s+/g, ' '));
+  __openCity('Roma');
+  if (!(await __wait(() => document.getElementById('city-guide-description').textContent === __guide('Roma')))) problems.push('Offline: the guide of Rome, opened before, is missing');
+  const trip = __openMonument('Siracusa', 0);
+  await __wait(() => !loading());
+  if (!ArchiSpotterEditorial[trip] || story() !== ArchiSpotterEditorial[trip].history.es) problems.push(`Offline: ${trip}, in My trip, has no history`);
+  __openMonument('Florencia', 0);
+  if (!(await __wait(() => /Sin conexión/.test(story())))) problems.push('Offline: a city never opened does not say it needs a connection: ' + story().slice(0, 60));
+  __openCity('Florencia');
+  if (!(await __wait(() => /Sin conexión/.test(document.getElementById('city-guide-description').textContent)))) problems.push('Offline: the guide of a city never opened does not say it needs a connection');
+  // removing the download empties its files
+  const urls = ArchiSpotterOffline.urls('it/milan');
+  await ArchiSpotterOffline.remove('it/milan');
+  const cache = await caches.open(__offlineCache()), left = (await Promise.all(urls.map(u => cache.match(u)))).filter(Boolean).length;
+  if (left || ArchiSpotterOffline.list()['it/milan']) problems.push(`Removing the download left ${left} files`);
+  return problems;
+});
+cities.forEach(fail);
 
 // Back online: a new version shows at the first reopening, even though the server allows caching.
-await context.setOffline(false);
+await context.setOffline(false); down = false;
 stamp = 'second';
 await page.reload();
 await inApp();
