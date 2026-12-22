@@ -8,9 +8,9 @@
     "it": "Italia"
    },
    "intro": {
-    "es": "Del Foro Romano a las cúpulas del Renacimiento, Italia guarda casi tres mil años de arquitectura en pocas horas de tren. Roma, Florencia, Milán y Siracusa cuentan esa historia de punta a punta.",
-    "en": "From the Roman Forum to the domes of the Renaissance, Italy holds almost three thousand years of architecture a few train hours apart. Rome, Florence, Milan and Syracuse tell that story from end to end.",
-    "it": "Dal Foro Romano alle cupole del Rinascimento, l'Italia custodisce quasi tremila anni di architettura a poche ore di treno. Roma, Firenze, Milano e Siracusa raccontano questa storia da un capo all'altro."
+    "es": "Del Foro Romano a las cúpulas del Renacimiento, Italia guarda casi tres mil años de arquitectura en pocas horas de tren. Roma, Florencia, Milán, Venecia, Nápoles y Siracusa cuentan esa historia de punta a punta.",
+    "en": "From the Roman Forum to the domes of the Renaissance, Italy holds almost three thousand years of architecture a few train hours apart. Rome, Florence, Milan, Venice, Naples and Syracuse tell that story from end to end.",
+    "it": "Dal Foro Romano alle cupole del Rinascimento, l'Italia custodisce quasi tremila anni di architettura a poche ore di treno. Roma, Firenze, Milano, Venezia, Napoli e Siracusa raccontano questa storia da un capo all'altro."
    },
    "cover": {
     "url": "./assets/images/countries/it.webp",
@@ -24,6 +24,7 @@
     "it/florencia",
     "it/milan",
     "it/siracusa",
+    "it/venecia",
     "it/napoles"
    ]
   },
