@@ -32,8 +32,15 @@ Una ciudad que ningún país lista (Viena) solo aparece en la guía gastronómic
 
 ## Cómo llega a la app
 
-La app carga `preview/assets/data/content.js`, un paquete con todo `content/`, y
-`preview/assets/js/content.js` lo convierte en lo que leen las pantallas. Después de cambiar algo acá:
+`scripts/content/build.mjs` arma lo que carga la app:
+
+- `preview/assets/data/content.js`: todo lo que necesitan las listas, el mapa, el buscador, el planificador y la
+  guía gastronómica. Se carga al abrir la app.
+- `preview/assets/data/cities/<país>-<ciudad>.js`: los textos largos de cada ciudad (la guía de la ciudad, y la
+  historia y la info práctica de cada monumento). Se piden al abrir la ciudad o uno de sus monumentos; el teléfono
+  los guarda después, y el botón "Usar sin conexión" de cada ciudad guarda además las fotos de sus monumentos.
+
+`preview/assets/js/content.js` convierte todo esto en lo que leen las pantallas. Después de cambiar algo acá:
 
 ```bash
 node scripts/content/build.mjs       # rearma el paquete y su versión en index.html
@@ -53,4 +60,3 @@ se convierte solo la primera vez que se abre la app.
 
 Los textos en español tutean: `check.mjs` falla si encuentra voseo.
 
-Próximo paso: 4) carga por ciudad y descarga sin conexión.

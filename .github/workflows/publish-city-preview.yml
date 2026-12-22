@@ -61,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content preview/assets/data/content.js preview/assets/images/food preview/index.html
+          git add content preview/assets/data/content.js preview/assets/data/cities preview/assets/images/food preview/index.html
           if [ -d preview/assets/images/monuments ]; then git add preview/assets/images/monuments; fi
           if [ -d preview/assets/images/countries ]; then git add preview/assets/images/countries; fi
           git commit -m "$(cat published.txt) to mobile preview (city bot run $RUN_ID)"

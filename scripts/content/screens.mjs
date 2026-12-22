@@ -48,6 +48,8 @@ async function worker(jobs) {
     await page.goto(base + 'index.html' + query);
     await page.waitForFunction(() => document.body.classList.contains('is-in-app'), null, {timeout: 20000});
     await page.waitForTimeout(250);
+    // the texts of a city arrive with its own file (assets/data/cities/): wait until they are on screen
+    await page.waitForFunction(() => !/Cargando|Loading|Caricamento/.test((document.getElementById('monument-story-text')?.textContent || '') + (document.getElementById('city-guide-description')?.textContent || '')), null, {timeout: 5000}).catch(() => {});
   };
   for (const job of jobs) {
     await open(job.query || '');
