@@ -392,5 +392,12 @@
    }
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/dubai.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_skyline_unsplash.jpg",
+  "artist": "Robert Bock",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ }
 }
