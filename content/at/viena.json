@@ -379,7 +379,25 @@
    "by": "manual",
    "audio": {
     "id": "hofburg"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/viena/hofburg-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Michaelertrakt%2C_Hofburg%2C_Viena%2C_Austria%2C_2020-01-31%2C_DD_08-10_PAN.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/viena/hofburg-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wien%2C_Hofburg%2C_Michaelertrakt-20160625-010.jpg",
+     "artist": "Tilman2007",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-belvedere",
