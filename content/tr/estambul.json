@@ -265,7 +265,25 @@
    "by": "manual",
    "audio": {
     "id": "mezquita-azul"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/estambul/mezquita-azul-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul%2C_Turkey_002.jpg",
+     "artist": "Moonik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/estambul/mezquita-azul-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Blue_Mosque_Ceiling_Blue_Tiles.JPG",
+     "artist": "Bjørn Christian Tørrissen",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-de-topkapi",
