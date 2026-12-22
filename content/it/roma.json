@@ -1243,7 +1243,10 @@
      "at": 3
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "arco-de-constantino"
+   }
   },
   {
    "id": "monte-palatino",
@@ -1322,7 +1325,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "monte-palatino"
+   }
   },
   {
    "id": "circo-maximo",
@@ -1401,7 +1407,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "circo-maximo"
+   }
   },
   {
    "id": "teatro-de-marcelo",
@@ -1480,7 +1489,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "teatro-de-marcelo"
+   }
   }
  ]
 }
