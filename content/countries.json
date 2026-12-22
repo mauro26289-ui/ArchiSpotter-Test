@@ -330,7 +330,15 @@
    },
    "cities": [
     "ae/dubai"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/ae.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Abras_in_Dubai_Creek%21.jpg",
+    "artist": "Phil6007",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
