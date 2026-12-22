@@ -60,6 +60,9 @@ const inPage = `
   window.__wait = async (test, ms = 5000) => { for (let i = 0; i < ms / 50; i++) { if (test()) return true; await new Promise(r => setTimeout(r, 50)); } return false; };
   window.__city = name => { for (const [cc, list] of Object.entries(ArchiSpotterData.countryCitySamples)) { const c = list.find(x => x[0] === name); if (c) return [cc, c]; } };
   window.__openCity = name => { const [cc, c] = __city(name); ArchiSpotterExplore.openCityPage(cc, c); };
+  // the public builds rename the cache and the list of downloads (dimmi-offline, dimmibeta-offline, …)
+  window.__offlineKey = () => Object.keys(localStorage).find(k => /-offline-cities$/.test(k));
+  window.__offlineCache = () => __offlineKey().replace(/-cities$/, '');
   window.__guide = name => (ArchiSpotterCityGuides[name] || {es: []}).es[0];
   window.__openMonument = (cityName, index = 0) => { const [cc, c] = __city(cityName); ArchiSpotterMap.openMonument(c[4][index], c, cc); return c[4][index][0]; };`;
 const setup = () => page.evaluate(inPage);
@@ -75,7 +78,7 @@ const online = await page.evaluate(async () => {
   if (!button) { problems.push('Online: no download button on the city page'); return {problems}; }
   button.click();
   if (!await __wait(() => document.getElementById('city-offline').classList.contains('is-saved'), 20000)) problems.push('Online: Milan was not downloaded');
-  const entry = ArchiSpotterOffline.list()['it/milan'], cache = await caches.open('archispotter-offline');
+  const entry = ArchiSpotterOffline.list()['it/milan'], cache = await caches.open(__offlineCache());
   const urls = ArchiSpotterOffline.urls('it/milan'), saved = await Promise.all(urls.map(u => cache.match(u)));
   if (!entry || entry.missing) problems.push('Online: the download is not recorded or has missing files: ' + JSON.stringify(entry && entry.missing));
   if (saved.some(r => !r)) problems.push(`Online: ${saved.filter(r => !r).length} of ${urls.length} files of Milan are not in the offline cache`);
@@ -85,8 +88,8 @@ const online = await page.evaluate(async () => {
   const kept = await ArchiSpotterOffline.keepSaved();
   if (kept.join() !== 'it/siracusa' || !DimmiContentAdapter.isLoaded('Siracusa')) problems.push('Online: the cities of My trip were not loaded: ' + kept.join());
   // a downloaded city that changed in a new version of the app is downloaded again by itself
-  const list = JSON.parse(localStorage.getItem('archispotter-offline-cities'));
-  list['it/milan'].v = 'old'; localStorage.setItem('archispotter-offline-cities', JSON.stringify(list));
+  const list = JSON.parse(localStorage.getItem(__offlineKey()));
+  list['it/milan'].v = 'old'; localStorage.setItem(__offlineKey(), JSON.stringify(list));
   const again = await ArchiSpotterOffline.refresh();
   if (again.join() !== 'it/milan' || ArchiSpotterOffline.list()['it/milan'].v !== DimmiContentAdapter.city('it/milan').details) problems.push('Online: a changed downloaded city was not downloaded again');
   return {problems, files: urls.length, text: document.getElementById('city-offline').innerText};
@@ -144,7 +147,7 @@ const cities = !opened ? [] : await page.evaluate(async () => {
   // removing the download empties its files
   const urls = ArchiSpotterOffline.urls('it/milan');
   await ArchiSpotterOffline.remove('it/milan');
-  const cache = await caches.open('archispotter-offline'), left = (await Promise.all(urls.map(u => cache.match(u)))).filter(Boolean).length;
+  const cache = await caches.open(__offlineCache()), left = (await Promise.all(urls.map(u => cache.match(u)))).filter(Boolean).length;
   if (left || ArchiSpotterOffline.list()['it/milan']) problems.push(`Removing the download left ${left} files`);
   return problems;
 });
