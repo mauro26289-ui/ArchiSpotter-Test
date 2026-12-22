@@ -300,7 +300,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "castillo-de-praga"
+   }
   },
   {
    "id": "catedral-de-san-vito",
@@ -393,7 +396,10 @@
      "at": 3
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "catedral-de-san-vito"
+   }
   },
   {
    "id": "puente-de-carlos",
@@ -488,7 +494,10 @@
      "at": 2
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "puente-de-carlos"
+   }
   },
   {
    "id": "reloj-astronomico-de-praga",
@@ -573,7 +582,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "reloj-astronomico-de-praga"
+   }
   },
   {
    "id": "iglesia-de-nuestra-senora-de-tyn",
@@ -674,7 +686,10 @@
      "at": 3
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "iglesia-de-nuestra-senora-de-tyn"
+   }
   },
   {
    "id": "torre-de-la-polvora",
@@ -764,7 +779,10 @@
      "at": 3
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "torre-de-la-polvora"
+   }
   }
  ],
  "guideBy": "city-bot",

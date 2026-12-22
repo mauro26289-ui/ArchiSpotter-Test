@@ -427,6 +427,9 @@
       }
      }
     ]
+   },
+   "audio": {
+    "id": "partenon"
    }
   },
   {
@@ -517,7 +520,10 @@
      "height": 3862,
      "sha1": "20e441fb21ccc42e4b25fbf16c40a63bc9c55fc4"
     }
-   ]
+   ],
+   "audio": {
+    "id": "erecteion"
+   }
   },
   {
    "id": "templo-de-zeus-olimpico",
@@ -645,6 +651,9 @@
       }
      }
     ]
+   },
+   "audio": {
+    "id": "templo-de-zeus-olimpico"
    }
   },
   {
@@ -736,7 +745,10 @@
      "sha1": "1bebbf024f98067fda2c0310ca0bd2a7e9a5c4ea"
     }
    ],
-   "photoTitle": "Odeon of Herodes Atticus"
+   "photoTitle": "Odeon of Herodes Atticus",
+   "audio": {
+    "id": "odeon-de-herodes-atico"
+   }
   },
   {
    "id": "arco-de-adriano",
@@ -815,7 +827,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "arco-de-adriano"
+   }
   },
   {
    "id": "teatro-de-dioniso",
@@ -899,7 +914,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "teatro-de-dioniso"
+   }
   },
   {
    "id": "agora-antigua",
@@ -978,7 +996,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "agora-antigua"
+   }
   },
   {
    "id": "torre-de-los-vientos",
@@ -1057,7 +1078,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "torre-de-los-vientos"
+   }
   },
   {
    "id": "biblioteca-de-adriano",
@@ -1136,7 +1160,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "biblioteca-de-adriano"
+   }
   }
  ]
 }

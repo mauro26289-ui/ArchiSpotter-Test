@@ -377,7 +377,10 @@
      "at": 3
     }
    ],
-   "photoTitle": "Eiffel Tower"
+   "photoTitle": "Eiffel Tower",
+   "audio": {
+    "id": "torre-eiffel"
+   }
   },
   {
    "id": "arco-del-triunfo",
@@ -469,7 +472,10 @@
      "at": 1
     }
    ],
-   "photoTitle": "Arc de Triomphe"
+   "photoTitle": "Arc de Triomphe",
+   "audio": {
+    "id": "arco-del-triunfo"
+   }
   },
   {
    "id": "catedral-de-notre-dame",
@@ -554,7 +560,10 @@
      "pexelsId": 7619777
     }
    ],
-   "photoTitle": "Notre-Dame de Paris"
+   "photoTitle": "Notre-Dame de Paris",
+   "audio": {
+    "id": "catedral-de-notre-dame"
+   }
   },
   {
    "id": "basilica-del-sacre-c-ur",
@@ -633,7 +642,10 @@
      "pexelsId": 1083359
     }
    ],
-   "photoTitle": "Sacré-Cœur, Paris"
+   "photoTitle": "Sacré-Cœur, Paris",
+   "audio": {
+    "id": "basilica-del-sacre-c-ur"
+   }
   },
   {
    "id": "museo-del-louvre",
@@ -718,7 +730,10 @@
      "pexelsId": 11783028
     }
    ],
-   "photoTitle": "Louvre"
+   "photoTitle": "Louvre",
+   "audio": {
+    "id": "museo-del-louvre"
+   }
   }
  ]
 }

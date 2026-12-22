@@ -243,7 +243,10 @@
      "sha1": "403f9e43bd09a7d74e2e2fc8df30a5bbcaf2b6f3"
     }
    ],
-   "photoTitle": "Temple of Apollo (Delphi)"
+   "photoTitle": "Temple of Apollo (Delphi)",
+   "audio": {
+    "id": "templo-de-apolo"
+   }
   },
   {
    "id": "teatro-de-delfos",
@@ -326,7 +329,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "teatro-de-delfos"
+   }
   },
   {
    "id": "tesoro-de-los-atenienses",
@@ -404,7 +410,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "tesoro-de-los-atenienses"
+   }
   },
   {
    "id": "tholos-de-atenea-pronaia",
@@ -487,7 +496,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "manual"
+   "by": "manual",
+   "audio": {
+    "id": "tholos-de-atenea-pronaia"
+   }
   }
  ],
  "foodBy": "manual"

@@ -299,7 +299,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "teatro-griego-de-siracusa"
+   }
   },
   {
    "id": "catedral-de-siracusa",
@@ -381,7 +384,10 @@
      "at": 1
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "catedral-de-siracusa"
+   }
   },
   {
    "id": "castillo-maniace",
@@ -462,7 +468,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "castillo-maniace"
+   }
   },
   {
    "id": "palacio-bellomo",
@@ -544,7 +553,10 @@
      "modifications": "Resized and converted to WebP"
     }
    ],
-   "by": "city-bot"
+   "by": "city-bot",
+   "audio": {
+    "id": "palacio-bellomo"
+   }
   }
  ],
  "guideBy": "city-bot",

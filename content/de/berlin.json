@@ -320,7 +320,10 @@
      "sha1": "4b94231856b38466c0cc0435df12633e59163df1"
     }
    ],
-   "photoTitle": "Brandenburg Gate"
+   "photoTitle": "Brandenburg Gate",
+   "audio": {
+    "id": "puerta-de-brandeburgo"
+   }
   },
   {
    "id": "catedral-de-berlin",
@@ -406,7 +409,10 @@
      "sha1": "e29d4db6f51fca110888994a471db76b391b4013"
     }
    ],
-   "photoTitle": "Berlin Cathedral"
+   "photoTitle": "Berlin Cathedral",
+   "audio": {
+    "id": "catedral-de-berlin"
+   }
   },
   {
    "id": "edificio-del-reichstag",
@@ -496,7 +502,10 @@
      "sha1": "8098352601f965f499ab4ce5093e3b99aad78901"
     }
    ],
-   "photoTitle": "Reichstag building"
+   "photoTitle": "Reichstag building",
+   "audio": {
+    "id": "edificio-del-reichstag"
+   }
   },
   {
    "id": "memorial-del-holocausto",
@@ -586,7 +595,10 @@
      "sha1": "edd02c141fa3112fb4f0d3a77d2b5af4c99cd03b"
     }
    ],
-   "photoTitle": "Memorial to the Murdered Jews of Europe"
+   "photoTitle": "Memorial to the Murdered Jews of Europe",
+   "audio": {
+    "id": "memorial-del-holocausto"
+   }
   }
  ],
  "foodBy": "city-bot"

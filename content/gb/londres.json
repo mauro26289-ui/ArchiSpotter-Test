@@ -308,7 +308,10 @@
      "at": 2
     }
    ],
-   "photoTitle": "Palace of Westminster"
+   "photoTitle": "Palace of Westminster",
+   "audio": {
+    "id": "palacio-de-westminster"
+   }
   },
   {
    "id": "tower-bridge",
@@ -407,7 +410,10 @@
      "at": 2
     }
    ],
-   "photoTitle": "Tower Bridge"
+   "photoTitle": "Tower Bridge",
+   "audio": {
+    "id": "tower-bridge"
+   }
   },
   {
    "id": "abadia-de-westminster",
@@ -499,7 +505,10 @@
      "sha1": "3a8cb16097ec796439367073e2028ddec3ea8d2d"
     }
    ],
-   "photoTitle": "Westminster Abbey"
+   "photoTitle": "Westminster Abbey",
+   "audio": {
+    "id": "abadia-de-westminster"
+   }
   },
   {
    "id": "catedral-de-san-pablo",
@@ -593,7 +602,10 @@
      "at": 1
     }
    ],
-   "photoTitle": "St Paul's Cathedral"
+   "photoTitle": "St Paul's Cathedral",
+   "audio": {
+    "id": "catedral-de-san-pablo"
+   }
   }
  ]
 }

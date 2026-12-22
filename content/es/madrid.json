@@ -348,7 +348,10 @@
      "pexelsId": 29329006
     }
    ],
-   "photoTitle": "Royal Palace of Madrid"
+   "photoTitle": "Royal Palace of Madrid",
+   "audio": {
+    "id": "palacio-real"
+   }
   },
   {
    "id": "puerta-de-alcala",
@@ -427,7 +430,10 @@
      "pexelsId": 11959798
     }
    ],
-   "photoTitle": "Puerta de Alcalá"
+   "photoTitle": "Puerta de Alcalá",
+   "audio": {
+    "id": "puerta-de-alcala"
+   }
   },
   {
    "id": "palacio-de-cristal",
@@ -507,7 +513,10 @@
      "pexelsId": 19341546
     }
    ],
-   "photoTitle": "Palacio de Cristal del Retiro"
+   "photoTitle": "Palacio de Cristal del Retiro",
+   "audio": {
+    "id": "palacio-de-cristal"
+   }
   },
   {
    "id": "templo-de-debod",
@@ -592,7 +601,10 @@
      "pexelsId": 4399319
     }
    ],
-   "photoTitle": "Temple of Debod"
+   "photoTitle": "Temple of Debod",
+   "audio": {
+    "id": "templo-de-debod"
+   }
   }
  ]
 }
