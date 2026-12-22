@@ -258,24 +258,24 @@
    "visitMinutes": 300,
    "photos": [
     {
-     "url": "./assets/photos/pexels/pexels-catalin-m-1839309-10183520.jpg",
-     "file": "pexels-catalin-m-1839309-10183520.jpg",
+     "url": "./assets/photos/pexels/pexels-catalin-m-1839309-10183520.webp",
+     "file": "pexels-catalin-m-1839309-10183520.webp",
      "source": "https://www.pexels.com/photo/10183520/",
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",
      "pexelsId": 10183520
     },
     {
-     "url": "./assets/photos/pexels/pexels-lexi-lauwers-1431940-30255490.jpg",
-     "file": "pexels-lexi-lauwers-1431940-30255490.jpg",
+     "url": "./assets/photos/pexels/pexels-lexi-lauwers-1431940-30255490.webp",
+     "file": "pexels-lexi-lauwers-1431940-30255490.webp",
      "source": "https://www.pexels.com/photo/30255490/",
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",
      "pexelsId": 30255490
     },
     {
-     "url": "./assets/photos/pexels/pexels-yannick-739231218-24407123.jpg",
-     "file": "pexels-yannick-739231218-24407123.jpg",
+     "url": "./assets/photos/pexels/pexels-yannick-739231218-24407123.webp",
+     "file": "pexels-yannick-739231218-24407123.webp",
      "source": "https://www.pexels.com/photo/24407123/",
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",

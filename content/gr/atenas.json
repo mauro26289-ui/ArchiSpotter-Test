@@ -581,16 +581,16 @@
    "visitMinutes": 45,
    "photos": [
     {
-     "url": "./assets/photos/pexels/pexels-seymamutlu-31804146.jpg",
-     "file": "pexels-seymamutlu-31804146.jpg",
+     "url": "./assets/photos/pexels/pexels-seymamutlu-31804146.webp",
+     "file": "pexels-seymamutlu-31804146.webp",
      "source": "https://www.pexels.com/photo/31804146/",
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",
      "pexelsId": 31804146
     },
     {
-     "url": "./assets/photos/pexels/pexels-edibe-sarac-1860857135-28572628.jpg",
-     "file": "pexels-edibe-sarac-1860857135-28572628.jpg",
+     "url": "./assets/photos/pexels/pexels-edibe-sarac-1860857135-28572628.webp",
+     "file": "pexels-edibe-sarac-1860857135-28572628.webp",
      "source": "https://www.pexels.com/photo/28572628/",
      "license": "Pexels License",
      "licenseUrl": "https://www.pexels.com/license/",

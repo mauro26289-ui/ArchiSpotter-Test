@@ -135,7 +135,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
    },
    {
-    "src": "./assets/images/food/florence/schiacciata-farcita.jpg",
+    "src": "./assets/images/food/florence/schiacciata-farcita.webp",
     "original": "https://www.pexels.com/photo/tuscan-schiacciata-sandwich-16677726/",
     "author": "Valeria Boltneva",
     "license": "Pexels License",
@@ -156,14 +156,14 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
    },
    {
-    "src": "./assets/images/food/florence/pan-di-ramerino.jpg",
+    "src": "./assets/images/food/florence/pan-di-ramerino.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Pandiramerino.jpg",
     "author": "Buggia",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
    },
    {
-    "src": "./assets/images/food/florence/bistecca-alla-fiorentina.jpg",
+    "src": "./assets/images/food/florence/bistecca-alla-fiorentina.webp",
     "original": "https://www.rawpixel.com/image/5948811/free-public-domain-cc0-photo",
     "author": "Rawpixel / PxHere",
     "license": "CC0",
@@ -399,7 +399,7 @@
    "visitMinutes": 120,
    "photos": [
     {
-     "url": "./assets/photos/pexels/35728016.jpg",
+     "url": "./assets/photos/pexels/35728016.webp",
      "file": "Pexels:35728016",
      "source": "https://www.pexels.com/photo/35728016/",
      "artist": "Alisa Skripina",
@@ -501,7 +501,7 @@
      "stage": 1
     },
     {
-     "url": "./assets/photos/pexels/20770930.jpg",
+     "url": "./assets/photos/pexels/20770930.webp",
      "file": "Pexels:20770930",
      "source": "https://www.pexels.com/photo/20770930/",
      "artist": "Ahmet Eymen Aktaş",

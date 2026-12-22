@@ -16,6 +16,16 @@ for(const file of scripts){
  if(!fs.existsSync(full))continue;
  try{new vm.Script(fs.readFileSync(full,'utf8'),{filename:file});}catch(e){errors.push(`JavaScript syntax: ${file}: ${e.message}`);}
 }
+// The app's own photos stay light: over the limit, run python3 scripts/optimize-photos.py
+{
+ const limit=f=>/\.webp$/i.test(f)?700*1024:450*1024;
+ const walk=d=>fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]):[];
+ for(const file of ['assets/photos','assets/images'].flatMap(d=>walk(path.join(preview,d))).filter(f=>/\.(jpe?g|png|webp)$/i.test(f))){
+  const size=fs.statSync(file).size;
+  assert(size<=limit(file),`Photo too heavy (${Math.round(size/1024)} KB): ${path.relative(preview,file)}. Run: python3 scripts/optimize-photos.py`);
+ }
+}
+
 // Storage: favorites, trip and itinerary are kept with the ids of content/; what older versions saved with
 // Spanish names is converted once; malformed data and failed writes are safe.
 {
@@ -110,7 +120,7 @@ for(const [name,photos] of Object.entries(pairs)){
   assert(localPexels||photo.url?.startsWith('https://'),`Invalid photo URL: ${name}`);
   if(localPexels){
    const file=path.basename(photo.url);
-   assert(Boolean(photo.pexelsId)&&(/^(?:\d+|pexels-[a-z0-9-]+)\.jpe?g$/i).test(file),`Invalid Pexels filename or ID: ${name}`);
+   assert(Boolean(photo.pexelsId)&&(/^(?:\d+|pexels-[a-z0-9-]+)\.(?:jpe?g|webp)$/i).test(file),`Invalid Pexels filename or ID: ${name}`);
    assert(fs.existsSync(path.join(preview,photo.url)),`Missing local Pexels photo: ${name} (${file})`);
    if(photo.bytes!==undefined)assert(photo.bytes>=25000,`Pexels file too small: ${name}`);
    if(photo.sha256!==undefined)assert(/^[a-f0-9]{64}$/i.test(photo.sha256),`Invalid Pexels SHA256: ${name}`);

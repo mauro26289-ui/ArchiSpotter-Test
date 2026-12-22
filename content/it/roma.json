@@ -598,7 +598,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "./assets/photos/pexels/2064820.jpg",
+     "url": "./assets/photos/pexels/2064820.webp",
      "file": "Pexels:2064820",
      "source": "https://www.pexels.com/photo/2064820/",
      "artist": "Davi Pimentel",
@@ -610,7 +610,7 @@
      "stage": 1
     },
     {
-     "url": "./assets/photos/pexels/14683046.jpg",
+     "url": "./assets/photos/pexels/14683046.webp",
      "file": "Pexels:14683046",
      "source": "https://www.pexels.com/photo/14683046/",
      "artist": "Rafael Nicida",
@@ -758,7 +758,7 @@
      "stage": 1
     },
     {
-     "url": "./assets/photos/pexels/11932863.jpg",
+     "url": "./assets/photos/pexels/11932863.webp",
      "file": "Pexels:11932863",
      "source": "https://www.pexels.com/photo/11932863/",
      "artist": "Elia",
@@ -901,7 +901,7 @@
      "stage": 1
     },
     {
-     "url": "./assets/photos/pexels/27065807.jpg",
+     "url": "./assets/photos/pexels/27065807.webp",
      "file": "Pexels:27065807",
      "source": "https://www.pexels.com/photo/27065807/",
      "artist": "Hasan Lütfü Örsdemir",
@@ -986,7 +986,7 @@
    "visitMinutes": 120,
    "photos": [
     {
-     "url": "./assets/photos/pexels/20778184.jpg",
+     "url": "./assets/photos/pexels/20778184.webp",
      "file": "Pexels:20778184",
      "source": "https://www.pexels.com/photo/20778184/",
      "artist": "V Marin",
@@ -998,7 +998,7 @@
      "stage": 1
     },
     {
-     "url": "./assets/photos/pexels/30208659.jpg",
+     "url": "./assets/photos/pexels/30208659.webp",
      "file": "Pexels:30208659",
      "source": "https://www.pexels.com/photo/30208659/",
      "artist": "Natalia Sevruk",
@@ -1136,7 +1136,7 @@
      "stage": 1
     },
     {
-     "url": "./assets/photos/pexels/13999204.jpg",
+     "url": "./assets/photos/pexels/13999204.webp",
      "file": "Pexels:13999204",
      "source": "https://www.pexels.com/photo/13999204/",
      "artist": "Linh Bo",
