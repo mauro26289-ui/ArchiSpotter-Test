@@ -306,7 +306,15 @@
    },
    "cities": [
     "tr/estambul"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/tr.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuerno_de_Oro%2C_Estambul%2C_Turqu%C3%ADa%2C_2024-09-28%2C_DD_141-143_HDR.jpg",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
