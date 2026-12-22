@@ -291,6 +291,22 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "tr",
+   "names": {
+    "es": "Turquía",
+    "en": "Türkiye",
+    "it": "Turchia"
+   },
+   "intro": {
+    "es": "Entre Europa y Asia, Turquía fue el centro de dos imperios: el bizantino y el otomano. Estambul conserva las huellas de los dos, de las cúpulas de Santa Sofía a los minaretes de sus mezquitas y el ir y venir de los ferris por el Bósforo.",
+    "en": "Between Europe and Asia, Türkiye was the centre of two empires: the Byzantine and the Ottoman. Istanbul keeps the traces of both, from the domes of Hagia Sophia to the minarets of its mosques and the ferries criss-crossing the Bosphorus.",
+    "it": "Tra Europa e Asia, la Turchia fu il centro di due imperi: quello bizantino e quello ottomano. Istanbul conserva le tracce di entrambi, dalle cupole di Santa Sofia ai minareti delle sue moschee e al viavai dei traghetti sul Bosforo."
+   },
+   "cities": [
+    "tr/estambul"
+   ]
   }
  ],
  "listOrder": [
@@ -305,6 +321,7 @@
   "ch",
   "cz",
   "hu",
-  "at"
+  "at",
+  "tr"
  ]
 }
