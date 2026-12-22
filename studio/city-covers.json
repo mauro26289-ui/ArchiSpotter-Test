@@ -30,5 +30,6 @@
  {"country": "ch", "page": "https://commons.wikimedia.org/wiki/File:Matterhorn_Riffelsee_Spiegelung.jpg"},
  {"country": "pt", "page": "https://commons.wikimedia.org/wiki/File:Sintra_Portugal_Pal%C3%A1cio_da_Pena-01.jpg"},
  {"country": "ar", "page": "https://commons.wikimedia.org/wiki/File:Rainbows_at_Iguazu_Falls_frrom_Argentina.jpg"},
- {"city": "Viena", "page": "https://commons.wikimedia.org/wiki/File:Wien%2C_Stephansdom%2C_Blick_vom_S%C3%BCdturm_--_2018_--_3274-6.jpg"}
+ {"city": "Viena", "page": "https://commons.wikimedia.org/wiki/File:Wien%2C_Stephansdom%2C_Blick_vom_S%C3%BCdturm_--_2018_--_3274-6.jpg"},
+ {"city": "Venecia", "page": "https://commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg"}
 ]
