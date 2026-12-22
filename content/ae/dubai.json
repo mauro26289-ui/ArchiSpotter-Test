@@ -358,7 +358,25 @@
    "by": "manual",
    "audio": {
     "id": "mezquita-de-jumeirah"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dubai/mezquita-de-jumeirah-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Mosque_-_panoramio_%284%29.jpg",
+     "artist": "Aidas U.",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dubai/mezquita-de-jumeirah-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Mosque_-_Interior.jpg",
+     "artist": "Marvin The Paranoid",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "burj-al-arab",
