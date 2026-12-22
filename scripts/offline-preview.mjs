@@ -1,8 +1,8 @@
 /* Dimmi offline test in a real browser (service worker, preview/sw.js).
    1. Opens the app, waits for the service worker to save it.
-   2. Online: opens Rome (its texts are kept) and downloads Milan with "Usar sin conexión".
+   2. Online: opens Rome (its texts are kept) and downloads Milan with "Usar sin conexión", with its audio guides.
    3. Without internet: the app opens again, with its splash photo, countries, cities and monuments; Rome and
-      Milan (texts and photos) work, a city never opened says it needs a connection. The download is removed.
+      Milan (texts, photos and audio guides) work, a city never opened says it needs a connection. The download is removed.
    4. Back online: a newly published index.html shows at the first reopening (no stale copy).
    Run: node scripts/offline-preview.mjs [preview folder]   (needs the playwright package) */
 import http from 'node:http';
@@ -76,10 +76,17 @@ const online = await page.evaluate(async () => {
   __openCity('Milán');
   const button = await __wait(() => document.querySelector('#city-offline .city-offline-button')) && document.querySelector('#city-offline .city-offline-button');
   if (!button) { problems.push('Online: no download button on the city page'); return {problems}; }
-  button.click();
+  // the audio guides are offered, on by default, with their size once the texts of Milan are there
+  const label = () => (document.querySelector('#city-offline .city-offline-audio') || {}).textContent || '';
+  if (!await __wait(() => /Incluir audioguías en español \(unos \d+ MB\)/.test(label()))) problems.push('Online: no audio guide option with its size: ' + label());
+  if (!document.querySelector('#city-offline .city-offline-audio input')?.checked) problems.push('Online: the audio guides are not included by default');
+  document.querySelector('#city-offline .city-offline-button').click();
   if (!await __wait(() => document.getElementById('city-offline').classList.contains('is-saved'), 20000)) problems.push('Online: Milan was not downloaded');
   const entry = ArchiSpotterOffline.list()['it/milan'], cache = await caches.open(__offlineCache());
-  const urls = ArchiSpotterOffline.urls('it/milan'), saved = await Promise.all(urls.map(u => cache.match(u)));
+  const urls = ArchiSpotterOffline.urls('it/milan', 'es'), saved = await Promise.all(urls.map(u => cache.match(u)));
+  const audios = ArchiSpotterOffline.audioUrls('it/milan', 'es');
+  if (!entry || entry.audio !== 'es') problems.push('Online: Milan was not saved with its audio guides in Spanish');
+  if (audios.length !== DimmiContentAdapter.city('it/milan').monuments.length || audios.some(u => urls.indexOf(u) < 0)) problems.push('Online: the download does not include the audio guides of Milan');
   if (!entry || entry.missing) problems.push('Online: the download is not recorded or has missing files: ' + JSON.stringify(entry && entry.missing));
   if (saved.some(r => !r)) problems.push(`Online: ${saved.filter(r => !r).length} of ${urls.length} files of Milan are not in the offline cache`);
   if (!/assets\/data\/cities\/it-milan\.js\?v=/.test(urls[0])) problems.push('Online: the download does not include the texts of Milan');
@@ -134,7 +141,7 @@ const cities = !opened ? [] : await page.evaluate(async () => {
   }
   __openCity('Milán');
   if (!(await __wait(() => document.getElementById('city-guide-description').textContent === __guide('Milán')))) problems.push('Offline: the Milan guide is missing');
-  if (!/Milán está guardada/.test(document.getElementById('city-offline').innerText)) problems.push('Offline: Milan does not show as saved: ' + document.getElementById('city-offline').innerText.replace(/\s+/g, ' '));
+  if (!/Milán está guardada en tu teléfono, con audioguías en español/.test(document.getElementById('city-offline').innerText)) problems.push('Offline: Milan does not show as saved: ' + document.getElementById('city-offline').innerText.replace(/\s+/g, ' '));
   __openCity('Roma');
   if (!(await __wait(() => document.getElementById('city-guide-description').textContent === __guide('Roma')))) problems.push('Offline: the guide of Rome, opened before, is missing');
   const trip = __openMonument('Siracusa', 0);
@@ -144,8 +151,20 @@ const cities = !opened ? [] : await page.evaluate(async () => {
   if (!(await __wait(() => /Sin conexión/.test(story())))) problems.push('Offline: a city never opened does not say it needs a connection: ' + story().slice(0, 60));
   __openCity('Florencia');
   if (!(await __wait(() => /Sin conexión/.test(document.getElementById('city-guide-description').textContent)))) problems.push('Offline: the guide of a city never opened does not say it needs a connection');
+  // the audio guide of a downloaded city plays from the phone
+  __openMonument('Milán', 1);
+  const audio = () => document.querySelector('#monument-detail .audio-action');
+  if (!(await __wait(() => audio() && audio().dataset.source === 'offline'))) problems.push('Offline: the audio guide of a downloaded monument is not taken from the phone: ' + (audio() && audio().dataset.source));
+  const playable = await new Promise(resolve => {
+    ArchiSpotterOffline.audioSource(ArchiSpotterOffline.audioUrls('it/milan', 'es')[1]).then(src => {
+      if (!src) { resolve(false); return; }
+      const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => resolve(a.duration > 10); a.onerror = () => resolve(false); a.src = src;
+      setTimeout(() => resolve(false), 8000);
+    });
+  });
+  if (!playable) problems.push('Offline: the saved audio guide cannot be played');
   // removing the download empties its files
-  const urls = ArchiSpotterOffline.urls('it/milan');
+  const urls = ArchiSpotterOffline.urls('it/milan', 'es');
   await ArchiSpotterOffline.remove('it/milan');
   const cache = await caches.open(__offlineCache()), left = (await Promise.all(urls.map(u => cache.match(u)))).filter(Boolean).length;
   if (left || ArchiSpotterOffline.list()['it/milan']) problems.push(`Removing the download left ${left} files`);
