@@ -229,9 +229,9 @@
     "entry": "ticket",
     "go": "Tranvía T1 · Sultanahmet",
     "tip": [
-     "Los visitantes entran por la galería superior con entrada; la planta baja queda para la oración. Cubre hombros y rodillas, y las mujeres, el pelo.",
-     "Visitors enter the upper gallery with a ticket; the ground floor is kept for prayer. Cover shoulders and knees, and women should cover their hair.",
-     "I visitatori entrano nella galleria superiore con biglietto; il piano terra è riservato alla preghiera. Copri spalle e ginocchia, e le donne i capelli."
+     "Desde 2024 los turistas pagan entrada y recorren Santa Sofía desde la galería del primer piso; la planta baja está reservada a quienes van a rezar. Lleva hombros y rodillas cubiertos, y si eres mujer, un pañuelo para el pelo.",
+     "Since 2024 tourists pay for a ticket and see Hagia Sophia from the first-floor gallery; the ground floor is reserved for people coming to pray. Keep shoulders and knees covered, and women should bring a scarf for their hair.",
+     "Dal 2024 i turisti pagano il biglietto e visitano Santa Sofia dalla galleria del primo piano; il piano terra è riservato a chi va a pregare. Tieni spalle e ginocchia coperte e, se sei donna, porta un foulard per i capelli."
     ]
    },
    "visitMinutes": 60,
@@ -315,9 +315,9 @@
     "entry": "free",
     "go": "Tranvía T1 · Sultanahmet",
     "tip": [
-     "La entrada es gratuita, pero cierra durante las oraciones; descálzate al entrar y cubre hombros, rodillas y, las mujeres, el pelo.",
-     "Entry is free, but it closes during prayers; take off your shoes at the door and cover shoulders, knees and, for women, hair.",
-     "L'ingresso è gratuito, ma chiude durante le preghiere; togliti le scarpe all'ingresso e copri spalle, ginocchia e, le donne, i capelli."
+     "La entrada es gratuita, pero cierra a los turistas durante cada una de las cinco oraciones del día. Hay que descalzarse en la puerta, llevar hombros y rodillas cubiertos y, si eres mujer, un pañuelo para el pelo; en la entrada prestan uno si no tienes.",
+     "Entry is free, but it closes to tourists during each of the five daily prayers. You take your shoes off at the door and keep shoulders and knees covered, and women need a scarf for their hair; one is lent at the entrance if you have none.",
+     "L'ingresso è gratuito, ma chiude ai turisti durante ciascuna delle cinque preghiere del giorno. Bisogna togliersi le scarpe alla porta, tenere spalle e ginocchia coperte e, se sei donna, un foulard per i capelli; all'ingresso ne prestano uno se non ce l'hai."
     ]
    },
    "visitMinutes": 40,

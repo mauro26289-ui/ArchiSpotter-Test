@@ -315,6 +315,30 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "ae",
+   "names": {
+    "es": "Emiratos Árabes Unidos",
+    "en": "United Arab Emirates",
+    "it": "Emirati Arabi Uniti"
+   },
+   "intro": {
+    "es": "Siete emiratos a orillas del golfo Pérsico que en apenas cincuenta años pasaron de aldeas de pescadores y buscadores de perlas a ciudades de rascacielos. Dubái mezcla los zocos y las torres de viento del Creek con los edificios más altos del mundo.",
+    "en": "Seven emirates on the shores of the Persian Gulf that in barely fifty years went from villages of fishermen and pearl divers to cities of skyscrapers. Dubai mixes the souks and wind towers of the Creek with the tallest buildings in the world.",
+    "it": "Sette emirati sulle rive del golfo Persico che in appena cinquant'anni sono passati da villaggi di pescatori e cercatori di perle a città di grattacieli. Dubai mescola i suq e le torri del vento del Creek con gli edifici più alti del mondo."
+   },
+   "cities": [
+    "ae/dubai"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/ae.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Abras_in_Dubai_Creek%21.jpg",
+    "artist": "Phil6007",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
@@ -330,6 +354,7 @@
   "cz",
   "hu",
   "at",
-  "tr"
+  "tr",
+  "ae"
  ]
 }
