@@ -437,7 +437,25 @@
    "by": "manual",
    "audio": {
     "id": "cisterna-basilica"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/estambul/cisterna-basilica-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Basilica_Cistern_20240416_%287%29.jpg",
+     "artist": "Zafer",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/estambul/cisterna-basilica-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Medusa_Head_at_Basilica_Cistern%2C_Istanbul%2C_Turkey_%28Ank_Kumar%29_06.jpg",
+     "artist": "Ank Kumar",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
