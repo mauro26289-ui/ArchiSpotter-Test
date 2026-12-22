@@ -19,7 +19,11 @@ const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
   '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json'};
 let stamp = 'first';
+// Offline for real: the browser's offline mode does not always reach the service worker's own requests, so the
+// server also stops answering while the test is offline.
+let down = false;
 const server = http.createServer((req, res) => {
+  if (down) { res.destroy(); return; }
   let name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (name.endsWith('/')) name += 'index.html';
   const file = path.join(root, name);
@@ -91,7 +95,7 @@ online.problems.forEach(fail);
 console.log(`Downloaded Milan: ${online.files} files (${(online.text || '').replace(/\s+/g, ' ')})`);
 
 // Offline: the app opens and its screens work.
-await context.setOffline(true);
+await context.setOffline(true); down = true;
 const opened = await page.reload().then(inApp).then(() => true, () => false);
 if (!opened) fail('Offline: the app did not open');
 if (opened) await setup();
@@ -147,7 +151,7 @@ const cities = !opened ? [] : await page.evaluate(async () => {
 cities.forEach(fail);
 
 // Back online: a new version shows at the first reopening, even though the server allows caching.
-await context.setOffline(false);
+await context.setOffline(false); down = false;
 stamp = 'second';
 await page.reload();
 await inApp();
