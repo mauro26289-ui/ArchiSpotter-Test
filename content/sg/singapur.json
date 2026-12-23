@@ -65,7 +65,32 @@
     "Granchio saltato in una salsa densa, dolce e piccante di pomodoro e peperoncino, da raccogliere con panini fritti. Si mangia con le mani e ci si sporca tutti."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/singapore/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice.jpg",
+    "author": "Misaochan",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/singapore/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Singaporean_breakfast_set_%28kaya_toast%2C_eggs%2C_and_kopi%29.jpg",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/singapore/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Chilli_crab-01.jpg",
+    "author": "Dekcuf",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Hainanese_chicken_rice"
