@@ -181,7 +181,25 @@
    "by": "manual",
    "audio": {
     "id": "templo-senso-ji"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/tokio/templo-senso-ji-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cloudy_Sens%C5%8D-ji.jpg",
+     "artist": "jreysp",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/tokio/templo-senso-ji-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Senso-ji_Kaminarimon_Laterne.jpg",
+     "artist": "Zairon",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "santuario-meiji",
