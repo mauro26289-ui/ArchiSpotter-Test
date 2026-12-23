@@ -328,7 +328,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/osaka/sumiyoshi-taisha-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Sumiyoshi-taisha%2C_Sorihashi.jpg",
+     "artist": "Saigen Jiro",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/osaka/sumiyoshi-taisha-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Sumiyoshi-taisha%2C_hongu-3%264_honden.jpg",
+     "artist": "Saigen Jiro",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "shitenno-ji",
