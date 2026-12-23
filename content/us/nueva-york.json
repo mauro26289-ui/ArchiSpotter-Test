@@ -267,7 +267,25 @@
    "by": "manual",
    "audio": {
     "id": "empire-state-building"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/nueva-york/empire-state-building-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_at_dusk_seen_from_Brooklyn_Bridge%2C_New_York_City.jpg",
+     "artist": "Christian David",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/nueva-york/empire-state-building-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_2022.jpg",
+     "artist": "John Dillenbeck",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "puente-de-brooklyn",
