@@ -425,7 +425,25 @@
    "by": "manual",
    "audio": {
     "id": "gran-museo-egipcio"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/el-cairo/gran-museo-egipcio-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_bright_central_atrium_and_entrance_hall_inside_the_Grand_Egyptian_Museum_%28GEM%29_located_near_the_Giza_Pyramids_in_Egypt.jpg",
+     "artist": "NileReference",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/el-cairo/gran-museo-egipcio-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:GEM_staircase_at_night_with_visitors_2025.jpg",
+     "artist": "Matthäus Wander",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
