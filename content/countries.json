@@ -363,6 +363,22 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "us",
+   "names": {
+    "es": "Estados Unidos",
+    "en": "United States",
+    "it": "Stati Uniti"
+   },
+   "intro": {
+    "es": "De costa a costa, Estados Unidos reúne parques naturales inmensos, ciudades levantadas por inmigrantes de todo el mundo y la cuna del rascacielos moderno. Nueva York, la puerta de entrada de millones de recién llegados, es su ciudad más grande y la más visitada.",
+    "en": "From coast to coast, the United States brings together vast national parks, cities built by immigrants from all over the world and the birthplace of the modern skyscraper. New York, the gateway for millions of newcomers, is its largest and most visited city.",
+    "it": "Da costa a costa, gli Stati Uniti riuniscono immensi parchi naturali, città costruite da immigrati di tutto il mondo e la culla del grattacielo moderno. New York, la porta d'ingresso di milioni di nuovi arrivati, è la sua città più grande e più visitata."
+   },
+   "cities": [
+    "us/nueva-york"
+   ]
   }
  ],
  "listOrder": [
@@ -380,6 +396,7 @@
   "at",
   "tr",
   "ae",
-  "my"
+  "my",
+  "us"
  ]
 }
