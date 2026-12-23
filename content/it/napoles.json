@@ -358,6 +358,92 @@
    "audio": {
     "id": "castillo-nuevo"
    }
+  },
+  {
+   "id": "largo-maradona",
+   "names": {
+    "es": "Mural de Maradona",
+    "en": "Maradona Mural",
+    "it": "Murale di Maradona"
+   },
+   "meta": {
+    "es": "Mural urbano · 1990",
+    "en": "Street mural · 1990",
+    "it": "Murale · 1990"
+   },
+   "coordinates": [
+    40.8423,
+    14.2468
+   ],
+   "editorial": {
+    "history": {
+     "es": "Estás en Largo Maradona, una pequeña plaza en el corazón de los Quartieri Spagnoli, los barrios españoles, un laberinto de callejuelas trazado en el siglo dieciséis para alojar a las tropas del virrey español. En la pared de un edificio está el mural más famoso de Nápoles: el rostro de Diego Armando Maradona con la camiseta celeste del Napoli. Para entender este lugar hay que saber lo que Maradona significó para la ciudad. Llegó en 1984, desde el Barcelona, y más de setenta mil personas llenaron el estadio solo para verlo presentarse. El Napoli nunca había ganado el campeonato italiano, dominado por los grandes clubes del norte. Con Maradona ganó dos, en 1987 y en 1990, además de la Copa de la UEFA en 1989. Para muchos napolitanos fue una revancha del sur pobre contra el norte rico. El mural lo pintó en 1990 Mario Filardi, un vecino del barrio, para celebrar el segundo campeonato. Con los años se deterioró, y una ventana abierta en la pared llegó a cortarle parte de la cara, hasta que fue restaurado en 2017. Cuando Maradona murió, en noviembre de 2020, la plaza se convirtió en un santuario: los napolitanos traían velas, flores, bufandas y cartas, y el estadio de la ciudad pasó a llamarse Estadio Diego Armando Maradona. Mira a tu alrededor: altares, banderas, fotos y hasta mechones de pelo atribuidos al jugador. Para Nápoles, Diego no es solo un futbolista, es casi un santo patrono.",
+     "en": "You are in Largo Maradona, a small square in the heart of the Quartieri Spagnoli, the Spanish Quarters, a maze of narrow streets laid out in the sixteenth century to house the troops of the Spanish viceroy. On the wall of a building is the most famous mural in Naples: the face of Diego Armando Maradona in the sky-blue shirt of Napoli. To understand this place you need to know what Maradona meant to the city. He arrived in 1984, from Barcelona, and more than seventy thousand people filled the stadium just to see him presented. Napoli had never won the Italian championship, dominated by the big clubs of the north. With Maradona it won two, in 1987 and in 1990, as well as the UEFA Cup in 1989. For many Neapolitans it was the revenge of the poor south against the rich north. The mural was painted in 1990 by Mario Filardi, a local resident, to celebrate the second championship. Over the years it deteriorated, and a window opened in the wall even cut off part of the face, until it was restored in 2017. When Maradona died, in November 2020, the square became a shrine: Neapolitans brought candles, flowers, scarves and letters, and the city's stadium was renamed the Stadio Diego Armando Maradona. Look around you: altars, flags, photos and even locks of hair said to be the player's. For Naples, Diego is not just a footballer; he is almost a patron saint.",
+     "it": "Sei in Largo Maradona, una piccola piazza nel cuore dei Quartieri Spagnoli, un labirinto di vicoli tracciato nel Cinquecento per alloggiare le truppe del viceré spagnolo. Sul muro di un palazzo c'è il murale più famoso di Napoli: il volto di Diego Armando Maradona con la maglia azzurra del Napoli. Per capire questo luogo bisogna sapere che cosa ha significato Maradona per la città. Arrivò nel 1984, dal Barcellona, e più di settantamila persone riempirono lo stadio solo per vederlo presentarsi. Il Napoli non aveva mai vinto il campionato italiano, dominato dai grandi club del nord. Con Maradona ne vinse due, nel 1987 e nel 1990, oltre alla Coppa UEFA nel 1989. Per molti napoletani fu una rivincita del sud povero contro il nord ricco. Il murale lo dipinse nel 1990 Mario Filardi, un abitante del quartiere, per festeggiare il secondo scudetto. Con gli anni si rovinò, e una finestra aperta nel muro arrivò a tagliargli parte del volto, finché fu restaurato nel 2017. Quando Maradona morì, nel novembre 2020, la piazza diventò un santuario: i napoletani portavano candele, fiori, sciarpe e lettere, e lo stadio della città prese il nome di Stadio Diego Armando Maradona. Guardati intorno: altarini, bandiere, foto e perfino ciocche di capelli attribuite al campione. Per Napoli Diego non è solo un calciatore, è quasi un santo patrono."
+    },
+    "curiosity": {
+     "es": "No es el único: en 2017 el artista napolitano Jorit pintó otro Maradona gigante, que ocupa toda la fachada de un edificio en el barrio de San Giovanni a Teduccio.",
+     "en": "It is not the only one: in 2017 the Neapolitan artist Jorit painted another giant Maradona covering the whole front of a building in the San Giovanni a Teduccio district.",
+     "it": "Non è l'unico: nel 2017 l'artista napoletano Jorit ha dipinto un altro Maradona gigante, che occupa tutta la facciata di un palazzo a San Giovanni a Teduccio."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: arte urbano popular, pintado por un vecino del barrio.",
+      "Mural sobre la pared de un edificio de viviendas de los Quartieri Spagnoli.",
+      "Elemento destacado: el altar de recuerdos y ofrendas a su alrededor."
+     ],
+     "en": [
+      "Style: popular street art, painted by a local resident.",
+      "Mural on the wall of a residential building in the Quartieri Spagnoli.",
+      "Highlight: the altar of mementos and offerings around it."
+     ],
+     "it": [
+      "Stile: arte di strada popolare, dipinta da un abitante del quartiere.",
+      "Murale sul muro di un palazzo d'abitazione dei Quartieri Spagnoli.",
+      "Elemento di spicco: l'altarino di ricordi e offerte che lo circonda."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Diego_Maradona",
+     "https://it.wikipedia.org/wiki/Quartieri_Spagnoli"
+    ]
+   },
+   "practical": {
+    "visit": [
+     15,
+     30
+    ],
+    "entry": "open",
+    "go": "Metro 1 · Toledo",
+    "tip": [
+     "Es una plaza del barrio, siempre abierta y gratuita. Ve de día; suele estar llena de gente y las calles son angostas, así que cuida tus cosas.",
+     "It is a neighbourhood square, always open and free. Go in daylight; it is usually crowded and the streets are narrow, so keep an eye on your belongings.",
+     "È una piazzetta del quartiere, sempre aperta e gratuita. Vai di giorno; di solito è affollata e le strade sono strette, quindi tieni d'occhio le tue cose."
+    ]
+   },
+   "visitMinutes": 20,
+   "by": "manual",
+   "audio": {
+    "id": "largo-maradona"
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/napoles/largo-maradona-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Quartieri_Spagnoli%2C_Naples_20230622_09.jpg",
+     "artist": "Argo Navis",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/napoles/largo-maradona-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Diego_Maradona_art_in_San_Lorenzo_%28Naples%29_01.jpg",
+     "artist": "Superchilum",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodCatalog": {
