@@ -354,7 +354,15 @@
    },
    "cities": [
     "my/kuala-lumpur"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/my.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Skyline-03.jpg",
+    "artist": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
