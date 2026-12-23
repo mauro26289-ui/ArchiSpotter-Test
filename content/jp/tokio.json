@@ -436,7 +436,25 @@
    "by": "manual",
    "audio": {
     "id": "palacio-imperial-de-tokio"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/tokio/palacio-imperial-de-tokio-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Imperial_Palace%2C_Tokyo_JP%281%29.jpg",
+     "artist": "Stefano Vigorelli",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/tokio/palacio-imperial-de-tokio-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Nijuubashi.jpg",
+     "artist": "麒麟坊",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
