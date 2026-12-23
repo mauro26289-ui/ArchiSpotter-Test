@@ -499,7 +499,15 @@
    },
    "cities": [
     "tw/taipei"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/tw.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:180124_Jiufen%2C_Taiwan_%E4%B9%9D%E4%BB%BD.jpg",
+    "artist": "Gregg Tavares from Stanton, California",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
