@@ -411,6 +411,30 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "eg",
+   "names": {
+    "es": "Egipto",
+    "en": "Egypt",
+    "it": "Egitto"
+   },
+   "intro": {
+    "es": "Egipto es un largo oasis verde a orillas del Nilo, rodeado de desierto, donde nació una de las primeras grandes civilizaciones. En El Cairo están las pirámides de Guiza y Saqqara, la Gran Esfinge y el nuevo Gran Museo Egipcio, con el tesoro de Tutankamón.",
+    "en": "Egypt is a long green oasis along the Nile, surrounded by desert, where one of the first great civilisations was born. In Cairo you will find the pyramids of Giza and Saqqara, the Great Sphinx and the new Grand Egyptian Museum, with Tutankhamun's treasure.",
+    "it": "L'Egitto è una lunga oasi verde lungo il Nilo, circondata dal deserto, dove nacque una delle prime grandi civiltà. Al Cairo ci sono le piramidi di Giza e Saqqara, la Grande Sfinge e il nuovo Grande Museo Egizio, con il tesoro di Tutankhamon."
+   },
+   "cities": [
+    "eg/el-cairo"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/eg.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:All_pyramids_of_Giza_panorama_1.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
@@ -430,6 +454,7 @@
   "ae",
   "my",
   "us",
-  "jp"
+  "jp",
+  "eg"
  ]
 }
