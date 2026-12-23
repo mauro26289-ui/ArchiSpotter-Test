@@ -822,7 +822,25 @@
    "by": "manual",
    "audio": {
     "id": "la-bombonera"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/buenos-aires/la-bombonera-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:La_Bombonera_-_Buenos_Aires_-_Argentina.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/buenos-aires/la-bombonera-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Bombonera_01.jpg",
+     "artist": "Sangianense",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ]
 }
