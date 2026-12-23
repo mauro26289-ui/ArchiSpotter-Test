@@ -39,5 +39,6 @@
  {"city": "Nueva York", "page": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan%2C_New_York_skyline_from_Liberty_Island_2021.jpg"},
  {"city": "Tokio", "page": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg"},
  {"city": "El Cairo", "page": "https://commons.wikimedia.org/wiki/File:Egypt%2C_Cairo%2C_Panorama_of_Islamic_Cairo%2C_also_Medieval_Cairo.jpg"},
- {"city": "Singapur", "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Singapore-3499.jpg"}
+ {"city": "Singapur", "page": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Singapore-3499.jpg"},
+ {"city": "Osaka", "page": "https://commons.wikimedia.org/wiki/File:Dotonbori_Canal_1.jpg"}
 ]
