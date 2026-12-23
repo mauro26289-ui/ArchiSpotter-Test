@@ -450,7 +450,15 @@
    },
    "cities": [
     "sg/singapur"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/sg.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Singapore_city_skyline_%28Zexsen%29.jpg",
+    "artist": "Zexsen Xie",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
