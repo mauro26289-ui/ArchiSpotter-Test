@@ -426,7 +426,15 @@
    },
    "cities": [
     "eg/el-cairo"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/eg.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:All_pyramids_of_Giza_panorama_1.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
