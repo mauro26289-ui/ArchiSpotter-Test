@@ -175,7 +175,25 @@
    "by": "manual",
    "audio": {
     "id": "torres-petronas"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/kuala-lumpur/torres-petronas-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_%28230715-1406%29.jpg",
+     "artist": "Wee Hong",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/kuala-lumpur/torres-petronas-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Petronas_twin_towers_at_night.jpg",
+     "artist": "Bruce Poon",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "cuevas-de-batu",
