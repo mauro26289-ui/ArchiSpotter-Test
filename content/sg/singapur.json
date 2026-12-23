@@ -410,7 +410,25 @@
     ]
    },
    "visitMinutes": 45,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/singapur/hotel-raffles-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Raffles_Hotel_Singapore_-_panoramio.jpg",
+     "artist": "Mezanur Rahman",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/singapur/hotel-raffles-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Singapore_-_Raffles_Hotel_Long_Bar_upper-1and_%284459348920%29.jpg",
+     "artist": "Sheba_Also 43,000 photos",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual"
