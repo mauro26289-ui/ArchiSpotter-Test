@@ -234,7 +234,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/shanghai/jardin-yuyuan-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:2024-Apr_Shanghai_Yu_Yuan_Garden_%E8%B1%AB%E5%9B%AD_-_img_20.jpg",
+     "artist": "Chainwit.",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/shanghai/jardin-yuyuan-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0034.jpg",
+     "artist": "Stefan Fussan",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "torre-de-shanghai",
