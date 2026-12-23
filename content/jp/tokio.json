@@ -266,7 +266,25 @@
    "by": "manual",
    "audio": {
     "id": "santuario-meiji"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/tokio/santuario-meiji-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Meiji-jingu_Torii_1.jpg",
+     "artist": "Zairon",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/tokio/santuario-meiji-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Meiji_Shrine_20190717.jpg",
+     "artist": "Tokuzo in Edomura",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "torre-de-tokio",
