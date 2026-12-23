@@ -152,7 +152,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/shanghai/el-bund-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Bund_at_Night.png",
+     "artist": "Maple Doctor",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/shanghai/el-bund-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:2015_The_Bund%2C_Shanghai-_Hong_Kong_and_Shanghai_Bank%2C_1923_%28left%29_%26_Customs_House%2C_1927_%28right%29.jpg",
+     "artist": "Gary Todd",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "jardin-yuyuan",
