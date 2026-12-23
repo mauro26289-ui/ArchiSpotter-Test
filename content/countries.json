@@ -339,6 +339,22 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "my",
+   "names": {
+    "es": "Malasia",
+    "en": "Malaysia",
+    "it": "Malesia"
+   },
+   "intro": {
+    "es": "Entre la península malaya y la isla de Borneo, Malasia reúne selvas tropicales, playas y ciudades donde conviven malayos, chinos e indios. Kuala Lumpur mezcla mezquitas, templos y edificios coloniales con algunos de los rascacielos más altos de Asia.",
+    "en": "Spread between the Malay peninsula and the island of Borneo, Malaysia brings together rainforests, beaches and cities where Malays, Chinese and Indians live side by side. Kuala Lumpur mixes mosques, temples and colonial buildings with some of the tallest skyscrapers in Asia.",
+    "it": "Tra la penisola malese e l'isola del Borneo, la Malesia riunisce foreste tropicali, spiagge e città dove convivono malesi, cinesi e indiani. Kuala Lumpur mescola moschee, templi ed edifici coloniali con alcuni dei grattacieli più alti dell'Asia."
+   },
+   "cities": [
+    "my/kuala-lumpur"
+   ]
   }
  ],
  "listOrder": [
@@ -355,6 +371,7 @@
   "hu",
   "at",
   "tr",
-  "ae"
+  "ae",
+  "my"
  ]
 }
