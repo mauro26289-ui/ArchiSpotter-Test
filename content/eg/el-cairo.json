@@ -254,7 +254,25 @@
    "by": "manual",
    "audio": {
     "id": "gran-esfinge"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/el-cairo/gran-esfinge-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Sphinx_and_Pyramid_of_Khafre.jpg",
+     "artist": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/el-cairo/gran-esfinge-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84%29.jpg",
+     "artist": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "piramide-de-zoser",
