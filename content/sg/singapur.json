@@ -245,7 +245,25 @@
     ]
    },
    "visitMinutes": 180,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/singapur/gardens-by-the-bay-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg",
+     "artist": "Shiny Things.",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/singapur/gardens-by-the-bay-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Singapore_%28SG%29%2C_View_from_Marina_Bay_Sands%2C_Gardens_by_the_Bay_--_2019_--_4722.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "templo-del-diente-de-buda",
