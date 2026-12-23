@@ -316,7 +316,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/shanghai/torre-de-shanghai-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Shanghai_Tower_-_0002.jpg",
+     "artist": "Stefan Fussan",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/shanghai/torre-de-shanghai-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Shanghai_skyscrapers_5166285.jpg",
+     "artist": "Ermell",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "templo-de-jingan",
