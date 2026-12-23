@@ -351,7 +351,25 @@
    "by": "manual",
    "audio": {
     "id": "torre-de-tokio"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/tokio/torre-de-tokio-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_Afterglow.JPG",
+     "artist": "Kakidai",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/tokio/torre-de-tokio-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Japan-Tokyo-tower-1024.jpg",
+     "artist": "Ermell",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-imperial-de-tokio",
