@@ -475,7 +475,15 @@
    },
    "cities": [
     "kr/seul"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/kr.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg",
+    "artist": "Korea.net / Korean Culture and Information Service",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
