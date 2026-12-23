@@ -411,7 +411,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/osaka/shitenno-ji-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Shitennoji03s3200.jpg",
+     "artist": "663highland",
+     "license": "CC BY 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/osaka/shitenno-ji-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Shitenno-ji_Temple_%40_Osaka_%2813382941344%29.jpg",
+     "artist": "Guilhem Vellut from Annecy, France",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
