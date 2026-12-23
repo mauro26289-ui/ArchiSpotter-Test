@@ -369,5 +369,12 @@
    "by": "manual"
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/seul.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Skyline_view_from_Seoul_City_%28South_Korea%29.jpg",
+  "artist": "Flickr - Laurie Nevay https://www.flickr.com/photos/laurienevay/",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ }
 }
