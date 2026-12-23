@@ -508,6 +508,30 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "cn",
+   "names": {
+    "es": "China",
+    "en": "China",
+    "it": "Cina"
+   },
+   "intro": {
+    "es": "Una de las civilizaciones más antiguas del mundo, con miles de años de historia, emperadores, templos y jardines, y a la vez un país que se transformó a una velocidad asombrosa. China combina la Gran Muralla y los palacios imperiales con ciudades de rascacielos y una de las cocinas más variadas del planeta.",
+    "en": "One of the oldest civilisations in the world, with thousands of years of history, emperors, temples and gardens, and at the same time a country that has transformed at astonishing speed. China combines the Great Wall and imperial palaces with skyscraper cities and one of the most varied cuisines on the planet.",
+    "it": "Una delle civiltà più antiche del mondo, con migliaia di anni di storia, imperatori, templi e giardini, e allo stesso tempo un paese che si è trasformato a una velocità sorprendente. La Cina unisce la Grande Muraglia e i palazzi imperiali a città di grattacieli e a una delle cucine più varie del pianeta."
+   },
+   "cities": [
+    "cn/shanghai"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/cn.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
+    "artist": "Velatrix",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
@@ -531,6 +555,7 @@
   "eg",
   "sg",
   "kr",
-  "tw"
+  "tw",
+  "cn"
  ]
 }
