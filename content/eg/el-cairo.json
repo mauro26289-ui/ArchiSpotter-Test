@@ -340,7 +340,25 @@
    "by": "manual",
    "audio": {
     "id": "piramide-de-zoser"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/el-cairo/piramide-de-zoser-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Saqqara%2C_Pyramid_of_Djoser%2C_Ancient_Egypt.jpg",
+     "artist": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/el-cairo/piramide-de-zoser-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Egypt-12B-047_-_Step_Pyramid_Complex_of_Djoser.jpg",
+     "artist": "Dennis G. Jarvis",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "gran-museo-egipcio",
