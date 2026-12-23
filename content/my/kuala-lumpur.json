@@ -380,5 +380,12 @@
    }
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/kuala-lumpur.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_%2849171985716%29.jpg",
+  "artist": "James Kerwin from Tbilisi",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ }
 }
