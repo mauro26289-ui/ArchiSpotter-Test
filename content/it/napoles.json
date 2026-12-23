@@ -425,7 +425,25 @@
    "by": "manual",
    "audio": {
     "id": "largo-maradona"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/napoles/largo-maradona-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Quartieri_Spagnoli%2C_Naples_20230622_09.jpg",
+     "artist": "Argo Navis",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/napoles/largo-maradona-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Diego_Maradona_art_in_San_Lorenzo_%28Naples%29_01.jpg",
+     "artist": "Superchilum",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodCatalog": {
