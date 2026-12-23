@@ -57,7 +57,24 @@
     "Pancetta di maiale brasata lentamente in salsa di soia, vino di riso e zucchero, finché diventa lucida, rossa e tenerissima. Lo stile di Shanghai è particolarmente dolce."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/shanghai/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Sheng_jian_bao_-_Cheung_Hing_Kee%2C_Hong_Kong_%282024%29.jpg",
+    "author": "Riblet15",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/shanghai/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Red_braised_pork_%2820141106191221%29.JPG",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Shengjian_mantou"
