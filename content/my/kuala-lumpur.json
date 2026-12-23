@@ -379,7 +379,25 @@
    "by": "manual",
    "audio": {
     "id": "edificio-sultan-abdul-samad"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/kuala-lumpur/edificio-sultan-abdul-samad-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_-_Sultan_Abdul_Samad_Building.jpg",
+     "artist": "P. Hughes",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/kuala-lumpur/edificio-sultan-abdul-samad-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur._The_Sultan_Abdul_Samad_Building._Central_part._2019-12-01_23-33-18.jpg",
+     "artist": "Shesmax",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "mezquita-jamek",
