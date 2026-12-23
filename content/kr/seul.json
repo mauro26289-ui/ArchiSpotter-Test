@@ -420,7 +420,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/seul/n-seoul-tower-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:N_Seoul_Tower_%2813952097192%29.jpg",
+     "artist": "Eugene Lim from Hong Kong",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/seul/n-seoul-tower-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Padlock_trees_in_Namsan_Seoul_Tower_Park_%2849174492828%29.jpg",
+     "artist": "Matt Kieffer from London, United Kingdom",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
