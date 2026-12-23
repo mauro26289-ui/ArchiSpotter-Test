@@ -352,7 +352,25 @@
    "by": "manual",
    "audio": {
     "id": "puente-de-brooklyn"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/nueva-york/puente-de-brooklyn-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Manhattan.jpg",
+     "artist": "Suiseiseki",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/nueva-york/puente-de-brooklyn-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_August_2017_03.jpg",
+     "artist": "Arild Vågen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "grand-central-terminal",
