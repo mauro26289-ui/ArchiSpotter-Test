@@ -420,7 +420,25 @@
     ]
    },
    "visitMinutes": 150,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/taipei/museo-nacional-del-palacio-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_National-Palace-Museum-02.jpg",
+     "artist": "CEphoto, Uwe Aranas",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/taipei/museo-nacional-del-palacio-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Jadeite_Cabbage%2C_Palace_Museum%2C_Taipei%2C_Taiwan%2C_00_Introduction.jpg",
+     "artist": "Gary Lee Todd, Ph.D.",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
