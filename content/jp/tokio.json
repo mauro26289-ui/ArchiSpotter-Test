@@ -77,7 +77,40 @@
     "Spiedini di pollo alla brace, con sale o con una salsa dolce di soia. Si mangiano in piccole taverne, molte sotto i binari del treno, con una birra."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/tokyo/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Assorted_Nigiri_-1_%289865149266%29.jpg",
+    "author": "City Foodsters",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/tokyo/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg",
+    "author": "Quercus acuta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/tokyo/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Tempurainjapan-ikebukuro-dec312007.jpg",
+    "author": "Nesnad",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/tokyo/4.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Yakitori_set_and_others_at_Torihei-chan%2C_Kamata_East_Exit_%2820230806200725%29.jpg",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Sushi"
