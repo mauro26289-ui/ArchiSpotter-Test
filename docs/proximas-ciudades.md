@@ -24,3 +24,8 @@ como guion de audioguía, comida típica, fotos de Commons con licencia verifica
 | Ámsterdam | Países Bajos | sí |
 | Sídney | Australia | sí |
 | Melbourne | Australia | |
+| Delhi | India | sí |
+| El Cairo | Egipto | sí |
+
+Hechas y publicadas: Venecia, Nápoles, Estambul, Dubái, Kuala Lumpur, Nueva York, Tokio y El Cairo (este último sumado en lugar de Singapur, que se hizo después). Singapur está hecha, todavía sin audioguías.
+Delhi se sumó como la ciudad india con más visitantes internacionales.

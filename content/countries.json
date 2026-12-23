@@ -401,7 +401,8 @@
     "it": "Un arcipelago di montagne e vulcani dove templi di legno e giardini convivono con treni proiettile e città al neon. Tokyo, l'antica Edo degli shogun, è la grande capitale moderna del Giappone, ordinata, sicura e piena di angoli tradizionali."
    },
    "cities": [
-    "jp/tokio"
+    "jp/tokio",
+    "jp/osaka"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/jp.webp",
