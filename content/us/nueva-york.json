@@ -77,7 +77,40 @@
     "Torta al formaggio densa e cremosa, fatta con formaggio cremoso su una base di biscotto. Quella di New York è più compatta e ricca della maggior parte."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/new-york/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Lox-and-bagel-02.jpg",
+    "author": "Kristina D.C. Hoeppner",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/new-york/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Sabrett_Hot_Dog_Cart%2C_New_York_City.jpg",
+    "author": "Chad Davis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/new-york/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Katz%27s_pastrami_sandwich.jpg",
+    "author": "Gerda Arendt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/new-york/4.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg",
+    "author": "zingyyellow",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Bagel"
