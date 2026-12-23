@@ -484,6 +484,30 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "tw",
+   "names": {
+    "es": "Taiwán",
+    "en": "Taiwan",
+    "it": "Taiwan"
+   },
+   "intro": {
+    "es": "Una isla de montañas verdes, templos llenos de incienso y ciudades modernas. Taiwán mezcla la herencia china, la huella japonesa y las culturas indígenas, y es famosa por la amabilidad de su gente, sus mercados nocturnos y su comida callejera.",
+    "en": "An island of green mountains, incense-filled temples and modern cities. Taiwan blends Chinese heritage, Japanese influence and indigenous cultures, and is famous for the friendliness of its people, its night markets and its street food.",
+    "it": "Un'isola di montagne verdi, templi pieni d'incenso e città moderne. Taiwan mescola l'eredità cinese, l'impronta giapponese e le culture indigene, ed è famosa per la gentilezza della sua gente, i mercati notturni e il cibo di strada."
+   },
+   "cities": [
+    "tw/taipei"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/tw.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:180124_Jiufen%2C_Taiwan_%E4%B9%9D%E4%BB%BD.jpg",
+    "artist": "Gregg Tavares from Stanton, California",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
@@ -506,6 +530,7 @@
   "jp",
   "eg",
   "sg",
-  "kr"
+  "kr",
+  "tw"
  ]
 }
