@@ -460,6 +460,30 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "kr",
+   "names": {
+    "es": "Corea del Sur",
+    "en": "South Korea",
+    "it": "Corea del Sud"
+   },
+   "intro": {
+    "es": "Un país de palacios reales, templos budistas entre montañas y ciudades ultramodernas. Corea del Sur une más de quinientos años de herencia de la dinastía Joseon con el ritmo de Seúl, una de las capitales más dinámicas de Asia, y una cocina picante y fermentada que conquistó el mundo.",
+    "en": "A country of royal palaces, Buddhist temples among mountains and ultra-modern cities. South Korea combines more than five centuries of Joseon dynasty heritage with the pace of Seoul, one of Asia's most dynamic capitals, and a spicy, fermented cuisine that has won over the world.",
+    "it": "Un paese di palazzi reali, templi buddhisti tra le montagne e città ultramoderne. La Corea del Sud unisce oltre cinque secoli di eredità della dinastia Joseon al ritmo di Seul, una delle capitali più dinamiche dell'Asia, e una cucina piccante e fermentata che ha conquistato il mondo."
+   },
+   "cities": [
+    "kr/seul"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/kr.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg",
+    "artist": "Korea.net / Korean Culture and Information Service",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
@@ -481,6 +505,7 @@
   "us",
   "jp",
   "eg",
-  "sg"
+  "sg",
+  "kr"
  ]
 }
