@@ -443,6 +443,18 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
+   ],
+   "ownPhotos": [
+    {
+     "url": "./assets/images/monuments/own/mural-de-maradona-1.webp",
+     "artist": "Dimmi",
+     "at": 0
+    },
+    {
+     "url": "./assets/images/monuments/own/mural-de-maradona-2.webp",
+     "artist": "Dimmi",
+     "at": 1
+    }
    ]
   }
  ],
