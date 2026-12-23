@@ -374,5 +374,12 @@
    }
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/el-cairo.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Egypt%2C_Cairo%2C_Panorama_of_Islamic_Cairo%2C_also_Medieval_Cairo.jpg",
+  "artist": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ }
 }
