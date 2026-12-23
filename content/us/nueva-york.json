@@ -437,7 +437,25 @@
    "by": "manual",
    "audio": {
     "id": "grand-central-terminal"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/nueva-york/grand-central-terminal-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Grand_Central_Terminal_Main_Concourse%2C_New_York%2C_August_2021.jpg",
+     "artist": "PCN02WPS",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/nueva-york/grand-central-terminal-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Group_of_statues_and_clock_on_the_facade_%28Grand_Central_Terminal%29_-_panoramio.jpg",
+     "artist": "Pablo Costa Tirado (…",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
