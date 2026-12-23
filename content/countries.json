@@ -387,6 +387,30 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "jp",
+   "names": {
+    "es": "Japón",
+    "en": "Japan",
+    "it": "Giappone"
+   },
+   "intro": {
+    "es": "Un archipiélago de montañas y volcanes donde los templos de madera y los jardines conviven con trenes bala y ciudades de neón. Tokio, la antigua Edo de los shogunes, es la gran capital moderna de Japón, ordenada, segura y llena de rincones tradicionales.",
+    "en": "An archipelago of mountains and volcanoes where wooden temples and gardens sit alongside bullet trains and neon cities. Tokyo, the old Edo of the shoguns, is Japan's great modern capital, orderly, safe and full of traditional corners.",
+    "it": "Un arcipelago di montagne e vulcani dove templi di legno e giardini convivono con treni proiettile e città al neon. Tokyo, l'antica Edo degli shogun, è la grande capitale moderna del Giappone, ordinata, sicura e piena di angoli tradizionali."
+   },
+   "cities": [
+    "jp/tokio"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/jp.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:A_View_of_Mount_Fuji_from_Ichikawa.jpg",
+    "artist": "Fred Cherrygarden",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
@@ -405,6 +429,7 @@
   "tr",
   "ae",
   "my",
-  "us"
+  "us",
+  "jp"
  ]
 }
