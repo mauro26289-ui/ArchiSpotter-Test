@@ -386,5 +386,12 @@
    }
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/nueva-york.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan%2C_New_York_skyline_from_Liberty_Island_2021.jpg",
+  "artist": "Percival Kestreltail",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ }
 }
