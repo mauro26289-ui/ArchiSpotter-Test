@@ -338,7 +338,25 @@
     ]
    },
    "visitMinutes": 75,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/seul/bukchon-hanok-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_sunrise_in_Bukchon_Hanok_Village_Seoul.jpg",
+     "artist": "Basile Morin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/seul/bukchon-hanok-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_01.jpg",
+     "artist": "Bgag",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "n-seoul-tower",
