@@ -755,6 +755,74 @@
    "audio": {
     "id": "puente-de-la-mujer"
    }
+  },
+  {
+   "id": "la-bombonera",
+   "names": {
+    "es": "La Bombonera",
+    "en": "La Bombonera",
+    "it": "La Bombonera"
+   },
+   "meta": {
+    "es": "Estadio de fútbol · 1940",
+    "en": "Football stadium · 1940",
+    "it": "Stadio di calcio · 1940"
+   },
+   "coordinates": [
+    -34.6356,
+    -58.3647
+   ],
+   "editorial": {
+    "history": {
+     "es": "Estás frente a La Bombonera, el estadio de Boca Juniors, en el barrio de La Boca. Su nombre oficial es Estadio Alberto José Armando, pero nadie lo llama así. El club lo fundaron en 1905 unos jóvenes hijos de inmigrantes italianos, muchos de ellos genoveses, que vivían junto al puerto del Riachuelo. Según la tradición, no se ponían de acuerdo sobre los colores de la camiseta, y decidieron usar los de la bandera del primer barco que entrara al puerto: era sueco, y así nacieron el azul y el amarillo. El estadio se inauguró en mayo de 1940. Lo proyectó el arquitecto Viktor Sulčič, nacido en Eslovenia, y su problema fue el terreno: era demasiado chico para un estadio común. La solución fue levantar tribunas casi verticales, muy empinadas, en tres de los lados, y dejar el cuarto casi plano, ocupado hoy por palcos. Por eso tiene un lado recto, distinto de los otros tres, y por eso la hinchada queda tan cerca de la cancha. Se cuenta que a Sulčič le regalaron una caja de bombones con una forma parecida a la de su proyecto, y de ahí salió el apodo. Cuando el estadio se llena, más de cincuenta mil personas saltan y cantan al mismo tiempo, y las tribunas se mueven de verdad; los hinchas lo resumen con una frase: La Bombonera no tiembla, late. Aquí jugó Diego Maradona, que debutó en Boca en 1981, y en el estadio tiene su propio palco. Mira los murales de colores en las paredes de afuera: cuentan la historia del club y del barrio.",
+     "en": "You are standing in front of La Bombonera, the stadium of Boca Juniors, in the neighbourhood of La Boca. Its official name is Estadio Alberto José Armando, but nobody calls it that. The club was founded in 1905 by young sons of Italian immigrants, many of them from Genoa, who lived by the port on the Riachuelo. According to tradition, they could not agree on the colours of the shirt, so they decided to use those of the flag of the first ship to enter the port: it was Swedish, and so the blue and yellow were born. The stadium opened in May 1940. It was designed by the architect Viktor Sulčič, born in Slovenia, and his problem was the plot: it was too small for an ordinary stadium. The solution was to raise almost vertical, very steep stands on three sides and leave the fourth almost flat, occupied today by boxes. That is why it has one straight side, unlike the other three, and why the fans are so close to the pitch. It is said that Sulčič was given a box of chocolates shaped much like his design, and that is where the nickname comes from, since bombonera means chocolate box. When the stadium is full, more than fifty thousand people jump and sing at the same time, and the stands really move; the fans sum it up in one phrase: La Bombonera does not tremble, it beats. Diego Maradona played here, making his debut for Boca in 1981, and he has his own box in the stadium. Look at the colourful murals on the outside walls: they tell the story of the club and the neighbourhood.",
+     "it": "Sei davanti alla Bombonera, lo stadio del Boca Juniors, nel quartiere della Boca. Il suo nome ufficiale è Estadio Alberto José Armando, ma nessuno lo chiama così. Il club fu fondato nel 1905 da giovani figli di immigrati italiani, molti dei quali genovesi, che vivevano vicino al porto del Riachuelo. Secondo la tradizione non riuscivano a mettersi d'accordo sui colori della maglia, e decisero di usare quelli della bandiera della prima nave che fosse entrata in porto: era svedese, e così nacquero il blu e il giallo. Lo stadio fu inaugurato nel maggio 1940. Lo progettò l'architetto Viktor Sulčič, nato in Slovenia, e il suo problema era il terreno: troppo piccolo per uno stadio normale. La soluzione fu innalzare tribune quasi verticali, molto ripide, su tre lati, e lasciare il quarto quasi piatto, occupato oggi dai palchi. Per questo ha un lato dritto, diverso dagli altri tre, e per questo i tifosi sono così vicini al campo. Si racconta che a Sulčič regalarono una scatola di cioccolatini dalla forma simile al suo progetto, e da lì nacque il soprannome, perché bombonera vuol dire bomboniera. Quando lo stadio è pieno, più di cinquantamila persone saltano e cantano nello stesso momento, e le tribune si muovono davvero; i tifosi lo riassumono con una frase: la Bombonera non trema, batte. Qui giocò Diego Maradona, che esordì con il Boca nel 1981, e nello stadio ha il suo palco. Guarda i murales colorati sui muri esterni: raccontano la storia del club e del quartiere."
+    },
+    "curiosity": {
+     "es": "El club lleva el nombre del barrio, y Juniors es una palabra inglesa que sus fundadores eligieron porque en esa época el fútbol era cosa de ingleses.",
+     "en": "The club takes its name from the neighbourhood, and Juniors is an English word its founders chose because at the time football was an English game.",
+     "it": "Il club porta il nome del quartiere, e Juniors è una parola inglese che i fondatori scelsero perché all'epoca il calcio era una cosa da inglesi."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: estadio moderno de hormigón armado, de Viktor Sulčič.",
+      "Tribunas muy empinadas en tres lados y palcos en el cuarto, en forma de D.",
+      "Elemento destacado: la cercanía de la hinchada al campo de juego."
+     ],
+     "en": [
+      "Style: modern reinforced-concrete stadium by Viktor Sulčič.",
+      "Very steep stands on three sides and boxes on the fourth, in a D shape.",
+      "Highlight: how close the fans are to the pitch."
+     ],
+     "it": [
+      "Stile: stadio moderno in cemento armato, di Viktor Sulčič.",
+      "Tribune molto ripide su tre lati e palchi sul quarto, a forma di D.",
+      "Elemento di spicco: la vicinanza dei tifosi al campo."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/La_Bombonera",
+     "https://en.wikipedia.org/wiki/Boca_Juniors"
+    ]
+   },
+   "practical": {
+    "visit": [
+     60,
+     120
+    ],
+    "entry": "ticket",
+    "go": "Barrio de La Boca, a pocas cuadras de Caminito",
+    "tip": [
+     "Las entradas para los partidos se venden casi solo a socios del club. Para conocer el estadio, compra la visita guiada con el Museo de la Pasión Boquense, y ve de día: de noche la zona es poco recomendable.",
+     "Match tickets are sold almost only to club members. To see the stadium, buy the guided tour with the Museo de la Pasión Boquense, and go in daylight: the area is best avoided at night.",
+     "I biglietti per le partite si vendono quasi solo ai soci del club. Per conoscere lo stadio compra la visita guidata con il Museo de la Pasión Boquense, e vai di giorno: di notte la zona è poco consigliabile."
+    ]
+   },
+   "visitMinutes": 90,
+   "by": "manual",
+   "audio": {
+    "id": "la-bombonera"
+   }
   }
  ]
 }
