@@ -398,7 +398,25 @@
     ]
    },
    "visitMinutes": 45,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/shanghai/templo-de-jingan-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:2024-Apr_Jing-an_Temple_%E9%9D%99%E5%AE%89%E5%AF%BA_Shanghai_04.jpg",
+     "artist": "Chainwit.",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/shanghai/templo-de-jingan-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Jing%27an_Temple%2C_Shanghai%2C_China_2.jpg",
+     "artist": "Nikolamikovic82",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
