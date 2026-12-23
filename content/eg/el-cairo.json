@@ -65,7 +65,32 @@
     "Dolce caldo di pasta sfoglia cotta al forno con latte, zucchero, frutta secca e uvetta. Il suo nome significa la madre di Ali."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/cairo/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
+    "author": "Dina Said",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/cairo/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Foul_Medamas.jpg",
+    "author": "avlxyz",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/cairo/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Om_Ali_in_Khal_el_Khalili.jpg",
+    "author": "Fred Cherrygarden",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Koshary"
