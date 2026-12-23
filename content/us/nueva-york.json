@@ -182,7 +182,25 @@
    "by": "manual",
    "audio": {
     "id": "estatua-de-la-libertad"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/nueva-york/estatua-de-la-libertad-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty%2C_NY.jpg",
+     "artist": "William Warby",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/nueva-york/estatua-de-la-libertad-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_-_04.jpg",
+     "artist": "Carlos Delgado",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "empire-state-building",
