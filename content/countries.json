@@ -402,7 +402,15 @@
    },
    "cities": [
     "jp/tokio"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/jp.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:A_View_of_Mount_Fuji_from_Ichikawa.jpg",
+    "artist": "Fred Cherrygarden",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
