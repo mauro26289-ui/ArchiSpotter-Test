@@ -246,7 +246,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/osaka/dotonbori-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:D%C5%8Dtonbori_at_night%2C_Osaka_%2819551420339%29.jpg",
+     "artist": "Kristoffer Trolle",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/osaka/dotonbori-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Canal_D%C5%8Dtonbori_%E9%81%93%E9%A0%93%E5%A0%80_-_Flickr_-_uphillblok.jpg",
+     "artist": "gérard from Nouméa, (Nouvelle-Calédonie)",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "sumiyoshi-taisha",
