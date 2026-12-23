@@ -435,6 +435,22 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "sg",
+   "names": {
+    "es": "Singapur",
+    "en": "Singapore",
+    "it": "Singapore"
+   },
+   "intro": {
+    "es": "Una ciudad-estado tropical en la punta de la península malaya, donde conviven las culturas china, malaya e india. Singapur combina rascacielos futuristas y jardines gigantes con templos, barrios históricos y algunos de los mejores puestos de comida callejera de Asia.",
+    "en": "A tropical city-state at the tip of the Malay peninsula, where Chinese, Malay and Indian cultures live side by side. Singapore combines futuristic skyscrapers and giant gardens with temples, historic districts and some of the best street food stalls in Asia.",
+    "it": "Una città-stato tropicale sulla punta della penisola malese, dove convivono le culture cinese, malese e indiana. Singapore unisce grattacieli futuristici e giardini giganti a templi, quartieri storici e alcune delle migliori bancarelle di cibo di strada dell'Asia."
+   },
+   "cities": [
+    "sg/singapur"
+   ]
   }
  ],
  "listOrder": [
@@ -455,6 +471,7 @@
   "my",
   "us",
   "jp",
-  "eg"
+  "eg",
+  "sg"
  ]
 }
