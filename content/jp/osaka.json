@@ -65,7 +65,32 @@
     "Spiedini di carne, verdure o frutti di mare impanati e fritti, da intingere in una salsa comune. La regola è sacra: non si intinge due volte."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/osaka/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Takoyaki_is_served%3B_November_2010.jpg",
+    "author": "gaku.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/osaka/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg",
+    "author": "ume-y",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/osaka/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:%E4%B8%B2%E3%81%8B%E3%81%A4_%E3%81%A0%E3%82%8B%E3%81%BE_%E6%96%B0%E5%B9%B9%E7%B7%9A_2016_%2824562574844%29.jpg",
+    "author": "bryan...",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Takoyaki"
