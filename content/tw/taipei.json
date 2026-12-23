@@ -255,7 +255,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/taipei/memorial-chiang-kai-shek-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Chiang_Kai-shek_memorial_amk.jpg",
+     "artist": "AngMoKio",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/taipei/memorial-chiang-kai-shek-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Chiang_Kai-shek_Memorial_Gate_e_amk.jpg",
+     "artist": "AngMoKio",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "templo-longshan",
