@@ -337,7 +337,25 @@
     ]
    },
    "visitMinutes": 45,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/taipei/templo-longshan-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Longshan_Temple%2C_Taipei_01.jpg",
+     "artist": "Bernard Gagnon",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/taipei/templo-longshan-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Dragon_on_Mengjia_Longshan_Temple.jpg",
+     "artist": "Bernard Gagnon",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "museo-nacional-del-palacio",
