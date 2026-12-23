@@ -260,7 +260,25 @@
    "by": "manual",
    "audio": {
     "id": "cuevas-de-batu"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/kuala-lumpur/cuevas-de-batu-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Batu_Caves_stairs_2022-05.jpg",
+     "artist": "Chainwit.",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/kuala-lumpur/cuevas-de-batu-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Natural_opening_in_the_ceiling_of_Temple_Cave_at_Batu_Caves_near_Kuala_Lumpur%2C_20250819_1045_1838.jpg",
+     "artist": "Jakub Hałun",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "edificio-sultan-abdul-samad",
