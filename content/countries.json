@@ -378,7 +378,15 @@
    },
    "cities": [
     "us/nueva-york"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/us.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:New_York_City_%28New_York%2C_USA%29%2C_Manhattan%2C_Skyline_--_2012_--_6696.jpg",
+    "artist": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
