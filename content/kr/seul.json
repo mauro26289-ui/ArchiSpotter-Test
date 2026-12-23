@@ -71,7 +71,40 @@
     "Cavolo fermentato con peperoncino, aglio e zenzero, che accompagna quasi ogni pasto coreano. La sua preparazione, il kimjang, è Patrimonio immateriale dell'umanità."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/seoul/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Korean.food-Bibimbap-02.jpg",
+    "author": "abex (a flickr user)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/seoul/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Tteokbokki_making_process_step_5.jpg",
+    "author": "Teemeah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/seoul/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Samgyeopsal_table.jpg",
+    "author": "이동원",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/seoul/4.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Kimchi-08.jpg",
+    "author": "Jeremy Keith",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Bibimbap"
