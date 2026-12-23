@@ -327,7 +327,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/singapur/templo-del-diente-de-buda-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Buddha_Tooth_Relic_Temple.jpg",
+     "artist": "RyuMinjoo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/singapur/templo-del-diente-de-buda-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Singapore_Buddha_Tooth_Relic_Temple_Dach_08.jpg",
+     "artist": "Zairon",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "hotel-raffles",
