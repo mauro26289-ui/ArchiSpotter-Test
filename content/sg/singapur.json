@@ -163,7 +163,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/singapur/marina-bay-sands-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Marina_bay_sands_night_skypark_2010.JPG",
+     "artist": "chensiyuan",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/singapur/marina-bay-sands-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Sands_15.jpg",
+     "artist": "Zairon",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "gardens-by-the-bay",
