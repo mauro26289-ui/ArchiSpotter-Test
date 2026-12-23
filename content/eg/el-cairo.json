@@ -168,7 +168,25 @@
    "by": "manual",
    "audio": {
     "id": "piramides-de-guiza"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/el-cairo/piramides-de-guiza-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+     "artist": "Ricardo Liberato",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/el-cairo/piramides-de-guiza-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+     "artist": "Douwe C. van der Zee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "gran-esfinge",
