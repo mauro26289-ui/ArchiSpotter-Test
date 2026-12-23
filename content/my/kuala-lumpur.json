@@ -413,7 +413,25 @@
    "by": "manual",
    "audio": {
     "id": "mezquita-jamek"
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/kuala-lumpur/mezquita-jamek-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Masjid_Jamek_in_Kuala_Lumpur.jpg",
+     "artist": "Jan Kranendonk (https://www.jankranendonk.nl)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/kuala-lumpur/mezquita-jamek-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Masjid_Jamek_in_May_2020_01.jpg",
+     "artist": "Renek78",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
