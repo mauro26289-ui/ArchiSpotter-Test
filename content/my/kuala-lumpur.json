@@ -71,7 +71,40 @@
     "Spiedini di pollo o manzo marinati con spezie e cotti alla brace, serviti con salsa di arachidi, cipolla, cetriolo e riso pressato."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/kuala-lumpur/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Nasi_Lemak%2C_Mamak%2C_Sydney.jpg",
+    "author": "Mw12310",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/kuala-lumpur/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Roti_Canai_%284553382417%29.jpg",
+    "author": "Geoff Peters from Vancouver, BC, Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/kuala-lumpur/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Teh_Tarik_at_the_Iskandar_Curry_House_at_One_Riverside_%28DSCF0286%29.jpg",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/kuala-lumpur/4.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Satay_Senibong.jpg",
+    "author": "Emrank",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Nasi_lemak"
