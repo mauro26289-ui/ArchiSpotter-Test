@@ -523,7 +523,15 @@
    },
    "cities": [
     "cn/shanghai"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/cn.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
+    "artist": "Velatrix",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
