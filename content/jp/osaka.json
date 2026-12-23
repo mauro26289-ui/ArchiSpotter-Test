@@ -360,5 +360,12 @@
    "by": "manual"
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/osaka.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Dotonbori_Canal_1.jpg",
+  "artist": "Ray in Manila",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ }
 }
