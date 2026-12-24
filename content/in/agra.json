@@ -158,6 +158,24 @@
    "tags": [
     "unesco",
     "islamic"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/agra/taj-mahal-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0721_6575_DxO.jpg",
+     "artist": "Jakub Hałun",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/agra/taj-mahal-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Arch%2C_Taj_Mahal%2C_Agra%2C_India.jpg",
+     "artist": "Yann (talk)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
