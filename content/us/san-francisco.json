@@ -409,7 +409,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/san-francisco/ferry-building-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:San_Francisco_Ferry_Building_during_sunset_2016.jpg",
+     "artist": "Dllu",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/san-francisco/ferry-building-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ferry_Building_San_Francisco_from_Hyatt_Regency_with_R-Evolution_and_Bay_Bridge_2026_dllu.jpg",
+     "artist": "Daniel Lu (User:dllu)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
