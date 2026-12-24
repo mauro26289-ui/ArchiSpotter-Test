@@ -425,6 +425,22 @@ try {
   await sh.close();
 }
 
+// Safari's edge swipe: the page follows the touches while the browser goes back on its own. Whatever the order,
+// Explorar must land on the country, never on an empty screen.
+for (const [moves, browserFirst] of [[[20, 40, 60, 80], true], [[40, 100, 160, 220], true], [[40, 100, 160, 220], false], [[20, 40, 60, 80], false]]) {
+  await page.evaluate(() => document.querySelector('[data-tab="explore"]').click()); await page.evaluate(() => document.querySelector('[data-tab="explore"]').click());
+  await pause(200);
+  await page.evaluate(() => document.querySelector('.countries-grid [data-country="it"]').click()); await pause(250);
+  await page.evaluate(() => document.querySelector('#country-cities .city-open').click()); await pause(400);
+  const t = (type, x) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: type === 'touchEnd' ? [] : [{x, y: 400}]});
+  await t('touchStart', 5); for (const x of moves) await t('touchMove', x);
+  if (browserFirst) { await page.evaluate(() => history.back()); await pause(100); await t('touchEnd'); }
+  else { await t('touchEnd'); await pause(60); await page.evaluate(() => history.back()); }  // during the gesture's last 190 ms
+  await pause(500);
+  const shownNow = await page.evaluate(() => ['country-overview', 'country-detail', 'city-detail', 'monument-detail'].filter(id => !document.getElementById(id).hidden));
+  if (shownNow.join() !== 'country-detail') errors.push(`Edge swipe with the browser's back (${moves.at(-1)} px, browser ${browserFirst ? 'before' : 'right after'} the touch ends) leaves ${JSON.stringify(shownNow)}`);
+}
+
 await browser.close();
 server.close();
 for (const e of errors) console.error('ERROR:', e);

@@ -178,7 +178,7 @@
      120,
      180
     ],
-    "entry": "paid",
+    "entry": "ticket",
     "go": "Barco del río · muelle Tha Chang",
     "tip": [
      "La entrada es cara para extranjeros e incluye el templo del Buda Esmeralda. Ve temprano, al abrir, para evitar el calor y las multitudes. Desconfía de quien te diga en la calle que hoy está cerrado: es un timo conocido.",
@@ -263,7 +263,7 @@
      60,
      90
     ],
-    "entry": "paid",
+    "entry": "ticket",
     "go": "Barco del río · muelle Tha Tien",
     "tip": [
      "La entrada incluye una botella de agua. Hay que descalzarse para entrar en la sala del Buda Reclinado. Desde el muelle de Tha Tien sale un ferri que cruza el río hasta Wat Arun en pocos minutos.",
@@ -348,7 +348,7 @@
      45,
      75
     ],
-    "entry": "paid",
+    "entry": "ticket",
     "go": "Ferri desde el muelle Tha Tien",
     "tip": [
      "El ferri que cruza desde Tha Tien cuesta muy poco. Las escaleras de la torre son muy empinadas: sube con cuidado. Para la foto del atardecer, ve a la orilla de enfrente, cerca de Wat Pho.",
@@ -434,7 +434,7 @@
      45,
      75
     ],
-    "entry": "paid",
+    "entry": "ticket",
     "go": "Tren elevado · National Stadium",
     "tip": [
      "La casa solo se visita con guía, en recorridos que salen con frecuencia y en varios idiomas. Hay que descalzarse. Hay tienda de seda y un restaurante en el jardín.",
