@@ -232,6 +232,24 @@
    "by": "manual",
    "tags": [
     "modern"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roterdam/markthal-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Markthal_%28Rotterdam%29_20180630.jpg",
+     "artist": "Suicasmo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roterdam/markthal-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Markthal_Rotterdam_bij_avond.jpg",
+     "artist": "Paul Arps from The Netherlands",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
