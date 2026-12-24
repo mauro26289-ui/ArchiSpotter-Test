@@ -274,6 +274,24 @@
    "tags": [
     "unesco",
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/cesky-krumlov/iglesia-de-san-vito-de-cesky-krumlov-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov%2C_kostel_sv._V%C3%ADta_%284%29.jpg",
+     "artist": "Palickap",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/cesky-krumlov/iglesia-de-san-vito-de-cesky-krumlov-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov_St._Vitus_Fresken_980.jpg",
+     "artist": "GFreihalter",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
