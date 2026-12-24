@@ -298,5 +298,12 @@
     "medieval"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/cordoba.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:J31_340_C%C3%B3rdoba%2C_Cabildo.jpg",
+  "artist": "Falk2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }
