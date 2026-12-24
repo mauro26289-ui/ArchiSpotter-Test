@@ -206,7 +206,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "marina-bay-sands"
+   }
   },
   {
    "id": "gardens-by-the-bay",
@@ -288,7 +291,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "gardens-by-the-bay"
+   }
   },
   {
    "id": "templo-del-diente-de-buda",
@@ -370,7 +376,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "templo-del-diente-de-buda"
+   }
   },
   {
    "id": "hotel-raffles",
@@ -453,7 +462,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "hotel-raffles"
+   }
   }
  ],
  "foodBy": "manual",
