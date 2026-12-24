@@ -63,7 +63,32 @@
     "Piccole frittelle soffici di farina di grano saraceno, cotte su una piastra con incavi e servite calde con burro e zucchero a velo."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/amsterdam/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Bitterballen_%2841722156052%29.jpg",
+    "author": "www.snack-nieuws.nl",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/amsterdam/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Haring_04.jpg",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/amsterdam/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Poffertjes-Melkhuis_%28cropped%29.jpg",
+    "author": "Illustratedjc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Bitterballen"
