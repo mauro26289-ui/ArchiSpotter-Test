@@ -318,6 +318,24 @@
    "tags": [
     "modern",
     "bridges"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roterdam/puente-erasmus-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Rotterdam%2C_de_Erasmusbrug_en_de_Kop_van_Zuid_IMG_0684_2022-03-27_20.24.jpg",
+     "artist": "Michielverbeek",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roterdam/puente-erasmus-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:0_8562_Rotterdam_-_Erasmusbr%C3%BCcke.jpg",
+     "artist": "W. Bulach",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
