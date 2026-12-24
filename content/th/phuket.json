@@ -357,5 +357,12 @@
    "by": "manual"
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/phuket.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Laem_Phromthep_in_Phuket_%285733622568%29.jpg",
+  "artist": "edwin.11",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ }
 }
