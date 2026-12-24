@@ -400,7 +400,25 @@
     ]
    },
    "visitMinutes": 150,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/sidney/playa-de-bondi-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Icebergs_Club_and_Bondi_Beach.JPG",
+     "artist": "Tim Grubb",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/sidney/playa-de-bondi-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Bondi_beach_pool_%2813042015905%29.jpg",
+     "artist": "François Bianco",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
