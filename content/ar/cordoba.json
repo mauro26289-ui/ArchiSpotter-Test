@@ -98,6 +98,24 @@
    "tags": [
     "unesco",
     "baroque"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/cordoba/manzana-jesuitica-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Manzana_Jesuita%2C_C%C3%B3rdoba%2C_Argentina_-_panoramio_%283%29.jpg",
+     "artist": "Nelson Pérez",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/cordoba/manzana-jesuitica-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Manzana_Jesu%C3%ADtica-1.JPG",
+     "artist": "Lcsrns",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
