@@ -368,5 +368,12 @@
     "palaces"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/agra.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Aks_The_Reflection_Taj_Mahal.jpg",
+  "artist": "Antrix3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }
