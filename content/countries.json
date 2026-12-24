@@ -625,7 +625,15 @@
    },
    "cities": [
     "in/delhi"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/in.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra%2C_India_edit2.jpg",
+    "artist": "Yann; edited by King of Hearts",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
