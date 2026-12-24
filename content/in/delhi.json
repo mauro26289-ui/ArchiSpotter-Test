@@ -360,5 +360,12 @@
    "by": "manual"
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/delhi.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Humayun_Tomb_in_Delhi-Front_view.JPG",
+  "artist": "Onlineolddelhi",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ }
 }
