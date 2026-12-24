@@ -575,7 +575,15 @@
    },
    "cities": [
     "au/sidney"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/au.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru_--_2019_--_3688.jpg",
+    "artist": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
