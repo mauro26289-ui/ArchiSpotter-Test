@@ -316,7 +316,25 @@
     ]
    },
    "visitMinutes": 45,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/los-angeles/union-station-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles_%28California%2C_USA%29%2C_Union_Station_--_2012_--_4938.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/los-angeles/union-station-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Union_Station_06.jpg",
+     "artist": "Visitor7",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "getty-center",
