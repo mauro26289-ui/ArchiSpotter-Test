@@ -63,7 +63,32 @@
     "Riso glutinoso al latte di cocco servito con mango maturo. È il dolce più popolare della Thailandia, soprattutto nella stagione dei manghi."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/bangkok/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Pad_Thai_at_Good_Catch_Thai_Urban_Bistro%2C_New_Orleans.jpg",
+    "author": "pelican",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/bangkok/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Tom_yum_noodle_Bangkok.JPG",
+    "author": "Sakurai Midori",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/bangkok/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Mango_with_glutinous_rice.jpg",
+    "author": "Terence Ong",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Pad_thai"
