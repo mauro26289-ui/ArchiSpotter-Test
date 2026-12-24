@@ -410,7 +410,25 @@
     ]
    },
    "visitMinutes": 180,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/pekin/palacio-de-verano-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg",
+     "artist": "xiquinhosilva",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/pekin/palacio-de-verano-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Marble_Boat_4017.jpg",
+     "artist": "颐园新居",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
