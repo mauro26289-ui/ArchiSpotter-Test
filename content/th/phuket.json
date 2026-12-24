@@ -162,7 +162,25 @@
     ]
    },
    "visitMinutes": 120,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/phuket/casco-antiguo-de-phuket-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Phuket_Old_Town_3.jpg",
+     "artist": "Ryomaandres",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/phuket/casco-antiguo-de-phuket-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Phuket_Old_Town_2.jpg",
+     "artist": "Ryomaandres",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "gran-buda-de-phuket",
