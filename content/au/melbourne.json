@@ -357,5 +357,12 @@
    "by": "manual"
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/melbourne.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Flinders_Street_Station_on_19_July_2025_-_01.jpg",
+  "artist": "Yu Chu Chin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }
