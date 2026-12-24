@@ -308,5 +308,12 @@
     "medieval"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/cesky-krumlov.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Z%C3%A1mek_%C4%8Cesk%C3%BD_Krumlov_11.jpg",
+  "artist": "NoPlayerUfa",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ }
 }
