@@ -235,7 +235,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/sidney/puente-de-la-bahia-de-sidney-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Sydney_harbour_bridge_new_south_wales.jpg",
+     "artist": "Adam.J.W.C.",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/sidney/puente-de-la-bahia-de-sidney-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Sydney_%28AU%29%2C_Harbour_Bridge_--_2019_--_2975.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "the-rocks",
