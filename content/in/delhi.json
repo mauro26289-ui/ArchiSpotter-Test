@@ -245,7 +245,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/delhi/tumba-de-humayun-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Humayun_Tomb_Symmetry.jpg",
+     "artist": "Jetly13",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/delhi/tumba-de-humayun-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Humayun_Tomb_in_Delhi-Front_view.JPG",
+     "artist": "Onlineolddelhi",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "qutb-minar",
