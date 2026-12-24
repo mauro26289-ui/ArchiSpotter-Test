@@ -317,7 +317,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/sidney/the-rocks-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Sydney_%28AU%29%2C_The_Rocks_--_2019_--_2133.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/sidney/the-rocks-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cadman%27s_Cottage_-_The_Rocks_NSW_%2812865655395%29.jpg",
+     "artist": "sv1ambo",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "playa-de-bondi",
