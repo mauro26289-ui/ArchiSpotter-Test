@@ -624,7 +624,8 @@
     "it": "Un subcontinente di oltre un miliardo e quattrocento milioni di abitanti, con decine di lingue, religioni e tradizioni. Dai palazzi e mausolei degli imperatori moghul ai templi indù, dall'Himalaya alle spiagge tropicali, l'India è uno dei paesi più vari e intensi del mondo, culla dell'induismo, del buddismo, del giainismo e del sikhismo."
    },
    "cities": [
-    "in/delhi"
+    "in/delhi",
+    "in/agra"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/in.webp",
