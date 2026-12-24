@@ -370,5 +370,12 @@
     "palaces"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/salzburgo.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Fortress_Hohensalzburg_above_the_Salzach.jpg",
+  "artist": "Mattsjc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }
