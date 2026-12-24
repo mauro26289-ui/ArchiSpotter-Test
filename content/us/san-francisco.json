@@ -327,7 +327,25 @@
     ]
    },
    "visitMinutes": 45,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/san-francisco/palacio-de-bellas-artes-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_%2816794p%29.jpg",
+     "artist": "Rhododendrites",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/san-francisco/palacio-de-bellas-artes-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Fine_Arts_during_Schon_%E2%80%93_Holt_Salahi_wedding.jpg",
+     "artist": "Frank Schulenburg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "ferry-building",
