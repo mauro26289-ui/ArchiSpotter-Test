@@ -63,7 +63,32 @@
     "Spaghetti spessi con una salsa densa di maiale e pasta di soia fermentata, serviti con listarelle di cetriolo e verdure crude."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/beijing/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Roasted_Beijing_Duck_sliced.jpg",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/beijing/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Jianbing_Unwrapped.jpg",
+    "author": "Haha169",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/beijing/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Zhajiangmian_20180501.jpg",
+    "author": "Hal_0005",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Peking_duck"
