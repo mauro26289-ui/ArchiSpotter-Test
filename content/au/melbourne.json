@@ -162,7 +162,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/melbourne/edificio-real-de-exposiciones-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Royal_Exhibition_Building_Melbourne_Australia_7.jpg",
+     "artist": "Athena Lao from Cambridge, MA, USA",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/melbourne/edificio-real-de-exposiciones-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Royal_Exhibition_Building_inside2.JPG",
+     "artist": "Andrew Hutton HuttyMcphoo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "estacion-de-flinders-street",
