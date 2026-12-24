@@ -245,7 +245,25 @@
     ]
    },
    "visitMinutes": 75,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/amsterdam/casa-de-ana-frank-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_%28NL%29%2C_Anne-Frank-Huis%2C_2022_%281%29.jpg",
+     "artist": "Lệ Xuân",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/amsterdam/casa-de-ana-frank-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_%28NL%29%2C_Anne-Frank-Huis%2C_2022_%282%29.jpg",
+     "artist": "Lệ Xuân",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-real-de-amsterdam",
