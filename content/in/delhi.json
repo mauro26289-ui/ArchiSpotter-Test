@@ -411,7 +411,25 @@
     ]
    },
    "visitMinutes": 45,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/delhi/puerta-de-la-india-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:India_Gate_Sunset.jpg",
+     "artist": "Vinitsharma98",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/delhi/puerta-de-la-india-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:India_gate_2019.jpg",
+     "artist": "Apurba Biswas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
