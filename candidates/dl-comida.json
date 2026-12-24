@@ -57,18 +57,6 @@
  },
  {
   "n": 5,
-  "page": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2802%29.jpg",
-  "title": "File:Butter Chicken with Jeera Rice, Air Arabia, 2025 (02).jpg",
-  "artist": "Bahnfrend",
-  "license": "CC BY-SA 4.0",
-  "size": [
-   3776,
-   2520
-  ],
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2802%29.jpg/960px-Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
- },
- {
-  "n": 6,
   "page": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2801%29.jpg",
   "title": "File:Butter Chicken with Jeera Rice, Air Arabia, 2025 (01).jpg",
   "artist": "Bahnfrend",
@@ -78,6 +66,18 @@
    2406
   ],
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2801%29.jpg/960px-Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 6,
+  "page": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2802%29.jpg",
+  "title": "File:Butter Chicken with Jeera Rice, Air Arabia, 2025 (02).jpg",
+  "artist": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   3776,
+   2520
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2802%29.jpg/960px-Butter_Chicken_with_Jeera_Rice%2C_Air_Arabia%2C_2025_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  {
   "n": 7,
@@ -138,5 +138,305 @@
    2592
   ],
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Butter_chicken_%286032497682%29.jpg/960px-Butter_chicken_%286032497682%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 12,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_6.jpg",
+  "title": "File:Chole Bhature 6.jpg",
+  "artist": "Gannu03",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   4000,
+   3000
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Chole_Bhature_6.jpg/960px-Chole_Bhature_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   23.13351,
+   72.63352
+  ]
+ },
+ {
+  "n": 13,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_5.jpg",
+  "title": "File:Chole Bhature 5.jpg",
+  "artist": "Gannu03",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   2641,
+   1981
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Chole_Bhature_5.jpg/960px-Chole_Bhature_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   23.13351,
+   72.63352
+  ]
+ },
+ {
+  "n": 14,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_4.jpg",
+  "title": "File:Chole Bhature 4.jpg",
+  "artist": "Gannu03",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   4000,
+   3000
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Chole_Bhature_4.jpg/960px-Chole_Bhature_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   23.13351,
+   72.63354
+  ]
+ },
+ {
+  "n": 15,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_1.jpg",
+  "title": "File:Chole Bhature 1.jpg",
+  "artist": "Gaurav Dhwaj Khadka",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   4032,
+   3024
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Chole_Bhature_1.jpg/960px-Chole_Bhature_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   25.22895,
+   55.39068
+  ]
+ },
+ {
+  "n": 16,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_2.jpg",
+  "title": "File:Chole Bhature 2.jpg",
+  "artist": "Gannu03",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   2980,
+   2233
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Chole_Bhature_2.jpg/960px-Chole_Bhature_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   23.13351,
+   72.63353
+  ]
+ },
+ {
+  "n": 17,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_3.jpg",
+  "title": "File:Chole Bhature 3.jpg",
+  "artist": "Gannu03",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   13497,
+   10123
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Chole_Bhature_3.jpg/960px-Chole_Bhature_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   23.13351,
+   72.63354
+  ]
+ },
+ {
+  "n": 18,
+  "page": "https://commons.wikimedia.org/wiki/File:Bikaner_chole_bhature.jpg",
+  "title": "File:Bikaner chole bhature.jpg",
+  "artist": "Aleemk72",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   4608,
+   3456
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Bikaner_chole_bhature.jpg/960px-Bikaner_chole_bhature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 19,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature-Noida-UP-SP002.jpg",
+  "title": "File:Chole Bhature-Noida-UP-SP002.jpg",
+  "artist": "Sutapa Pal",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   5875,
+   3917
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Chole_Bhature-Noida-UP-SP002.jpg/960px-Chole_Bhature-Noida-UP-SP002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 20,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature-Bangle_Foods-4-New_Delhi.jpg",
+  "title": "File:Chole Bhature-Bangle Foods-4-New Delhi.jpg",
+  "artist": "Siva301in",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   4608,
+   3456
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chole_Bhature-Bangle_Foods-4-New_Delhi.jpg/960px-Chole_Bhature-Bangle_Foods-4-New_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   28.63268,
+   77.208
+  ]
+ },
+ {
+  "n": 21,
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_bhature_with_Paneer_Masala_and_Kheer_01.jpg",
+  "title": "File:Chole bhature with Paneer Masala and Kheer 01.jpg",
+  "artist": "AjayDas",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   4032,
+   3024
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Chole_bhature_with_Paneer_Masala_and_Kheer_01.jpg/960px-Chole_bhature_with_Paneer_Masala_and_Kheer_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   27.35484,
+   95.31609
+  ]
+ },
+ {
+  "n": 22,
+  "page": "https://commons.wikimedia.org/wiki/File:Chhole_Bhature_served_in_North_India.jpg",
+  "title": "File:Chhole Bhature served in North India.jpg",
+  "artist": "Ravi Dwivedi",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   3628,
+   2721
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Chhole_Bhature_served_in_North_India.jpg/960px-Chhole_Bhature_served_in_North_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   28.96889,
+   77.72469
+  ]
+ },
+ {
+  "n": 23,
+  "page": "https://commons.wikimedia.org/wiki/File:Delhi_Chaat_with_saunth_chutney.jpg",
+  "title": "File:Delhi Chaat with saunth chutney.jpg",
+  "artist": "erin from Evanston",
+  "license": "CC BY 2.0",
+  "size": [
+   2816,
+   2112
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Delhi_Chaat_with_saunth_chutney.jpg/960px-Delhi_Chaat_with_saunth_chutney.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 24,
+  "page": "https://commons.wikimedia.org/wiki/File:Masala_Puri_Chaat.jpg",
+  "title": "File:Masala Puri Chaat.jpg",
+  "artist": "Harshil Mehta",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   3802,
+   2664
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Masala_Puri_Chaat.jpg/960px-Masala_Puri_Chaat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   19.11068,
+   73.01638
+  ]
+ },
+ {
+  "n": 25,
+  "page": "https://commons.wikimedia.org/wiki/File:Tamater_Chaat_%28Tomato_Chaat%29.jpg",
+  "title": "File:Tamater Chaat (Tomato Chaat).jpg",
+  "artist": "Pandey jayesh",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   4429,
+   3193
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Tamater_Chaat_%28Tomato_Chaat%29.jpg/960px-Tamater_Chaat_%28Tomato_Chaat%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 26,
+  "page": "https://commons.wikimedia.org/wiki/File:Chaat_feast.jpg",
+  "title": "File:Chaat feast.jpg",
+  "artist": "Pullak Parag Khetan",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   2592,
+   1456
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Chaat_feast.jpg/960px-Chaat_feast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 27,
+  "page": "https://commons.wikimedia.org/wiki/File:Katori_Chaat-Indian_Street_food.JPG",
+  "title": "File:Katori Chaat-Indian Street food.JPG",
+  "artist": "Rutvi Mistry",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   5184,
+   3456
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Katori_Chaat-Indian_Street_food.JPG/960px-Katori_Chaat-Indian_Street_food.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 28,
+  "page": "https://commons.wikimedia.org/wiki/File:Chaat_%2825506118650%29.jpg",
+  "title": "File:Chaat (25506118650).jpg",
+  "artist": "wanjev1004",
+  "license": "CC BY-SA 2.0",
+  "size": [
+   2464,
+   1632
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Chaat_%2825506118650%29.jpg/960px-Chaat_%2825506118650%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 29,
+  "page": "https://commons.wikimedia.org/wiki/File:Kachori_chaat_%289246232760%29.jpg",
+  "title": "File:Kachori chaat (9246232760).jpg",
+  "artist": "Devika",
+  "license": "CC BY-SA 2.0",
+  "size": [
+   3648,
+   2736
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Kachori_chaat_%289246232760%29.jpg/960px-Kachori_chaat_%289246232760%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 30,
+  "page": "https://commons.wikimedia.org/wiki/File:Matar_Chaat_By_Fatima.jpg",
+  "title": "File:Matar Chaat By Fatima.jpg",
+  "artist": "Fatimahope",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   3264,
+   2448
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Matar_Chaat_By_Fatima.jpg/960px-Matar_Chaat_By_Fatima.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   26.84784,
+   80.91882
+  ]
+ },
+ {
+  "n": 31,
+  "page": "https://commons.wikimedia.org/wiki/File:Aloo_Mutter_tikki_chaat_%281%29.JPG",
+  "title": "File:Aloo Mutter tikki chaat (1).JPG",
+  "artist": "SWAROOP RAHUL",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   2592,
+   1944
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Aloo_Mutter_tikki_chaat_%281%29.JPG/960px-Aloo_Mutter_tikki_chaat_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 32,
+  "page": "https://commons.wikimedia.org/wiki/File:Chana_chaat%2C_Bengaluru_%282026%29.jpg",
+  "title": "File:Chana chaat, Bengaluru (2026).jpg",
+  "artist": "Gpkp",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   3844,
+   3000
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Chana_chaat%2C_Bengaluru_%282026%29.jpg/960px-Chana_chaat%2C_Bengaluru_%282026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   12.88051,
+   77.56156
+  ]
  }
 ]
