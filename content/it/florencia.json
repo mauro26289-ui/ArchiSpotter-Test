@@ -425,7 +425,12 @@
    ],
    "audio": {
     "id": "florence-duomo"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval",
+    "renaissance"
+   ]
   },
   {
    "id": "ponte-vecchio",
@@ -517,7 +522,12 @@
    "audio": {
     "id": "ponte-vecchio",
     "recent": true
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval",
+    "bridges"
+   ]
   },
   {
    "id": "palazzo-vecchio",
@@ -606,7 +616,12 @@
    "photoTitle": "Palazzo Vecchio",
    "audio": {
     "id": "palazzo-vecchio"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval",
+    "palaces"
+   ]
   },
   {
    "id": "galeria-uffizi",
@@ -692,7 +707,12 @@
    "by": "manual",
    "audio": {
     "id": "galeria-uffizi"
-   }
+   },
+   "tags": [
+    "unesco",
+    "renaissance",
+    "museums"
+   ]
   },
   {
    "id": "basilica-de-santa-croce",
@@ -773,7 +793,11 @@
    "by": "manual",
    "audio": {
     "id": "basilica-de-santa-croce"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   }
  ]
 }

@@ -285,7 +285,12 @@
    "photoTitle": "Palace of Versailles",
    "audio": {
     "id": "palacio-de-versalles"
-   }
+   },
+   "tags": [
+    "unesco",
+    "baroque",
+    "palaces"
+   ]
   },
   {
    "id": "grand-trianon",
@@ -371,7 +376,12 @@
    "by": "manual",
    "audio": {
     "id": "grand-trianon"
-   }
+   },
+   "tags": [
+    "unesco",
+    "baroque",
+    "palaces"
+   ]
   },
   {
    "id": "petit-trianon",
@@ -452,7 +462,11 @@
    "by": "manual",
    "audio": {
     "id": "petit-trianon"
-   }
+   },
+   "tags": [
+    "unesco",
+    "palaces"
+   ]
   },
   {
    "id": "aldea-de-la-reina",
@@ -533,7 +547,10 @@
    "by": "manual",
    "audio": {
     "id": "aldea-de-la-reina"
-   }
+   },
+   "tags": [
+    "unesco"
+   ]
   }
  ],
  "foodBy": "manual"

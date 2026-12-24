@@ -302,7 +302,11 @@
    "by": "city-bot",
    "audio": {
     "id": "teatro-griego-de-siracusa"
-   }
+   },
+   "tags": [
+    "unesco",
+    "greeks"
+   ]
   },
   {
    "id": "catedral-de-siracusa",
@@ -387,7 +391,11 @@
    "by": "city-bot",
    "audio": {
     "id": "catedral-de-siracusa"
-   }
+   },
+   "tags": [
+    "unesco",
+    "baroque"
+   ]
   },
   {
    "id": "castillo-maniace",
@@ -471,7 +479,12 @@
    "by": "city-bot",
    "audio": {
     "id": "castillo-maniace"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval",
+    "castles"
+   ]
   },
   {
    "id": "palacio-bellomo",
@@ -556,7 +569,11 @@
    "by": "city-bot",
    "audio": {
     "id": "palacio-bellomo"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   }
  ],
  "guideBy": "city-bot",

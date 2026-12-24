@@ -677,7 +677,11 @@
    },
    "audio": {
     "id": "colosseum"
-   }
+   },
+   "tags": [
+    "unesco",
+    "romans"
+   ]
   },
   {
    "id": "panteon-de-agripa",
@@ -821,7 +825,11 @@
    },
    "audio": {
     "id": "pantheon"
-   }
+   },
+   "tags": [
+    "unesco",
+    "romans"
+   ]
   },
   {
    "id": "fontana-di-trevi",
@@ -917,7 +925,11 @@
    "audio": {
     "id": "trevi-fountain",
     "recent": true
-   }
+   },
+   "tags": [
+    "unesco",
+    "baroque"
+   ]
   },
   {
    "id": "foro-romano",
@@ -1061,7 +1073,11 @@
    },
    "audio": {
     "id": "forum"
-   }
+   },
+   "tags": [
+    "unesco",
+    "romans"
+   ]
   },
   {
    "id": "castillo-de-sant-angelo",
@@ -1152,7 +1168,12 @@
    "audio": {
     "id": "castel-sant-angelo",
     "recent": true
-   }
+   },
+   "tags": [
+    "unesco",
+    "romans",
+    "castles"
+   ]
   },
   {
    "id": "arco-de-constantino",
@@ -1246,7 +1267,11 @@
    "by": "manual",
    "audio": {
     "id": "arco-de-constantino"
-   }
+   },
+   "tags": [
+    "unesco",
+    "romans"
+   ]
   },
   {
    "id": "monte-palatino",
@@ -1328,7 +1353,11 @@
    "by": "manual",
    "audio": {
     "id": "monte-palatino"
-   }
+   },
+   "tags": [
+    "unesco",
+    "romans"
+   ]
   },
   {
    "id": "circo-maximo",
@@ -1410,7 +1439,11 @@
    "by": "manual",
    "audio": {
     "id": "circo-maximo"
-   }
+   },
+   "tags": [
+    "unesco",
+    "romans"
+   ]
   },
   {
    "id": "teatro-de-marcelo",
@@ -1492,7 +1525,11 @@
    "by": "manual",
    "audio": {
     "id": "teatro-de-marcelo"
-   }
+   },
+   "tags": [
+    "unesco",
+    "romans"
+   ]
   }
  ]
 }

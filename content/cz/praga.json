@@ -303,7 +303,12 @@
    "by": "city-bot",
    "audio": {
     "id": "castillo-de-praga"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval",
+    "castles"
+   ]
   },
   {
    "id": "catedral-de-san-vito",
@@ -399,7 +404,11 @@
    "by": "city-bot",
    "audio": {
     "id": "catedral-de-san-vito"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   },
   {
    "id": "puente-de-carlos",
@@ -497,7 +506,12 @@
    "by": "city-bot",
    "audio": {
     "id": "puente-de-carlos"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval",
+    "bridges"
+   ]
   },
   {
    "id": "reloj-astronomico-de-praga",
@@ -585,7 +599,11 @@
    "by": "city-bot",
    "audio": {
     "id": "reloj-astronomico-de-praga"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   },
   {
    "id": "iglesia-de-nuestra-senora-de-tyn",
@@ -689,7 +707,11 @@
    "by": "city-bot",
    "audio": {
     "id": "iglesia-de-nuestra-senora-de-tyn"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   },
   {
    "id": "torre-de-la-polvora",
@@ -782,7 +804,11 @@
    "by": "manual",
    "audio": {
     "id": "torre-de-la-polvora"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   }
  ],
  "guideBy": "city-bot",

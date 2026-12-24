@@ -249,7 +249,8 @@ for(const m of html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*rel="stylesheet"[^>]
  const loose=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const metres=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*6371000;};
  const tri=v=>Array.isArray(v)&&v.length===3&&v.every(t=>typeof t==='string'&&t.trim());
- const themes=['unesco','romans','greeks','celts','vikings','medieval'];
+ const themes=(W.DimmiThemes?.list||[]).map(t=>t.id);
+ assert(themes.length>=10,'Themes (content/themes.json) did not load');
  const ids=new Set();
  for(const route of ctx.window.ArchiSpotterRouteData||[]){
   const id=route.id||'?';

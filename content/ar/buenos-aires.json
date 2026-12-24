@@ -754,7 +754,11 @@
    "photoTitle": "Puente de la Mujer",
    "audio": {
     "id": "puente-de-la-mujer"
-   }
+   },
+   "tags": [
+    "modern",
+    "bridges"
+   ]
   },
   {
    "id": "la-bombonera",

@@ -396,7 +396,11 @@
    ],
    "audio": {
     "id": "sagrada-familia"
-   }
+   },
+   "tags": [
+    "unesco",
+    "artnouveau"
+   ]
   },
   {
    "id": "casa-batllo",
@@ -484,7 +488,11 @@
    ],
    "audio": {
     "id": "casa-batllo"
-   }
+   },
+   "tags": [
+    "unesco",
+    "artnouveau"
+   ]
   },
   {
    "id": "parque-guell",
@@ -578,7 +586,11 @@
    "photoTitle": "Park Güell",
    "audio": {
     "id": "parque-guell"
-   }
+   },
+   "tags": [
+    "unesco",
+    "artnouveau"
+   ]
   },
   {
    "id": "casa-mila",
@@ -667,7 +679,11 @@
    "photoTitle": "Casa Milà",
    "audio": {
     "id": "casa-mila"
-   }
+   },
+   "tags": [
+    "unesco",
+    "artnouveau"
+   ]
   }
  ],
  "foodBy": "manual"

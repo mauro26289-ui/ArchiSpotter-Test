@@ -341,7 +341,14 @@
    "photoTitle": "Alhambra",
    "audio": {
     "id": "alhambra"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval",
+    "islamic",
+    "palaces",
+    "castles"
+   ]
   },
   {
    "id": "catedral-de-granada",
@@ -422,7 +429,10 @@
    "by": "manual",
    "audio": {
     "id": "catedral-de-granada"
-   }
+   },
+   "tags": [
+    "renaissance"
+   ]
   },
   {
    "id": "albaicin",
@@ -508,7 +518,11 @@
    "by": "manual",
    "audio": {
     "id": "albaicin"
-   }
+   },
+   "tags": [
+    "unesco",
+    "islamic"
+   ]
   },
   {
    "id": "capilla-real-de-granada",
@@ -594,6 +608,9 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
      "modifications": "Resized and converted to WebP"
     }
+   ],
+   "tags": [
+    "medieval"
    ]
   }
  ],

@@ -311,7 +311,11 @@
    "photoTitle": "Palace of Westminster",
    "audio": {
     "id": "palacio-de-westminster"
-   }
+   },
+   "tags": [
+    "unesco",
+    "palaces"
+   ]
   },
   {
    "id": "tower-bridge",
@@ -413,7 +417,10 @@
    "photoTitle": "Tower Bridge",
    "audio": {
     "id": "tower-bridge"
-   }
+   },
+   "tags": [
+    "bridges"
+   ]
   },
   {
    "id": "abadia-de-westminster",
@@ -508,7 +515,11 @@
    "photoTitle": "Westminster Abbey",
    "audio": {
     "id": "abadia-de-westminster"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   },
   {
    "id": "catedral-de-san-pablo",
@@ -605,7 +616,10 @@
    "photoTitle": "St Paul's Cathedral",
    "audio": {
     "id": "catedral-de-san-pablo"
-   }
+   },
+   "tags": [
+    "baroque"
+   ]
   }
  ]
 }

@@ -299,7 +299,11 @@
    "photoTitle": "Cologne Cathedral",
    "audio": {
     "id": "catedral-de-colonia"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   },
   {
    "id": "iglesia-de-gran-san-martin",
@@ -378,7 +382,10 @@
    "by": "manual",
    "audio": {
     "id": "iglesia-de-gran-san-martin"
-   }
+   },
+   "tags": [
+    "medieval"
+   ]
   },
   {
    "id": "puente-hohenzollern",
@@ -457,7 +464,10 @@
    "by": "manual",
    "audio": {
     "id": "puente-hohenzollern"
-   }
+   },
+   "tags": [
+    "bridges"
+   ]
   },
   {
    "id": "ayuntamiento-de-colonia",
