@@ -435,7 +435,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/amsterdam/canales-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_%28NL%29%2C_Herengracht_--_2015_--_7174.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/amsterdam/canales-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Colours_of_Amsterdam_%288654556257%29.jpg",
+     "artist": "Lies Thru a Lens ",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
