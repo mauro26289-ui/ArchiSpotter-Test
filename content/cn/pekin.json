@@ -209,7 +209,10 @@
    "tags": [
     "unesco",
     "palaces"
-   ]
+   ],
+   "audio": {
+    "id": "ciudad-prohibida"
+   }
   },
   {
    "id": "templo-de-los-lamas",
@@ -294,7 +297,10 @@
    ],
    "tags": [
     "temples"
-   ]
+   ],
+   "audio": {
+    "id": "templo-de-los-lamas"
+   }
   },
   {
    "id": "templo-del-cielo",
@@ -381,7 +387,10 @@
    "tags": [
     "unesco",
     "temples"
-   ]
+   ],
+   "audio": {
+    "id": "templo-del-cielo"
+   }
   },
   {
    "id": "palacio-de-verano",
@@ -468,7 +477,10 @@
    "tags": [
     "unesco",
     "palaces"
-   ]
+   ],
+   "audio": {
+    "id": "palacio-de-verano"
+   }
   }
  ],
  "foodBy": "manual",
