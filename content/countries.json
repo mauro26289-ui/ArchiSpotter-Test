@@ -377,7 +377,8 @@
     "it": "Da costa a costa, gli Stati Uniti riuniscono immensi parchi naturali, città costruite da immigrati di tutto il mondo e la culla del grattacielo moderno. New York, la porta d'ingresso di milioni di nuovi arrivati, è la sua città più grande e più visitata."
    },
    "cities": [
-    "us/nueva-york"
+    "us/nueva-york",
+    "us/los-angeles"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/us.webp",
