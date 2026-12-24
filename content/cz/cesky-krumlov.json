@@ -360,6 +360,24 @@
    "tags": [
     "unesco",
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/cesky-krumlov/plaza-svornosti-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov%2C_n%C3%A1m%C4%9Bst%C3%AD_Svornosti_radnice.jpg",
+     "artist": "VitVit",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/cesky-krumlov/plaza-svornosti-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cesky_Krumlov_square.jpg",
+     "artist": "Olavfin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
