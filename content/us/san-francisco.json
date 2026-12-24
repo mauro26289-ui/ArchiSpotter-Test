@@ -162,7 +162,25 @@
     ]
    },
    "visitMinutes": 90,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/san-francisco/puente-golden-gate-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge_BakerBeach_MC.jpg",
+     "artist": "Christian Mehlführer, User:Chmehl",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/san-francisco/puente-golden-gate-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+     "artist": "Frank Schulenburg",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "alcatraz",
