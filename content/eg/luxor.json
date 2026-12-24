@@ -363,6 +363,24 @@
    "tags": [
     "unesco",
     "egyptians"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/luxor/templo-de-hatshepsut-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_13.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/luxor/templo-de-hatshepsut-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Deir_el-Bahari_01.jpg",
+     "artist": "Olaf Tausch",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
