@@ -234,7 +234,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/los-angeles/walt-disney-concert-hall-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall%2C_Los_Angeles_%285592139283%29.jpg",
+     "artist": "Pedro Szekely from Los Angeles, USA",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/los-angeles/walt-disney-concert-hall-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall_Across_Grand.jpg",
+     "artist": "Arturoramos",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "union-station",
