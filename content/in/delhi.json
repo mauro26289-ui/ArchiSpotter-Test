@@ -63,7 +63,32 @@
     "Una famiglia di spuntini di strada salati, aciduli e piccanti, con pasta croccante, patate, ceci, yogurt e salse di tamarindo e menta. La Vecchia Delhi è famosa per questi."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/delhi/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg",
+    "author": "stu_spivack",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/delhi/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Chole_Bhature-Noida-UP-SP002.jpg",
+    "author": "Sutapa Pal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/delhi/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Delhi_Chaat_with_saunth_chutney.jpg",
+    "author": "erin from Evanston",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Butter_chicken"
