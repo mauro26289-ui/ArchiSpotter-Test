@@ -350,6 +350,24 @@
    "by": "manual",
    "tags": [
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/cordoba/iglesia-de-los-capuchinos-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Los_Capuchinos.jpg",
+     "artist": "Eremisua",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/cordoba/iglesia-de-los-capuchinos-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Detalle_de_Iglesia_los_Capuchinos.jpg",
+     "artist": "Alelazca",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
