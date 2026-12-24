@@ -334,6 +334,24 @@
    "tags": [
     "unesco",
     "museums"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/salzburgo/casa-natal-de-mozart-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Mozarts_Geburtshaus_%28491287288%29.jpg",
+     "artist": "edwin.11",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/salzburgo/casa-natal-de-mozart-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Mozarts_Geburtshaus-msu-2024-4273-.jpg",
+     "artist": "Matthias Süßen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
