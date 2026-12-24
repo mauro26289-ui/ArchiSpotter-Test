@@ -244,7 +244,25 @@
     ]
    },
    "visitMinutes": 20,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/melbourne/estacion-de-flinders-street-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Lascar_Flinders_Street_Station_%284469020224%29.jpg",
+     "artist": "Jorge Láscar from Australia",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/melbourne/estacion-de-flinders-street-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Flinders_Street_Clocks_%286059702351%29.jpg",
+     "artist": "Rexness",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "plaza-de-la-federacion",
