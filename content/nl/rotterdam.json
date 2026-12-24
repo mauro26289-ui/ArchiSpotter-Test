@@ -351,5 +351,12 @@
     "modern"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/roterdam.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Rotterdam%2C_de_Erasmusbrug_vanaf_de_Holland-Amerikakade_IMG_1164_2022-04-17_19.32.jpg",
+  "artist": "Michielverbeek",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }
