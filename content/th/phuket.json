@@ -408,7 +408,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/phuket/cabo-promthep-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Promthep_Cape_-_panoramio_%282%29.jpg",
+     "artist": "Mikhail Deynekin",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/phuket/cabo-promthep-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Laem_Phromthep_in_Phuket_%285733622568%29.jpg",
+     "artist": "edwin.11",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
