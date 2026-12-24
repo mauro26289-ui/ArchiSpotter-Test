@@ -610,6 +610,22 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "in",
+   "names": {
+    "es": "India",
+    "en": "India",
+    "it": "India"
+   },
+   "intro": {
+    "es": "Un subcontinente de más de mil cuatrocientos millones de habitantes, con decenas de lenguas, religiones y tradiciones. Desde los palacios y mausoleos de los emperadores mogoles hasta los templos hindúes, el Himalaya y las playas tropicales, la India es uno de los países más diversos e intensos del mundo, cuna del hinduismo, el budismo, el jainismo y el sijismo.",
+    "en": "A subcontinent of more than one billion four hundred million people, with dozens of languages, religions and traditions. From the palaces and mausoleums of the Mughal emperors to Hindu temples, the Himalayas and tropical beaches, India is one of the most diverse and intense countries in the world, the birthplace of Hinduism, Buddhism, Jainism and Sikhism.",
+    "it": "Un subcontinente di oltre un miliardo e quattrocento milioni di abitanti, con decine di lingue, religioni e tradizioni. Dai palazzi e mausolei degli imperatori moghul ai templi indù, dall'Himalaya alle spiagge tropicali, l'India è uno dei paesi più vari e intensi del mondo, culla dell'induismo, del buddismo, del giainismo e del sikhismo."
+   },
+   "cities": [
+    "in/delhi"
+   ]
   }
  ],
  "listOrder": [
@@ -637,6 +653,7 @@
   "cn",
   "nl",
   "au",
-  "th"
+  "th",
+  "in"
  ]
 }
