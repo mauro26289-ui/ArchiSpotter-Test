@@ -430,7 +430,11 @@
    },
    "audio": {
     "id": "partenon"
-   }
+   },
+   "tags": [
+    "unesco",
+    "greeks"
+   ]
   },
   {
    "id": "erecteion",
@@ -523,7 +527,11 @@
    ],
    "audio": {
     "id": "erecteion"
-   }
+   },
+   "tags": [
+    "unesco",
+    "greeks"
+   ]
   },
   {
    "id": "templo-de-zeus-olimpico",
@@ -654,7 +662,10 @@
    },
    "audio": {
     "id": "templo-de-zeus-olimpico"
-   }
+   },
+   "tags": [
+    "greeks"
+   ]
   },
   {
    "id": "odeon-de-herodes-atico",
@@ -748,7 +759,10 @@
    "photoTitle": "Odeon of Herodes Atticus",
    "audio": {
     "id": "odeon-de-herodes-atico"
-   }
+   },
+   "tags": [
+    "romans"
+   ]
   },
   {
    "id": "arco-de-adriano",
@@ -830,7 +844,10 @@
    "by": "manual",
    "audio": {
     "id": "arco-de-adriano"
-   }
+   },
+   "tags": [
+    "romans"
+   ]
   },
   {
    "id": "teatro-de-dioniso",
@@ -917,7 +934,10 @@
    "by": "manual",
    "audio": {
     "id": "teatro-de-dioniso"
-   }
+   },
+   "tags": [
+    "greeks"
+   ]
   },
   {
    "id": "agora-antigua",
@@ -999,7 +1019,10 @@
    "by": "manual",
    "audio": {
     "id": "agora-antigua"
-   }
+   },
+   "tags": [
+    "greeks"
+   ]
   },
   {
    "id": "torre-de-los-vientos",
@@ -1081,7 +1104,10 @@
    "by": "manual",
    "audio": {
     "id": "torre-de-los-vientos"
-   }
+   },
+   "tags": [
+    "greeks"
+   ]
   },
   {
    "id": "biblioteca-de-adriano",
@@ -1163,7 +1189,10 @@
    "by": "manual",
    "audio": {
     "id": "biblioteca-de-adriano"
-   }
+   },
+   "tags": [
+    "romans"
+   ]
   }
  ]
 }

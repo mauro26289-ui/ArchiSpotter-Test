@@ -19,6 +19,13 @@ const full = (o, where, what) => { if (!o || LANGS.some(l => typeof o[l] !== 'st
 const km = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) * r / 2), y = (b[0] - a[0]) * r; return Math.hypot(x, y) * 6371; };
 
 // 1. rules
+const themeIds = new Set();
+for (const t of content.themes || []) {
+  if (!/^[a-z]+$/.test(t.id || '') || themeIds.has(t.id)) bad('themes.json', `bad or repeated id ${t.id}`);
+  themeIds.add(t.id); full(t.names, 'themes.json ' + t.id, 'theme name');
+  if (!Array.isArray(t.words) || !t.words.length) bad('themes.json ' + t.id, 'needs search words');
+}
+for (const r of content.routes) for (const t of r.themes || []) if (!themeIds.has(t)) bad('routes.json ' + r.id, `theme "${t}" is not in themes.json`);
 const listed = new Set(content.countries.countries.flatMap(c => c.cities));
 const cityIds = new Set(), codes = new Set();
 for (const country of content.countries.countries) {
@@ -50,6 +57,10 @@ for (const c of content.cities) {
     if (m.editorial) { full(m.editorial.history, where, 'history'); full(m.editorial.curiosity, where, 'curiosity'); }
     else bad(where, 'no texts (editorial)');
     for (const p of m.photos || []) if (!p.url) bad(where, 'photo without url');
+    if (m.tags !== undefined) {
+      if (!Array.isArray(m.tags) || !m.tags.length) bad(where, 'tags must be a list of themes');
+      else for (const t of m.tags) if (!themeIds.has(t)) bad(where, `tag "${t}" is not in themes.json`);
+    }
     for (const p of m.ownPhotos || []) if (!/^\.\/assets\/images\/monuments\/own\/[a-z0-9-]+\.webp$/.test(p.url || '') || !Number.isInteger(p.at)) bad(where, 'own photo needs its file and position (at)');
   }
 }
@@ -71,7 +82,7 @@ spanishTexts(content.routes, 'routes.json', false);
 const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, 'assets/js/content.js'), 'utf8'), sandbox);
-try { sandbox.DimmiContentAdapter.toLegacy(content.countries, content.cities, content.routes); } catch (e) { bad('content', e.message); }
+try { sandbox.DimmiContentAdapter.toLegacy(content.countries, content.cities, content.routes, content.themes); } catch (e) { bad('content', e.message); }
 
 // 3. the bundle
 const wanted = files(content), dataDir = path.join(root, 'assets/data');

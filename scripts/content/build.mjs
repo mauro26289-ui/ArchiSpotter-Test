@@ -1,5 +1,5 @@
 /* Bundles content/ (one file per city) into what the app loads:
-   - preview/assets/data/content.js: window.DimmiContent = {countries, cities, routes}, everything the lists, map,
+   - preview/assets/data/content.js: window.DimmiContent = {countries, cities, routes, themes}, everything the lists, map,
      search, planner and food guide need. Each city carries `details`, the version of its details file.
    - preview/assets/data/cities/<cc>-<city>.js: the long texts of one city (city guide; history and practical
      information of each monument), loaded when the city or one of its monuments is opened, kept by the phone
@@ -42,7 +42,7 @@ export function files(content) {
     light.details = version(text);
     cities.push(light);
   }
-  out['content.js'] = 'window.DimmiContent=' + JSON.stringify({countries: content.countries, cities, routes: content.routes}) + ';\n';
+  out['content.js'] = 'window.DimmiContent=' + JSON.stringify({countries: content.countries, cities, routes: content.routes, themes: content.themes || []}) + ';\n';
   return out;
 }
 

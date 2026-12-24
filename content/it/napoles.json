@@ -93,7 +93,11 @@
    "visitMinutes": 45,
    "audio": {
     "id": "castillo-del-huevo"
-   }
+   },
+   "tags": [
+    "medieval",
+    "castles"
+   ]
   },
   {
    "id": "palacio-real-de-napoles",
@@ -181,7 +185,11 @@
    "visitMinutes": 90,
    "audio": {
     "id": "palacio-real-de-napoles"
-   }
+   },
+   "tags": [
+    "baroque",
+    "palaces"
+   ]
   },
   {
    "id": "teatro-de-san-carlos",
@@ -357,7 +365,11 @@
    "visitMinutes": 60,
    "audio": {
     "id": "castillo-nuevo"
-   }
+   },
+   "tags": [
+    "medieval",
+    "castles"
+   ]
   },
   {
    "id": "largo-maradona",

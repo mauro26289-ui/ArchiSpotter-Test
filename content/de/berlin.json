@@ -505,7 +505,10 @@
    "photoTitle": "Reichstag building",
    "audio": {
     "id": "edificio-del-reichstag"
-   }
+   },
+   "tags": [
+    "modern"
+   ]
   },
   {
    "id": "memorial-del-holocausto",
@@ -598,7 +601,10 @@
    "photoTitle": "Memorial to the Murdered Jews of Europe",
    "audio": {
     "id": "memorial-del-holocausto"
-   }
+   },
+   "tags": [
+    "modern"
+   ]
   }
  ],
  "foodBy": "city-bot"

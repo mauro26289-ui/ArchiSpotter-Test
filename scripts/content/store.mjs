@@ -13,19 +13,21 @@ export function save(file, data) {
   fs.writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
 }
 
-/** Reads content/: {countries, cities (sorted by id), routes}. */
+/** Reads content/: {countries, cities (sorted by id), routes, themes}. */
 export function read(dir) {
   const cities = [];
   for (const cc of fs.readdirSync(dir).filter(f => fs.statSync(path.join(dir, f)).isDirectory()).sort())
     for (const f of fs.readdirSync(path.join(dir, cc)).filter(f => f.endsWith('.json')).sort())
       cities.push(JSON.parse(fs.readFileSync(path.join(dir, cc, f), 'utf8')));
   return {countries: JSON.parse(fs.readFileSync(path.join(dir, 'countries.json'), 'utf8')), cities,
-    routes: JSON.parse(fs.readFileSync(path.join(dir, 'routes.json'), 'utf8'))};
+    routes: JSON.parse(fs.readFileSync(path.join(dir, 'routes.json'), 'utf8')),
+    themes: fs.existsSync(path.join(dir, 'themes.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'themes.json'), 'utf8')) : []};
 }
 
 /** Writes every file of content/ (files of cities no longer in `content` are left alone). */
 export function write(dir, content) {
   save(path.join(dir, 'countries.json'), content.countries);
   save(path.join(dir, 'routes.json'), content.routes);
+  if (content.themes) save(path.join(dir, 'themes.json'), content.themes);
   for (const c of content.cities) save(path.join(dir, c.id + '.json'), c);
 }

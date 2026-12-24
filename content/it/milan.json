@@ -356,7 +356,10 @@
    "photoTitle": "Milan Cathedral",
    "audio": {
     "id": "milan-cathedral"
-   }
+   },
+   "tags": [
+    "medieval"
+   ]
   },
   {
    "id": "castillo-sforzesco",
@@ -450,7 +453,11 @@
    "by": "manual",
    "audio": {
     "id": "castillo-sforzesco"
-   }
+   },
+   "tags": [
+    "renaissance",
+    "castles"
+   ]
   },
   {
    "id": "galeria-vittorio-emanuele-ii",
@@ -617,7 +624,11 @@
    "by": "manual",
    "audio": {
     "id": "santa-maria-delle-grazie"
-   }
+   },
+   "tags": [
+    "unesco",
+    "renaissance"
+   ]
   }
  ],
  "foodBy": "manual"

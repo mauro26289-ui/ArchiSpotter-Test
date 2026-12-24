@@ -316,7 +316,11 @@
    ],
    "audio": {
     "id": "chillon-castle"
-   }
+   },
+   "tags": [
+    "medieval",
+    "castles"
+   ]
   }
  ],
  "foodBy": "manual"

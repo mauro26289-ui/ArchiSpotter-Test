@@ -380,7 +380,10 @@
    "photoTitle": "Eiffel Tower",
    "audio": {
     "id": "torre-eiffel"
-   }
+   },
+   "tags": [
+    "unesco"
+   ]
   },
   {
    "id": "arco-del-triunfo",
@@ -563,7 +566,11 @@
    "photoTitle": "Notre-Dame de Paris",
    "audio": {
     "id": "catedral-de-notre-dame"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   },
   {
    "id": "basilica-del-sacre-c-ur",
@@ -733,7 +740,11 @@
    "photoTitle": "Louvre",
    "audio": {
     "id": "museo-del-louvre"
-   }
+   },
+   "tags": [
+    "unesco",
+    "museums"
+   ]
   }
  ]
 }

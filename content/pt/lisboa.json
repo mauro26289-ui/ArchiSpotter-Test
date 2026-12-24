@@ -334,7 +334,11 @@
    "photoTitle": "Belém Tower",
    "audio": {
     "id": "torre-de-belem"
-   }
+   },
+   "tags": [
+    "unesco",
+    "castles"
+   ]
   },
   {
    "id": "monasterio-de-los-jeronimos",
@@ -427,7 +431,10 @@
    "photoTitle": "Jerónimos Monastery",
    "audio": {
     "id": "monasterio-de-los-jeronimos"
-   }
+   },
+   "tags": [
+    "unesco"
+   ]
   },
   {
    "id": "castillo-de-san-jorge",
@@ -515,7 +522,11 @@
    "photoTitle": "São Jorge Castle",
    "audio": {
     "id": "castillo-de-san-jorge"
-   }
+   },
+   "tags": [
+    "medieval",
+    "castles"
+   ]
   },
   {
    "id": "elevador-de-santa-justa",

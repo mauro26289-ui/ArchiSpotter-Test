@@ -323,7 +323,10 @@
    "by": "city-bot",
    "audio": {
     "id": "parlamento-de-budapest"
-   }
+   },
+   "tags": [
+    "unesco"
+   ]
   },
   {
    "id": "castillo-de-buda",
@@ -414,7 +417,12 @@
    "by": "city-bot",
    "audio": {
     "id": "castillo-de-buda"
-   }
+   },
+   "tags": [
+    "unesco",
+    "palaces",
+    "castles"
+   ]
   },
   {
    "id": "bastion-de-los-pescadores",
@@ -512,7 +520,10 @@
    "by": "city-bot",
    "audio": {
     "id": "bastion-de-los-pescadores"
-   }
+   },
+   "tags": [
+    "unesco"
+   ]
   },
   {
    "id": "iglesia-de-matias",
@@ -596,7 +607,11 @@
    "by": "city-bot",
    "audio": {
     "id": "iglesia-de-matias"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   },
   {
    "id": "puente-de-las-cadenas-szechenyi",
@@ -685,7 +700,11 @@
    "by": "city-bot",
    "audio": {
     "id": "puente-de-las-cadenas-szechenyi"
-   }
+   },
+   "tags": [
+    "unesco",
+    "bridges"
+   ]
   }
  ],
  "guideBy": "city-bot",

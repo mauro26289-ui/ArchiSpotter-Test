@@ -297,11 +297,17 @@ await expect('Dish from the search', {tab: 'travel', food: 2});
 if (!(await page.evaluate(() => [...document.querySelectorAll('#travel-preview .food-dish')].some(c => c.textContent.includes('Carbonara'))))) errors.push('The dish page does not show Carbonara');
 await tap('[data-tab="explore"]');
 found = await searchFor('griegos');
-if (found[0]?.title !== 'Rutas y civilizaciones' || !found[0].items.includes('Griegos')) errors.push(`Search for griegos starts with ${JSON.stringify(found[0])}`);
+if (found[0]?.title !== 'Rutas y temas' || !found[0].items.includes('Griegos')) errors.push(`Search for griegos starts with ${JSON.stringify(found[0])}`);
 if (!found.some(g => g.items.includes('Partenón'))) errors.push('Search for griegos does not list the Parthenon');
 await tap('#travel-search-results .search-theme');
-const themed = await page.evaluate(() => ({theme: document.querySelector('.routes-theme[aria-pressed="true"]')?.textContent, cards: document.querySelectorAll('.route-card').length}));
-if (themed.theme !== 'Griegos' || !themed.cards) errors.push(`Theme from the search: ${JSON.stringify(themed)}`);
+await pause(400);
+const themed = await page.evaluate(() => ({map: !document.getElementById('view-map').hidden, theme: document.querySelector('#map-themes [aria-pressed="true"]')?.textContent,
+  pins: document.querySelectorAll('#archi-map .leaflet-marker-icon').length, status: document.getElementById('map-status').textContent}));
+if (!themed.map || themed.theme !== 'Griegos' || themed.pins !== 11) errors.push(`Theme from the search: ${JSON.stringify(themed)}`);
+// "Todos" shows every monument on the map again
+await tap('#map-themes .map-theme');
+const all = await page.evaluate(() => document.querySelectorAll('#archi-map .leaflet-marker-icon').length);
+if (all < 150) errors.push(`"Todos" on the map leaves ${all} monuments`);
 await tap('[data-tab="explore"]');
 found = await searchFor('colosseum');
 await tap('#travel-search-results .search-monument');

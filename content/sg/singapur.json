@@ -209,7 +209,10 @@
    ],
    "audio": {
     "id": "marina-bay-sands"
-   }
+   },
+   "tags": [
+    "modern"
+   ]
   },
   {
    "id": "gardens-by-the-bay",
@@ -294,7 +297,10 @@
    ],
    "audio": {
     "id": "gardens-by-the-bay"
-   }
+   },
+   "tags": [
+    "modern"
+   ]
   },
   {
    "id": "templo-del-diente-de-buda",
@@ -379,7 +385,10 @@
    ],
    "audio": {
     "id": "templo-del-diente-de-buda"
-   }
+   },
+   "tags": [
+    "temples"
+   ]
   },
   {
    "id": "hotel-raffles",

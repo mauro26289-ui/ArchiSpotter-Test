@@ -66,3 +66,11 @@ Los textos en español tutean: `check.mjs` falla si encuentra voseo.
 Las fotos guardadas en la app (`preview/assets/photos`, `preview/assets/images`) no pasan de 1600 px ni de
 450 KB (700 KB en WebP). Para achicar las que se agreguen: `python3 scripts/optimize-photos.py`, que las pasa a
 WebP sin metadatos y actualiza las referencias. La auditoría falla si queda alguna más pesada.
+
+## Temas
+
+`themes.json` lista los temas (UNESCO, Romanos, Castillos y fortalezas…): id, nombre en es/en/it y las palabras con
+las que el buscador los encuentra. Cada monumento lleva sus temas en `tags` (`["unesco", "romans"]`) y cada ruta en
+`themes`. Tocar un tema (en el buscador, en el mapa o en la ficha de un monumento) deja en el mapa solo sus
+monumentos. Solo se marca UNESCO cuando el monumento está dentro de un sitio inscrito. `check.mjs` falla si un
+monumento o una ruta usa un tema que no está en `themes.json`.

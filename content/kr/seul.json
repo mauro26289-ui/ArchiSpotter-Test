@@ -227,7 +227,10 @@
    ],
    "audio": {
     "id": "gyeongbokgung"
-   }
+   },
+   "tags": [
+    "palaces"
+   ]
   },
   {
    "id": "changdeokgung",
@@ -313,7 +316,11 @@
    ],
    "audio": {
     "id": "changdeokgung"
-   }
+   },
+   "tags": [
+    "unesco",
+    "palaces"
+   ]
   },
   {
    "id": "bukchon-hanok",
@@ -483,7 +490,10 @@
    ],
    "audio": {
     "id": "n-seoul-tower"
-   }
+   },
+   "tags": [
+    "modern"
+   ]
   }
  ],
  "foodBy": "manual",

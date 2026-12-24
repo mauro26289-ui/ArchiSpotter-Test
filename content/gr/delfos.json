@@ -246,7 +246,11 @@
    "photoTitle": "Temple of Apollo (Delphi)",
    "audio": {
     "id": "templo-de-apolo"
-   }
+   },
+   "tags": [
+    "unesco",
+    "greeks"
+   ]
   },
   {
    "id": "teatro-de-delfos",
@@ -332,7 +336,11 @@
    "by": "manual",
    "audio": {
     "id": "teatro-de-delfos"
-   }
+   },
+   "tags": [
+    "unesco",
+    "greeks"
+   ]
   },
   {
    "id": "tesoro-de-los-atenienses",
@@ -413,7 +421,11 @@
    "by": "manual",
    "audio": {
     "id": "tesoro-de-los-atenienses"
-   }
+   },
+   "tags": [
+    "unesco",
+    "greeks"
+   ]
   },
   {
    "id": "tholos-de-atenea-pronaia",
@@ -499,7 +511,11 @@
    "by": "manual",
    "audio": {
     "id": "tholos-de-atenea-pronaia"
-   }
+   },
+   "tags": [
+    "unesco",
+    "greeks"
+   ]
   }
  ],
  "foodBy": "manual"

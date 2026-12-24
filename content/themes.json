@@ -1,0 +1,336 @@
+[
+ {
+  "id": "unesco",
+  "names": {
+   "es": "UNESCO",
+   "en": "UNESCO",
+   "it": "UNESCO"
+  },
+  "words": [
+   "unesco",
+   "patrimonio mundial",
+   "patrimonio de la humanidad",
+   "world heritage",
+   "patrimonio mondiale",
+   "patrimonio dell umanita"
+  ]
+ },
+ {
+  "id": "romans",
+  "names": {
+   "es": "Romanos",
+   "en": "Romans",
+   "it": "Romani"
+  },
+  "words": [
+   "romano",
+   "romana",
+   "romanos",
+   "romanas",
+   "roman",
+   "romans",
+   "romani",
+   "imperio romano",
+   "roman empire",
+   "impero romano",
+   "antigua roma",
+   "ancient rome",
+   "roma antica"
+  ]
+ },
+ {
+  "id": "greeks",
+  "names": {
+   "es": "Griegos",
+   "en": "Greeks",
+   "it": "Greci"
+  },
+  "words": [
+   "griego",
+   "griega",
+   "griegos",
+   "griegas",
+   "grecia antigua",
+   "greek",
+   "greeks",
+   "greco",
+   "greci",
+   "antica grecia",
+   "ancient greece",
+   "helenistico",
+   "hellenistic",
+   "ellenistico"
+  ]
+ },
+ {
+  "id": "egyptians",
+  "names": {
+   "es": "Antiguo Egipto",
+   "en": "Ancient Egypt",
+   "it": "Antico Egitto"
+  },
+  "words": [
+   "egipcio",
+   "egipcia",
+   "egipcios",
+   "antiguo egipto",
+   "faraon",
+   "faraones",
+   "piramide",
+   "piramides",
+   "egyptian",
+   "ancient egypt",
+   "pharaoh",
+   "pyramid",
+   "pyramids",
+   "egizio",
+   "egizi",
+   "antico egitto",
+   "faraone",
+   "piramide"
+  ]
+ },
+ {
+  "id": "byzantine",
+  "names": {
+   "es": "Bizantinos",
+   "en": "Byzantine",
+   "it": "Bizantini"
+  },
+  "words": [
+   "bizantino",
+   "bizantina",
+   "bizantinos",
+   "byzantine",
+   "byzantium",
+   "bizantini",
+   "bisanzio",
+   "bizancio"
+  ]
+ },
+ {
+  "id": "medieval",
+  "names": {
+   "es": "Edad Media",
+   "en": "Middle Ages",
+   "it": "Medioevo"
+  },
+  "words": [
+   "edad media",
+   "medieval",
+   "medievales",
+   "middle ages",
+   "medioevo",
+   "medievale",
+   "gotico",
+   "gothic",
+   "romanico",
+   "romanesque"
+  ]
+ },
+ {
+  "id": "renaissance",
+  "names": {
+   "es": "Renacimiento",
+   "en": "Renaissance",
+   "it": "Rinascimento"
+  },
+  "words": [
+   "renacimiento",
+   "renacentista",
+   "renaissance",
+   "rinascimento",
+   "rinascimentale"
+  ]
+ },
+ {
+  "id": "baroque",
+  "names": {
+   "es": "Barroco",
+   "en": "Baroque",
+   "it": "Barocco"
+  },
+  "words": [
+   "barroco",
+   "barroca",
+   "baroque",
+   "barocco",
+   "barocca",
+   "rococo"
+  ]
+ },
+ {
+  "id": "islamic",
+  "names": {
+   "es": "Arte islámico",
+   "en": "Islamic art",
+   "it": "Arte islamica"
+  },
+  "words": [
+   "islamico",
+   "islamica",
+   "islam",
+   "mezquita",
+   "mezquitas",
+   "nazari",
+   "mogol",
+   "otomano",
+   "islamic",
+   "mosque",
+   "mosques",
+   "mughal",
+   "ottoman",
+   "moschea",
+   "moschee",
+   "ottomano",
+   "moresco",
+   "morisco"
+  ]
+ },
+ {
+  "id": "temples",
+  "names": {
+   "es": "Templos de Asia",
+   "en": "Asian temples",
+   "it": "Templi asiatici"
+  },
+  "words": [
+   "templo",
+   "templos",
+   "budista",
+   "budismo",
+   "buda",
+   "santuario",
+   "sintoista",
+   "temple",
+   "temples",
+   "buddhist",
+   "buddha",
+   "shrine",
+   "shinto",
+   "tempio",
+   "templi",
+   "buddista",
+   "pagoda",
+   "pagodas",
+   "wat"
+  ]
+ },
+ {
+  "id": "artnouveau",
+  "names": {
+   "es": "Modernismo",
+   "en": "Art Nouveau",
+   "it": "Art Nouveau"
+  },
+  "words": [
+   "modernismo",
+   "modernista",
+   "gaudi",
+   "art nouveau",
+   "liberty",
+   "jugendstil"
+  ]
+ },
+ {
+  "id": "modern",
+  "names": {
+   "es": "Arquitectura moderna",
+   "en": "Modern architecture",
+   "it": "Architettura moderna"
+  },
+  "words": [
+   "moderno",
+   "moderna",
+   "contemporaneo",
+   "contemporanea",
+   "rascacielos",
+   "modern",
+   "contemporary",
+   "skyscraper",
+   "skyscrapers",
+   "grattacielo",
+   "grattacieli",
+   "contemporanea"
+  ]
+ },
+ {
+  "id": "palaces",
+  "names": {
+   "es": "Palacios",
+   "en": "Palaces",
+   "it": "Palazzi"
+  },
+  "words": [
+   "palacio",
+   "palacios",
+   "palacio real",
+   "palace",
+   "palaces",
+   "royal palace",
+   "palazzo",
+   "palazzi",
+   "palazzo reale",
+   "reggia"
+  ]
+ },
+ {
+  "id": "castles",
+  "names": {
+   "es": "Castillos y fortalezas",
+   "en": "Castles and forts",
+   "it": "Castelli e fortezze"
+  },
+  "words": [
+   "castillo",
+   "castillos",
+   "fortaleza",
+   "fortalezas",
+   "fuerte",
+   "muralla",
+   "castle",
+   "castles",
+   "fortress",
+   "fort",
+   "fortification",
+   "castello",
+   "castelli",
+   "fortezza",
+   "fortezze",
+   "mura"
+  ]
+ },
+ {
+  "id": "bridges",
+  "names": {
+   "es": "Puentes",
+   "en": "Bridges",
+   "it": "Ponti"
+  },
+  "words": [
+   "puente",
+   "puentes",
+   "bridge",
+   "bridges",
+   "ponte",
+   "ponti"
+  ]
+ },
+ {
+  "id": "museums",
+  "names": {
+   "es": "Museos",
+   "en": "Museums",
+   "it": "Musei"
+  },
+  "words": [
+   "museo",
+   "museos",
+   "museum",
+   "museums",
+   "musei",
+   "galeria de arte",
+   "art gallery"
+  ]
+ }
+]

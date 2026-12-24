@@ -293,7 +293,11 @@
    "photoTitle": "Dom Luís I Bridge",
    "audio": {
     "id": "puente-don-luis-i"
-   }
+   },
+   "tags": [
+    "unesco",
+    "bridges"
+   ]
   },
   {
    "id": "torre-de-los-clerigos",
@@ -374,7 +378,11 @@
    "by": "manual",
    "audio": {
     "id": "torre-de-los-clerigos"
-   }
+   },
+   "tags": [
+    "unesco",
+    "baroque"
+   ]
   },
   {
    "id": "catedral-de-oporto",
@@ -460,7 +468,11 @@
    "by": "manual",
    "audio": {
     "id": "catedral-de-oporto"
-   }
+   },
+   "tags": [
+    "unesco",
+    "medieval"
+   ]
   },
   {
    "id": "estacion-de-sao-bento",
