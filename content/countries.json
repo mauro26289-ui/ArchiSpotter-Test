@@ -574,7 +574,8 @@
     "it": "Un paese grande come un continente, con deserti rossi, foreste pluviali, la Grande barriera corallina e migliaia di chilometri di spiagge. I suoi popoli aborigeni hanno una delle culture viventi più antiche del mondo, e oggi la maggior parte degli abitanti vive in grandi città costiere, moderne e multiculturali, come Sydney e Melbourne."
    },
    "cities": [
-    "au/sidney"
+    "au/sidney",
+    "au/melbourne"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/au.webp",
