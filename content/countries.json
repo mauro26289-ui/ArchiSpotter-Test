@@ -599,7 +599,8 @@
     "it": "Il regno di Thailandia, nel cuore del Sud-est asiatico, è l'unico paese della regione mai colonizzato da una potenza europea. Templi buddisti dorati, rovine di antiche capitali, giungle, isole dalle acque turchesi e una delle cucine più famose del mondo ne hanno fatto una delle mete più visitate dell'Asia."
    },
    "cities": [
-    "th/bangkok"
+    "th/bangkok",
+    "th/phuket"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/th.webp",
