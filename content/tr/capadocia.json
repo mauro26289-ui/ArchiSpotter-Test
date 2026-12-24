@@ -158,6 +158,24 @@
    "tags": [
     "unesco",
     "byzantine"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/capadocia/museo-al-aire-libre-de-goreme-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6reme_Open_Air_Museum_01.jpg",
+     "artist": "Bernard Gagnon",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/capadocia/museo-al-aire-libre-de-goreme-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6reme_OpenAir_Museum_Dunkle_Kirche_2_11_2004.jpg",
+     "artist": "Grizurgbg at German Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
