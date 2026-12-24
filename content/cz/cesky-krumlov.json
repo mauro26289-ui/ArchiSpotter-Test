@@ -187,6 +187,24 @@
     "unesco",
     "bridges",
     "baroque"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/cesky-krumlov/puente-de-la-capa-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov%2C_Pl%C3%A1%C5%A1%C5%A5ov%C3%BD_most_%281%29.jpg",
+     "artist": "Palickap",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/cesky-krumlov/puente-de-la-capa-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov_-_Hradn%C3%AD_-_View_North_%26_Up_on_Pl%C3%A1%C5%A1%C5%A5ov%C3%BD_most_-_Cloak_Bridge_-_Mantelbr%C3%BCcke_1777.jpg",
+     "artist": "Txllxt TxllxT",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
