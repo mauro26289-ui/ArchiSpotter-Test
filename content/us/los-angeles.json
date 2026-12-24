@@ -347,5 +347,12 @@
    "by": "manual"
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/los-angeles.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Hollywood_Sign%2C_Santa_Monica_Mountains7.jpg",
+  "artist": "dconvertini",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ }
 }
