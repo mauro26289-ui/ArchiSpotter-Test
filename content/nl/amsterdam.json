@@ -162,7 +162,25 @@
     ]
    },
    "visitMinutes": 180,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/amsterdam/rijksmuseum-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:North_facade_of_the_Rijksmuseum_Amsterdam_%284%29.jpg",
+     "artist": "Vasyatka1",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/amsterdam/rijksmuseum-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Nightwatch_Hall_in_Rijksmuseum_Amsterdam_%2802%29.jpg",
+     "artist": "Vasyatka1",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "casa-de-ana-frank",
