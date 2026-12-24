@@ -306,7 +306,8 @@
     "it": "Tra Europa e Asia, la Turchia fu il centro di due imperi: quello bizantino e quello ottomano. Istanbul conserva le tracce di entrambi, dalle cupole di Santa Sofia ai minareti delle sue moschee e al viavai dei traghetti sul Bosforo."
    },
    "cities": [
-    "tr/estambul"
+    "tr/estambul",
+    "tr/capadocia"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/tr.webp",
