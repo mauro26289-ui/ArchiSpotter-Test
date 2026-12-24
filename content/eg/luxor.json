@@ -187,6 +187,24 @@
    "tags": [
     "unesco",
     "egyptians"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/luxor/templo-de-luxor-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Templo_de_Luxor%2C_Luxor%2C_Egipto%2C_2022-04-01%2C_DD_02.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/luxor/templo-de-luxor-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_remaining_obelisk_and_the_two_25m._statues_of_Ramses_II_-_The_entrance_pylon_-_Luxor_Temple_%2814259635932%29.jpg",
+     "artist": "Jorge Láscar from Melbourne, Australia",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
