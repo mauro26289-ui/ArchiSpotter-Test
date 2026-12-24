@@ -326,7 +326,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/bangkok/wat-arun-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wat_Arun_20240913.jpg",
+     "artist": "Suicasmo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/bangkok/wat-arun-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wat_Arun._Northwestern_prang._Yakshas._2016-10-10_14-43-01.jpg",
+     "artist": "Shesmax",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "casa-de-jim-thompson",
