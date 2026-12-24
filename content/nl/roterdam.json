@@ -147,6 +147,24 @@
    "by": "manual",
    "tags": [
     "modern"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roterdam/casas-cubo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:1503_Kubuswoningen%2C_Rotterdam_019.jpg",
+     "artist": "Jan Geerling",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roterdam/casas-cubo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:01_Rotterdam_-_Kubushaus.jpg",
+     "artist": "W. Bulach",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
