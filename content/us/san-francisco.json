@@ -63,7 +63,32 @@
     "Zuppa di pesce e frutti di mare con pomodoro e vino, creata da pescatori italiani nel quartiere di North Beach."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/san-francisco/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Sourdough_Bread_Bowl_%2B_Clam_Chowder_Soup_%285838235665%29.jpg",
+    "author": "Prayitno / Thank you for (12 millions +) view from Los Angeles, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/san-francisco/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Mission_burrito_and_totopos_at_El_Farolito.jpg",
+    "author": "BaduFerreira",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/san-francisco/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Cioppino_at_Tadich_Grill%2C_San_Francisco%2C_California.jpg",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Clam_chowder",
