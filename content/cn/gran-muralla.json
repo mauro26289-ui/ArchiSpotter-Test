@@ -94,7 +94,25 @@
     ]
    },
    "visitMinutes": 240,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/gran-muralla/mutianyu-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:67016-The-Great-Wall%2C_Mutianyu.jpg",
+     "artist": "xiquinhosilva",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/gran-muralla/mutianyu-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Mutianyu_Great_Wall_%286222519140%29.jpg",
+     "artist": "Arian Zwegers",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "cover": {
