@@ -560,6 +560,22 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "au",
+   "names": {
+    "es": "Australia",
+    "en": "Australia",
+    "it": "Australia"
+   },
+   "intro": {
+    "es": "Un país del tamaño de un continente, con desiertos rojos, selvas tropicales, la Gran Barrera de Coral y miles de kilómetros de playas. Sus pueblos aborígenes tienen una de las culturas vivas más antiguas del mundo, y la mayoría de sus habitantes vive hoy en grandes ciudades costeras, modernas y multiculturales, como Sídney y Melbourne.",
+    "en": "A country the size of a continent, with red deserts, rainforests, the Great Barrier Reef and thousands of kilometres of beaches. Its Aboriginal peoples have one of the oldest living cultures in the world, and most of its people now live in large, modern and multicultural coastal cities such as Sydney and Melbourne.",
+    "it": "Un paese grande come un continente, con deserti rossi, foreste pluviali, la Grande barriera corallina e migliaia di chilometri di spiagge. I suoi popoli aborigeni hanno una delle culture viventi più antiche del mondo, e oggi la maggior parte degli abitanti vive in grandi città costiere, moderne e multiculturali, come Sydney e Melbourne."
+   },
+   "cities": [
+    "au/sidney"
+   ]
   }
  ],
  "listOrder": [
@@ -585,6 +601,7 @@
   "kr",
   "tw",
   "cn",
-  "nl"
+  "nl",
+  "au"
  ]
 }
