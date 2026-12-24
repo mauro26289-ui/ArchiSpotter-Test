@@ -244,7 +244,25 @@
     ]
    },
    "visitMinutes": 75,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/pekin/templo-de-los-lamas-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Lama_Temple%2C_Beijing_-_DSC06715.jpg",
+     "artist": "Andrew and Annemarie",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/pekin/templo-de-los-lamas-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Lama_Temple%2C_Beijing_-_DSC06702.jpg",
+     "artist": "Andrew and Annemarie",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "templo-del-cielo",
