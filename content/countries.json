@@ -524,7 +524,8 @@
    },
    "cities": [
     "cn/shanghai",
-    "cn/pekin"
+    "cn/pekin",
+    "cn/gran-muralla"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/cn.webp",
