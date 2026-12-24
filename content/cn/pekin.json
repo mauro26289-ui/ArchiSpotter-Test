@@ -162,7 +162,25 @@
     ]
    },
    "visitMinutes": 210,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/pekin/ciudad-prohibida-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony.JPG",
+     "artist": "Gisling",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/pekin/ciudad-prohibida-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_%2820220218131450%29.jpg",
+     "artist": "N509FZ",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "templo-de-los-lamas",
