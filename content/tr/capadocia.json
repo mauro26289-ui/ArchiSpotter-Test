@@ -329,6 +329,24 @@
    "by": "manual",
    "tags": [
     "unesco"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/capadocia/ciudad-subterranea-de-kaymakli-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kaymakl%C4%B1_Underground_City_51.jpg",
+     "artist": "DerinGök",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/capadocia/ciudad-subterranea-de-kaymakli-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kaymakl%C4%B1_Underground_City_large_room.JPG",
+     "artist": "MusikAnimal",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
