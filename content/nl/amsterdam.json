@@ -327,7 +327,25 @@
     ]
    },
    "visitMinutes": 75,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/amsterdam/palacio-real-de-amsterdam-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Real%2C_%C3%81msterdam%2C_Pa%C3%ADses_Bajos%2C_2016-05-30%2C_DD_07-09_HDR.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/amsterdam/palacio-real-de-amsterdam-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Koninklijk_Paleis_Amsterdam.jpg",
+     "artist": "Robert Scarth",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "canales",
