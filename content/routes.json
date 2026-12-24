@@ -1395,5 +1395,342 @@
     ]
    }
   ]
+ },
+ {
+  "id": "salzburgo-mozart",
+  "themes": [
+   "unesco",
+   "baroque"
+  ],
+  "country": "at",
+  "city": "Salzburgo",
+  "title": [
+   "Salzburgo, de Mirabell a la fortaleza",
+   "Salzburg, from Mirabell to the fortress",
+   "Salisburgo, da Mirabell alla fortezza"
+  ],
+  "summary": [
+   "Jardines barrocos, la casa de Mozart y la vista desde lo alto.",
+   "Baroque gardens, Mozart's house and the view from above.",
+   "Giardini barocchi, la casa di Mozart e la vista dall'alto."
+  ],
+  "intro": [
+   "Un paseo por la Salzburgo de los príncipes arzobispos y de Mozart: de los jardines de Mirabell, en la orilla derecha, se cruza el río Salzach hasta la calle donde nació el compositor, se sigue hasta la catedral barroca donde fue bautizado y se termina en la fortaleza que domina la ciudad. El centro histórico es Patrimonio de la Humanidad de la UNESCO.",
+   "A walk through the Salzburg of the prince-archbishops and of Mozart: from the Mirabell gardens on the right bank you cross the Salzach river to the street where the composer was born, continue to the Baroque cathedral where he was baptised and finish at the fortress that dominates the city. The historic centre is a UNESCO World Heritage Site.",
+   "Una passeggiata nella Salisburgo dei principi arcivescovi e di Mozart: dai giardini di Mirabell, sulla riva destra, si attraversa il fiume Salzach fino alla via dove nacque il compositore, si prosegue fino al duomo barocco dove fu battezzato e si finisce alla fortezza che domina la città. Il centro storico è Patrimonio dell'Umanità UNESCO."
+  ],
+  "time": [
+   "3 a 4 horas con visitas",
+   "3 to 4 hours with visits",
+   "Da 3 a 4 ore con le visite"
+  ],
+  "tip": [
+   "Para subir a la fortaleza puedes tomar el funicular, que sale de la calle Festungsgasse, a pocos pasos de la catedral; a pie son unos veinte minutos de cuesta.",
+   "To go up to the fortress you can take the funicular, which leaves from Festungsgasse, a few steps from the cathedral; on foot it is about twenty minutes uphill.",
+   "Per salire alla fortezza puoi prendere la funicolare, che parte dalla Festungsgasse, a pochi passi dal duomo; a piedi sono una ventina di minuti in salita."
+  ],
+  "stops": [
+   {
+    "monument": "Palacio Mirabell",
+    "at": [
+     47.8058,
+     13.0419
+    ],
+    "walk": [
+     "Empieza en los jardines de Mirabell, con la vista de la catedral y la fortaleza al fondo.",
+     "Start in the Mirabell gardens, with the view of the cathedral and the fortress in the background.",
+     "Comincia nei giardini di Mirabell, con la vista del duomo e della fortezza sullo sfondo."
+    ]
+   },
+   {
+    "monument": "Casa natal de Mozart",
+    "at": [
+     47.8,
+     13.0433
+    ],
+    "walk": [
+     "Baja hacia el río, crúzalo por la pasarela Makartsteg y sigue hasta la calle Getreidegasse: unos 10 minutos.",
+     "Walk down to the river, cross it on the Makartsteg footbridge and carry on to Getreidegasse: about 10 minutes.",
+     "Scendi verso il fiume, attraversalo sulla passerella Makartsteg e prosegui fino alla Getreidegasse: circa 10 minuti."
+    ]
+   },
+   {
+    "monument": "Catedral de Salzburgo",
+    "at": [
+     47.7979,
+     13.0469
+    ],
+    "walk": [
+     "Atraviesa la plaza de la Universidad y sigue hasta la plaza de la Catedral: unos 5 minutos.",
+     "Cross University Square and continue to Cathedral Square: about 5 minutes.",
+     "Attraversa piazza dell'Università e prosegui fino a piazza del Duomo: circa 5 minuti."
+    ]
+   },
+   {
+    "monument": "Fortaleza de Hohensalzburg",
+    "at": [
+     47.7949,
+     13.0477
+    ],
+    "walk": [
+     "Desde la plaza del Capítulo, detrás de la catedral, sube a la fortaleza en funicular o a pie por la cuesta.",
+     "From Kapitelplatz, behind the cathedral, go up to the fortress by funicular or on foot up the hill.",
+     "Da Kapitelplatz, dietro il duomo, sali alla fortezza con la funicolare o a piedi per la salita."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cesky-krumlov-meandro",
+  "themes": [
+   "unesco",
+   "medieval",
+   "castles"
+  ],
+  "country": "cz",
+  "city": "Český Krumlov",
+  "title": [
+   "Český Krumlov, de la plaza al castillo",
+   "Český Krumlov, from the square to the castle",
+   "Český Krumlov, dalla piazza al castello"
+  ],
+  "summary": [
+   "Calles medievales, una iglesia gótica y el gran castillo sobre el río.",
+   "Medieval streets, a Gothic church and the great castle above the river.",
+   "Vie medievali, una chiesa gotica e il grande castello sopra il fiume."
+  ],
+  "intro": [
+   "Český Krumlov es pequeño y se recorre entero a pie. Esta ruta empieza en la plaza mayor, pasa por la iglesia gótica de San Vito, cruza el río Moldava y sube al castillo, para terminar en el Puente de la Capa, con sus tres pisos de arcos. Todo el centro histórico es Patrimonio de la Humanidad de la UNESCO.",
+   "Český Krumlov is small and can be walked entirely. This route starts on the main square, passes the Gothic church of Saint Vitus, crosses the Vltava river and climbs to the castle, ending at the Cloak Bridge with its three storeys of arches. The whole historic centre is a UNESCO World Heritage Site.",
+   "Český Krumlov è piccola e si gira tutta a piedi. Questo percorso comincia nella piazza principale, passa dalla chiesa gotica di San Vito, attraversa il fiume Moldava e sale al castello, per finire al Ponte del Mantello, con i suoi tre piani di archi. Tutto il centro storico è Patrimonio dell'Umanità UNESCO."
+  ],
+  "time": [
+   "2 a 3 horas con visitas",
+   "2 to 3 hours with visits",
+   "Da 2 a 3 ore con le visite"
+  ],
+  "tip": [
+   "Las calles son de adoquines y con cuestas: calzado cómodo. Los interiores del castillo solo se ven con visita guiada y cierran en invierno.",
+   "The streets are cobbled and hilly: wear comfortable shoes. The castle interiors can only be seen on a guided tour and close in winter.",
+   "Le vie sono acciottolate e in salita: scarpe comode. Gli interni del castello si vedono solo con visita guidata e chiudono d'inverno."
+  ],
+  "stops": [
+   {
+    "monument": "Plaza Svornosti",
+    "at": [
+     48.8106,
+     14.315
+    ],
+    "walk": [
+     "Empieza en la plaza Svornosti, frente al ayuntamiento.",
+     "Start on Svornosti Square, in front of the town hall.",
+     "Comincia in piazza Svornosti, davanti al municipio."
+    ]
+   },
+   {
+    "monument": "Iglesia de San Vito de Český Krumlov",
+    "at": [
+     48.8099,
+     14.3157
+    ],
+    "walk": [
+     "Toma la calle Kostelní, que sale de la plaza, hasta la terraza de la iglesia: unos 2 minutos.",
+     "Take Kostelní street, which leaves the square, up to the church terrace: about 2 minutes.",
+     "Prendi la via Kostelní, che parte dalla piazza, fino alla terrazza della chiesa: circa 2 minuti."
+    ]
+   },
+   {
+    "monument": "Castillo de Český Krumlov",
+    "at": [
+     48.8128,
+     14.3155
+    ],
+    "walk": [
+     "Vuelve a la plaza, baja por la calle Radniční, cruza el río y sube por la calle Latrán hasta la entrada del castillo: unos 10 minutos.",
+     "Go back to the square, walk down Radniční street, cross the river and climb Latrán street to the castle entrance: about 10 minutes.",
+     "Torna in piazza, scendi per la via Radniční, attraversa il fiume e sali per la via Latrán fino all'ingresso del castello: circa 10 minuti."
+    ]
+   },
+   {
+    "monument": "Puente de la Capa",
+    "at": [
+     48.8126,
+     14.3127
+    ],
+    "walk": [
+     "Atraviesa los patios del castillo en dirección a los jardines y llegarás al puente: unos 5 minutos.",
+     "Walk through the castle courtyards towards the gardens and you will reach the bridge: about 5 minutes.",
+     "Attraversa i cortili del castello verso i giardini e arriverai al ponte: circa 5 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cordoba-jesuitica",
+  "themes": [
+   "unesco",
+   "baroque"
+  ],
+  "country": "ar",
+  "city": "Córdoba",
+  "title": [
+   "Córdoba, de la plaza San Martín a Nueva Córdoba",
+   "Córdoba, from San Martín square to Nueva Córdoba",
+   "Córdoba, da piazza San Martín a Nueva Córdoba"
+  ],
+  "summary": [
+   "El corazón colonial, los jesuitas y una iglesia neogótica.",
+   "The colonial heart, the Jesuits and a neo-Gothic church.",
+   "Il cuore coloniale, i gesuiti e una chiesa neogotica."
+  ],
+  "intro": [
+   "Un recorrido por cuatro siglos de Córdoba: empieza en la plaza fundacional, con el cabildo y la catedral, sigue por la Manzana Jesuítica, donde nació la universidad más antigua del país, y termina en el barrio de Nueva Córdoba, frente a la iglesia de los Capuchinos. La Manzana Jesuítica es Patrimonio de la Humanidad de la UNESCO.",
+   "A walk through four centuries of Córdoba: it starts on the founding square, with the cabildo and the cathedral, continues through the Jesuit Block, where the country's oldest university was born, and ends in the Nueva Córdoba district, in front of the Capuchin Church. The Jesuit Block is a UNESCO World Heritage Site.",
+   "Un percorso attraverso quattro secoli di Córdoba: comincia nella piazza di fondazione, con il cabildo e la cattedrale, prosegue per l'Isolato Gesuitico, dove nacque l'università più antica del paese, e finisce nel quartiere di Nueva Córdoba, davanti alla chiesa dei Cappuccini. L'Isolato Gesuitico è Patrimonio dell'Umanità UNESCO."
+  ],
+  "time": [
+   "2 a 3 horas con visitas",
+   "2 to 3 hours with visits",
+   "Da 2 a 3 ore con le visite"
+  ],
+  "tip": [
+   "Empieza por la mañana: las visitas guiadas de la Manzana Jesuítica tienen horarios fijos. En la oficina de turismo del cabildo te dan un mapa del centro.",
+   "Start in the morning: guided tours of the Jesuit Block run at set times. The tourist office in the cabildo gives out a map of the centre.",
+   "Comincia la mattina: le visite guidate dell'Isolato Gesuitico hanno orari fissi. All'ufficio turistico del cabildo ti danno una mappa del centro."
+  ],
+  "stops": [
+   {
+    "monument": "Cabildo de Córdoba",
+    "at": [
+     -31.4165,
+     -64.184
+    ],
+    "walk": [
+     "Empieza bajo la recova del cabildo, frente a la plaza San Martín.",
+     "Start under the cabildo's arcade, facing San Martín square.",
+     "Comincia sotto il porticato del cabildo, davanti a piazza San Martín."
+    ]
+   },
+   {
+    "monument": "Catedral de Córdoba",
+    "at": [
+     -31.4166,
+     -64.1846
+    ],
+    "walk": [
+     "La catedral está justo al lado del cabildo, en la misma cuadra.",
+     "The cathedral is right next to the cabildo, on the same block.",
+     "La cattedrale è proprio accanto al cabildo, nello stesso isolato."
+    ]
+   },
+   {
+    "monument": "Manzana Jesuítica",
+    "at": [
+     -31.4198,
+     -64.1888
+    ],
+    "walk": [
+     "Camina por la calle 27 de Abril hacia el oeste y dobla a la izquierda en Obispo Trejo: unos 7 minutos.",
+     "Walk west along 27 de Abril street and turn left into Obispo Trejo: about 7 minutes.",
+     "Cammina verso ovest per la via 27 de Abril e gira a sinistra in Obispo Trejo: circa 7 minuti."
+    ]
+   },
+   {
+    "monument": "Iglesia de los Capuchinos",
+    "at": [
+     -31.4257,
+     -64.1874
+    ],
+    "walk": [
+     "Sigue por Obispo Trejo hacia el sur, cruza el bulevar San Juan y entra en Nueva Córdoba hasta la iglesia: unos 15 minutos.",
+     "Continue south along Obispo Trejo, cross San Juan boulevard and go into Nueva Córdoba as far as the church: about 15 minutes.",
+     "Prosegui verso sud per Obispo Trejo, attraversa il viale San Juan ed entra in Nueva Córdoba fino alla chiesa: circa 15 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "roterdam-moderna",
+  "themes": [
+   "modern",
+   "bridges"
+  ],
+  "country": "nl",
+  "city": "Róterdam",
+  "title": [
+   "Róterdam, arquitectura moderna junto al río",
+   "Rotterdam, modern architecture by the river",
+   "Rotterdam, architettura moderna lungo il fiume"
+  ],
+  "summary": [
+   "Casas inclinadas, un mercado bajo un arco, el Cisne y la torre mirador.",
+   "Tilted houses, a market under an arch, the Swan and the observation tower.",
+   "Case inclinate, un mercato sotto un arco, il Cigno e la torre panoramica."
+  ],
+  "intro": [
+   "Róterdam se reconstruyó después de la guerra como una ciudad nueva, y esta ruta reúne algunas de sus obras más famosas: las casas cubo y el Markthal, uno frente al otro, el puente Erasmus sobre el río Mosa y, al final, el Euromast, desde donde se ve toda la ciudad.",
+   "Rotterdam was rebuilt after the war as a new city, and this route brings together some of its most famous works: the Cube Houses and the Markthal, facing each other, the Erasmus Bridge over the river Maas and, at the end, the Euromast, from which you can see the whole city.",
+   "Rotterdam fu ricostruita dopo la guerra come una città nuova, e questo percorso riunisce alcune delle sue opere più famose: le case cubiche e il Markthal, uno di fronte all'altro, il ponte Erasmus sul fiume Mosa e, alla fine, l'Euromast, da cui si vede tutta la città."
+  ],
+  "time": [
+   "3 a 4 horas con visitas",
+   "3 to 4 hours with visits",
+   "Da 3 a 4 ore con le visite"
+  ],
+  "tip": [
+   "Si no quieres caminar tanto, entre el puente Erasmus y el Euromast hay tranvías. Sube al Euromast en un día claro, mejor al atardecer.",
+   "If you would rather not walk that far, trams run between the Erasmus Bridge and the Euromast. Go up the Euromast on a clear day, ideally at sunset.",
+   "Se non vuoi camminare tanto, tra il ponte Erasmus e l'Euromast ci sono i tram. Sali sull'Euromast in una giornata limpida, meglio al tramonto."
+  ],
+  "stops": [
+   {
+    "monument": "Casas cubo",
+    "at": [
+     51.9201,
+     4.4906
+    ],
+    "walk": [
+     "Empieza bajo las casas cubo, junto a la parada de metro Blaak.",
+     "Start beneath the Cube Houses, next to Blaak metro station.",
+     "Comincia sotto le case cubiche, accanto alla fermata della metro Blaak."
+    ]
+   },
+   {
+    "monument": "Markthal",
+    "at": [
+     51.92,
+     4.487
+    ],
+    "walk": [
+     "El Markthal está enfrente, cruzando la calle: unos 3 minutos.",
+     "The Markthal is opposite, across the street: about 3 minutes.",
+     "Il Markthal è di fronte, dall'altra parte della strada: circa 3 minuti."
+    ]
+   },
+   {
+    "monument": "Puente Erasmus",
+    "at": [
+     51.9093,
+     4.4868
+    ],
+    "walk": [
+     "Camina hacia el sur hasta el río y sigue hacia el oeste por el paseo Boompjes hasta el puente: unos 15 minutos.",
+     "Walk south to the river and head west along the Boompjes promenade to the bridge: about 15 minutes.",
+     "Cammina verso sud fino al fiume e prosegui verso ovest lungo la passeggiata Boompjes fino al ponte: circa 15 minuti."
+    ]
+   },
+   {
+    "monument": "Euromast",
+    "at": [
+     51.9054,
+     4.4666
+    ],
+    "walk": [
+     "Desde el extremo norte del puente, camina hacia el oeste junto al río hasta el parque donde se alza la torre: unos 20 minutos.",
+     "From the northern end of the bridge, walk west along the river to the park where the tower stands: about 20 minutes.",
+     "Dall'estremità nord del ponte, cammina verso ovest lungo il fiume fino al parco dove sorge la torre: circa 20 minuti."
+    ]
+   }
+  ]
  }
 ]
