@@ -311,5 +311,12 @@
     "egyptians"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/luxor.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_13.jpg",
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }
