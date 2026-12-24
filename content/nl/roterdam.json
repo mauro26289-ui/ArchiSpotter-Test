@@ -403,6 +403,24 @@
    "by": "manual",
    "tags": [
     "modern"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roterdam/euromast-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:City_of_Rotterdam_-_Euromast_%26_Noordelijk_ventilatiegebouw_-_Rijksmonumenten_%2823073364911%29.jpg",
+     "artist": "Frans Berkelaar",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roterdam/euromast-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:In_the_Space_Tower_%40_Observation_Deck_%40_Euromast_%40_Rotterdam_%2830489472272%29.jpg",
+     "artist": "Guilhem Vellut from Annecy, France",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
