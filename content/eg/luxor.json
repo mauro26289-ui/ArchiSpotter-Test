@@ -275,6 +275,24 @@
    "tags": [
     "unesco",
     "egyptians"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/luxor/valle-de-los-reyes-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Gaspa_-_Valle_dei_Re%2C_panorama_%284%29.jpg",
+     "artist": "Francesco Gasparetti from Senigallia, Italy",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/luxor/valle-de-los-reyes-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Replikat_der_S%C3%BCdwand_der_Grabkammer_Tutanchamuns_%28KV62%29_%28repairandskew%29.jpg",
+     "artist": "Sat Ra",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
