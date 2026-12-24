@@ -208,6 +208,13 @@
    ],
    "tags": [
     "museums"
+   ],
+   "ownPhotos": [
+    {
+     "url": "./assets/images/monuments/own/rijksmuseum-1.webp",
+     "artist": "Dimmi",
+     "at": 2
+    }
    ]
   },
   {
@@ -294,6 +301,13 @@
    ],
    "tags": [
     "museums"
+   ],
+   "ownPhotos": [
+    {
+     "url": "./assets/images/monuments/own/casa-de-ana-frank-1.webp",
+     "artist": "Dimmi",
+     "at": 2
+    }
    ]
   },
   {
@@ -465,6 +479,33 @@
    ],
    "tags": [
     "unesco"
+   ],
+   "ownPhotos": [
+    {
+     "url": "./assets/images/monuments/own/canales-1.webp",
+     "artist": "Dimmi",
+     "at": 2
+    },
+    {
+     "url": "./assets/images/monuments/own/canales-2.webp",
+     "artist": "Dimmi",
+     "at": 3
+    },
+    {
+     "url": "./assets/images/monuments/own/canales-3.webp",
+     "artist": "Dimmi",
+     "at": 4
+    },
+    {
+     "url": "./assets/images/monuments/own/canales-4.webp",
+     "artist": "Dimmi",
+     "at": 5
+    },
+    {
+     "url": "./assets/images/monuments/own/canales-5.webp",
+     "artist": "Dimmi",
+     "at": 6
+    }
    ]
   }
  ],
