@@ -326,7 +326,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/phuket/wat-chalong-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Phuket_Thailand_Wat-Chalong-02.jpg",
+     "artist": "CEphoto, Uwe Aranas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/phuket/wat-chalong-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Chaithararam_Temple_-_Wat_Chalong_%2853668069788%29.jpg",
+     "artist": "Raita Futo from Tokyo, Japan",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "cabo-promthep",
