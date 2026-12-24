@@ -1,0 +1,54 @@
+[
+ {
+  "n": 1,
+  "page": "https://commons.wikimedia.org/wiki/File:Karnak_temple_complex_12.jpg",
+  "title": "File:Karnak temple complex 12.jpg",
+  "artist": "Hamerani",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   5861,
+   3913
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Karnak_temple_complex_12.jpg/960px-Karnak_temple_complex_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 2,
+  "page": "https://commons.wikimedia.org/wiki/File:Karnak_Khonsu_Temple_R01.jpg",
+  "title": "File:Karnak Khonsu Temple R01.jpg",
+  "artist": "Marc Ryckaert (MJJR)",
+  "license": "CC BY 3.0",
+  "size": [
+   3461,
+   2369
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Karnak_Khonsu_Temple_R01.jpg/960px-Karnak_Khonsu_Temple_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "gps": [
+   25.71616,
+   32.65574
+  ]
+ },
+ {
+  "n": 3,
+  "page": "https://commons.wikimedia.org/wiki/File:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_144.jpg",
+  "title": "File:Templo de Karnak, Luxor, Egipto, 2022-04-03, DD 144.jpg",
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "size": [
+   8575,
+   5717
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_144.jpg/960px-Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_144.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "n": 4,
+  "page": "https://commons.wikimedia.org/wiki/File:Luxor%2C_Egypt%2C_Karnak.jpg",
+  "title": "File:Luxor, Egypt, Karnak.jpg",
+  "artist": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "size": [
+   3072,
+   2048
+  ],
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Luxor%2C_Egypt%2C_Karnak.jpg/960px-Luxor%2C_Egypt%2C_Karnak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ }
+]
