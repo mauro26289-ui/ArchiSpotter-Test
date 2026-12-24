@@ -265,7 +265,25 @@
     ]
    },
    "visitMinutes": 35,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/cordoba/cabildo-de-cordoba-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cabildo_de_cordoba_01.jpg",
+     "artist": "Sergio López Martínez (credited)",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/cordoba/cabildo-de-cordoba-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cabildo_de_cordoba_03.jpg",
+     "artist": "Sergio López Martínez (credited)",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "iglesia-de-los-capuchinos",
