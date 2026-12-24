@@ -555,7 +555,8 @@
     "it": "Un paese piccolo e pianeggiante, in buona parte strappato al mare, di canali, dighe, mulini a vento e campi di tulipani. Nel Seicento fu una grande potenza commerciale e la patria di pittori come Rembrandt e Vermeer. Oggi si gira facilmente in treno o in bicicletta, tra città storiche, musei eccellenti e paesaggi d'acqua."
    },
    "cities": [
-    "nl/amsterdam"
+    "nl/amsterdam",
+    "nl/roterdam"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/nl.webp",
