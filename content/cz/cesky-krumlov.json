@@ -99,6 +99,24 @@
     "unesco",
     "castles",
     "renaissance"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/cesky-krumlov/castillo-de-cesky-krumlov-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov%2C_z%C3%A1mek_%C4%8Cesk%C3%BD_Krumlov.JPG",
+     "artist": "H2k4",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/cesky-krumlov/castillo-de-cesky-krumlov-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:05_2025_%C4%8Cesk%C3%BD_Krumlov_IMG_2757.jpg",
+     "artist": "Alexander Migl",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
