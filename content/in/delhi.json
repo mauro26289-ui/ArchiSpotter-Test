@@ -329,7 +329,25 @@
     ]
    },
    "visitMinutes": 75,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/delhi/qutb-minar-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Qutb_Minar_34.jpg",
+     "artist": "Athulvis",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/delhi/qutb-minar-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Iron_pillar_of_Delhi_01.jpg",
+     "artist": "Hridya08",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "puerta-de-la-india",
