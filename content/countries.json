@@ -428,7 +428,8 @@
     "it": "L'Egitto è una lunga oasi verde lungo il Nilo, circondata dal deserto, dove nacque una delle prime grandi civiltà. Al Cairo ci sono le piramidi di Giza e Saqqara, la Grande Sfinge e il nuovo Grande Museo Egizio, con il tesoro di Tutankhamon."
    },
    "cities": [
-    "eg/el-cairo"
+    "eg/el-cairo",
+    "eg/luxor"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/eg.webp",
