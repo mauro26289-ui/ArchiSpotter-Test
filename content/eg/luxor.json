@@ -99,6 +99,24 @@
    "tags": [
     "unesco",
     "egyptians"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/luxor/templo-de-karnak-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Karnak_temple_complex_12.jpg",
+     "artist": "Hamerani",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/luxor/templo-de-karnak-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Karnak_Khonsu_Temple_R01.jpg",
+     "artist": "Marc Ryckaert (MJJR)",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
