@@ -420,6 +420,24 @@
     "unesco",
     "islamic",
     "palaces"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/agra/fatehpur-sikri-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg",
+     "artist": "Marcin Białek",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/agra/fatehpur-sikri-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Backside_of_Buland_Darwaza%2C_Fatehpur_Sikri.jpg",
+     "artist": "Kaayavi",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
