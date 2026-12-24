@@ -411,7 +411,25 @@
     ]
    },
    "visitMinutes": 50,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/capadocia/valle-de-pasabag-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_Season_in_Goreme.jpg",
+     "artist": "Emrahuygun",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/capadocia/valle-de-pasabag-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_time_in_Goreme.jpg",
+     "artist": "Emrahuygun",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "cover": {
