@@ -57,7 +57,24 @@
     "Dolce di meringa croccante fuori e morbida dentro, coperto di panna e frutta fresca. Australia e Nuova Zelanda se ne contendono l'origine."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/sydney/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Meat_pie_from_Milang_Bakery%2C_South_Australia.jpg",
+    "author": "philip.mallis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/sydney/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Pavlova_cake_-_Down_under_dessert.jpg",
+    "author": "William Brawley",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Meat_pie_(Australia_and_New_Zealand)"
