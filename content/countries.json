@@ -378,7 +378,8 @@
    },
    "cities": [
     "us/nueva-york",
-    "us/los-angeles"
+    "us/los-angeles",
+    "us/san-francisco"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/us.webp",
