@@ -536,6 +536,22 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "nl",
+   "names": {
+    "es": "Países Bajos",
+    "en": "Netherlands",
+    "it": "Paesi Bassi"
+   },
+   "intro": {
+    "es": "Un país pequeño y llano, en buena parte ganado al mar, de canales, diques, molinos de viento y campos de tulipanes. En el siglo diecisiete fue una gran potencia comercial y el hogar de pintores como Rembrandt y Vermeer. Hoy se recorre fácilmente en tren o en bicicleta, entre ciudades históricas, museos excelentes y paisajes de agua.",
+    "en": "A small, flat country, much of it reclaimed from the sea, of canals, dykes, windmills and tulip fields. In the seventeenth century it was a great trading power and home to painters such as Rembrandt and Vermeer. Today it is easy to explore by train or by bike, among historic cities, excellent museums and watery landscapes.",
+    "it": "Un paese piccolo e pianeggiante, in buona parte strappato al mare, di canali, dighe, mulini a vento e campi di tulipani. Nel Seicento fu una grande potenza commerciale e la patria di pittori come Rembrandt e Vermeer. Oggi si gira facilmente in treno o in bicicletta, tra città storiche, musei eccellenti e paesaggi d'acqua."
+   },
+   "cities": [
+    "nl/amsterdam"
+   ]
   }
  ],
  "listOrder": [
@@ -560,6 +576,7 @@
   "sg",
   "kr",
   "tw",
-  "cn"
+  "cn",
+  "nl"
  ]
 }
