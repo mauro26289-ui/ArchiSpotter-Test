@@ -57,7 +57,24 @@
     "Panino di roast beef in pane francese, intinto nel sugo della carne. Due ristoranti del centro di Los Angeles se ne contendono l'invenzione da oltre un secolo."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/los-angeles/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Birria_tacos_at_Teddy%27s_Red_Tacos_in_Venice%2C_California.jpg",
+    "author": "T.Tseng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/los-angeles/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:French_dip_sandwich_with_pickles_at_Circus_Circus_Reno_in_Reno%2C_Nevada.jpg",
+    "author": "Sam Craig",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Taco"
