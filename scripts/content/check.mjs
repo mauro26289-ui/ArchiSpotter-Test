@@ -57,6 +57,7 @@ for (const c of content.cities) {
     if (m.editorial) { full(m.editorial.history, where, 'history'); full(m.editorial.curiosity, where, 'curiosity'); }
     else bad(where, 'no texts (editorial)');
     for (const p of m.photos || []) if (!p.url) bad(where, 'photo without url');
+    if (m.practical && m.practical.entry !== undefined && !['open', 'free', 'ticket', 'book', 'must'].includes(m.practical.entry)) bad(where, `practical.entry "${m.practical.entry}" is not open, free, ticket, book or must`);
     if (m.tags !== undefined) {
       if (!Array.isArray(m.tags) || !m.tags.length) bad(where, 'tags must be a list of themes');
       else for (const t of m.tags) if (!themeIds.has(t)) bad(where, `tag "${t}" is not in themes.json`);
