@@ -51,7 +51,16 @@
     "Vaschetta di patatine con carne di shawarma o döner, formaggio gratinato, insalata e salse. Nacque a Rotterdam nel 2003, in un parrucchiere, che è ciò che significa il suo nome."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/rotterdam/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Kapsalon_dutch_meal.jpg",
+    "author": "Amin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Kapsalon"
