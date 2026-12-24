@@ -327,7 +327,25 @@
     ]
    },
    "visitMinutes": 120,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/pekin/templo-del-cielo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven%2C_Beijing_-_February_2024.jpg",
+     "artist": "Lloyd Tudor",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/pekin/templo-del-cielo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_-_Circular_Mound_Altar_02.jpg",
+     "artist": "xiquinhosilva",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-de-verano",
