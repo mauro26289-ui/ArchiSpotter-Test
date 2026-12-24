@@ -165,68 +165,67 @@
    "by": "manual"
   },
   {
-   "id": "gran-muralla-mutianyu",
+   "id": "templo-de-los-lamas",
    "names": {
-    "es": "Gran Muralla en Mutianyu",
-    "en": "Great Wall at Mutianyu",
-    "it": "Grande Muraglia a Mutianyu"
+    "es": "Templo de los Lamas",
+    "en": "Lama Temple",
+    "it": "Tempio dei Lama"
    },
    "meta": {
-    "es": "Muralla defensiva · tramo de la dinastía Ming",
-    "en": "Defensive wall · Ming dynasty section",
-    "it": "Muraglia difensiva · tratto della dinastia Ming"
+    "es": "Monasterio budista tibetano · 1744",
+    "en": "Tibetan Buddhist monastery · 1744",
+    "it": "Monastero buddhista tibetano · 1744"
    },
    "coordinates": [
-    40.4319,
-    116.5704
+    39.9473,
+    116.417
    ],
    "editorial": {
     "history": {
-     "es": "Estás en la Gran Muralla, en el tramo de Mutianyu, a un par de horas al norte de Pekín. Lo primero que hay que saber es que la Gran Muralla no es una sola muralla, sino muchas, construidas a lo largo de más de dos mil años por distintas dinastías para proteger a China de los pueblos nómadas del norte. El primer emperador, Qin Shi Huang, unió varios tramos en el siglo tercero antes de Cristo, pero la mayor parte de lo que se ve hoy, como esta sección, es de la dinastía Ming, de los siglos catorce a diecisiete. Sumando todos sus tramos, ramales y fortificaciones, un estudio oficial calculó más de veinte mil kilómetros. Mutianyu se reconstruyó en el siglo dieciséis sobre una muralla más antigua, y es uno de los tramos mejor conservados. Fíjate en cómo la muralla sigue la cresta de las montañas, subiendo y bajando por pendientes muy empinadas. Cada cierto trecho hay torres de vigilancia, desde donde los soldados enviaban señales con humo de día y con fuego de noche. Los muros son de piedra y ladrillo, y en algunas zonas la argamasa se mezclaba con arroz glutinoso cocido, que la hacía más resistente. Y una curiosidad: aunque se repite mucho, la muralla no se ve a simple vista desde el espacio. Es muy larga, pero demasiado estrecha. Camina por ella sin prisa, entre torre y torre: en otoño, con los bosques rojos y dorados, la vista es inolvidable.",
-     "en": "You are on the Great Wall, at the Mutianyu section, a couple of hours north of Beijing. The first thing to know is that the Great Wall is not one wall but many, built over more than two thousand years by different dynasties to protect China from the nomadic peoples of the north. The first emperor, Qin Shi Huang, joined several sections in the third century BC, but most of what you see today, like this section, dates from the Ming dynasty, from the fourteenth to the seventeenth centuries. Adding up all its sections, branches and fortifications, an official survey counted more than twenty thousand kilometres. Mutianyu was rebuilt in the sixteenth century on top of an older wall, and it is one of the best-preserved sections. Notice how the wall follows the crest of the mountains, climbing and dropping down very steep slopes. Every so often there are watchtowers, from which soldiers sent signals with smoke by day and fire by night. The walls are of stone and brick, and in some places the mortar was mixed with cooked sticky rice, which made it stronger. And a curiosity: although it is often repeated, the wall cannot be seen with the naked eye from space. It is very long, but far too narrow. Walk along it unhurriedly from tower to tower: in autumn, with the woods red and gold, the view is unforgettable.",
-     "it": "Sei sulla Grande Muraglia, nel tratto di Mutianyu, a un paio d'ore a nord di Pechino. La prima cosa da sapere è che la Grande Muraglia non è un solo muro, ma molti, costruiti in oltre duemila anni da dinastie diverse per proteggere la Cina dai popoli nomadi del nord. Il primo imperatore, Qin Shi Huang, unì diversi tratti nel terzo secolo avanti Cristo, ma gran parte di ciò che si vede oggi, come questo tratto, è della dinastia Ming, dal Trecento al Seicento. Sommando tutti i tratti, le diramazioni e le fortificazioni, uno studio ufficiale ha calcolato oltre ventimila chilometri. Mutianyu fu ricostruita nel Cinquecento sopra una muraglia più antica, ed è uno dei tratti meglio conservati. Osserva come la muraglia segue la cresta delle montagne, salendo e scendendo per pendii molto ripidi. A intervalli ci sono torri di guardia, da cui i soldati mandavano segnali con il fumo di giorno e con il fuoco di notte. I muri sono di pietra e mattoni, e in alcuni punti la malta era mescolata con riso glutinoso cotto, che la rendeva più resistente. E una curiosità: anche se si ripete spesso, la muraglia non si vede a occhio nudo dallo spazio. È lunghissima, ma troppo stretta. Percorrila senza fretta, da una torre all'altra: in autunno, con i boschi rossi e dorati, la vista è indimenticabile."
+     "es": "Estás en el Templo de los Lamas, el Yonghegong, uno de los monasterios budistas tibetanos más importantes fuera del Tíbet. Su historia empieza como palacio: a finales del siglo diecisiete se construyó aquí la residencia de un príncipe, que en 1722 se convirtió en el emperador Yongzheng, de la dinastía Qing. Según la tradición, un lugar donde había vivido un emperador no podía volver a ser una casa común, así que su hijo, el emperador Qianlong, lo transformó en 1744 en un monasterio para monjes tibetanos y mongoles. Por eso los tejados son amarillos, el color imperial, algo poco habitual en un templo. A los emperadores Qing les interesaba mucho el budismo tibetano, porque les ayudaba a mantener buenas relaciones con los pueblos del Tíbet y de Mongolia. El templo se recorre de sur a norte, pasando por una serie de patios y salas cada vez más altas, llenas de estatuas, incienso y oraciones. La gran sorpresa está al final, en el Pabellón de las Diez Mil Felicidades: una estatua del Buda Maitreya de dieciocho metros de altura, tallada en un único tronco de sándalo blanco. El árbol fue un regalo del Dalai Lama al emperador Qianlong, y tuvo que viajar durante años desde el Tíbet hasta Pekín. Se dice que el pabellón se construyó alrededor de la estatua. Hoy sigue siendo un templo en funcionamiento, con monjes, y verás a muchos vecinos ofreciendo incienso, sobre todo al comenzar el año chino.",
+     "en": "You are at the Lama Temple, the Yonghegong, one of the most important Tibetan Buddhist monasteries outside Tibet. Its story begins as a palace: at the end of the seventeenth century a prince's residence was built here, and in 1722 that prince became the Yongzheng Emperor of the Qing dynasty. By tradition, a place where an emperor had lived could never again be an ordinary house, so his son, the Qianlong Emperor, turned it in 1744 into a monastery for Tibetan and Mongolian monks. That is why the roofs are yellow, the imperial colour, which is unusual for a temple. The Qing emperors took a great interest in Tibetan Buddhism, because it helped them keep good relations with the peoples of Tibet and Mongolia. The temple is visited from south to north, through a series of courtyards and ever taller halls, full of statues, incense and prayer. The great surprise is at the end, in the Pavilion of Ten Thousand Happinesses: a statue of the Maitreya Buddha eighteen metres high, carved from a single trunk of white sandalwood. The tree was a gift from the Dalai Lama to the Qianlong Emperor, and it took years to travel from Tibet to Beijing. It is said the pavilion was built around the statue. Today it is still a working temple, with monks, and you will see many locals offering incense, especially at the start of the Chinese year.",
+     "it": "Sei al Tempio dei Lama, lo Yonghegong, uno dei più importanti monasteri buddhisti tibetani fuori dal Tibet. La sua storia comincia come palazzo: alla fine del Seicento qui fu costruita la residenza di un principe, che nel 1722 divenne l'imperatore Yongzheng, della dinastia Qing. Per tradizione, un luogo dove aveva vissuto un imperatore non poteva tornare a essere una casa comune, così suo figlio, l'imperatore Qianlong, nel 1744 lo trasformò in un monastero per monaci tibetani e mongoli. Per questo i tetti sono gialli, il colore imperiale, cosa insolita per un tempio. Gli imperatori Qing erano molto interessati al buddhismo tibetano, perché li aiutava a mantenere buoni rapporti con i popoli del Tibet e della Mongolia. Il tempio si visita da sud a nord, attraverso una serie di cortili e sale sempre più alte, piene di statue, incenso e preghiere. La grande sorpresa è alla fine, nel Padiglione delle Diecimila Felicità: una statua del Buddha Maitreya alta diciotto metri, scolpita in un unico tronco di sandalo bianco. L'albero fu un dono del Dalai Lama all'imperatore Qianlong, e impiegò anni per arrivare dal Tibet a Pechino. Si dice che il padiglione fu costruito attorno alla statua. Oggi è ancora un tempio attivo, con monaci, e vedrai molti abitanti offrire incenso, soprattutto all'inizio dell'anno cinese."
     },
     "curiosity": {
-     "es": "En Mutianyu se puede subir en teleférico o telesilla y bajar en un tobogán metálico que serpentea por la montaña.",
-     "en": "At Mutianyu you can go up by cable car or chairlift and come down on a metal toboggan that winds down the mountain.",
-     "it": "A Mutianyu si può salire in funivia o seggiovia e scendere con uno slittino su binario che serpeggia lungo la montagna."
+     "es": "La estatua de sándalo del Buda Maitreya figura en el libro Guinness de los récords como la mayor tallada en una sola pieza de madera.",
+     "en": "The sandalwood statue of the Maitreya Buddha is listed in Guinness World Records as the largest carved from a single piece of wood.",
+     "it": "La statua di sandalo del Buddha Maitreya è nel Guinness dei primati come la più grande scolpita in un solo pezzo di legno."
     },
     "architecture": {
      "es": [
-      "Estilo: arquitectura militar china de la dinastía Ming.",
-      "Muro de piedra y ladrillo con almenas, sobre la cresta de las montañas.",
-      "Elemento destacado: las torres de vigilancia, muy próximas entre sí en este tramo."
+      "Estilo: arquitectura palaciega china con elementos tibetanos y mongoles.",
+      "Patios sucesivos con salas de madera y tejados de tejas amarillas imperiales.",
+      "Elemento destacado: el Pabellón de las Diez Mil Felicidades, con el Buda de sándalo."
      ],
      "en": [
-      "Style: Chinese military architecture of the Ming dynasty.",
-      "Stone and brick wall with battlements, along the mountain ridge.",
-      "Highlight: the watchtowers, set close together on this section."
+      "Style: Chinese palace architecture with Tibetan and Mongolian elements.",
+      "Successive courtyards with wooden halls and imperial yellow-tiled roofs.",
+      "Highlight: the Pavilion of Ten Thousand Happinesses, with the sandalwood Buddha."
      ],
      "it": [
-      "Stile: architettura militare cinese della dinastia Ming.",
-      "Muro di pietra e mattoni con merli, sulla cresta delle montagne.",
-      "Elemento di spicco: le torri di guardia, molto ravvicinate in questo tratto."
+      "Stile: architettura palaziale cinese con elementi tibetani e mongoli.",
+      "Cortili successivi con sale di legno e tetti di tegole gialle imperiali.",
+      "Elemento di spicco: il Padiglione delle Diecimila Felicità, con il Buddha di sandalo."
      ]
     },
     "sources": [
-     "https://en.wikipedia.org/wiki/Mutianyu",
-     "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+     "https://en.wikipedia.org/wiki/Yonghe_Temple"
     ]
    },
    "practical": {
     "visit": [
-     180,
-     300
+     60,
+     90
     ],
     "entry": "ticket",
-    "go": "Autobús turístico o coche desde Pekín",
+    "go": "Metro · Yonghegong Lama Temple",
     "tip": [
-     "Se paga la entrada y aparte el teleférico o el tobogán. Mutianyu suele estar menos lleno que Badaling, sobre todo entre semana. Lleva agua y calzado cómodo: hay muchos escalones empinados.",
-     "There is an entry fee, plus extra for the cable car or toboggan. Mutianyu is usually less crowded than Badaling, especially on weekdays. Bring water and comfortable shoes: there are many steep steps.",
-     "Si paga l'ingresso, e a parte la funivia o lo slittino. Mutianyu è di solito meno affollata di Badaling, soprattutto nei giorni feriali. Porta acqua e scarpe comode: ci sono molti gradini ripidi."
+     "La entrada incluye unas varillas de incienso. Es un templo activo: no se pueden sacar fotos dentro de las salas. A la salida, la calle Guozijian, con el templo de Confucio, merece un paseo.",
+     "The ticket includes some incense sticks. It is a working temple: photos are not allowed inside the halls. Afterwards, Guozijian Street, with the Confucius Temple, is worth a stroll.",
+     "Il biglietto include alcuni bastoncini d'incenso. È un tempio attivo: non si possono fare foto dentro le sale. All'uscita, via Guozijian, con il tempio di Confucio, merita una passeggiata."
     ]
    },
-   "visitMinutes": 240,
+   "visitMinutes": 75,
    "by": "manual"
   },
   {
