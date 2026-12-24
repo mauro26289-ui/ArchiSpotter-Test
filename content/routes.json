@@ -262,5 +262,1138 @@
     ]
    }
   ]
+ },
+ {
+  "id": "praga-medieval",
+  "themes": [
+   "medieval",
+   "unesco"
+  ],
+  "country": "cz",
+  "city": "Praga",
+  "title": [
+   "Praga medieval",
+   "Medieval Prague",
+   "Praga medievale"
+  ],
+  "summary": [
+   "De la Torre de la Pólvora al Castillo, por el Camino Real.",
+   "From the Powder Tower to the Castle, along the Royal Way.",
+   "Dalla Torre delle Polveri al Castello, lungo la Via Reale."
+  ],
+  "intro": [
+   "Este recorrido sigue el Camino Real, la ruta que hacían los reyes de Bohemia el día de su coronación: entraban por la puerta de la ciudad vieja, cruzaban la plaza mayor y el puente de piedra sobre el Moldava y subían hasta el castillo y la catedral. Casi todo lo que verás en el camino es gótico, y el centro histórico entero es Patrimonio de la Humanidad de la UNESCO.",
+   "This walk follows the Royal Way, the route the kings of Bohemia took on their coronation day: they entered through the Old Town gate, crossed the main square and the stone bridge over the Vltava and climbed to the castle and the cathedral. Almost everything you will see on the way is Gothic, and the whole historic centre is a UNESCO World Heritage Site.",
+   "Questo percorso segue la Via Reale, la strada che i re di Boemia facevano il giorno dell’incoronazione: entravano dalla porta della città vecchia, attraversavano la piazza principale e il ponte di pietra sulla Moldava e salivano al castello e alla cattedrale. Quasi tutto ciò che vedrai lungo la strada è gotico, e l’intero centro storico è Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "3 a 5 horas con visitas",
+   "3 to 5 hours with visits",
+   "Da 3 a 5 ore con le visite"
+  ],
+  "tip": [
+   "Las figuras del Reloj Astronómico se mueven a cada hora en punto: llega unos minutos antes para ver la plaza llena. El Puente de Carlos está mucho más tranquilo temprano a la mañana. La subida al castillo por la calle Nerudova es empinada: calzado cómodo.",
+   "The figures of the Astronomical Clock move on the hour: arrive a few minutes early to see the square fill up. Charles Bridge is much quieter early in the morning. The climb to the castle along Nerudova street is steep: wear comfortable shoes.",
+   "Le figure dell’Orologio Astronomico si muovono allo scoccare di ogni ora: arriva qualche minuto prima per vedere la piazza riempirsi. Il Ponte Carlo è molto più tranquillo al mattino presto. La salita al castello per via Nerudova è ripida: scarpe comode."
+  ],
+  "stops": [
+   {
+    "monument": "Torre de la Pólvora",
+    "at": [
+     50.0874,
+     14.4276
+    ],
+    "walk": [
+     "Empieza en la Torre de la Pólvora, junto a la Casa Municipal, en la plaza de la República.",
+     "Start at the Powder Tower, next to the Municipal House, on Republic Square.",
+     "Comincia dalla Torre delle Polveri, accanto alla Casa Municipale, in piazza della Repubblica."
+    ]
+   },
+   {
+    "monument": "Iglesia de Nuestra Señora de Týn",
+    "at": [
+     50.0875,
+     14.4222
+    ],
+    "walk": [
+     "Cruza el arco de la torre y sigue la calle Celetná unos 5 minutos hasta la Plaza de la Ciudad Vieja: las dos torres de Týn dominan el lado este.",
+     "Go through the tower’s arch and follow Celetná street for about 5 minutes to Old Town Square: the two towers of Týn rise on its east side.",
+     "Passa sotto l’arco della torre e segui via Celetná per circa 5 minuti fino alla Piazza della Città Vecchia: le due torri di Týn dominano il lato est."
+    ]
+   },
+   {
+    "monument": "Reloj Astronómico de Praga",
+    "at": [
+     50.087,
+     14.4207
+    ],
+    "walk": [
+     "Atraviesa la plaza hasta la torre del Ayuntamiento Viejo, en la esquina suroeste: el reloj está en su cara sur.",
+     "Cross the square to the Old Town Hall tower, in the south-west corner: the clock is on its south face.",
+     "Attraversa la piazza fino alla torre del Municipio Vecchio, nell’angolo sud-ovest: l’orologio è sulla sua facciata sud."
+    ]
+   },
+   {
+    "monument": "Puente de Carlos",
+    "at": [
+     50.0864,
+     14.4133
+    ],
+    "walk": [
+     "Toma la calle Karlova, estrecha y con curvas, unos 8 minutos hacia el río, hasta la torre de entrada del puente.",
+     "Take Karlova street, narrow and winding, for about 8 minutes towards the river, to the bridge’s entrance tower.",
+     "Prendi via Karlova, stretta e tortuosa, per circa 8 minuti verso il fiume, fino alla torre d’ingresso del ponte."
+    ]
+   },
+   {
+    "monument": "Castillo de Praga",
+    "at": [
+     50.0898,
+     14.398
+    ],
+    "walk": [
+     "Cruza el puente, atraviesa Malá Strana y sube por la calle Nerudova hasta la plaza Hradčany, frente a la puerta principal del castillo: unos 20 minutos, cuesta arriba.",
+     "Cross the bridge, walk through Malá Strana and climb Nerudova street to Hradčany Square, in front of the castle’s main gate: about 20 minutes, uphill.",
+     "Attraversa il ponte, passa per Malá Strana e sali per via Nerudova fino a piazza Hradčany, davanti alla porta principale del castello: circa 20 minuti, in salita."
+    ]
+   },
+   {
+    "monument": "Catedral de San Vito",
+    "at": [
+     50.0909,
+     14.4005
+    ],
+    "walk": [
+     "Pasa los patios del castillo: la catedral ocupa el tercer patio, a unos 3 minutos de la entrada.",
+     "Walk through the castle courtyards: the cathedral fills the third courtyard, about 3 minutes from the entrance.",
+     "Attraversa i cortili del castello: la cattedrale occupa il terzo cortile, a circa 3 minuti dall’ingresso."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "florencia-renacimiento",
+  "themes": [
+   "renaissance",
+   "medieval",
+   "unesco"
+  ],
+  "country": "it",
+  "city": "Florencia",
+  "title": [
+   "Florencia del Renacimiento",
+   "Renaissance Florence",
+   "Firenze del Rinascimento"
+  ],
+  "summary": [
+   "De la cúpula de Brunelleschi al Ponte Vecchio.",
+   "From Brunelleschi’s dome to the Ponte Vecchio.",
+   "Dalla cupola del Brunelleschi al Ponte Vecchio."
+  ],
+  "intro": [
+   "En unas pocas calles, Florencia reúne la catedral con la cúpula que abrió el Renacimiento, la iglesia donde están enterrados Miguel Ángel y Galileo, el palacio del gobierno de la ciudad, la galería que guarda las obras de Botticelli y el puente medieval de los orfebres. El centro histórico es Patrimonio de la Humanidad de la UNESCO.",
+   "Within a few streets, Florence gathers the cathedral with the dome that opened the Renaissance, the church where Michelangelo and Galileo are buried, the palace of the city’s government, the gallery holding Botticelli’s works and the medieval goldsmiths’ bridge. The historic centre is a UNESCO World Heritage Site.",
+   "In poche strade Firenze riunisce la cattedrale con la cupola che aprì il Rinascimento, la chiesa dove sono sepolti Michelangelo e Galileo, il palazzo del governo cittadino, la galleria che custodisce le opere di Botticelli e il ponte medievale degli orafi. Il centro storico è Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "4 a 6 horas con visitas",
+   "4 to 6 hours with visits",
+   "Da 4 a 6 ore con le visite"
+  ],
+  "tip": [
+   "Reserva con anticipación la subida a la cúpula y la entrada a los Uffizi, que cierran los lunes. Todo el recorrido es llano y se hace a pie en menos de media hora sin paradas.",
+   "Book the climb to the dome and the Uffizi ticket in advance; the Uffizi is closed on Mondays. The whole route is flat and takes less than half an hour on foot without stops.",
+   "Prenota in anticipo la salita alla cupola e l’ingresso agli Uffizi, chiusi il lunedì. Tutto il percorso è pianeggiante e a piedi, senza soste, richiede meno di mezz’ora."
+  ],
+  "stops": [
+   {
+    "monument": "Catedral de Florencia",
+    "at": [
+     43.7731,
+     11.256
+    ],
+    "walk": [
+     "Empieza en la Piazza del Duomo, frente a la fachada de la catedral y el Baptisterio.",
+     "Start on Piazza del Duomo, in front of the cathedral’s façade and the Baptistery.",
+     "Comincia in Piazza del Duomo, davanti alla facciata della cattedrale e al Battistero."
+    ]
+   },
+   {
+    "monument": "Basílica de Santa Croce",
+    "at": [
+     43.7686,
+     11.2622
+    ],
+    "walk": [
+     "Toma Via del Proconsolo hacia el sur y sigue hasta la Piazza Santa Croce: unos 10 minutos.",
+     "Take Via del Proconsolo south and carry on to Piazza Santa Croce: about 10 minutes.",
+     "Prendi Via del Proconsolo verso sud e prosegui fino a Piazza Santa Croce: circa 10 minuti."
+    ]
+   },
+   {
+    "monument": "Palazzo Vecchio",
+    "at": [
+     43.7693,
+     11.2561
+    ],
+    "walk": [
+     "Vuelve hacia el oeste por Borgo dei Greci hasta la Piazza della Signoria: unos 7 minutos.",
+     "Head back west along Borgo dei Greci to Piazza della Signoria: about 7 minutes.",
+     "Torna verso ovest per Borgo dei Greci fino a Piazza della Signoria: circa 7 minuti."
+    ]
+   },
+   {
+    "monument": "Galería Uffizi",
+    "at": [
+     43.7678,
+     11.2553
+    ],
+    "walk": [
+     "La galería empieza al costado del palacio: su patio largo baja hacia el río.",
+     "The gallery begins beside the palace: its long courtyard runs down to the river.",
+     "La galleria comincia accanto al palazzo: il suo lungo cortile scende verso il fiume."
+    ]
+   },
+   {
+    "monument": "Ponte Vecchio",
+    "at": [
+     43.768,
+     11.2531
+    ],
+    "walk": [
+     "Al llegar al Arno, gira a la derecha por el Lungarno: el puente está a 2 minutos.",
+     "At the Arno, turn right along the Lungarno: the bridge is 2 minutes away.",
+     "Arrivato all’Arno, gira a destra lungo il Lungarno: il ponte è a 2 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "barcelona-gaudi",
+  "themes": [
+   "artnouveau",
+   "unesco"
+  ],
+  "country": "es",
+  "city": "Barcelona",
+  "title": [
+   "La Barcelona de Gaudí",
+   "Gaudí’s Barcelona",
+   "La Barcellona di Gaudí"
+  ],
+  "summary": [
+   "Cuatro obras de Gaudí, del Paseo de Gràcia al Park Güell.",
+   "Four works by Gaudí, from Passeig de Gràcia to Park Güell.",
+   "Quattro opere di Gaudí, dal Passeig de Gràcia al Park Güell."
+  ],
+  "intro": [
+   "Antoni Gaudí llenó Barcelona de formas tomadas de la naturaleza: fachadas que ondulan, chimeneas como esculturas, columnas que se ramifican como árboles. Esta ruta une dos casas del Paseo de Gràcia, su obra más famosa y el parque que diseñó en lo alto de la ciudad. Las cuatro forman parte de las Obras de Antoni Gaudí, Patrimonio de la Humanidad de la UNESCO.",
+   "Antoni Gaudí filled Barcelona with shapes taken from nature: rippling façades, chimneys like sculptures, columns that branch like trees. This route links two houses on Passeig de Gràcia, his most famous work and the park he designed high above the city. All four belong to the Works of Antoni Gaudí, a UNESCO World Heritage Site.",
+   "Antoni Gaudí riempì Barcellona di forme prese dalla natura: facciate ondulate, comignoli come sculture, colonne che si ramificano come alberi. Questo itinerario unisce due case del Passeig de Gràcia, la sua opera più famosa e il parco che progettò in alto sulla città. Tutte e quattro fanno parte delle Opere di Antoni Gaudí, Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "Un día completo con visitas",
+   "A full day with visits",
+   "Una giornata intera con le visite"
+  ],
+  "tip": [
+   "Las cuatro visitas tienen entrada con horario: resérvalas en línea con días de anticipación, sobre todo la Sagrada Familia y la zona monumental del Park Güell. El último tramo sube bastante: si prefieres, toma el metro o un autobús.",
+   "All four visits have timed tickets: book them online days ahead, especially the Sagrada Família and the monumental area of Park Güell. The last stretch is a steep climb: take the metro or a bus if you prefer.",
+   "Tutte e quattro le visite hanno biglietti a orario: prenotale online con giorni di anticipo, soprattutto la Sagrada Família e la zona monumentale del Park Güell. L’ultimo tratto è in forte salita: se preferisci, prendi la metro o un autobus."
+  ],
+  "stops": [
+   {
+    "monument": "Casa Batlló",
+    "at": [
+     41.3916,
+     2.1649
+    ],
+    "walk": [
+     "Empieza en el Paseo de Gràcia, frente a la fachada de escamas de la Casa Batlló (metro Passeig de Gràcia).",
+     "Start on Passeig de Gràcia, in front of Casa Batlló’s scaly façade (Passeig de Gràcia metro).",
+     "Comincia sul Passeig de Gràcia, davanti alla facciata a squame di Casa Batlló (metro Passeig de Gràcia)."
+    ]
+   },
+   {
+    "monument": "Casa Milà",
+    "at": [
+     41.3954,
+     2.1619
+    ],
+    "walk": [
+     "Sube por el mismo paseo unos 5 minutos: La Pedrera ocupa la esquina con la calle Provença.",
+     "Walk up the same avenue for about 5 minutes: La Pedrera stands on the corner with Carrer de Provença.",
+     "Risali lo stesso viale per circa 5 minuti: La Pedrera occupa l’angolo con Carrer de Provença."
+    ]
+   },
+   {
+    "monument": "Sagrada Familia",
+    "at": [
+     41.4036,
+     2.1744
+    ],
+    "walk": [
+     "Sigue por la calle Provença hacia el este unos 25 minutos, hasta la plaza de la Sagrada Familia.",
+     "Follow Carrer de Provença east for about 25 minutes, to the Sagrada Família square.",
+     "Segui Carrer de Provença verso est per circa 25 minuti, fino alla piazza della Sagrada Família."
+    ]
+   },
+   {
+    "monument": "Parque Güell",
+    "at": [
+     41.4145,
+     2.1527
+    ],
+    "walk": [
+     "Sube hacia el noroeste unos 35 minutos, con cuestas fuertes al final; también puedes tomar el metro (línea 3 hasta Lesseps o Vallcarca) y caminar el último tramo.",
+     "Head north-west for about 35 minutes, with steep slopes at the end; you can also take the metro (line 3 to Lesseps or Vallcarca) and walk the last stretch.",
+     "Sali verso nord-ovest per circa 35 minuti, con salite ripide alla fine; puoi anche prendere la metro (linea 3 fino a Lesseps o Vallcarca) e fare a piedi l’ultimo tratto."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "estambul-imperial",
+  "themes": [
+   "byzantine",
+   "islamic",
+   "unesco"
+  ],
+  "country": "tr",
+  "city": "Estambul",
+  "title": [
+   "Estambul imperial",
+   "Imperial Istanbul",
+   "Istanbul imperiale"
+  ],
+  "summary": [
+   "Bizancio y los otomanos alrededor de una misma plaza.",
+   "Byzantium and the Ottomans around a single square.",
+   "Bisanzio e gli Ottomani intorno a un’unica piazza."
+  ],
+  "intro": [
+   "En Sultanahmet, a pocos pasos unos de otros, están los monumentos de dos imperios: la gran iglesia y la cisterna de los emperadores bizantinos, y la mezquita y el palacio de los sultanes otomanos que los sucedieron. Todo el conjunto forma parte de las Zonas Históricas de Estambul, Patrimonio de la Humanidad de la UNESCO.",
+   "In Sultanahmet, a few steps from one another, stand the monuments of two empires: the great church and the cistern of the Byzantine emperors, and the mosque and the palace of the Ottoman sultans who followed them. The whole area is part of the Historic Areas of Istanbul, a UNESCO World Heritage Site.",
+   "A Sultanahmet, a pochi passi l’uno dall’altro, ci sono i monumenti di due imperi: la grande chiesa e la cisterna degli imperatori bizantini, e la moschea e il palazzo dei sultani ottomani che li seguirono. L’insieme fa parte delle Aree storiche di Istanbul, Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "4 a 6 horas con visitas",
+   "4 to 6 hours with visits",
+   "Da 4 a 6 ore con le visite"
+  ],
+  "tip": [
+   "Santa Sofía y la Mezquita Azul son mezquitas en uso: cierran a las visitas durante los rezos y piden ropa que cubra hombros y piernas, y pañuelo en la cabeza para las mujeres. Topkapi cierra los martes. Las filas son más cortas a primera hora.",
+   "Hagia Sophia and the Blue Mosque are working mosques: they close to visitors during prayers and ask for clothes covering shoulders and legs, and a headscarf for women. Topkapı is closed on Tuesdays. Queues are shorter first thing in the morning.",
+   "Santa Sofia e la Moschea Blu sono moschee in uso: chiudono alle visite durante le preghiere e chiedono abiti che coprano spalle e gambe, e un foulard per le donne. Topkapı è chiuso il martedì. Le code sono più corte di prima mattina."
+  ],
+  "stops": [
+   {
+    "monument": "Santa Sofía",
+    "at": [
+     41.0086,
+     28.9802
+    ],
+    "walk": [
+     "Empieza frente a Santa Sofía, en la plaza de Sultanahmet (tranvía T1, parada Sultanahmet).",
+     "Start in front of Hagia Sophia, on Sultanahmet Square (T1 tram, Sultanahmet stop).",
+     "Comincia davanti a Santa Sofia, in piazza Sultanahmet (tram T1, fermata Sultanahmet)."
+    ]
+   },
+   {
+    "monument": "Cisterna Basílica",
+    "at": [
+     41.0084,
+     28.9779
+    ],
+    "walk": [
+     "Cruza la calle hacia el oeste: la entrada de la cisterna está a 3 minutos, en la esquina de Yerebatan Caddesi.",
+     "Cross the street westwards: the cistern’s entrance is 3 minutes away, on the corner of Yerebatan Caddesi.",
+     "Attraversa la strada verso ovest: l’ingresso della cisterna è a 3 minuti, all’angolo di Yerebatan Caddesi."
+    ]
+   },
+   {
+    "monument": "Mezquita Azul",
+    "at": [
+     41.0054,
+     28.9768
+    ],
+    "walk": [
+     "Vuelve a la plaza y crúzala por los jardines hacia el sur: la mezquita está a unos 6 minutos.",
+     "Return to the square and cross it through the gardens to the south: the mosque is about 6 minutes away.",
+     "Torna alla piazza e attraversala nei giardini verso sud: la moschea è a circa 6 minuti."
+    ]
+   },
+   {
+    "monument": "Palacio de Topkapi",
+    "at": [
+     41.0115,
+     28.9834
+    ],
+    "walk": [
+     "Rodea Santa Sofía por detrás y sigue hasta la Puerta Imperial del palacio: unos 12 minutos.",
+     "Walk round the back of Hagia Sophia to the palace’s Imperial Gate: about 12 minutes.",
+     "Gira dietro Santa Sofia e prosegui fino alla Porta Imperiale del palazzo: circa 12 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "venecia-san-marcos",
+  "themes": [
+   "byzantine",
+   "medieval",
+   "unesco"
+  ],
+  "country": "it",
+  "city": "Venecia",
+  "title": [
+   "Venecia, del Rialto a la Salute",
+   "Venice, from the Rialto to the Salute",
+   "Venezia, da Rialto alla Salute"
+  ],
+  "summary": [
+   "El corazón de la República de Venecia, a pie y entre canales.",
+   "The heart of the Venetian Republic, on foot between canals.",
+   "Il cuore della Repubblica di Venezia, a piedi tra i canali."
+  ],
+  "intro": [
+   "Durante siglos, Venecia fue una república de comerciantes que miraba a Oriente. Esta ruta va del puente del mercado al centro del poder: la basílica de mosaicos dorados, inspirada en las iglesias de Constantinopla, y el palacio desde donde gobernaba el dux. Termina al otro lado del Gran Canal, en la iglesia que la ciudad levantó para agradecer el fin de una epidemia de peste. Venecia y su laguna son Patrimonio de la Humanidad de la UNESCO.",
+   "For centuries, Venice was a merchant republic that looked East. This route runs from the market bridge to the centre of power: the basilica of golden mosaics, inspired by the churches of Constantinople, and the palace from which the doge ruled. It ends across the Grand Canal, at the church the city built to give thanks for the end of a plague epidemic. Venice and its lagoon are a UNESCO World Heritage Site.",
+   "Per secoli Venezia fu una repubblica di mercanti rivolta a Oriente. Questo itinerario va dal ponte del mercato al centro del potere: la basilica dei mosaici d’oro, ispirata alle chiese di Costantinopoli, e il palazzo da cui governava il doge. Finisce dall’altra parte del Canal Grande, nella chiesa che la città eresse per ringraziare della fine di un’epidemia di peste. Venezia e la sua laguna sono Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "3 a 5 horas con visitas",
+   "3 to 5 hours with visits",
+   "Da 3 a 5 ore con le visite"
+  ],
+  "tip": [
+   "Las calles de Venecia confunden incluso con mapa: sigue los carteles amarillos «Per Rialto» y «Per S. Marco». En la basílica no se entra con mochilas grandes y se pide ropa que cubra hombros y rodillas.",
+   "Venice’s lanes confuse even with a map: follow the yellow signs «Per Rialto» and «Per S. Marco». Large backpacks are not allowed in the basilica, and clothes covering shoulders and knees are required.",
+   "Le calli di Venezia confondono anche con la mappa: segui i cartelli gialli «Per Rialto» e «Per S. Marco». In basilica non si entra con zaini grandi e si chiedono abiti che coprano spalle e ginocchia."
+  ],
+  "stops": [
+   {
+    "monument": "Puente de Rialto",
+    "at": [
+     45.438,
+     12.3359
+    ],
+    "walk": [
+     "Empieza en lo alto del Puente de Rialto, sobre el Gran Canal (vaporetto Rialto).",
+     "Start at the top of the Rialto Bridge, over the Grand Canal (Rialto vaporetto stop).",
+     "Comincia in cima al Ponte di Rialto, sul Canal Grande (fermata del vaporetto Rialto)."
+    ]
+   },
+   {
+    "monument": "Basílica de San Marcos",
+    "at": [
+     45.4345,
+     12.3397
+    ],
+    "walk": [
+     "Baja del puente hacia el lado de San Marco y sigue la Merceria unos 10 minutos hasta la plaza.",
+     "Come down the bridge on the San Marco side and follow the Merceria for about 10 minutes to the square.",
+     "Scendi dal ponte dal lato di San Marco e segui le Mercerie per circa 10 minuti fino alla piazza."
+    ]
+   },
+   {
+    "monument": "Palacio Ducal de Venecia",
+    "at": [
+     45.4337,
+     12.3403
+    ],
+    "walk": [
+     "El palacio está pegado a la basílica, sobre la Piazzetta que da a la laguna.",
+     "The palace stands right beside the basilica, on the Piazzetta facing the lagoon.",
+     "Il palazzo è accanto alla basilica, sulla Piazzetta affacciata sulla laguna."
+    ]
+   },
+   {
+    "monument": "Basílica de Santa Maria della Salute",
+    "at": [
+     45.4309,
+     12.3343
+    ],
+    "walk": [
+     "Cruza el Gran Canal por el puente de la Academia (unos 20 minutos a pie) o toma el vaporetto de la línea 1 hasta la parada Salute.",
+     "Cross the Grand Canal by the Accademia Bridge (about 20 minutes on foot) or take vaporetto line 1 to the Salute stop.",
+     "Attraversa il Canal Grande dal ponte dell’Accademia (circa 20 minuti a piedi) o prendi il vaporetto della linea 1 fino alla fermata Salute."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "budapest-danubio",
+  "themes": [
+   "unesco",
+   "castles",
+   "medieval"
+  ],
+  "country": "hu",
+  "city": "Budapest",
+  "title": [
+   "Budapest a orillas del Danubio",
+   "Budapest on the Danube",
+   "Budapest sulle rive del Danubio"
+  ],
+  "summary": [
+   "Del Parlamento en Pest a la colina del Castillo en Buda.",
+   "From Parliament in Pest to Castle Hill in Buda.",
+   "Dal Parlamento a Pest alla collina del Castello a Buda."
+  ],
+  "intro": [
+   "Budapest nació de la unión de dos ciudades separadas por el Danubio: Pest, llana, y Buda, sobre las colinas. Este recorrido sigue el río desde el Parlamento, cruza el primer puente permanente que las unió y sube a la colina del Castillo, con el palacio real, la iglesia de las coronaciones y el mirador más famoso de la ciudad. Las orillas del Danubio y el barrio del Castillo son Patrimonio de la Humanidad de la UNESCO.",
+   "Budapest was born from the union of two cities separated by the Danube: flat Pest and hilly Buda. This walk follows the river from Parliament, crosses the first permanent bridge that joined them and climbs Castle Hill, with the royal palace, the coronation church and the city’s most famous viewpoint. The banks of the Danube and the Castle Quarter are a UNESCO World Heritage Site.",
+   "Budapest nacque dall’unione di due città separate dal Danubio: Pest, pianeggiante, e Buda, sulle colline. Questo percorso segue il fiume dal Parlamento, attraversa il primo ponte stabile che le unì e sale sulla collina del Castello, con il palazzo reale, la chiesa delle incoronazioni e il belvedere più famoso della città. Le rive del Danubio e il quartiere del Castello sono Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "4 a 5 horas con visitas",
+   "4 to 5 hours with visits",
+   "Da 4 a 5 ore con le visite"
+  ],
+  "tip": [
+   "Para la subida a la colina del Castillo puedes tomar el funicular que sale junto al puente, en la plaza Clark Ádám, o subir a pie por escaleras y senderos. Las visitas guiadas del Parlamento se reservan con anticipación.",
+   "To climb Castle Hill you can take the funicular that starts beside the bridge, on Clark Ádám Square, or walk up by stairs and paths. Guided tours of Parliament should be booked in advance.",
+   "Per salire sulla collina del Castello puoi prendere la funicolare che parte accanto al ponte, in piazza Clark Ádám, o salire a piedi per scale e sentieri. Le visite guidate del Parlamento vanno prenotate in anticipo."
+  ],
+  "stops": [
+   {
+    "monument": "Parlamento de Budapest",
+    "at": [
+     47.5072,
+     19.0458
+    ],
+    "walk": [
+     "Empieza en la plaza Kossuth, frente al Parlamento (metro M2, parada Kossuth Lajos tér).",
+     "Start on Kossuth Square, in front of Parliament (M2 metro, Kossuth Lajos tér stop).",
+     "Comincia in piazza Kossuth, davanti al Parlamento (metro M2, fermata Kossuth Lajos tér)."
+    ]
+   },
+   {
+    "monument": "Puente de las Cadenas Széchenyi",
+    "at": [
+     47.499,
+     19.0438
+    ],
+    "walk": [
+     "Camina hacia el sur por la orilla del Danubio unos 15 minutos, hasta la cabecera del puente en el lado de Pest.",
+     "Walk south along the Danube bank for about 15 minutes, to the Pest end of the bridge.",
+     "Cammina verso sud lungo la riva del Danubio per circa 15 minuti, fino alla testata del ponte dal lato di Pest."
+    ]
+   },
+   {
+    "monument": "Castillo de Buda",
+    "at": [
+     47.4962,
+     19.0396
+    ],
+    "walk": [
+     "Cruza el puente hasta Buda y sube a la colina en funicular o a pie (unos 15 minutos) hasta la terraza del palacio.",
+     "Cross the bridge to Buda and go up the hill by funicular or on foot (about 15 minutes) to the palace terrace.",
+     "Attraversa il ponte fino a Buda e sali sulla collina in funicolare o a piedi (circa 15 minuti) fino alla terrazza del palazzo."
+    ]
+   },
+   {
+    "monument": "Iglesia de Matías",
+    "at": [
+     47.5017,
+     19.0344
+    ],
+    "walk": [
+     "Camina hacia el norte por las calles del barrio del Castillo unos 10 minutos, hasta la plaza de la Santísima Trinidad.",
+     "Walk north through the streets of the Castle Quarter for about 10 minutes, to Holy Trinity Square.",
+     "Cammina verso nord per le vie del quartiere del Castello per circa 10 minuti, fino a piazza della Santissima Trinità."
+    ]
+   },
+   {
+    "monument": "Bastión de los Pescadores",
+    "at": [
+     47.5022,
+     19.0347
+    ],
+    "walk": [
+     "Las terrazas del bastión están justo detrás de la iglesia, con vista al Parlamento del otro lado del río.",
+     "The bastion’s terraces are right behind the church, looking across the river to Parliament.",
+     "Le terrazze del bastione sono subito dietro la chiesa, con vista sul Parlamento dall’altra parte del fiume."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "londres-westminster-torre",
+  "themes": [
+   "medieval",
+   "unesco"
+  ],
+  "country": "gb",
+  "city": "Londres",
+  "title": [
+   "Londres, de Westminster al Támesis",
+   "London, from Westminster along the Thames",
+   "Londra, da Westminster lungo il Tamigi"
+  ],
+  "summary": [
+   "Coronaciones, Parlamento y catedral, hasta el puente de la Torre.",
+   "Coronations, Parliament and cathedral, to Tower Bridge.",
+   "Incoronazioni, Parlamento e cattedrale, fino al Tower Bridge."
+  ],
+  "intro": [
+   "Esta caminata une los dos centros históricos de Londres: Westminster, sede de la monarquía y el Parlamento, y la City, el antiguo núcleo de la ciudad. Empieza en la abadía donde se coronan los reyes desde 1066, pasa por el Parlamento, sigue hasta la cúpula de San Pablo y termina en el puente levadizo junto a la Torre de Londres. El Palacio y la Abadía de Westminster son Patrimonio de la Humanidad de la UNESCO.",
+   "This walk links London’s two historic centres: Westminster, seat of the monarchy and Parliament, and the City, the old core of the town. It starts at the abbey where monarchs have been crowned since 1066, passes Parliament, continues to the dome of St Paul’s and ends at the bascule bridge beside the Tower of London. The Palace and Abbey of Westminster are a UNESCO World Heritage Site.",
+   "Questa passeggiata unisce i due centri storici di Londra: Westminster, sede della monarchia e del Parlamento, e la City, l’antico nucleo della città. Comincia dall’abbazia dove si incoronano i sovrani dal 1066, passa davanti al Parlamento, prosegue fino alla cupola di St Paul e finisce al ponte levatoio accanto alla Torre di Londra. Il Palazzo e l’Abbazia di Westminster sono Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "5 a 7 horas con visitas",
+   "5 to 7 hours with visits",
+   "Da 5 a 7 ore con le visite"
+  ],
+  "tip": [
+   "La abadía no abre a los turistas los domingos, cuando solo hay misas. Es la ruta más larga: si te cansas, entre Westminster y San Pablo hay metro (District o Circle line hasta Mansion House) y barcos por el Támesis.",
+   "The abbey does not open to tourists on Sundays, when there are only services. This is the longest route: if you get tired, between Westminster and St Paul’s there is the Tube (District or Circle line to Mansion House) and boats on the Thames.",
+   "L’abbazia non apre ai turisti la domenica, quando ci sono solo le funzioni. È l’itinerario più lungo: se ti stanchi, tra Westminster e St Paul c’è la metro (District o Circle line fino a Mansion House) e ci sono i battelli sul Tamigi."
+  ],
+  "stops": [
+   {
+    "monument": "Abadía de Westminster",
+    "at": [
+     51.4993,
+     -0.1273
+    ],
+    "walk": [
+     "Empieza frente a la fachada oeste de la abadía (metro Westminster o St James’s Park).",
+     "Start in front of the abbey’s west front (Westminster or St James’s Park Tube).",
+     "Comincia davanti alla facciata ovest dell’abbazia (metro Westminster o St James’s Park)."
+    ]
+   },
+   {
+    "monument": "Palacio de Westminster",
+    "at": [
+     51.4995,
+     -0.1248
+    ],
+    "walk": [
+     "Cruza la calle hacia Parliament Square: el palacio y la torre del Big Ben están enfrente.",
+     "Cross the road to Parliament Square: the palace and the Big Ben tower are opposite.",
+     "Attraversa la strada verso Parliament Square: il palazzo e la torre del Big Ben sono di fronte."
+    ]
+   },
+   {
+    "monument": "Catedral de San Pablo",
+    "at": [
+     51.5138,
+     -0.0984
+    ],
+    "walk": [
+     "Sigue el Támesis por el Victoria Embankment hacia el este y sube a la catedral: unos 35 minutos.",
+     "Follow the Thames east along the Victoria Embankment and walk up to the cathedral: about 35 minutes.",
+     "Segui il Tamigi verso est lungo il Victoria Embankment e sali alla cattedrale: circa 35 minuti."
+    ]
+   },
+   {
+    "monument": "Tower Bridge",
+    "at": [
+     51.5055,
+     -0.0754
+    ],
+    "walk": [
+     "Baja al río y sigue la orilla hacia el este, pasando junto a la Torre de Londres: unos 25 minutos.",
+     "Go down to the river and follow the bank east, past the Tower of London: about 25 minutes.",
+     "Scendi al fiume e segui la riva verso est, passando accanto alla Torre di Londra: circa 25 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "granada-nazari",
+  "themes": [
+   "islamic",
+   "medieval",
+   "unesco"
+  ],
+  "country": "es",
+  "city": "Granada",
+  "title": [
+   "Granada nazarí",
+   "Nasrid Granada",
+   "Granada nasride"
+  ],
+  "summary": [
+   "De la Alhambra al Albaicín y la tumba de los Reyes Católicos.",
+   "From the Alhambra to the Albaicín and the tomb of the Catholic Monarchs.",
+   "Dall’Alhambra all’Albaicín e alla tomba dei Re Cattolici."
+  ],
+  "intro": [
+   "Granada fue la capital del último reino musulmán de la península ibérica hasta 1492. Esta ruta recorre su palacio-fortaleza, baja al barrio morisco de calles empinadas que lo mira desde la otra colina y termina en el centro cristiano que se construyó después, donde están enterrados Isabel y Fernando. La Alhambra y el Albaicín son Patrimonio de la Humanidad de la UNESCO.",
+   "Granada was the capital of the last Muslim kingdom of the Iberian Peninsula until 1492. This route covers its palace-fortress, goes down to the steep Moorish quarter that faces it from the other hill and ends in the Christian centre built afterwards, where Isabella and Ferdinand are buried. The Alhambra and the Albaicín are a UNESCO World Heritage Site.",
+   "Granada fu la capitale dell’ultimo regno musulmano della penisola iberica fino al 1492. Questo itinerario percorre il suo palazzo-fortezza, scende nel quartiere moresco di vicoli ripidi che lo guarda dall’altra collina e finisce nel centro cristiano costruito dopo, dove sono sepolti Isabella e Ferdinando. L’Alhambra e l’Albaicín sono Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "Un día completo con visitas",
+   "A full day with visits",
+   "Una giornata intera con le visite"
+  ],
+  "tip": [
+   "Las entradas de la Alhambra se agotan: resérvalas con semanas de anticipación. Los Palacios Nazaríes tienen hora fija de entrada y no se puede llegar tarde. El Albaicín tiene cuestas y empedrado: calzado cómodo.",
+   "Alhambra tickets sell out: book them weeks ahead. The Nasrid Palaces have a fixed entry time and late arrivals are not admitted. The Albaicín has slopes and cobbles: wear comfortable shoes.",
+   "I biglietti dell’Alhambra si esauriscono: prenotali con settimane di anticipo. I Palazzi Nasridi hanno un orario d’ingresso fisso e non si può arrivare in ritardo. L’Albaicín ha salite e acciottolato: scarpe comode."
+  ],
+  "stops": [
+   {
+    "monument": "Alhambra",
+    "at": [
+     37.1761,
+     -3.5881
+    ],
+    "walk": [
+     "Empieza en la Alhambra; desde el centro se sube a pie por la Cuesta de Gomérez o en los autobuses que salen de Plaza Nueva.",
+     "Start at the Alhambra; from the centre walk up the Cuesta de Gomérez or take one of the buses from Plaza Nueva.",
+     "Comincia dall’Alhambra; dal centro si sale a piedi per la Cuesta de Gomérez o con gli autobus che partono da Plaza Nueva."
+    ]
+   },
+   {
+    "monument": "Albaicín",
+    "at": [
+     37.1811,
+     -3.5926
+    ],
+    "walk": [
+     "Baja por la Cuesta de los Chinos hasta el río Darro y sube por las calles del Albaicín hasta el Mirador de San Nicolás: unos 30 minutos.",
+     "Go down the Cuesta de los Chinos to the Darro river and climb the Albaicín’s lanes to the Mirador de San Nicolás: about 30 minutes.",
+     "Scendi per la Cuesta de los Chinos fino al fiume Darro e sali per i vicoli dell’Albaicín fino al Mirador de San Nicolás: circa 30 minuti."
+    ]
+   },
+   {
+    "monument": "Capilla Real de Granada",
+    "at": [
+     37.176,
+     -3.599
+    ],
+    "walk": [
+     "Baja hacia Plaza Nueva y sigue por las calles del centro hasta la Capilla Real: unos 20 minutos.",
+     "Go down to Plaza Nueva and continue through the centre’s streets to the Royal Chapel: about 20 minutes.",
+     "Scendi verso Plaza Nueva e prosegui per le vie del centro fino alla Cappella Reale: circa 20 minuti."
+    ]
+   },
+   {
+    "monument": "Catedral de Granada",
+    "at": [
+     37.1765,
+     -3.599
+    ],
+    "walk": [
+     "La catedral está pegada a la Capilla Real: rodéala para encontrar la entrada de visitantes.",
+     "The cathedral stands right beside the Royal Chapel: walk round it to find the visitors’ entrance.",
+     "La cattedrale è attaccata alla Cappella Reale: girale intorno per trovare l’ingresso dei visitatori."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "delfos-santuario",
+  "themes": [
+   "greeks",
+   "unesco"
+  ],
+  "country": "gr",
+  "city": "Delfos",
+  "title": [
+   "El santuario de Delfos",
+   "The sanctuary of Delphi",
+   "Il santuario di Delfi"
+  ],
+  "summary": [
+   "Del templo de Atenea a la morada del oráculo de Apolo.",
+   "From Athena’s temple to the home of Apollo’s oracle.",
+   "Dal tempio di Atena alla dimora dell’oracolo di Apollo."
+  ],
+  "intro": [
+   "Para los antiguos griegos, Delfos era el centro del mundo. Hasta aquí llegaban ciudades y reyes a consultar al oráculo de Apolo, y dejaban a cambio tesoros y ofrendas a lo largo de la Vía Sacra. La ruta empieza en el santuario de Atenea Pronaia, un poco más abajo, y sube por la Vía Sacra hasta el templo y el teatro, en la ladera del monte Parnaso. El sitio arqueológico es Patrimonio de la Humanidad de la UNESCO.",
+   "For the ancient Greeks, Delphi was the centre of the world. Cities and kings came here to consult Apollo’s oracle, leaving treasures and offerings along the Sacred Way in return. The route starts at the sanctuary of Athena Pronaia, a little further down, and climbs the Sacred Way to the temple and the theatre, on the slopes of Mount Parnassus. The archaeological site is a UNESCO World Heritage Site.",
+   "Per gli antichi greci Delfi era il centro del mondo. Qui arrivavano città e re per consultare l’oracolo di Apollo, lasciando in cambio tesori e offerte lungo la Via Sacra. L’itinerario comincia dal santuario di Atena Pronaia, un po’ più in basso, e sale per la Via Sacra fino al tempio e al teatro, sulle pendici del monte Parnaso. Il sito archeologico è Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "3 a 4 horas con visitas",
+   "3 to 4 hours with visits",
+   "Da 3 a 4 ore con le visite"
+  ],
+  "tip": [
+   "Hay poca sombra y la Vía Sacra sube bastante: en verano ve temprano y lleva agua y sombrero. El museo arqueológico, junto a la entrada, completa la visita: allí está el Auriga de bronce.",
+   "There is little shade and the Sacred Way climbs steeply: in summer go early and bring water and a hat. The archaeological museum, next to the entrance, completes the visit: the bronze Charioteer is there.",
+   "C’è poca ombra e la Via Sacra sale parecchio: d’estate vai presto e porta acqua e cappello. Il museo archeologico, vicino all’ingresso, completa la visita: lì c’è l’Auriga di bronzo."
+  ],
+  "stops": [
+   {
+    "monument": "Tholos de Atenea Pronaia",
+    "at": [
+     38.48,
+     22.5079
+    ],
+    "walk": [
+     "Empieza en el santuario de Atenea Pronaia (Marmaria), bajo la carretera, al este del sitio principal.",
+     "Start at the sanctuary of Athena Pronaia (Marmaria), below the road, east of the main site.",
+     "Comincia dal santuario di Atena Pronaia (Marmaria), sotto la strada, a est del sito principale."
+    ]
+   },
+   {
+    "monument": "Tesoro de los Atenienses",
+    "at": [
+     38.4817,
+     22.5006
+    ],
+    "walk": [
+     "Vuelve a la carretera y camina hacia el oeste, pasando la fuente Castalia, hasta la entrada del santuario de Apolo; sube por la Vía Sacra: unos 15 minutos.",
+     "Return to the road and walk west, past the Castalian Spring, to the entrance of the sanctuary of Apollo; climb the Sacred Way: about 15 minutes.",
+     "Torna sulla strada e cammina verso ovest, oltre la fonte Castalia, fino all’ingresso del santuario di Apollo; sali per la Via Sacra: circa 15 minuti."
+    ]
+   },
+   {
+    "monument": "Templo de Apolo",
+    "at": [
+     38.4825,
+     22.501
+    ],
+    "walk": [
+     "Sigue subiendo por la Vía Sacra, que gira hacia la gran terraza del templo: 3 minutos.",
+     "Keep climbing the Sacred Way as it bends up to the temple’s great terrace: 3 minutes.",
+     "Continua a salire per la Via Sacra, che curva verso la grande terrazza del tempio: 3 minuti."
+    ]
+   },
+   {
+    "monument": "Teatro de Delfos",
+    "at": [
+     38.483,
+     22.5009
+    ],
+    "walk": [
+     "Toma el sendero que sube detrás del templo: el teatro está justo encima.",
+     "Take the path that climbs behind the temple: the theatre is just above.",
+     "Prendi il sentiero che sale dietro il tempio: il teatro è appena sopra."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bath-romana-georgiana",
+  "themes": [
+   "romans",
+   "unesco"
+  ],
+  "country": "gb",
+  "city": "Bath",
+  "title": [
+   "Bath, de los romanos a los georgianos",
+   "Bath, from the Romans to the Georgians",
+   "Bath, dai romani ai georgiani"
+  ],
+  "summary": [
+   "Las termas romanas y la ciudad elegante del siglo XVIII.",
+   "The Roman baths and the elegant 18th-century town.",
+   "Le terme romane e l’elegante città del Settecento."
+  ],
+  "intro": [
+   "Los romanos construyeron aquí un gran complejo de baños alrededor de la única fuente de agua caliente natural de Gran Bretaña. Siglos después, en la época georgiana, la alta sociedad volvió a Bath a tomar las aguas y la ciudad se llenó de calles y plazas de piedra color miel. La ruta une las dos épocas en un paseo corto. La ciudad entera es Patrimonio de la Humanidad de la UNESCO.",
+   "The Romans built a great bathing complex here around Britain’s only natural hot spring. Centuries later, in Georgian times, high society came back to Bath to take the waters and the town filled with honey-coloured stone streets and squares. The route links both eras in a short walk. The whole city is a UNESCO World Heritage Site.",
+   "I romani costruirono qui un grande complesso termale intorno all’unica sorgente di acqua calda naturale della Gran Bretagna. Secoli dopo, in epoca georgiana, l’alta società tornò a Bath a prendere le acque e la città si riempì di strade e piazze di pietra color miele. L’itinerario unisce le due epoche in una breve passeggiata. L’intera città è Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "3 a 4 horas con visitas",
+   "3 to 4 hours with visits",
+   "Da 3 a 4 ore con le visite"
+  ],
+  "tip": [
+   "En las termas romanas no se puede bañar: para meterte en el agua termal está el spa moderno Thermae Bath Spa, a dos calles. Conviene reservar la entrada a las termas para no hacer fila.",
+   "You cannot bathe at the Roman Baths: to get into the thermal water there is the modern Thermae Bath Spa, two streets away. Booking the Roman Baths ticket avoids the queue.",
+   "Alle terme romane non si può fare il bagno: per entrare nell’acqua termale c’è la moderna Thermae Bath Spa, a due strade. Conviene prenotare il biglietto delle terme per evitare la coda."
+  ],
+  "stops": [
+   {
+    "monument": "Termas romanas",
+    "at": [
+     51.381,
+     -2.3595
+    ],
+    "walk": [
+     "Empieza en el Abbey Churchyard, la plaza peatonal donde está la entrada de las termas.",
+     "Start in Abbey Churchyard, the pedestrian square where the Baths’ entrance is.",
+     "Comincia dall’Abbey Churchyard, la piazza pedonale dove si trova l’ingresso delle terme."
+    ]
+   },
+   {
+    "monument": "Abadía de Bath",
+    "at": [
+     51.3815,
+     -2.359
+    ],
+    "walk": [
+     "La abadía está al otro lado de la misma plaza: mira las escaleras de ángeles talladas en su fachada.",
+     "The abbey is across the same square: look for the ladders of angels carved on its front.",
+     "L’abbazia è dall’altra parte della stessa piazza: guarda le scale di angeli scolpite sulla facciata."
+    ]
+   },
+   {
+    "monument": "Puente Pulteney",
+    "at": [
+     51.383,
+     -2.3573
+    ],
+    "walk": [
+     "Rodea la abadía por Orange Grove y sigue por Grand Parade hasta el río: unos 4 minutos.",
+     "Walk round the abbey by Orange Grove and along Grand Parade to the river: about 4 minutes.",
+     "Gira intorno all’abbazia per Orange Grove e prosegui per Grand Parade fino al fiume: circa 4 minuti."
+    ]
+   },
+   {
+    "monument": "Royal Crescent",
+    "at": [
+     51.3871,
+     -2.3684
+    ],
+    "walk": [
+     "Sube por Milsom Street y Gay Street hasta la plaza circular de The Circus y sigue por Brock Street: unos 15 minutos.",
+     "Walk up Milsom Street and Gay Street to the round square of The Circus and continue along Brock Street: about 15 minutes.",
+     "Sali per Milsom Street e Gay Street fino alla piazza circolare del Circus e prosegui per Brock Street: circa 15 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bangkok-rattanakosin",
+  "themes": [
+   "temples"
+  ],
+  "country": "th",
+  "city": "Bangkok",
+  "title": [
+   "La isla de Rattanakosin",
+   "Rattanakosin Island",
+   "L’isola di Rattanakosin"
+  ],
+  "summary": [
+   "El Gran Palacio, el Buda reclinado y el templo del amanecer.",
+   "The Grand Palace, the Reclining Buddha and the Temple of Dawn.",
+   "Il Grande Palazzo, il Buddha sdraiato e il tempio dell’alba."
+  ],
+  "intro": [
+   "Cuando Bangkok se convirtió en capital, en 1782, el rey construyó su palacio y sus templos en Rattanakosin, una isla formada por el río Chao Phraya y los canales. Esta ruta une el Gran Palacio, con el templo del Buda de Esmeralda dentro de su recinto, el templo del gran Buda reclinado y, al otro lado del río, la torre de porcelana de Wat Arun.",
+   "When Bangkok became the capital, in 1782, the king built his palace and temples on Rattanakosin, an island formed by the Chao Phraya river and canals. This route links the Grand Palace, with the temple of the Emerald Buddha inside its walls, the temple of the great Reclining Buddha and, across the river, the porcelain tower of Wat Arun.",
+   "Quando Bangkok divenne capitale, nel 1782, il re costruì il suo palazzo e i suoi templi a Rattanakosin, un’isola formata dal fiume Chao Phraya e dai canali. Questo itinerario unisce il Grande Palazzo, con il tempio del Buddha di Smeraldo nel suo recinto, il tempio del grande Buddha sdraiato e, dall’altra parte del fiume, la torre di porcellana di Wat Arun."
+  ],
+  "time": [
+   "4 a 5 horas con visitas",
+   "4 to 5 hours with visits",
+   "Da 4 a 5 ore con le visite"
+  ],
+  "tip": [
+   "En los tres templos piden hombros y piernas cubiertos; en el Gran Palacio el control es estricto. Desconfía de quien te diga en la calle que el palacio está cerrado y te ofrezca otro paseo: es un engaño conocido. Ve temprano para evitar el calor y las multitudes.",
+   "All three temples require covered shoulders and legs; the Grand Palace checks strictly. Be wary of anyone in the street who says the palace is closed and offers you another tour: it is a well-known scam. Go early to avoid the heat and the crowds.",
+   "In tutti e tre i templi si chiedono spalle e gambe coperte; al Grande Palazzo il controllo è severo. Diffida di chi per strada ti dice che il palazzo è chiuso e ti propone un altro giro: è un raggiro noto. Vai presto per evitare il caldo e la folla."
+  ],
+  "stops": [
+   {
+    "monument": "Gran Palacio de Bangkok",
+    "at": [
+     13.75,
+     100.4913
+    ],
+    "walk": [
+     "Empieza en la entrada del Gran Palacio, sobre Na Phra Lan Road (muelle Tha Chang de los barcos del río).",
+     "Start at the Grand Palace entrance, on Na Phra Lan Road (Tha Chang pier of the river boats).",
+     "Comincia all’ingresso del Grande Palazzo, su Na Phra Lan Road (molo Tha Chang dei battelli sul fiume)."
+    ]
+   },
+   {
+    "monument": "Wat Pho",
+    "at": [
+     13.7465,
+     100.4927
+    ],
+    "walk": [
+     "Rodea los muros del palacio hacia el sur por Sanam Chai Road hasta la entrada de Wat Pho: unos 10 minutos.",
+     "Follow the palace walls south along Sanam Chai Road to the entrance of Wat Pho: about 10 minutes.",
+     "Costeggia le mura del palazzo verso sud lungo Sanam Chai Road fino all’ingresso di Wat Pho: circa 10 minuti."
+    ]
+   },
+   {
+    "monument": "Wat Arun",
+    "at": [
+     13.7437,
+     100.4889
+    ],
+    "walk": [
+     "Camina hasta el muelle Tha Tien, a 5 minutos, y cruza el río en el ferry que va directo a Wat Arun.",
+     "Walk to Tha Tien pier, 5 minutes away, and cross the river on the ferry that goes straight to Wat Arun.",
+     "Cammina fino al molo Tha Tien, a 5 minuti, e attraversa il fiume con il traghetto che va diretto a Wat Arun."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "versalles-trianon",
+  "themes": [
+   "palaces",
+   "baroque",
+   "unesco"
+  ],
+  "country": "fr",
+  "city": "Versalles",
+  "title": [
+   "Versalles, del palacio a la aldea de la reina",
+   "Versailles, from the palace to the Queen’s Hamlet",
+   "Versailles, dalla reggia al villaggio della regina"
+  ],
+  "summary": [
+   "El palacio del Rey Sol y los refugios privados de los Trianón.",
+   "The Sun King’s palace and the private retreats of the Trianons.",
+   "La reggia del Re Sole e i rifugi privati dei Trianon."
+  ],
+  "intro": [
+   "Luis XIV convirtió un pabellón de caza en el palacio más imitado de Europa y trasladó allí la corte. Lejos del protocolo, al fondo de los jardines, los reyes se hicieron construir residencias más pequeñas: el Gran Trianón de mármol rosa, el Pequeño Trianón y la aldea campestre de María Antonieta. El palacio y su parque son Patrimonio de la Humanidad de la UNESCO.",
+   "Louis XIV turned a hunting lodge into Europe’s most imitated palace and moved the court there. Away from etiquette, at the far end of the gardens, the kings had smaller residences built: the pink-marble Grand Trianon, the Petit Trianon and Marie Antoinette’s rustic hamlet. The palace and its park are a UNESCO World Heritage Site.",
+   "Luigi XIV trasformò un padiglione di caccia nella reggia più imitata d’Europa e vi trasferì la corte. Lontano dal protocollo, in fondo ai giardini, i re si fecero costruire residenze più piccole: il Grand Trianon di marmo rosa, il Petit Trianon e il villaggio campestre di Maria Antonietta. La reggia e il suo parco sono Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "Un día completo con visitas",
+   "A full day with visits",
+   "Una giornata intera con le visite"
+  ],
+  "tip": [
+   "El palacio cierra los lunes y la zona de los Trianón abre a mediodía: visita primero el palacio. Los jardines son enormes; un trencito une el palacio con los Trianón si prefieres no caminar.",
+   "The palace is closed on Mondays and the Trianon estate opens at noon: visit the palace first. The gardens are huge; a little train links the palace and the Trianons if you prefer not to walk.",
+   "La reggia è chiusa il lunedì e la tenuta del Trianon apre a mezzogiorno: visita prima la reggia. I giardini sono immensi; un trenino collega la reggia ai Trianon se preferisci non camminare."
+  ],
+  "stops": [
+   {
+    "monument": "Palacio de Versalles",
+    "at": [
+     48.8049,
+     2.1204
+    ],
+    "walk": [
+     "Empieza en la Plaza de Armas, frente a la reja dorada del palacio (estación Versailles Château Rive Gauche, a 10 minutos).",
+     "Start on the Place d’Armes, in front of the palace’s golden gate (Versailles Château Rive Gauche station, 10 minutes away).",
+     "Comincia dalla Place d’Armes, davanti al cancello dorato della reggia (stazione Versailles Château Rive Gauche, a 10 minuti)."
+    ]
+   },
+   {
+    "monument": "Grand Trianon",
+    "at": [
+     48.8146,
+     2.1043
+    ],
+    "walk": [
+     "Atraviesa los jardines hacia el Gran Canal y sigue los carteles hacia los Trianón: unos 25 minutos.",
+     "Cross the gardens towards the Grand Canal and follow the signs to the Trianons: about 25 minutes.",
+     "Attraversa i giardini verso il Gran Canale e segui i cartelli per i Trianon: circa 25 minuti."
+    ]
+   },
+   {
+    "monument": "Petit Trianon",
+    "at": [
+     48.8157,
+     2.1097
+    ],
+    "walk": [
+     "Toma el camino del jardín francés hacia el este: el Pequeño Trianón está a unos 8 minutos.",
+     "Take the French garden path east: the Petit Trianon is about 8 minutes away.",
+     "Prendi il viale del giardino alla francese verso est: il Petit Trianon è a circa 8 minuti."
+    ]
+   },
+   {
+    "monument": "Aldea de la Reina",
+    "at": [
+     48.8172,
+     2.1149
+    ],
+    "walk": [
+     "Cruza el jardín inglés, con su gruta y su templo del Amor, hasta el lago de la aldea: unos 10 minutos.",
+     "Cross the English garden, with its grotto and Temple of Love, to the hamlet’s lake: about 10 minutes.",
+     "Attraversa il giardino all’inglese, con la grotta e il tempio dell’Amore, fino al lago del villaggio: circa 10 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "oporto-ribeira",
+  "themes": [
+   "unesco",
+   "bridges"
+  ],
+  "country": "pt",
+  "city": "Oporto",
+  "title": [
+   "Oporto, de los Clérigos al Duero",
+   "Porto, from the Clérigos to the Douro",
+   "Porto, dai Clérigos al Douro"
+  ],
+  "summary": [
+   "Torres, azulejos y el gran puente de hierro.",
+   "Towers, azulejos and the great iron bridge.",
+   "Torri, azulejos e il grande ponte di ferro."
+  ],
+  "intro": [
+   "Oporto se descubre subiendo y bajando: de la torre barroca que se ve desde toda la ciudad a la estación cubierta de azulejos, de la catedral fortificada en lo alto de la colina al tablero superior del puente de hierro, con el río Duero y las bodegas de Vila Nova de Gaia abajo. El centro histórico y el puente son Patrimonio de la Humanidad de la UNESCO.",
+   "Porto is discovered by going up and down: from the Baroque tower seen across the whole city to the station covered in azulejos, from the fortified cathedral on top of the hill to the upper deck of the iron bridge, with the Douro river and the wine lodges of Vila Nova de Gaia below. The historic centre and the bridge are a UNESCO World Heritage Site.",
+   "Porto si scopre salendo e scendendo: dalla torre barocca visibile da tutta la città alla stazione rivestita di azulejos, dalla cattedrale fortificata in cima alla collina all’impalcato superiore del ponte di ferro, con il fiume Douro e le cantine di Vila Nova de Gaia sotto. Il centro storico e il ponte sono Patrimonio dell’Umanità UNESCO."
+  ],
+  "time": [
+   "3 a 4 horas con visitas",
+   "3 to 4 hours with visits",
+   "Da 3 a 4 ore con le visite"
+  ],
+  "tip": [
+   "Oporto tiene cuestas muy empinadas: calzado cómodo. El tablero superior del puente lo comparten los peatones con el metro (línea D); desde allí se baja a las bodegas de Gaia en el teleférico o por las escaleras.",
+   "Porto has very steep hills: wear comfortable shoes. Pedestrians share the bridge’s upper deck with the metro (line D); from there you can go down to the Gaia wine lodges by cable car or by the stairs.",
+   "Porto ha salite molto ripide: scarpe comode. L’impalcato superiore del ponte è condiviso tra pedoni e metro (linea D); da lì si scende alle cantine di Gaia con la funivia o a piedi per le scale."
+  ],
+  "stops": [
+   {
+    "monument": "Torre de los Clérigos",
+    "at": [
+     41.1457,
+     -8.6146
+    ],
+    "walk": [
+     "Empieza al pie de la Torre de los Clérigos, en la calle de São Filipe de Nery.",
+     "Start at the foot of the Clérigos Tower, on Rua de São Filipe de Nery.",
+     "Comincia ai piedi della Torre dei Clérigos, in Rua de São Filipe de Nery."
+    ]
+   },
+   {
+    "monument": "Estación de São Bento",
+    "at": [
+     41.1456,
+     -8.6107
+    ],
+    "walk": [
+     "Baja por la calle de los Clérigos hasta la plaza de la Libertad y sigue hasta la estación: unos 5 minutos.",
+     "Walk down Rua dos Clérigos to Liberty Square and on to the station: about 5 minutes.",
+     "Scendi per Rua dos Clérigos fino a piazza della Libertà e prosegui fino alla stazione: circa 5 minuti."
+    ]
+   },
+   {
+    "monument": "Catedral de Oporto",
+    "at": [
+     41.1428,
+     -8.611
+    ],
+    "walk": [
+     "Sube por la avenida Vímara Peres hasta la explanada de la catedral, en lo alto de la colina: unos 5 minutos.",
+     "Walk up Avenida Vímara Peres to the cathedral terrace, at the top of the hill: about 5 minutes.",
+     "Sali per Avenida Vímara Peres fino al piazzale della cattedrale, in cima alla collina: circa 5 minuti."
+    ]
+   },
+   {
+    "monument": "Puente Don Luis I",
+    "at": [
+     41.1397,
+     -8.6094
+    ],
+    "walk": [
+     "Sigue bajando por la misma avenida hasta el tablero superior del puente: unos 5 minutos.",
+     "Keep going down the same avenue to the upper deck of the bridge: about 5 minutes.",
+     "Continua a scendere per lo stesso viale fino all’impalcato superiore del ponte: circa 5 minuti."
+    ]
+   }
+  ]
  }
 ]
