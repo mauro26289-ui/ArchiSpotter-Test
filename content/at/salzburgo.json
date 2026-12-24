@@ -247,6 +247,24 @@
    "tags": [
     "unesco",
     "baroque"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/salzburgo/catedral-de-salzburgo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Salzburg_Cathedral_%2850389807387%29.jpg",
+     "artist": "Kent Wang from Barcelona, Spain",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/salzburgo/catedral-de-salzburgo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Salzburg_Cathedral_%2850389598456%29.jpg",
+     "artist": "Kent Wang from Barcelona, Spain",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
