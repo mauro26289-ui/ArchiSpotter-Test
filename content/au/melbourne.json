@@ -408,7 +408,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/melbourne/biblioteca-estatal-de-victoria-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:State_Libray_of_Victoria_%28Main_Entrance_%26_Forecourt_-_Swanston_St%29%2C_Melbourne.jpg",
+     "artist": "Nicholas Comer",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/melbourne/biblioteca-estatal-de-victoria-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:SLV_2007_interior_latrobe_1.jpg",
+     "artist": "User:Orderinchaos",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "manual",
