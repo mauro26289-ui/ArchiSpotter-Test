@@ -359,5 +359,12 @@
    "by": "manual"
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/amsterdam.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_the_Canal_Ring_%288652262148%29.jpg",
+  "artist": "Lies Thru a Lens ",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ }
 }
