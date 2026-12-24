@@ -234,7 +234,8 @@
     "it": "Praga è uscita quasi intatta dalle guerre del Novecento e per questo conserva in pochi isolati il gotico, il barocco e l'art nouveau, con il castello e il ponte Carlo sulla Moldava."
    },
    "cities": [
-    "cz/praga"
+    "cz/praga",
+    "cz/cesky-krumlov"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/cz.webp",
