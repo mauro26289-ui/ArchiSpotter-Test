@@ -162,7 +162,25 @@
     ]
    },
    "visitMinutes": 120,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/delhi/fuerte-rojo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Lahori_gate_entrance.jpg",
+     "artist": "Anjani",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/delhi/fuerte-rojo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:20191203_Diwan-i-Khas%2C_Red_Fort%2C_Delhi_0503_6358_DxO.jpg",
+     "artist": "Jakub Hałun",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "tumba-de-humayun",
