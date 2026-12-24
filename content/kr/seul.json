@@ -224,7 +224,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "gyeongbokgung"
+   }
   },
   {
    "id": "changdeokgung",
@@ -307,7 +310,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "changdeokgung"
+   }
   },
   {
    "id": "bukchon-hanok",
@@ -389,7 +395,10 @@
      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "bukchon-hanok"
+   }
   },
   {
    "id": "n-seoul-tower",
@@ -471,7 +480,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "n-seoul-tower"
+   }
   }
  ],
  "foodBy": "manual",
