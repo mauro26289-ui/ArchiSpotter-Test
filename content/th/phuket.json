@@ -244,7 +244,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/phuket/gran-buda-de-phuket-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Big_Buddha%2C_Phuket.jpg",
+     "artist": "Subhrajyoti07",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/phuket/gran-buda-de-phuket-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%22Big_Budda%22_Phuket_2014_february_-_panoramio_%284%29.jpg",
+     "artist": "Roma Neus",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "wat-chalong",
