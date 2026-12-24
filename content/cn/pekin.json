@@ -360,5 +360,12 @@
    "by": "manual"
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "cover": {
+  "url": "./assets/images/cities/pekin.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:China_%28Beijing%29_Aerial_view_of_Forbidden_City_%2838884882275%29.jpg",
+  "artist": "Güldem Üstün from Istanbul, TURKEY",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ }
 }
