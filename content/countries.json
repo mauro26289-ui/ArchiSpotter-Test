@@ -281,7 +281,8 @@
     "it": "Per sei secoli l'Austria fu il cuore dell'impero asburgico, e Vienna lo ricorda ancora nei suoi palazzi, nei suoi caffè e nella sua musica. Tra le Alpi e il Danubio, è il paese di Mozart, di Klimt e dei valzer."
    },
    "cities": [
-    "at/viena"
+    "at/viena",
+    "at/salzburgo"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/at.webp",
