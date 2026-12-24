@@ -326,7 +326,25 @@
     ]
    },
    "visitMinutes": 60,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/melbourne/plaza-de-la-federacion-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Fed_Square%2C_Melbourne%2C_west_view_20230219_1.jpg",
+     "artist": "DXR",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/melbourne/plaza-de-la-federacion-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Federation_Square_Melbourne_%286768126635%29.jpg",
+     "artist": "Alex Proimos from Sydney, Australia",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "biblioteca-estatal-de-victoria",
