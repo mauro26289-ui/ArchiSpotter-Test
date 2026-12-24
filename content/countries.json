@@ -600,7 +600,15 @@
    },
    "cities": [
     "th/bangkok"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/th.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Wat_Chaiwatthanaram%2C_Ayutthaya%2C_Thailand.jpg",
+    "artist": "Justin Vidamo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
