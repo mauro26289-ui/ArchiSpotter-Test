@@ -57,7 +57,24 @@
     "Cioccolatino rotondo di marzapane al pistacchio e pralinato, ricoperto di cioccolato. Lo creò nel 1890 il pasticcere salisburghese Paul Fürst."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/salzburg/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Salzburger_Nockerln_04_gastronomie_001.jpg",
+    "author": "Tourismus Salzburg - original uploader was Salzburg at de.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/salzburg/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Mozartkugeln.JPG",
+    "author": "Yike G.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Salzburger_Nockerl"
