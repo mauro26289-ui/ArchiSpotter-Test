@@ -32,31 +32,19 @@
  "guideBy": "manual",
  "food": [
   [
-   "Mee hokkien",
-   "Hokkien noodles",
-   "Fideos hokkien",
-   "Noodles hokkien"
+   "Khanom chin",
+   "Khanom chin",
+   "Khanom chin",
+   "Khanom chin"
   ]
  ],
  "foodCatalog": {
   "groups": [
    [
-    "Mee hokkien",
-    "Moo hong",
     "Khanom chin"
    ]
   ],
   "descriptions": [
-   [
-    "Fideos amarillos de huevo salteados con marisco, cerdo y verduras en una salsa espesa, al estilo de los inmigrantes de Fujian. Es el plato emblemático de Phuket.",
-    "Yellow egg noodles stir-fried with seafood, pork and vegetables in a thick sauce, in the style of the Fujian immigrants. It is Phuket's signature dish.",
-    "Tagliolini gialli all'uovo saltati con frutti di mare, maiale e verdure in una salsa densa, alla maniera degli immigrati del Fujian. È il piatto simbolo di Phuket."
-   ],
-   [
-    "Panceta de cerdo estofada lentamente con ajo, pimienta y salsa de soja, un plato de la cocina peranakan de Phuket.",
-    "Pork belly slowly braised with garlic, pepper and soy sauce, a dish of Phuket's Peranakan cuisine.",
-    "Pancia di maiale stufata lentamente con aglio, pepe e salsa di soia, un piatto della cucina peranakan di Phuket."
-   ],
    [
     "Fideos frescos de arroz fermentado servidos con curri y verduras crudas. En Phuket es un desayuno muy popular.",
     "Fresh fermented rice noodles served with curry and raw vegetables. In Phuket it is a very popular breakfast.",
@@ -65,12 +53,6 @@
   ],
   "photos": [],
   "sources": [
-   [
-    "https://en.wikipedia.org/wiki/Hokkien_mee"
-   ],
-   [
-    "https://en.wikipedia.org/wiki/Phuket_province#Cuisine"
-   ],
    [
     "https://en.wikipedia.org/wiki/Khanom_chin"
    ]
