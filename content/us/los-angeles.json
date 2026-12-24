@@ -152,7 +152,25 @@
     ]
    },
    "visitMinutes": 120,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/los-angeles/observatorio-griffith-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Griffith_Observatory_2022-5.jpg",
+     "artist": "dconvertini",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/los-angeles/observatorio-griffith-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Griffith_observatory_2006.jpg",
+     "artist": "Matthew Field",
+     "license": "CC BY 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "walt-disney-concert-hall",
