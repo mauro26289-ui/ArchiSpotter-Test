@@ -63,7 +63,32 @@
     "Crema alla vaniglia tra due strati di pasta sfoglia, coperta di glassa. Un classico delle panetterie australiane."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/melbourne/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Chicken_Parmigiana%2C_Bar_Apothecary%2C_2026_%2801%29.jpg",
+    "author": "Bahnfrend",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/melbourne/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Fried_and_steamed_dim_sim_%28cropped%29.jpg",
+    "author": "Finbar.concaig",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/melbourne/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Vanille_Slice_Australia.jpg",
+    "author": "MDRX",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Chicken_parmigiana"
