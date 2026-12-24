@@ -244,7 +244,25 @@
     ]
    },
    "visitMinutes": 75,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/bangkok/wat-pho-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:02f-Wat_Pho_%28NgnL%29-07489.jpg",
+     "artist": "No(0)GoodNamesLeft",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/bangkok/wat-pho-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:02f-Wat_Pho_%28NgnL%29-07498.jpg",
+     "artist": "No(0)GoodNamesLeft",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "wat-arun",
