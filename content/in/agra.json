@@ -57,7 +57,24 @@
     "Pane fritto e gonfio, ripieno di lenticchie speziate e servito con un curry piccante di patate. È una colazione tipica di Agra, spesso accompagnata da jalebi."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/agra/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Petha-from-Agra.JPG",
+    "author": "Rsrikanth05",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/agra/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Bedai_and_Sabzi.JPG",
+    "author": "Ravi Talwar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Petha"
