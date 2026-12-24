@@ -245,7 +245,25 @@
     ]
    },
    "visitMinutes": 180,
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/san-francisco/alcatraz-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Lighthouse_California-05845_-_Alcatraz_Island_%2820611422986%29.jpg",
+     "artist": "Dennis G. Jarvis",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/san-francisco/alcatraz-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Alcatraz_-_Inside_the_Main_Cellhouse_%284409974876%29.jpg",
+     "artist": "Daniel Ramirez from Honolulu, USA",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-de-bellas-artes",
