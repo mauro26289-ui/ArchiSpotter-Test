@@ -522,7 +522,8 @@
     "it": "Una delle civiltà più antiche del mondo, con migliaia di anni di storia, imperatori, templi e giardini, e allo stesso tempo un paese che si è trasformato a una velocità sorprendente. La Cina unisce la Grande Muraglia e i palazzi imperiali a città di grattacieli e a una delle cucine più varie del pianeta."
    },
    "cities": [
-    "cn/shanghai"
+    "cn/shanghai",
+    "cn/pekin"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/cn.webp",
