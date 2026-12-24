@@ -331,6 +331,24 @@
    "by": "manual",
    "tags": [
     "islamic"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/agra/tumba-de-itimad-ud-daulah-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Itimad-ud-Daulah_%284570454919%29.jpg",
+     "artist": "Jon Connell from Cambridge, UK",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/agra/tumba-de-itimad-ud-daulah-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cenotaphs_and_the_interior_of_the_tomb_of_Itimad-ud-Daulah.jpg",
+     "artist": "Rohit Sharma",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
