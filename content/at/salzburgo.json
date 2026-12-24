@@ -160,6 +160,24 @@
     "unesco",
     "castles",
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/salzburgo/fortaleza-de-hohensalzburg-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Festung_Hohensalzburg_von_Nordost.jpg",
+     "artist": "Andreas Stiasny",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/salzburgo/fortaleza-de-hohensalzburg-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hohensalzburg_Castle_39.jpg",
+     "artist": "Gryffindor",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
