@@ -422,6 +422,24 @@
     "unesco",
     "baroque",
     "palaces"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/salzburgo/palacio-mirabell-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Mirabellgarten_Schloss_Mirabell_Salzburg_Austria_-_panoramio_%282%29.jpg",
+     "artist": "Hiroki Ogawa",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/salzburgo/palacio-mirabell-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:2226-2227_-_Salzburg_-_Schloss_Mirabell_-_toneAdj.JPG",
+     "artist": "Andrew Bossi",
+     "license": "CC BY-SA 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
