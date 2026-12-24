@@ -51,7 +51,16 @@
     "Spaghetti freschi di riso fermentato serviti con curry e verdure crude. A Phuket è una colazione molto popolare."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/phuket/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Khanom_chin_nam_ngiao.jpg",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Khanom_chin"
