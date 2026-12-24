@@ -57,7 +57,24 @@
     "Piccoli ravioli di carne serviti con yogurt e aglio, e conditi con burro e paprica. Quelli della vicina Kayseri sono i più famosi della Turchia."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/cappadocia/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:TestiKebabGoreme.jpg",
+    "author": "Niels Elgaard Larsen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/cappadocia/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Manti_of_Kayseri.jpg",
+    "author": "E4024",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Testi_kebab"
