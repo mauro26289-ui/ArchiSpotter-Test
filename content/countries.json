@@ -551,7 +551,15 @@
    },
    "cities": [
     "nl/amsterdam"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/nl.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:KinderdijkMolens02.jpg",
+    "artist": "Lucas Hirschegger",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
