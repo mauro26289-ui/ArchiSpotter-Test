@@ -354,5 +354,12 @@
     "museums"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/munich.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG",
+  "artist": "Martin Falbisoner",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ }
 }
