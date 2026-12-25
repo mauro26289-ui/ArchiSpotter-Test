@@ -354,5 +354,12 @@
     "unesco"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/edimburgo.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Princes_Street.jpg",
+  "artist": "Luxury Herring",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }
