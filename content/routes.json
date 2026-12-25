@@ -1732,5 +1732,390 @@
     ]
    }
   ]
+ },
+ {
+  "id": "edimburgo-milla-real",
+  "themes": [
+   "castles",
+   "palaces",
+   "medieval"
+  ],
+  "country": "gb",
+  "city": "Edimburgo",
+  "title": [
+   "Edimburgo, del castillo al palacio",
+   "Edinburgh, from the castle to the palace",
+   "Edimburgo, dal castello al palazzo"
+  ],
+  "summary": [
+   "El monumento a Scott, el castillo, la catedral de San Giles y el palacio de Holyrood.",
+   "The Scott Monument, the castle, St Giles' Cathedral and the Palace of Holyroodhouse.",
+   "Il monumento a Scott, il castello, la cattedrale di St Giles e il palazzo di Holyrood."
+  ],
+  "intro": [
+   "Esta ruta empieza en la ciudad nueva y sube a la ciudad vieja para recorrer la Milla Real, la calle que baja desde el castillo, en lo alto de la roca, hasta el palacio de Holyrood, al pie de la colina. A mitad de camino está la catedral de San Giles.",
+   "This route starts in the New Town and climbs to the Old Town to walk the Royal Mile, the street that runs down from the castle, high on its rock, to the Palace of Holyroodhouse at the foot of the hill. Halfway along stands St Giles' Cathedral.",
+   "Questo percorso comincia nella città nuova e sale alla città vecchia per percorrere il Royal Mile, la strada che scende dal castello, in cima alla rocca, fino al palazzo di Holyrood, ai piedi della collina. A metà strada c'è la cattedrale di St Giles."
+  ],
+  "time": [
+   "4 a 5 horas con visitas",
+   "4 to 5 hours with visits",
+   "Da 4 a 5 ore con le visite"
+  ],
+  "tip": [
+   "La subida al castillo es empinada pero corta. Desde ahí todo el camino es cuesta abajo. Reserva la entrada del castillo con antelación en verano.",
+   "The climb to the castle is steep but short. From there the whole way is downhill. Book the castle ticket in advance in summer.",
+   "La salita al castello è ripida ma breve. Da lì tutto il percorso è in discesa. Prenota il biglietto del castello in anticipo d'estate."
+  ],
+  "stops": [
+   {
+    "monument": "Monumento a Scott",
+    "at": [
+     55.9524,
+     -3.1933
+    ],
+    "walk": [
+     "Empieza en los jardines de Princes Street, junto al monumento a Scott.",
+     "Start in Princes Street Gardens, beside the Scott Monument.",
+     "Comincia nei giardini di Princes Street, accanto al monumento a Scott."
+    ]
+   },
+   {
+    "monument": "Castillo de Edimburgo",
+    "at": [
+     55.9486,
+     -3.1999
+    ],
+    "walk": [
+     "Cruza los jardines y sube por las escaleras y calles de la ciudad vieja hasta la explanada del castillo: unos 15 minutos.",
+     "Cross the gardens and climb the steps and streets of the Old Town to the castle esplanade: about 15 minutes.",
+     "Attraversa i giardini e sali per le scale e le vie della città vecchia fino alla spianata del castello: circa 15 minuti."
+    ]
+   },
+   {
+    "monument": "Catedral de San Giles",
+    "at": [
+     55.9495,
+     -3.1908
+    ],
+    "walk": [
+     "Baja por la Milla Real hasta la catedral: unos 8 minutos.",
+     "Walk down the Royal Mile to the cathedral: about 8 minutes.",
+     "Scendi lungo il Royal Mile fino alla cattedrale: circa 8 minuti."
+    ]
+   },
+   {
+    "monument": "Palacio de Holyrood",
+    "at": [
+     55.9527,
+     -3.1722
+    ],
+    "walk": [
+     "Sigue bajando por la Milla Real hasta el final, donde está el palacio: unos 20 minutos.",
+     "Keep walking down the Royal Mile to the very end, where the palace stands: about 20 minutes.",
+     "Continua a scendere lungo il Royal Mile fino in fondo, dove si trova il palazzo: circa 20 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "munich-centro-real",
+  "themes": [
+   "palaces",
+   "medieval"
+  ],
+  "country": "de",
+  "city": "Múnich",
+  "title": [
+   "Múnich, el centro histórico",
+   "Munich, the historic centre",
+   "Monaco di Baviera, il centro storico"
+  ],
+  "summary": [
+   "La Frauenkirche, Marienplatz con su carillón y la Residencia de los reyes de Baviera.",
+   "The Frauenkirche, Marienplatz with its Glockenspiel and the Residenz of the kings of Bavaria.",
+   "La Frauenkirche, Marienplatz con il suo carillon e la Residenza dei re di Baviera."
+  ],
+  "intro": [
+   "Un paseo corto por el corazón de Múnich: la catedral de las dos torres, la plaza principal con el Nuevo Ayuntamiento y su carillón y, a pocos minutos, el gran palacio donde vivieron los Wittelsbach.",
+   "A short walk through the heart of Munich: the twin-towered cathedral, the main square with the New Town Hall and its Glockenspiel and, a few minutes away, the great palace where the Wittelsbachs lived.",
+   "Una breve passeggiata nel cuore di Monaco: la cattedrale dalle due torri, la piazza principale con il Municipio Nuovo e il suo carillon e, a pochi minuti, il grande palazzo dove vissero i Wittelsbach."
+  ],
+  "time": [
+   "3 a 4 horas con visitas",
+   "3 to 4 hours with visits",
+   "Da 3 a 4 ore con le visite"
+  ],
+  "tip": [
+   "Organízate para estar en Marienplatz a las once, cuando suena el carillón. Deja la Residencia para después: su visita es larga.",
+   "Plan to be in Marienplatz at eleven, when the Glockenspiel plays. Leave the Residenz for afterwards: the visit is long.",
+   "Organizzati per essere in Marienplatz alle undici, quando suona il carillon. Lascia la Residenza per dopo: la visita è lunga."
+  ],
+  "stops": [
+   {
+    "monument": "Frauenkirche",
+    "at": [
+     48.1386,
+     11.5736
+    ],
+    "walk": [
+     "Empieza frente a la Frauenkirche, a dos calles de Marienplatz.",
+     "Start in front of the Frauenkirche, two streets from Marienplatz.",
+     "Comincia davanti alla Frauenkirche, a due strade da Marienplatz."
+    ]
+   },
+   {
+    "monument": "Marienplatz y Nuevo Ayuntamiento",
+    "at": [
+     48.1374,
+     11.5755
+    ],
+    "walk": [
+     "Camina hasta Marienplatz: unos 3 minutos.",
+     "Walk to Marienplatz: about 3 minutes.",
+     "Cammina fino a Marienplatz: circa 3 minuti."
+    ]
+   },
+   {
+    "monument": "Residencia de Múnich",
+    "at": [
+     48.141,
+     11.5785
+    ],
+    "walk": [
+     "Sigue hacia el norte por las calles peatonales hasta la Residencia: unos 8 minutos.",
+     "Head north along the pedestrian streets to the Residenz: about 8 minutes.",
+     "Prosegui verso nord per le vie pedonali fino alla Residenza: circa 8 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chiang-mai-ciudad-antigua",
+  "themes": [
+   "temples"
+  ],
+  "country": "th",
+  "city": "Chiang Mai",
+  "title": [
+   "Chiang Mai, templos de la ciudad antigua",
+   "Chiang Mai, temples of the old city",
+   "Chiang Mai, templi della città antica"
+  ],
+  "summary": [
+   "La puerta Tha Phae, el gran chedi de Wat Chedi Luang y Wat Phra Singh.",
+   "Tha Phae Gate, the great chedi of Wat Chedi Luang and Wat Phra Singh.",
+   "La porta Tha Phae, il grande chedi del Wat Chedi Luang e il Wat Phra Singh."
+  ],
+  "intro": [
+   "Esta ruta cruza la ciudad antigua de Chiang Mai de este a oeste: entra por la puerta Tha Phae, pasa por el enorme chedi en ruinas de Wat Chedi Luang y termina en Wat Phra Singh, uno de los templos más bellos del estilo de Lanna.",
+   "This route crosses Chiang Mai's old city from east to west: it enters through Tha Phae Gate, passes the huge ruined chedi of Wat Chedi Luang and ends at Wat Phra Singh, one of the finest temples in the Lanna style.",
+   "Questo percorso attraversa la città antica di Chiang Mai da est a ovest: entra dalla porta Tha Phae, passa davanti all'enorme chedi in rovina del Wat Chedi Luang e termina al Wat Phra Singh, uno dei templi più belli dello stile di Lanna."
+  ],
+  "time": [
+   "2 a 3 horas con visitas",
+   "2 to 3 hours with visits",
+   "Da 2 a 3 ore con le visite"
+  ],
+  "tip": [
+   "Camina temprano o al final de la tarde, cuando hace menos calor. Lleva ropa que cubra hombros y rodillas para entrar en los templos. Los domingos, al atardecer, el mercado ocupa este mismo recorrido.",
+   "Walk early or late in the afternoon, when it is cooler. Wear clothes that cover shoulders and knees to enter the temples. On Sundays, at dusk, the market fills this very route.",
+   "Cammina presto o nel tardo pomeriggio, quando fa meno caldo. Indossa abiti che coprano spalle e ginocchia per entrare nei templi. La domenica, al tramonto, il mercato occupa proprio questo percorso."
+  ],
+  "stops": [
+   {
+    "monument": "Puerta Tha Phae",
+    "at": [
+     18.7877,
+     98.9934
+    ],
+    "walk": [
+     "Empieza en la plaza de la puerta Tha Phae, en el lado este de la ciudad antigua.",
+     "Start in the square at Tha Phae Gate, on the east side of the old city.",
+     "Comincia nella piazza della porta Tha Phae, sul lato est della città antica."
+    ]
+   },
+   {
+    "monument": "Wat Chedi Luang",
+    "at": [
+     18.7869,
+     98.9865
+    ],
+    "walk": [
+     "Cruza la puerta y sigue por la calle Ratchadamnoen; gira a la izquierda en la calle Phra Pokklao hasta el templo: unos 12 minutos.",
+     "Go through the gate and follow Ratchadamnoen Road; turn left into Phra Pokklao Road to the temple: about 12 minutes.",
+     "Attraversa la porta e segui la via Ratchadamnoen; gira a sinistra nella via Phra Pokklao fino al tempio: circa 12 minuti."
+    ]
+   },
+   {
+    "monument": "Wat Phra Singh",
+    "at": [
+     18.7884,
+     98.9816
+    ],
+    "walk": [
+     "Vuelve a la calle Ratchadamnoen y síguela hacia el oeste hasta el final, donde está el templo: unos 10 minutos.",
+     "Go back to Ratchadamnoen Road and follow it west to the end, where the temple stands: about 10 minutes.",
+     "Torna in via Ratchadamnoen e seguila verso ovest fino in fondo, dove si trova il tempio: circa 10 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "efeso-ciudad-romana",
+  "themes": [
+   "romans",
+   "unesco"
+  ],
+  "country": "tr",
+  "city": "Éfeso",
+  "title": [
+   "Éfeso, por la calle de los Curetes",
+   "Ephesus, along Curetes Street",
+   "Efeso, lungo la via dei Cureti"
+  ],
+  "summary": [
+   "El templo de Adriano, las casas de la ladera, la biblioteca de Celso y el gran teatro.",
+   "The Temple of Hadrian, the Terrace Houses, the Library of Celsus and the Great Theatre.",
+   "Il tempio di Adriano, le case a terrazza, la biblioteca di Celso e il grande teatro."
+  ],
+  "intro": [
+   "Éfeso fue una de las grandes ciudades del Imperio romano, y su calle principal baja entre columnas y estatuas hacia lo que fue el puerto. Esta ruta recorre su tramo más famoso: el templo de Adriano, las lujosas casas de la ladera, la fachada de la biblioteca de Celso y el teatro donde cabían miles de personas.",
+   "Ephesus was one of the great cities of the Roman Empire, and its main street runs down between columns and statues towards what was once the harbour. This route follows its most famous stretch: the Temple of Hadrian, the luxurious Terrace Houses, the façade of the Library of Celsus and the theatre that held thousands of people.",
+   "Efeso fu una delle grandi città dell'Impero romano, e la sua strada principale scende tra colonne e statue verso quello che era il porto. Questo percorso segue il suo tratto più famoso: il tempio di Adriano, le lussuose case a terrazza, la facciata della biblioteca di Celso e il teatro che ospitava migliaia di persone."
+  ],
+  "time": [
+   "2 a 3 horas con visitas",
+   "2 to 3 hours with visits",
+   "Da 2 a 3 ore con le visite"
+  ],
+  "tip": [
+   "Entra por la puerta alta del recinto y sal por la baja: así todo el recorrido es cuesta abajo. Lleva agua y sombrero, porque casi no hay sombra.",
+   "Enter by the upper gate of the site and leave by the lower one: that way the whole walk is downhill. Bring water and a hat, as there is almost no shade.",
+   "Entra dalla porta alta del sito ed esci da quella bassa: così tutto il percorso è in discesa. Porta acqua e cappello, perché non c'è quasi ombra."
+  ],
+  "stops": [
+   {
+    "monument": "Templo de Adriano",
+    "at": [
+     37.9385,
+     27.3417
+    ],
+    "walk": [
+     "Desde la puerta alta, baja por la calle de los Curetes hasta el templo de Adriano.",
+     "From the upper gate, walk down Curetes Street to the Temple of Hadrian.",
+     "Dalla porta alta, scendi lungo la via dei Cureti fino al tempio di Adriano."
+    ]
+   },
+   {
+    "monument": "Casas de la ladera",
+    "at": [
+     37.9381,
+     27.3422
+    ],
+    "walk": [
+     "Las casas de la ladera están justo enfrente, bajo su gran cubierta: un minuto.",
+     "The Terrace Houses are right opposite, under their large roof: one minute.",
+     "Le case a terrazza sono proprio di fronte, sotto la loro grande copertura: un minuto."
+    ]
+   },
+   {
+    "monument": "Biblioteca de Celso",
+    "at": [
+     37.9393,
+     27.3409
+    ],
+    "walk": [
+     "Sigue bajando por la calle de los Curetes hasta la plaza de la biblioteca: unos 3 minutos.",
+     "Keep walking down Curetes Street to the square of the library: about 3 minutes.",
+     "Continua a scendere lungo la via dei Cureti fino alla piazza della biblioteca: circa 3 minuti."
+    ]
+   },
+   {
+    "monument": "Gran Teatro de Éfeso",
+    "at": [
+     37.9413,
+     27.342
+    ],
+    "walk": [
+     "Toma la calle de Mármol, hacia el norte, hasta el teatro: unos 5 minutos.",
+     "Take Marble Street north to the theatre: about 5 minutes.",
+     "Prendi la via di Marmo, verso nord, fino al teatro: circa 5 minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sintra-colina",
+  "themes": [
+   "palaces",
+   "castles",
+   "unesco"
+  ],
+  "country": "pt",
+  "city": "Sintra",
+  "title": [
+   "Sintra, del pueblo a la cima",
+   "Sintra, from the town to the summit",
+   "Sintra, dal paese alla cima"
+  ],
+  "summary": [
+   "El Palacio Nacional, el Castillo de los Moros y el Palacio da Pena.",
+   "The National Palace, the Moorish Castle and Pena Palace.",
+   "Il Palazzo Nazionale, il Castello dei Mori e il Palazzo da Pena."
+  ],
+  "intro": [
+   "Esta ruta sube desde el centro de Sintra hasta lo más alto de la sierra. Empieza en el Palacio Nacional, con sus dos grandes chimeneas blancas, sube por el bosque hasta las murallas del Castillo de los Moros y termina en el Palacio da Pena, que se ve desde toda la zona.",
+   "This route climbs from the centre of Sintra to the top of the hills. It starts at the National Palace, with its two great white chimneys, climbs through the forest to the walls of the Moorish Castle and ends at Pena Palace, which can be seen from all around.",
+   "Questo percorso sale dal centro di Sintra fino al punto più alto della serra. Comincia al Palazzo Nazionale, con i suoi due grandi camini bianchi, sale attraverso il bosco fino alle mura del Castello dei Mori e termina al Palazzo da Pena, che si vede da tutta la zona."
+  ],
+  "time": [
+   "5 a 6 horas con visitas",
+   "5 to 6 hours with visits",
+   "Da 5 a 6 ore con le visite"
+  ],
+  "tip": [
+   "La subida es empinada: lleva calzado cómodo y agua. Si prefieres no caminar cuesta arriba, hay autobuses que suben desde el centro hasta el castillo y el palacio. Compra las entradas con antelación.",
+   "The climb is steep: wear comfortable shoes and bring water. If you would rather not walk uphill, buses run from the centre up to the castle and the palace. Buy tickets in advance.",
+   "La salita è ripida: indossa scarpe comode e porta acqua. Se preferisci non camminare in salita, ci sono autobus che salgono dal centro fino al castello e al palazzo. Compra i biglietti in anticipo."
+  ],
+  "stops": [
+   {
+    "monument": "Palacio Nacional de Sintra",
+    "at": [
+     38.7975,
+     -9.3906
+    ],
+    "walk": [
+     "Empieza en la plaza del Palacio Nacional, en el centro histórico.",
+     "Start in the square of the National Palace, in the historic centre.",
+     "Comincia nella piazza del Palazzo Nazionale, nel centro storico."
+    ]
+   },
+   {
+    "monument": "Castillo de los Moros",
+    "at": [
+     38.7925,
+     -9.3894
+    ],
+    "walk": [
+     "Sube a pie por los senderos señalizados del bosque hasta el castillo: unos 40 minutos de cuesta empinada.",
+     "Climb on foot along the signposted forest paths to the castle: about 40 minutes of steep uphill.",
+     "Sali a piedi per i sentieri segnalati del bosco fino al castello: circa 40 minuti di salita ripida."
+    ]
+   },
+   {
+    "monument": "Palacio da Pena",
+    "at": [
+     38.7876,
+     -9.3906
+    ],
+    "walk": [
+     "Sigue por el camino del parque hasta la entrada del Palacio da Pena: unos 15 minutos.",
+     "Follow the road through the park to the entrance of Pena Palace: about 15 minutes.",
+     "Prosegui lungo la strada del parco fino all'ingresso del Palazzo da Pena: circa 15 minuti."
+    ]
+   }
+  ]
  }
 ]
