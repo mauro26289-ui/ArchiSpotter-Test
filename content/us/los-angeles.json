@@ -513,5 +513,40 @@
    238
   ],
   "https://traveldeals.com/prices/los-angeles"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   0.25,
+   0.21,
+   0.23,
+   0.28,
+   0.27,
+   0.26,
+   0.31,
+   0.34,
+   0.31,
+   0.27,
+   0.2,
+   0.27
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   0,
+   1
+  ],
+  "source": "https://www.trade.gov/i-94-arrivals-program",
+  "label": "NTTO / I-94 · visitantes de ultramar (sin Canadá ni México) que entran por Los Ángeles · 2025, preliminar",
+  "unit": " M",
+  "digits": 2,
+  "metric": "arrivals"
+ }
 }

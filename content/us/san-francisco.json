@@ -528,5 +528,40 @@
    191
   ],
   "https://traveldeals.com/prices/san-francisco"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   0.16,
+   0.12,
+   0.14,
+   0.17,
+   0.18,
+   0.17,
+   0.19,
+   0.2,
+   0.19,
+   0.17,
+   0.12,
+   0.14
+  ],
+  "levels": [
+   1,
+   0,
+   0,
+   1,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0
+  ],
+  "source": "https://www.trade.gov/i-94-arrivals-program",
+  "label": "NTTO / I-94 · visitantes de ultramar (sin Canadá ni México) que entran por San Francisco · 2025, preliminar",
+  "unit": " M",
+  "digits": 2,
+  "metric": "arrivals"
+ }
 }
