@@ -51,7 +51,16 @@
     "Dolce tipico di Kyoto fatto con farina di riso, zucchero e cannella. C'è una versione cotta e croccante e una morbida, non cotta, piegata a triangolo con dentro una pasta dolce di fagioli rossi."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/kyoto/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Yatsuhashi_002.jpg",
+    "author": "Ocdp",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Yatsuhashi"
