@@ -612,7 +612,8 @@
    },
    "cities": [
     "th/bangkok",
-    "th/phuket"
+    "th/phuket",
+    "th/chiang-mai"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/th.webp",
