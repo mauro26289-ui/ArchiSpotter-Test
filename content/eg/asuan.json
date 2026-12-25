@@ -51,7 +51,16 @@
     "Il piatto popolare dell'Egitto: riso, lenticchie, pasta e ceci, coperti di salsa di pomodoro speziata e cipolla fritta croccante. È economico, sostanzioso e si mangia in tutto il paese."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/aswan/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Koshari_tahrir.jpg",
+    "author": "Flickr user: Furibond https://www.flickr.com/photos/furibond/",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Koshary"
