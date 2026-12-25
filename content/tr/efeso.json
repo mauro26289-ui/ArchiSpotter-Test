@@ -322,6 +322,24 @@
     "unesco",
     "romans",
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/efeso/templo-de-adriano-efeso-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Hadrian_at_Ephesus.jpg",
+     "artist": "Mehveuuum",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/efeso/templo-de-adriano-efeso-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ephesus_Temple_of_Hadrian_Top_part_in_2015_2688.jpg",
+     "artist": "Dosseman",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
