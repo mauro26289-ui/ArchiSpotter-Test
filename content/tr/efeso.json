@@ -409,6 +409,24 @@
     "unesco",
     "romans",
     "museums"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/efeso/casas-de-la-ladera-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Terraced_Houses%2C_Ephesus%2C_Turkey_-_16644267404.jpg",
+     "artist": "Carole Raddato",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/efeso/casas-de-la-ladera-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Terrace_Houses%2C_Ephesus%2C_Turkey.jpg",
+     "artist": "Carole Raddato",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
