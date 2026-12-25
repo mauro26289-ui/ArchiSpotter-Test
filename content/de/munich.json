@@ -318,6 +318,24 @@
    "tags": [
     "palaces",
     "baroque"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/munich/palacio-de-nymphenburg-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Exterior_del_Palacio_de_Nymphenburg%2C_M%C3%BAnich%2C_Alemania67.JPG",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/munich/palacio-de-nymphenburg-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Steinerner_Saal_in_Schloss_Nymphenburg_2.jpg",
+     "artist": "AuHaidhausen",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
