@@ -235,6 +235,24 @@
     "unesco",
     "romans",
     "greeks"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/efeso/gran-teatro-de-efeso-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Great_Theatre_of_Ephesus%2C_Ephesus_Archaeological_Site%2C_Selcuk%2C_Turkiye_%2853526094926%29.jpg",
+     "artist": "Warren LeMay from Chicago, IL, United States",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/efeso/gran-teatro-de-efeso-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Great_Theatre_of_Ephesus%2C_Ephesus_Archaeological_Site%2C_Selcuk%2C_Turkiye_%2853526415104%29.jpg",
+     "artist": "Warren LeMay from Chicago, IL, United States",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
