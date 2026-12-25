@@ -406,6 +406,24 @@
     "renaissance",
     "baroque",
     "museums"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/munich/residencia-de-munich-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Antiquarium%2C_M%C3%BCnchner_Residenz.jpg",
+     "artist": "Wilfredo Rodríguez (Wilfredor)",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/munich/residencia-de-munich-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnchner_Residenz_2014-08-02_Pano.jpg",
+     "artist": "Wikiolo derivative work: MagentaGreen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
