@@ -455,5 +455,51 @@
   "artist": "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public domain. Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media, if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "climate": {
+  "source": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=NEVSEHIR",
+  "label": "MGM (Turquía) · Nevşehir (≈ 10 km) · 1959–2025",
+  "min": [
+   -3.6,
+   -2.6,
+   0.7,
+   5.1,
+   8.9,
+   11.7,
+   13.7,
+   13.6,
+   10.5,
+   6.8,
+   2.5,
+   -1.3
+  ],
+  "max": [
+   4.0,
+   5.5,
+   10.3,
+   16.0,
+   20.6,
+   24.9,
+   28.5,
+   28.7,
+   24.5,
+   18.3,
+   11.8,
+   6.2
+  ],
+  "rain": [
+   45.4,
+   41.1,
+   48.1,
+   50.2,
+   57.9,
+   37.5,
+   9.4,
+   8.4,
+   14.3,
+   28.0,
+   34.3,
+   48.4
+  ]
  }
 }
