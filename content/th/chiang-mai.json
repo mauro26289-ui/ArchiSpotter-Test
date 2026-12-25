@@ -317,6 +317,24 @@
    "by": "manual",
    "tags": [
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/chiang-mai/wat-phra-singh-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_-_Wat_Phra_Singh_-_0004.jpg",
+     "artist": "Stefan Fussan",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/chiang-mai/wat-phra-singh-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Singh%2C_Chiang_Mai.jpg",
+     "artist": "Chalerm-a",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
