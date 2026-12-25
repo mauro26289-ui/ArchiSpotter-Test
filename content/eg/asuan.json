@@ -320,6 +320,24 @@
    "tags": [
     "egyptians",
     "museums"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/asuan/museo-de-nubia-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Aswan_Nubian_Museum_entrance.jpg",
+     "artist": "Marc Ryckaert",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/asuan/museo-de-nubia-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Nubian_Museum%2C_Aswan%2C_Egypt%2C_Egyptian_antiquities_2.jpg",
+     "artist": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
