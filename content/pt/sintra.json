@@ -148,6 +148,24 @@
    "tags": [
     "unesco",
     "palaces"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/sintra/palacio-da-pena-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Nacional_da_Pena%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_128.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/sintra/palacio-da-pena-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Nacional_da_Pena%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_84.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
