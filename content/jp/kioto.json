@@ -233,6 +233,24 @@
    "by": "manual",
    "tags": [
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/kioto/fushimi-inari-taisha-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:KyotoFushimiInariLarge.jpg",
+     "artist": "Paul Vlaar",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/kioto/fushimi-inari-taisha-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Romon_at_dusk%2C_view_from_inside%2C_Fushimi_Inari-taisha%2C_Kyoto%2C_2016.jpg",
+     "artist": "DimiTalen",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
