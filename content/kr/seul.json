@@ -503,5 +503,51 @@
   "artist": "Flickr - Laurie Nevay https://www.flickr.com/photos/laurienevay/",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=231",
+  "label": "OMM / WMO · Seoul · 1991–2020",
+  "min": [
+   -5.5,
+   -3.2,
+   1.9,
+   8.0,
+   13.5,
+   18.7,
+   22.3,
+   22.9,
+   17.7,
+   10.6,
+   3.5,
+   -3.4
+  ],
+  "max": [
+   2.1,
+   5.1,
+   11.0,
+   17.9,
+   23.6,
+   27.6,
+   29.0,
+   30.0,
+   26.2,
+   20.2,
+   11.9,
+   4.2
+  ],
+  "rain": [
+   16.8,
+   28.2,
+   36.9,
+   72.9,
+   103.6,
+   129.5,
+   414.4,
+   348.2,
+   141.5,
+   52.2,
+   51.1,
+   22.6
+  ]
  }
 }

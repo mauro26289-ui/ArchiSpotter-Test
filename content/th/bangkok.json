@@ -474,5 +474,51 @@
   "artist": "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=233",
+  "label": "OMM / WMO · Bangkok · 1961–1990",
+  "min": [
+   21.0,
+   23.3,
+   24.9,
+   26.1,
+   25.6,
+   25.4,
+   25.0,
+   24.9,
+   24.6,
+   24.3,
+   23.1,
+   20.8
+  ],
+  "max": [
+   32.0,
+   32.7,
+   33.7,
+   34.9,
+   34.0,
+   33.1,
+   32.7,
+   32.5,
+   32.3,
+   32.0,
+   31.6,
+   31.3
+  ],
+  "rain": [
+   9.0,
+   30.0,
+   29.0,
+   65.0,
+   220.0,
+   149.0,
+   155.0,
+   197.0,
+   344.0,
+   242.0,
+   48.0,
+   10.0
+  ]
  }
 }

@@ -513,5 +513,51 @@
   "artist": "Robert Bock",
   "license": "CC0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=1190",
+  "label": "OMM / WMO · Dubai · 1974–1991",
+  "min": [
+   13.7,
+   14.5,
+   17.0,
+   20.1,
+   23.5,
+   26.1,
+   28.9,
+   29.3,
+   26.3,
+   22.7,
+   18.3,
+   15.4
+  ],
+  "max": [
+   24.0,
+   24.6,
+   27.9,
+   32.4,
+   36.8,
+   38.8,
+   40.6,
+   40.4,
+   38.7,
+   35.1,
+   30.5,
+   26.2
+  ],
+  "rain": [
+   11.3,
+   35.7,
+   22.4,
+   7.6,
+   0.7,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.8,
+   14.3
+  ]
  }
 }

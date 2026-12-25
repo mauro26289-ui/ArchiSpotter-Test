@@ -623,5 +623,51 @@
   "artist": "Wolfgang Moroder",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=604",
+  "label": "OMM / WMO · Naples (NAPOLI) · 1971–2000",
+  "min": [
+   4.4,
+   4.5,
+   6.3,
+   8.4,
+   12.6,
+   16.2,
+   18.8,
+   19.1,
+   16.0,
+   12.1,
+   7.8,
+   5.6
+  ],
+  "max": [
+   13.0,
+   13.5,
+   15.7,
+   18.1,
+   23.0,
+   26.7,
+   29.9,
+   30.3,
+   26.6,
+   22.1,
+   17.1,
+   14.1
+  ],
+  "rain": [
+   92.1,
+   95.3,
+   77.9,
+   98.6,
+   59.0,
+   32.8,
+   28.5,
+   35.5,
+   88.9,
+   135.5,
+   152.1,
+   112.0
+  ]
  }
 }

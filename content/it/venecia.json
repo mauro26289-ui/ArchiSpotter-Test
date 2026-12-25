@@ -534,5 +534,51 @@
   "artist": "Wolfgang Moroder",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=606",
+  "label": "OMM / WMO · Venice (VENEZIA) · 1971–2000",
+  "min": [
+   -0.1,
+   0.8,
+   4.1,
+   7.8,
+   12.7,
+   16.1,
+   18.3,
+   17.7,
+   14.3,
+   9.6,
+   4.0,
+   0.6
+  ],
+  "max": [
+   6.6,
+   8.6,
+   12.5,
+   16.1,
+   21.5,
+   24.9,
+   27.7,
+   27.5,
+   23.5,
+   18.0,
+   11.6,
+   7.4
+  ],
+  "rain": [
+   47.0,
+   48.3,
+   48.8,
+   70.0,
+   66.0,
+   78.0,
+   63.9,
+   64.8,
+   72.0,
+   73.5,
+   65.5,
+   50.6
+  ]
  }
 }

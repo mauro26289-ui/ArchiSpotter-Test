@@ -501,5 +501,51 @@
   "artist": "James Kerwin from Tbilisi",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=82",
+  "label": "OMM / WMO · Kuala Lumpur · 1971–2000",
+  "min": [
+   22.5,
+   22.8,
+   23.2,
+   23.7,
+   23.9,
+   23.6,
+   23.2,
+   23.1,
+   23.2,
+   23.2,
+   23.2,
+   22.9
+  ],
+  "max": [
+   32.1,
+   32.9,
+   33.2,
+   33.1,
+   32.9,
+   32.7,
+   32.3,
+   32.3,
+   32.1,
+   32.1,
+   31.6,
+   31.5
+  ],
+  "rain": [
+   169.5,
+   165.4,
+   240.9,
+   259.2,
+   204.4,
+   125.3,
+   127.2,
+   155.7,
+   192.8,
+   253.1,
+   287.8,
+   245.7
+  ]
  }
 }

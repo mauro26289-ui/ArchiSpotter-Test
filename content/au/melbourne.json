@@ -467,5 +467,51 @@
   "artist": "Yu Chu Chin",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=301",
+  "label": "OMM / WMO · Melbourne · 1981–2010",
+  "min": [
+   15.6,
+   16.0,
+   14.5,
+   11.8,
+   9.8,
+   7.9,
+   7.1,
+   7.8,
+   9.2,
+   10.6,
+   12.6,
+   14.1
+  ],
+  "max": [
+   26.3,
+   26.6,
+   24.4,
+   21.0,
+   17.5,
+   14.8,
+   14.2,
+   15.7,
+   17.7,
+   20.1,
+   22.6,
+   24.4
+  ],
+  "rain": [
+   45.1,
+   39.9,
+   40.7,
+   50.2,
+   46.5,
+   46.5,
+   44.7,
+   50.5,
+   52.9,
+   58.5,
+   63.1,
+   63.3
+  ]
  }
 }

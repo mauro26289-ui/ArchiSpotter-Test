@@ -464,5 +464,51 @@
   "artist": "Antrix3",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=1561",
+  "label": "OMM / WMO · Agra · 1901–2000",
+  "min": [
+   7.7,
+   10.3,
+   15.5,
+   21.5,
+   26.5,
+   28.9,
+   26.8,
+   25.7,
+   24.3,
+   19.1,
+   12.5,
+   8.2
+  ],
+  "max": [
+   22.3,
+   25.5,
+   31.9,
+   37.9,
+   41.7,
+   40.7,
+   35.3,
+   33.2,
+   34.0,
+   34.0,
+   29.2,
+   23.9
+  ],
+  "rain": [
+   13.2,
+   17.6,
+   9.3,
+   6.3,
+   11.3,
+   55.7,
+   203.3,
+   243.2,
+   129.7,
+   24.8,
+   4.3,
+   6.1
+  ]
  }
 }
