@@ -354,5 +354,12 @@
     "temples"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/asuan.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Temple_of_Isis_from_Philae%2C_First_pylon%2C_Lake_Nasser%2C_Egypt.jpg",
+  "artist": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ }
 }
