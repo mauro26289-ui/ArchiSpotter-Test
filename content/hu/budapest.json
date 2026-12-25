@@ -725,5 +725,40 @@
    269
   ],
   "https://traveldeals.com/prices/budapest"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   1.07,
+   1.08,
+   1.29,
+   1.56,
+   1.6,
+   1.49,
+   1.62,
+   1.9,
+   1.6,
+   1.69,
+   1.53,
+   1.82
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   2,
+   2,
+   1,
+   2,
+   1,
+   2
+  ],
+  "source": "https://hungaryunlocked.com/budapest-tourism-statistics/",
+  "label": "KSH (tabla 27.2.1.19, vía Hungary Unlocked) · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }
