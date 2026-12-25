@@ -478,5 +478,51 @@
   "artist": "Onlineolddelhi",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=224",
+  "label": "OMM / WMO · New Delhi (SFD) · 1901–2000",
+  "min": [
+   7.8,
+   10.3,
+   15.4,
+   21.5,
+   26.2,
+   28.3,
+   27.0,
+   26.2,
+   24.7,
+   19.4,
+   12.8,
+   8.4
+  ],
+  "max": [
+   20.8,
+   23.7,
+   29.6,
+   36.0,
+   39.8,
+   39.4,
+   35.2,
+   33.6,
+   34.0,
+   32.9,
+   28.0,
+   22.7
+  ],
+  "rain": [
+   20.9,
+   21.0,
+   14.5,
+   10.7,
+   14.1,
+   66.3,
+   198.4,
+   206.5,
+   130.3,
+   20.8,
+   3.9,
+   8.8
+  ]
  }
 }

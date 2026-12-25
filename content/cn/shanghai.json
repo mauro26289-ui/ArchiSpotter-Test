@@ -449,5 +449,51 @@
   "artist": "King of Hearts",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=240",
+  "label": "OMM / WMO · Shanghai · 1961–1990",
+  "min": [
+   0.5,
+   1.5,
+   5.1,
+   10.6,
+   15.7,
+   20.3,
+   24.8,
+   24.7,
+   20.5,
+   14.7,
+   8.6,
+   2.4
+  ],
+  "max": [
+   7.7,
+   8.6,
+   12.7,
+   18.6,
+   23.5,
+   27.2,
+   31.6,
+   31.5,
+   27.2,
+   22.3,
+   16.7,
+   10.6
+  ],
+  "rain": [
+   39.0,
+   59.0,
+   81.0,
+   102.0,
+   115.0,
+   152.0,
+   128.0,
+   133.0,
+   156.0,
+   61.0,
+   51.0,
+   35.0
+  ]
  }
 }

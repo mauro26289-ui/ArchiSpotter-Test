@@ -442,5 +442,51 @@
   "artist": "Basile Morin",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=184",
+  "label": "OMM / WMO · Osaka (≈ 45 km) · 1991–2020",
+  "min": [
+   3.0,
+   3.2,
+   6.0,
+   10.9,
+   16.0,
+   20.3,
+   24.6,
+   25.8,
+   21.9,
+   16.0,
+   10.2,
+   5.3
+  ],
+  "max": [
+   9.7,
+   10.5,
+   14.2,
+   19.9,
+   24.9,
+   28.0,
+   31.8,
+   33.7,
+   29.5,
+   23.7,
+   17.8,
+   12.3
+  ],
+  "rain": [
+   47.0,
+   60.5,
+   103.1,
+   101.9,
+   136.5,
+   185.1,
+   174.4,
+   113.0,
+   152.8,
+   136.0,
+   72.5,
+   55.5
+  ]
  }
 }

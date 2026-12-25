@@ -450,5 +450,51 @@
   "artist": "dconvertini",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=269",
+  "label": "OMM / WMO · Los Angeles, California · 1981–2010",
+  "min": [
+   8.8,
+   9.6,
+   10.6,
+   11.9,
+   13.9,
+   15.7,
+   17.6,
+   17.8,
+   17.3,
+   14.8,
+   11.1,
+   8.6
+  ],
+  "max": [
+   20.1,
+   20.3,
+   21.2,
+   22.6,
+   23.6,
+   25.6,
+   28.4,
+   29.1,
+   28.4,
+   25.8,
+   22.7,
+   19.8
+  ],
+  "rain": [
+   79.2,
+   96.5,
+   61.7,
+   23.1,
+   6.6,
+   2.3,
+   0.3,
+   1.0,
+   6.1,
+   16.8,
+   26.4,
+   59.2
+  ]
  }
 }

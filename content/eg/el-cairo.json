@@ -495,5 +495,51 @@
   "artist": "Vyacheslav Argenberg",
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=248",
+  "label": "OMM / WMO · Cairo · 1981–2010",
+  "min": [
+   9.7,
+   10.3,
+   12.3,
+   15.4,
+   18.4,
+   21.4,
+   22.9,
+   23.3,
+   21.7,
+   19.0,
+   14.6,
+   11.0
+  ],
+  "max": [
+   19.0,
+   20.3,
+   23.4,
+   28.2,
+   31.9,
+   34.6,
+   34.8,
+   34.5,
+   33.1,
+   29.7,
+   24.7,
+   20.4
+  ],
+  "rain": [
+   4.8,
+   4.1,
+   5.7,
+   1.1,
+   0.4,
+   0.0,
+   0.0,
+   0.0,
+   0.1,
+   0.4,
+   3.7,
+   4.5
+  ]
  }
 }

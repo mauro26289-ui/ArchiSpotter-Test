@@ -377,5 +377,51 @@
   "artist": "Falk2",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=855",
+  "label": "OMM / WMO · Cordoba · 1981–2010",
+  "min": [
+   17.5,
+   16.6,
+   15.5,
+   11.7,
+   8.3,
+   5.1,
+   4.0,
+   5.9,
+   8.2,
+   11.9,
+   14.4,
+   16.8
+  ],
+  "max": [
+   29.4,
+   28.3,
+   26.9,
+   23.6,
+   20.5,
+   18.0,
+   17.6,
+   20.3,
+   22.3,
+   25.6,
+   27.5,
+   29.0
+  ],
+  "rain": [
+   141.0,
+   115.9,
+   126.9,
+   66.3,
+   21.3,
+   4.8,
+   13.5,
+   9.7,
+   35.2,
+   71.9,
+   118.3,
+   156.9
+  ]
  }
 }

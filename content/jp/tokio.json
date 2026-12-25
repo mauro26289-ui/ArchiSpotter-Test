@@ -509,5 +509,51 @@
   "artist": "Morio",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=183",
+  "label": "OMM / WMO · Tokyo · 1991–2020",
+  "min": [
+   1.2,
+   2.1,
+   5.0,
+   9.8,
+   14.6,
+   18.5,
+   22.4,
+   23.5,
+   20.3,
+   14.8,
+   8.8,
+   3.8
+  ],
+  "max": [
+   9.8,
+   10.9,
+   14.2,
+   19.4,
+   23.6,
+   26.1,
+   29.9,
+   31.3,
+   27.5,
+   22.0,
+   16.7,
+   12.0
+  ],
+  "rain": [
+   59.7,
+   56.5,
+   116.0,
+   133.7,
+   139.7,
+   167.8,
+   156.2,
+   154.7,
+   224.9,
+   234.8,
+   96.3,
+   57.9
+  ]
  }
 }

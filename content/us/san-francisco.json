@@ -465,5 +465,51 @@
   "artist": "Frank Schulenburg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=272",
+  "label": "OMM / WMO · San Francisco, California · 1981–2010",
+  "min": [
+   7.6,
+   8.6,
+   9.2,
+   9.6,
+   10.6,
+   11.6,
+   12.3,
+   12.8,
+   12.8,
+   12.1,
+   10.1,
+   7.8
+  ],
+  "max": [
+   13.8,
+   15.7,
+   16.6,
+   17.3,
+   17.9,
+   19.1,
+   19.2,
+   20.1,
+   21.2,
+   20.7,
+   17.3,
+   13.9
+  ],
+  "rain": [
+   114.3,
+   113.3,
+   82.8,
+   37.1,
+   17.8,
+   4.1,
+   0.0,
+   1.5,
+   5.3,
+   28.4,
+   80.3,
+   115.8
+  ]
  }
 }

@@ -433,5 +433,51 @@
   "artist": "edwin.11",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=579",
+  "label": "OMM / WMO · Phuket",
+  "min": [
+   23.9,
+   24.3,
+   24.9,
+   25.3,
+   25.1,
+   25.0,
+   24.6,
+   24.8,
+   24.2,
+   24.1,
+   24.3,
+   24.0
+  ],
+  "max": [
+   32.4,
+   33.3,
+   33.8,
+   33.7,
+   32.5,
+   32.1,
+   31.7,
+   31.7,
+   31.2,
+   31.4,
+   31.3,
+   31.5
+  ],
+  "rain": [
+   23.3,
+   25.8,
+   59.0,
+   137.8,
+   269.8,
+   236.9,
+   284.1,
+   282.8,
+   386.5,
+   295.9,
+   173.7,
+   61.9
+  ]
  }
 }

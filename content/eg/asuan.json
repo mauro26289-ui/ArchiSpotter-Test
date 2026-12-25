@@ -442,5 +442,51 @@
   "artist": "Vyacheslav Argenberg",
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=1272",
+  "label": "OMM / WMO · Aswan · 1981–2010",
+  "min": [
+   8.8,
+   11.0,
+   14.9,
+   19.9,
+   23.1,
+   26.1,
+   26.2,
+   26.0,
+   25.0,
+   20.8,
+   15.6,
+   11.3
+  ],
+  "max": [
+   22.9,
+   24.8,
+   29.4,
+   35.2,
+   39.0,
+   41.2,
+   41.4,
+   41.2,
+   39.5,
+   35.7,
+   29.0,
+   24.2
+  ],
+  "rain": [
+   0.1,
+   0.0,
+   0.1,
+   0.2,
+   0.1,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.6,
+   0.0,
+   0.1
+  ]
  }
 }

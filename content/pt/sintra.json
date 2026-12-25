@@ -445,5 +445,51 @@
   "artist": "Jakub Hałun",
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=2",
+  "label": "OMM / WMO · Lisboa (≈ 25 km) · 1961–1990",
+  "min": [
+   8.2,
+   9.0,
+   9.9,
+   11.1,
+   13.0,
+   15.6,
+   17.4,
+   17.7,
+   17.0,
+   14.6,
+   11.2,
+   8.9
+  ],
+  "max": [
+   14.5,
+   15.6,
+   17.6,
+   19.1,
+   21.7,
+   24.8,
+   27.4,
+   27.9,
+   26.4,
+   22.4,
+   17.8,
+   14.8
+  ],
+  "rain": [
+   109.6,
+   110.8,
+   68.9,
+   64.0,
+   38.6,
+   21.2,
+   4.8,
+   5.7,
+   25.7,
+   80.3,
+   113.5,
+   107.6
+  ]
  }
 }

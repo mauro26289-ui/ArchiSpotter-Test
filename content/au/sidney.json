@@ -452,5 +452,51 @@
   "artist": "Benh LIEU SONG (Flickr)",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=300",
+  "label": "OMM / WMO · Sydney · 1981–2010",
+  "min": [
+   19.6,
+   19.7,
+   18.1,
+   15.3,
+   12.5,
+   9.7,
+   8.7,
+   9.7,
+   12.0,
+   14.4,
+   16.3,
+   18.3
+  ],
+  "max": [
+   26.5,
+   26.5,
+   25.4,
+   23.3,
+   20.6,
+   18.0,
+   17.4,
+   18.9,
+   21.2,
+   22.8,
+   23.8,
+   25.5
+  ],
+  "rain": [
+   96.0,
+   128.6,
+   111.4,
+   140.5,
+   119.8,
+   116.8,
+   79.8,
+   94.0,
+   70.1,
+   82.7,
+   104.0,
+   79.2
+  ]
  }
 }
