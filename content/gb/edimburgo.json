@@ -406,6 +406,24 @@
    "by": "manual",
    "tags": [
     "unesco"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/edimburgo/monumento-a-scott-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Scott_Monument_-_10.jpg",
+     "artist": "Carlos Delgado",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/edimburgo/monumento-a-scott-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Scott_Monument_at_evening_in_April.jpg",
+     "artist": "Rob North",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
