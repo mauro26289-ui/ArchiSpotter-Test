@@ -51,7 +51,16 @@
     "Salsiccia bianca di vitello e lardo di maiale, con prezzemolo e limone, scaldata in acqua senza farla bollire. Si mangia con senape dolce, un pretzel e birra di frumento, e la tradizione dice prima di mezzogiorno."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/munich/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Bayerische_Wei%C3%9Fwurst_mit_Breze_und_s%C3%BC%C3%9Fem_Senf.jpg",
+    "author": "Jan Czeczotka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Weisswurst"
