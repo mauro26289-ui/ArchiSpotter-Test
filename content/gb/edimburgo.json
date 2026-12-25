@@ -51,7 +51,16 @@
     "Il piatto nazionale della Scozia: frattaglie di pecora tritate con avena, cipolla e spezie, cotte tradizionalmente dentro lo stomaco dell'animale. Si serve con purè di rapa e di patate, ed è al centro della cena di Burns, ogni 25 gennaio."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/edinburgh/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:A_haggis_serving.JPG",
+    "author": "Kim Traynor",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Haggis"
