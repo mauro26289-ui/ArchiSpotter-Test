@@ -445,5 +445,51 @@
   "artist": "shankar s. from Dubai, united arab emirates",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "climate": {
+  "source": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=IZMIR",
+  "label": "MGM (Turquía) · İzmir (≈ 55 km) · 1938–2025",
+  "min": [
+   5.8,
+   6.2,
+   7.7,
+   11.2,
+   15.5,
+   19.9,
+   22.6,
+   22.5,
+   18.8,
+   14.7,
+   10.8,
+   7.6
+  ],
+  "max": [
+   12.5,
+   13.7,
+   16.4,
+   21.0,
+   26.2,
+   30.8,
+   33.3,
+   33.0,
+   29.3,
+   24.1,
+   18.7,
+   14.2
+  ],
+  "rain": [
+   134.5,
+   100.9,
+   74.2,
+   45.9,
+   30.9,
+   12.8,
+   4.2,
+   6.4,
+   15.5,
+   44.0,
+   92.3,
+   145.8
+  ]
  }
 }

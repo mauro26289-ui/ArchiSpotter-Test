@@ -558,5 +558,51 @@
    131
   ],
   "https://traveldeals.com/prices/istanbul"
- ]
+ ],
+ "climate": {
+  "source": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=ISTANBUL",
+  "label": "MGM (Turquía) · İstanbul · 1950–2025",
+  "min": [
+   4.2,
+   4.2,
+   5.5,
+   9.2,
+   13.6,
+   18.0,
+   20.5,
+   20.8,
+   17.6,
+   13.7,
+   9.9,
+   6.5
+  ],
+  "max": [
+   9.6,
+   10.2,
+   12.4,
+   17.4,
+   22.3,
+   27.1,
+   29.7,
+   29.7,
+   25.9,
+   20.6,
+   16.1,
+   11.8
+  ],
+  "rain": [
+   88.8,
+   70.7,
+   62.3,
+   47.8,
+   32.9,
+   27.6,
+   22.1,
+   23.9,
+   39.7,
+   66.3,
+   78.1,
+   99.2
+  ]
+ }
 }
