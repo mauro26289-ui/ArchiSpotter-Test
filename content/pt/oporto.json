@@ -556,5 +556,22 @@
    }
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "hotelPrices": [
+  [
+   103,
+   105,
+   129,
+   160,
+   198,
+   186,
+   164,
+   165,
+   206,
+   186,
+   128,
+   152
+  ],
+  "https://traveldeals.com/prices/porto"
+ ]
 }

@@ -621,5 +621,22 @@
     "baroque"
    ]
   }
+ ],
+ "hotelPrices": [
+  [
+   222,
+   242,
+   269,
+   316,
+   350,
+   394,
+   397,
+   331,
+   405,
+   374,
+   371,
+   374
+  ],
+  "https://traveldeals.com/prices/london"
  ]
 }

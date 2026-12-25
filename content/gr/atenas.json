@@ -1194,5 +1194,22 @@
     "romans"
    ]
   }
+ ],
+ "hotelPrices": [
+  [
+   140,
+   142,
+   163,
+   197,
+   247,
+   247,
+   227,
+   216,
+   247,
+   223,
+   174,
+   159
+  ],
+  "https://traveldeals.com/prices/athens"
  ]
 }

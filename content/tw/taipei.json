@@ -490,5 +490,22 @@
   "artist": "Chensiyuan, edit by DXR",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- }
+ },
+ "hotelPrices": [
+  [
+   115,
+   121,
+   120,
+   126,
+   123,
+   126,
+   145,
+   141,
+   141,
+   167,
+   157,
+   214
+  ],
+  "https://traveldeals.com/prices/taipei"
+ ]
 }

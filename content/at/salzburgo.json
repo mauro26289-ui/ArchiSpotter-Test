@@ -466,5 +466,22 @@
   "artist": "Mattsjc",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- }
+ },
+ "hotelPrices": [
+  [
+   158,
+   155,
+   161,
+   190,
+   225,
+   226,
+   254,
+   274,
+   240,
+   223,
+   222,
+   370
+  ],
+  "https://traveldeals.com/prices/salzburg"
+ ]
 }

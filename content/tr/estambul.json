@@ -541,5 +541,22 @@
   "artist": "Hunanuk",
   "license": "CC0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
- }
+ },
+ "hotelPrices": [
+  [
+   107,
+   108,
+   115,
+   130,
+   134,
+   134,
+   133,
+   134,
+   139,
+   139,
+   127,
+   131
+  ],
+  "https://traveldeals.com/prices/istanbul"
+ ]
 }

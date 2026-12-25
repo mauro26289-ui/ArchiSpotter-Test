@@ -846,5 +846,22 @@
     }
    ]
   }
+ ],
+ "hotelPrices": [
+  [
+   90,
+   91,
+   103,
+   101,
+   99,
+   99,
+   121,
+   121,
+   120,
+   133,
+   132,
+   97
+  ],
+  "https://traveldeals.com/prices/buenos-aires"
  ]
 }
