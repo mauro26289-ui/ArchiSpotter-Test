@@ -338,6 +338,23 @@ await tap('[data-tab="explore"]'); await tap('[data-travel="plan"]');
   if (added.bar.length !== 1 || !/Atenas/.test(added.bar[0]) || added.on !== 1 || added.next) errors.push(`Adding a city on the map failed: ${JSON.stringify(added)}`);
   await run(() => document.querySelector('#travel-preview .trip-bar-remove')?.click());
   if (await page.evaluate(() => document.querySelectorAll('#travel-preview .trip-bar-cities li').length)) errors.push('Removing a city from the trip bar failed');
+  // Pinch out, lift one finger, the other moves a little and lifts: the map keeps the zoom the pinch left.
+  const pinch = await page.evaluate(async () => {
+    const st = document.querySelector('#travel-preview .trip-map-stage'), r = st.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.65;
+    const w = () => +document.querySelector('#travel-preview .trip-map-svg').getAttribute('viewBox').split(' ')[2];
+    const f = (t, id, x, y) => st.dispatchEvent(new PointerEvent(t, {pointerId: id, clientX: x, clientY: y, bubbles: true, pointerType: 'touch', isPrimary: id === 1}));
+    f('pointerdown', 1, cx - 30, cy); f('pointerdown', 2, cx + 30, cy);
+    for (let i = 1; i <= 6; i++) { f('pointermove', 1, cx - 30 - i * 10, cy); f('pointermove', 2, cx + 30 + i * 10, cy); }   // zoom in first
+    f('pointerup', 1, cx - 90, cy); f('pointerup', 2, cx + 90, cy);
+    const zoomed = w();
+    f('pointerdown', 1, cx - 80, cy); f('pointerdown', 2, cx + 80, cy);
+    for (let i = 1; i <= 8; i++) { f('pointermove', 1, cx - 80 + i * 8, cy); f('pointermove', 2, cx + 80 - i * 8, cy); }
+    const pinched = w();
+    f('pointerup', 1, cx - 16, cy); f('pointermove', 2, cx + 20, cy + 3); f('pointermove', 2, cx + 24, cy + 4); f('pointerup', 2, cx + 24, cy + 4);
+    await new Promise(res => setTimeout(res, 50));
+    return {zoomed, pinched, after: w()};
+  });
+  if (!(pinch.pinched > pinch.zoomed * 1.5) || Math.abs(pinch.after - pinch.pinched) > 1) errors.push(`The map does not keep the zoom after a pinch: ${JSON.stringify(pinch)}`);
   await run(() => [...document.querySelectorAll('#travel-preview .planner-modes button')].find(b => b.textContent === 'Países').click());
 }
 const planner = await page.evaluate(() => [...document.querySelectorAll('#travel-preview .planner-country-toggle')].map(b => b.textContent));
