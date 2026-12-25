@@ -319,6 +319,24 @@
    "tags": [
     "unesco",
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/kioto/kiyomizu-dera-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg",
+     "artist": "Martin Falbisoner",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/kioto/kiyomizu-dera-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera%2C_a_Buddhist_temple_in_eastern_Kyoto%2C_Kyoto_Prefecture%3B_September_2008_%2801%29.jpg",
+     "artist": "RomanKetchup",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
