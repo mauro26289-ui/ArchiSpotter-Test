@@ -39,6 +39,11 @@ const errors = [];
 const fail = message => { errors.push(message); };
 const browser = await chromium.launch();
 const context = await browser.newContext({viewport: {width: 390, height: 844}});
+/* The older audio guides live on raw.githubusercontent.com, which CI sometimes cannot reach: the test gets a local MP3 in
+   their place (same headers as GitHub), so a failure means the app, not the network. */
+const stand = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'preview', 'audio', 'ponte-vecchio-es.mp3'));
+await context.route(/^https:\/\/raw\.githubusercontent\.com\/.*\/audio\/.*\.mp3$/, route => route.fulfill({status: 200, body: stand,
+  headers: {'Content-Type': 'audio/mpeg', 'Access-Control-Allow-Origin': '*', 'Content-Length': String(stand.length)}}));
 const page = await context.newPage();
 page.on('pageerror', e => fail(`JavaScript error: ${e.message}`));
 const inApp = () => page.waitForFunction(() => document.body.classList.contains('is-in-app'), null, {timeout: 20000});
