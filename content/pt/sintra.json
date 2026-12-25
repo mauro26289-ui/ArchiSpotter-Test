@@ -357,5 +357,12 @@
     "medieval"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/sintra.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Nacional_da_Pena%2C_Sintra%2C_Portugal%2C_20250606_1155_0104.jpg",
+  "artist": "Jakub Hałun",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ }
 }
