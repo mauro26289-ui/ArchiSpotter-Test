@@ -232,6 +232,24 @@
    "by": "manual",
    "tags": [
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/munich/frauenkirche-de-munich-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Frauenkirche_Munich_March_2013.JPG",
+     "artist": "Martin Falbisoner",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/munich/frauenkirche-de-munich-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Munich_Frauenkirche_%28HDR%29_%288419330818%29.jpg",
+     "artist": "Steve Collis from Melbourne, Australia",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
