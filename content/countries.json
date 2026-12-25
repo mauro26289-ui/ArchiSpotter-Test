@@ -408,7 +408,8 @@
    },
    "cities": [
     "jp/tokio",
-    "jp/osaka"
+    "jp/osaka",
+    "jp/kioto"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/jp.webp",
