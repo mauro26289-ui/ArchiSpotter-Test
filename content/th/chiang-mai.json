@@ -232,6 +232,24 @@
    "by": "manual",
    "tags": [
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/chiang-mai/wat-chedi-luang-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wat_Chedi_Luang_Stupa.png",
+     "artist": "Photogoddle",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/chiang-mai/wat-chedi-luang-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Viharn_of_Wat_Chedi_Luang_1.jpg",
+     "artist": "Christophe95",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
