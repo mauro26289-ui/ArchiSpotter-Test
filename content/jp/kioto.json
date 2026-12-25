@@ -505,5 +505,40 @@
    189
   ],
   "https://traveldeals.com/prices/kyoto"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   2.22,
+   2.1,
+   2.75,
+   3.14,
+   3.15,
+   2.73,
+   2.59,
+   2.85,
+   2.78,
+   3.15,
+   2.94,
+   2.75
+  ],
+  "levels": [
+   0,
+   0,
+   1,
+   2,
+   2,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   1
+  ],
+  "source": "https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html",
+  "label": "Agencia de Turismo de Japón · prefectura de Kioto · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }
