@@ -321,6 +321,24 @@
    "tags": [
     "unesco",
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/edimburgo/catedral-de-san-giles-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:St_Giles_Cathedral_-_01.jpg",
+     "artist": "Carlos Delgado",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/edimburgo/catedral-de-san-giles-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:St_Giles_Cathedral_-_05.jpg",
+     "artist": "Carlos Delgado",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
