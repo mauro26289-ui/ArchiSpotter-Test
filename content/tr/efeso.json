@@ -51,7 +51,16 @@
     "Pasta sottilissima stesa con un lungo mattarello, ripiena di formaggio, spinaci, patate o carne macinata, e cotta su una piastra curva. Si prepara al momento in molti ristoranti lungo le strade della regione."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/ephesus/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:G%C3%B6zleme.JPG",
+    "author": "Maderibeyza",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/G%C3%B6zleme"
