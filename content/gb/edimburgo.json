@@ -149,6 +149,24 @@
     "unesco",
     "castles",
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/edimburgo/castillo-de-edimburgo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Prince%27s_Street.jpg",
+     "artist": "Jdforrester",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/edimburgo/castillo-de-edimburgo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_gate_20211019.jpg",
+     "artist": "Daniel Kraft",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
