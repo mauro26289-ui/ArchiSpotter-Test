@@ -322,6 +322,24 @@
     "castles",
     "medieval",
     "islamic"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/sintra/castillo-de-los-moros-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Castelo_dos_Mouros%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_82.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/sintra/castillo-de-los-moros-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Castelo_dos_Mouros%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_111.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
