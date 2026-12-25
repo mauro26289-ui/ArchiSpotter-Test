@@ -350,5 +350,12 @@
     "medieval"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/chiang-mai.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Wat_Chedi_Luang_-_Chedi_-_Dawn.jpg",
+  "artist": "Flying Pharmacist",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ }
 }
