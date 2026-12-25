@@ -763,5 +763,39 @@
    307
   ],
   "https://traveldeals.com/prices/paris"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   2.59,
+   2.43,
+   2.97,
+   3.36,
+   3.25,
+   3.6,
+   3.65,
+   3.39,
+   3.35,
+   3.46,
+   3.05,
+   2.91
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   2,
+   1,
+   0
+  ],
+  "source": "https://pro.visitparisregion.com/chiffres-du-tourisme/chiffres-annuels/reperes-de-l-activite-touristique-a-paris-ile-de-france-2023/statistiques-detaillees/hebergements-touristiques/la-frequentation-hoteliere-dans-les-departements/les-nuitees-hotelieres-a-paris",
+  "label": "Visit Paris Region / INSEE · 2019",
+  "unit": " M",
+  "digits": 2
+ }
 }

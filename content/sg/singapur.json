@@ -547,5 +547,40 @@
    228
   ],
   "https://traveldeals.com/prices/singapore"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   1.63,
+   1.38,
+   1.3,
+   1.4,
+   1.37,
+   1.25,
+   1.68,
+   1.61,
+   1.25,
+   1.38,
+   1.29,
+   1.36
+  ],
+  "levels": [
+   2,
+   1,
+   0,
+   2,
+   1,
+   0,
+   2,
+   2,
+   0,
+   1,
+   0,
+   1
+  ],
+  "source": "https://tablebuilder.singstat.gov.sg/table/TS/M550001",
+  "label": "Singapore Tourism Board / SingStat · 2025",
+  "unit": " M",
+  "digits": 2,
+  "metric": "arrivals"
+ }
 }

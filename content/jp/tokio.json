@@ -572,5 +572,40 @@
    274
   ],
   "https://traveldeals.com/prices/tokyo"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   8.46,
+   7.9,
+   9.06,
+   9.27,
+   9.33,
+   8.75,
+   8.81,
+   9.21,
+   8.71,
+   9.42,
+   9.17,
+   9.82
+  ],
+  "levels": [
+   0,
+   0,
+   1,
+   2,
+   2,
+   0,
+   1,
+   1,
+   0,
+   2,
+   1,
+   2
+  ],
+  "source": "https://www.mlit.go.jp/kankocho/tokei_hakusyo/shukuhakutokei.html",
+  "label": "Agencia de Turismo de Japón · Tokio (metrópolis) · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }

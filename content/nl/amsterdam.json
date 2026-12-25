@@ -579,5 +579,39 @@
    85.3,
    81.7
   ]
+ },
+ "measuredSeason": {
+  "values": [
+   1.53,
+   1.48,
+   1.75,
+   2.11,
+   1.95,
+   1.93,
+   2.07,
+   2.22,
+   1.81,
+   1.97,
+   1.72,
+   1.65
+  ],
+  "levels": [
+   0,
+   0,
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   2,
+   0,
+   0
+  ],
+  "source": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/82061NED/table",
+  "label": "CBS · 2025",
+  "unit": " M",
+  "digits": 2
  }
 }
