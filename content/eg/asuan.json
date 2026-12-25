@@ -149,6 +149,24 @@
     "unesco",
     "egyptians",
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/asuan/templo-de-filae-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Isis_in_Philae.jpg",
+     "artist": "M.ramadan2014",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/asuan/templo-de-filae-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Philae_Temple_R01.jpg",
+     "artist": "Marc Ryckaert",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
