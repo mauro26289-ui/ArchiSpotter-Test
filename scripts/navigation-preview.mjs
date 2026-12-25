@@ -324,6 +324,22 @@ if (await page.evaluate(() => !document.getElementById('travel-search-results').
 
 // Planear mi viaje: every country by its name, and "1 ciudad" in the singular.
 await tap('[data-tab="explore"]'); await tap('[data-travel="plan"]');
+// It opens on the world map: a dot per city; a city found by the search is added from its card and shows in the bar.
+{
+  const cityCount = await page.evaluate(() => Object.values(window.ArchiSpotterData.countryCitySamples).reduce((n, list) => n + list.length, 0));
+  const m = await page.evaluate(() => ({tab: document.querySelector('#travel-preview .planner-modes [aria-pressed="true"]')?.textContent,
+    dots: document.querySelectorAll('#travel-preview .trip-dot').length}));
+  if (m.tab !== 'Mapa' || m.dots < cityCount - 2) errors.push(`Planear mi viaje does not open on the map with every city: ${JSON.stringify(m)} of ${cityCount}`);
+  await page.fill('#travel-preview .trip-map-search input', 'atenas'); await pause(250);
+  await run(() => document.querySelector('#travel-preview .trip-map-results button')?.click());
+  await run(() => document.querySelector('#travel-preview .trip-card-add')?.click());
+  const added = await page.evaluate(() => ({bar: [...document.querySelectorAll('#travel-preview .trip-bar-cities li')].map(li => li.textContent),
+    on: document.querySelectorAll('#travel-preview .trip-dot.is-on').length, next: document.querySelector('#travel-preview .planner-next')?.disabled}));
+  if (added.bar.length !== 1 || !/Atenas/.test(added.bar[0]) || added.on !== 1 || added.next) errors.push(`Adding a city on the map failed: ${JSON.stringify(added)}`);
+  await run(() => document.querySelector('#travel-preview .trip-bar-remove')?.click());
+  if (await page.evaluate(() => document.querySelectorAll('#travel-preview .trip-bar-cities li').length)) errors.push('Removing a city from the trip bar failed');
+  await run(() => [...document.querySelectorAll('#travel-preview .planner-modes button')].find(b => b.textContent === 'Países').click());
+}
 const planner = await page.evaluate(() => [...document.querySelectorAll('#travel-preview .planner-country-toggle')].map(b => b.textContent));
 if (!planner.length) errors.push('Planear mi viaje lists no country');
 for (const line of planner) {
