@@ -148,6 +148,24 @@
    "tags": [
     "unesco",
     "romans"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/efeso/biblioteca-de-celso-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Library_of_Celsus%2C_Ephesus%2C_Turkey_%2816950996629%29.jpg",
+     "artist": "Carole Raddato from FRANKFURT, Germany",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/efeso/biblioteca-de-celso-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Library_of_Celsus_6242.jpg",
+     "artist": "Herbert Weber",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
