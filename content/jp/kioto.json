@@ -148,6 +148,24 @@
    "tags": [
     "unesco",
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/kioto/kinkaku-ji-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_with_blue_sky_and_white_clouds%2C_Kyoto%2C_Japan.jpg",
+     "artist": "Basile Morin",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/kioto/kinkaku-ji-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Shariden%2C_Kinkaku-ji%2C_Kyoto%2C_North_View_20190416_1.jpg",
+     "artist": "DXR",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
