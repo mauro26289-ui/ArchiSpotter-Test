@@ -187,6 +187,7 @@
   var REGIONS = [[['Europa','Europe','Europa'], ['it','es','fr','gr','gb','de','pt','ch','nl','cz','hu','at','tr']],
     [['Asia','Asia','Asia'], ['jp','cn','kr','tw','th','sg','my','in','ae']], [['América, África y Oceanía','Americas, Africa and Oceania','America, Africa e Oceania'], ['us','ar','mx','pe','br','ca','eg','ma','za','au','nz']]];
   (function groupByRegion() {
+    if (!grid.querySelectorAll) return;   // the studio tests run this file with a minimal grid
     var cards = [].slice.call(grid.querySelectorAll('.country-card')), placed = {};
     var order = content.countries.listOrder;
     var li = {es: 0, en: 1, it: 2}[document.documentElement.lang] || 0;
