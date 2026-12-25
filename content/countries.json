@@ -437,7 +437,8 @@
    },
    "cities": [
     "eg/el-cairo",
-    "eg/luxor"
+    "eg/luxor",
+    "eg/asuan"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/eg.webp",
