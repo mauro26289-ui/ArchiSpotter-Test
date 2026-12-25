@@ -311,7 +311,8 @@
    },
    "cities": [
     "tr/estambul",
-    "tr/capadocia"
+    "tr/capadocia",
+    "tr/efeso"
    ],
    "cardPhoto": {
     "url": "./assets/images/countries/tr.webp",
