@@ -406,6 +406,24 @@
    "tags": [
     "egyptians",
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/asuan/isla-elefantina-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Aswan_Elephantine_Island_R05.jpg",
+     "artist": "Marc Ryckaert (MJJR)",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/asuan/isla-elefantina-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Aswan_Elephantine_Island_R03.jpg",
+     "artist": "Marc Ryckaert (MJJR)",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
