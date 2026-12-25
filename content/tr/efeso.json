@@ -357,5 +357,12 @@
     "museums"
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/efeso.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:The_library_of_Celcius_Celsus_%2816313278781%29.jpg",
+  "artist": "shankar s. from Dubai, united arab emirates",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ }
 }
