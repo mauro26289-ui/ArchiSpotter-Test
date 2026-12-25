@@ -402,6 +402,24 @@
    "by": "manual",
    "tags": [
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/chiang-mai/puerta-tha-phae-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Tha_Phae_Gate_2.jpg",
+     "artist": "Christophe95",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/chiang-mai/puerta-tha-phae-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B9%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%81%E0%B8%9E_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%2816%29.jpg",
+     "artist": "กสิณธร ราชโอรส",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
