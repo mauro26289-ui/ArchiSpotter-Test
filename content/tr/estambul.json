@@ -604,5 +604,40 @@
    78.1,
    99.2
   ]
+ },
+ "measuredSeason": {
+  "values": [
+   1.27,
+   1.26,
+   1.23,
+   1.58,
+   1.67,
+   1.63,
+   1.88,
+   1.85,
+   1.79,
+   1.86,
+   1.46,
+   1.49
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   0,
+   1
+  ],
+  "source": "https://yigm.ktb.gov.tr/TR-249702/sinir-istatistikleri.html",
+  "label": "Ministerio de Cultura y Turismo de Turquía · llegadas por las fronteras de Estambul · 2025",
+  "unit": " M",
+  "digits": 2,
+  "metric": "arrivals"
  }
 }
