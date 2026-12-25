@@ -1,0 +1,261 @@
+{
+ "city": {
+  "lang": "en",
+  "cityName": "San Francisco, California",
+  "cityLatitude": "37.620000000",
+  "cityLongitude": "-122.380000000",
+  "cityId": 272,
+  "isCapital": false,
+  "stationName": "San Francisco",
+  "tourismURL": "",
+  "tourismBoardName": "",
+  "isDep": false,
+  "timeZone": "-0800",
+  "isDST": "N",
+  "member": {
+   "memId": 93,
+   "memName": "United States of America",
+   "shortMemName": "",
+   "url": "www.nws.noaa.gov/",
+   "orgName": "National Weather Service",
+   "logo": "usa_logo.png",
+   "ra": 4
+  },
+  "forecast": {
+   "issueDate": "2026-12-25 01:36:00",
+   "timeZone": "Local",
+   "forecastDay": [
+    {
+     "forecastDate": "2026-12-25",
+     "wxdesc": "",
+     "weather": "Sunny",
+     "minTemp": "10",
+     "maxTemp": "15",
+     "minTempF": "50",
+     "maxTempF": "59",
+     "weatherIcon": 2402
+    },
+    {
+     "forecastDate": "2026-12-26",
+     "wxdesc": "",
+     "weather": "Rain",
+     "minTemp": "12",
+     "maxTemp": "16",
+     "minTempF": "54",
+     "maxTempF": "61",
+     "weatherIcon": 1401
+    },
+    {
+     "forecastDate": "2026-12-27",
+     "wxdesc": "",
+     "weather": "Sunny",
+     "minTemp": "7",
+     "maxTemp": "13",
+     "minTempF": "45",
+     "maxTempF": "56",
+     "weatherIcon": 2402
+    },
+    {
+     "forecastDate": "2026-12-28",
+     "wxdesc": "",
+     "weather": "Rain",
+     "minTemp": "8",
+     "maxTemp": "15",
+     "minTempF": "46",
+     "maxTempF": "59",
+     "weatherIcon": 1401
+    },
+    {
+     "forecastDate": "2026-12-29",
+     "wxdesc": "",
+     "weather": "Showers",
+     "minTemp": "9",
+     "maxTemp": "14",
+     "minTempF": "49",
+     "maxTempF": "58",
+     "weatherIcon": 901
+    },
+    {
+     "forecastDate": "2026-12-30",
+     "wxdesc": "",
+     "weather": "Rain",
+     "minTemp": "11",
+     "maxTemp": "16",
+     "minTempF": "52",
+     "maxTempF": "60",
+     "weatherIcon": 1401
+    },
+    {
+     "forecastDate": "2026-12-31",
+     "wxdesc": "",
+     "weather": "Rain",
+     "minTemp": "11",
+     "maxTemp": "15",
+     "minTempF": "51",
+     "maxTempF": "59",
+     "weatherIcon": 1401
+    }
+   ]
+  },
+  "climate": {
+   "raintype": "Rainfall",
+   "raindef": "",
+   "rainunit": "mm",
+   "datab": 1981,
+   "datae": 2010,
+   "tempb": "",
+   "tempe": "",
+   "rdayb": "",
+   "rdaye": "",
+   "rainfallb": "",
+   "rainfalle": "",
+   "climatefromclino": "",
+   "climateMonth": [
+    {
+     "month": 1,
+     "maxTemp": "13.8",
+     "minTemp": "7.6",
+     "meanTemp": null,
+     "maxTempF": "56.9",
+     "minTempF": "45.7",
+     "meanTempF": null,
+     "raindays": "11.7",
+     "rainfall": "114.3",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 2,
+     "maxTemp": "15.7",
+     "minTemp": "8.6",
+     "meanTemp": null,
+     "maxTempF": "60.2",
+     "minTempF": "47.5",
+     "meanTempF": null,
+     "raindays": "11.1",
+     "rainfall": "113.3",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 3,
+     "maxTemp": "16.6",
+     "minTemp": "9.2",
+     "meanTemp": null,
+     "maxTempF": "61.8",
+     "minTempF": "48.5",
+     "meanTempF": null,
+     "raindays": "11.0",
+     "rainfall": "82.8",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 4,
+     "maxTemp": "17.3",
+     "minTemp": "9.6",
+     "meanTemp": null,
+     "maxTempF": "63.1",
+     "minTempF": "49.2",
+     "meanTempF": null,
+     "raindays": "6.5",
+     "rainfall": "37.1",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 5,
+     "maxTemp": "17.9",
+     "minTemp": "10.6",
+     "meanTemp": null,
+     "maxTempF": "64.3",
+     "minTempF": "51.0",
+     "meanTempF": null,
+     "raindays": "3.8",
+     "rainfall": "17.8",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 6,
+     "maxTemp": "19.1",
+     "minTemp": "11.6",
+     "meanTemp": null,
+     "maxTempF": "66.4",
+     "minTempF": "52.8",
+     "meanTempF": null,
+     "raindays": "1.5",
+     "rainfall": "4.1",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 7,
+     "maxTemp": "19.2",
+     "minTemp": "12.3",
+     "meanTemp": null,
+     "maxTempF": "66.5",
+     "minTempF": "54.1",
+     "meanTempF": null,
+     "raindays": "0.3",
+     "rainfall": "0.0",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 8,
+     "maxTemp": "20.1",
+     "minTemp": "12.8",
+     "meanTemp": null,
+     "maxTempF": "68.1",
+     "minTempF": "55.1",
+     "meanTempF": null,
+     "raindays": "1.0",
+     "rainfall": "1.5",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 9,
+     "maxTemp": "21.2",
+     "minTemp": "12.8",
+     "meanTemp": null,
+     "maxTempF": "70.2",
+     "minTempF": "55.1",
+     "meanTempF": null,
+     "raindays": "1.7",
+     "rainfall": "5.3",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 10,
+     "maxTemp": "20.7",
+     "minTemp": "12.1",
+     "meanTemp": null,
+     "maxTempF": "69.2",
+     "minTempF": "53.7",
+     "meanTempF": null,
+     "raindays": "3.9",
+     "rainfall": "28.4",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 11,
+     "maxTemp": "17.3",
+     "minTemp": "10.1",
+     "meanTemp": null,
+     "maxTempF": "63.1",
+     "minTempF": "50.1",
+     "meanTempF": null,
+     "raindays": "8.9",
+     "rainfall": "80.3",
+     "climateFromMemDate": "2014-01-06"
+    },
+    {
+     "month": 12,
+     "maxTemp": "13.9",
+     "minTemp": "7.8",
+     "meanTemp": null,
+     "maxTempF": "57.1",
+     "minTempF": "46.1",
+     "meanTempF": null,
+     "raindays": "11.6",
+     "rainfall": "115.8",
+     "climateFromMemDate": "2014-01-06"
+    }
+   ]
+  }
+ }
+}

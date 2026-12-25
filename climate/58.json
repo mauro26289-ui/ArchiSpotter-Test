@@ -1,0 +1,241 @@
+{
+ "city": {
+  "lang": "en",
+  "cityName": "Munich",
+  "cityLatitude": "48.370000000",
+  "cityLongitude": "11.800000000",
+  "cityId": 58,
+  "isCapital": false,
+  "stationName": "Munich",
+  "tourismURL": "www.germany-tourism.de",
+  "tourismBoardName": "German National Tourist Board",
+  "isDep": false,
+  "timeZone": "+0100",
+  "isDST": "N",
+  "member": {
+   "memId": 16,
+   "memName": "Germany",
+   "shortMemName": "",
+   "url": "www.dwd.de",
+   "orgName": "Deutscher Wetterdienst",
+   "logo": "germany_logo.png",
+   "ra": 6
+  },
+  "forecast": {
+   "issueDate": "2026-12-25 10:00:00",
+   "timeZone": "Local",
+   "forecastDay": [
+    {
+     "forecastDate": "2026-12-26",
+     "wxdesc": "",
+     "weather": "Cloudy",
+     "minTemp": "7",
+     "maxTemp": "10",
+     "minTempF": "45",
+     "maxTempF": "50",
+     "weatherIcon": 2301
+    },
+    {
+     "forecastDate": "2026-12-27",
+     "wxdesc": "",
+     "weather": "Light Rain",
+     "minTemp": "5",
+     "maxTemp": "7",
+     "minTempF": "41",
+     "maxTempF": "45",
+     "weatherIcon": 1502
+    },
+    {
+     "forecastDate": "2026-12-28",
+     "wxdesc": "",
+     "weather": "Cloudy",
+     "minTemp": "1",
+     "maxTemp": "7",
+     "minTempF": "34",
+     "maxTempF": "45",
+     "weatherIcon": 2301
+    },
+    {
+     "forecastDate": "2026-12-29",
+     "wxdesc": "",
+     "weather": "Cloudy",
+     "minTemp": "4",
+     "maxTemp": "10",
+     "minTempF": "39",
+     "maxTempF": "50",
+     "weatherIcon": 2301
+    },
+    {
+     "forecastDate": "2026-12-30",
+     "wxdesc": "",
+     "weather": "Cloudy",
+     "minTemp": "3",
+     "maxTemp": "10",
+     "minTempF": "37",
+     "maxTempF": "50",
+     "weatherIcon": 2301
+    }
+   ]
+  },
+  "climate": {
+   "raintype": "Rainfall",
+   "raindef": "1",
+   "rainunit": "mm",
+   "datab": 1971,
+   "datae": 2000,
+   "tempb": "",
+   "tempe": "",
+   "rdayb": "",
+   "rdaye": "",
+   "rainfallb": "",
+   "rainfalle": "",
+   "climatefromclino": "",
+   "climateMonth": [
+    {
+     "month": 1,
+     "maxTemp": "2.7",
+     "minTemp": "-3.7",
+     "meanTemp": null,
+     "maxTempF": "36.9",
+     "minTempF": "25.3",
+     "meanTempF": null,
+     "raindays": "10.0",
+     "rainfall": "48.0",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 2,
+     "maxTemp": "4.3",
+     "minTemp": "-3.2",
+     "meanTemp": null,
+     "maxTempF": "39.7",
+     "minTempF": "26.2",
+     "meanTempF": null,
+     "raindays": "8.6",
+     "rainfall": "45.2",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 3,
+     "maxTemp": "9.0",
+     "minTemp": "0.1",
+     "meanTemp": null,
+     "maxTempF": "48.2",
+     "minTempF": "32.2",
+     "meanTempF": null,
+     "raindays": "10.5",
+     "rainfall": "57.7",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 4,
+     "maxTemp": "12.5",
+     "minTemp": "2.8",
+     "meanTemp": null,
+     "maxTempF": "54.5",
+     "minTempF": "37",
+     "meanTempF": null,
+     "raindays": "10.9",
+     "rainfall": "69.9",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 5,
+     "maxTemp": "18.0",
+     "minTemp": "7.2",
+     "meanTemp": null,
+     "maxTempF": "64.4",
+     "minTempF": "45",
+     "meanTempF": null,
+     "raindays": "11.6",
+     "rainfall": "93.4",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 6,
+     "maxTemp": "20.5",
+     "minTemp": "10.4",
+     "meanTemp": null,
+     "maxTempF": "68.9",
+     "minTempF": "50.7",
+     "meanTempF": null,
+     "raindays": "13.8",
+     "rainfall": "127.6",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 7,
+     "maxTemp": "23.1",
+     "minTemp": "12.6",
+     "meanTemp": null,
+     "maxTempF": "73.6",
+     "minTempF": "54.7",
+     "meanTempF": null,
+     "raindays": "12.0",
+     "rainfall": "131.6",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 8,
+     "maxTemp": "23.0",
+     "minTemp": "12.3",
+     "meanTemp": null,
+     "maxTempF": "73.4",
+     "minTempF": "54.1",
+     "meanTempF": null,
+     "raindays": "11.4",
+     "rainfall": "110.5",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 9,
+     "maxTemp": "18.8",
+     "minTemp": "8.9",
+     "meanTemp": null,
+     "maxTempF": "65.8",
+     "minTempF": "48",
+     "meanTempF": null,
+     "raindays": "9.6",
+     "rainfall": "86.3",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 10,
+     "maxTemp": "13.2",
+     "minTemp": "4.7",
+     "meanTemp": null,
+     "maxTempF": "55.8",
+     "minTempF": "40.5",
+     "meanTempF": null,
+     "raindays": "9.1",
+     "rainfall": "65.4",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 11,
+     "maxTemp": "6.9",
+     "minTemp": "0.2",
+     "meanTemp": null,
+     "maxTempF": "44.4",
+     "minTempF": "32.4",
+     "meanTempF": null,
+     "raindays": "10.7",
+     "rainfall": "71.0",
+     "climateFromMemDate": "2005-04-20"
+    },
+    {
+     "month": 12,
+     "maxTemp": "3.7",
+     "minTemp": "-2.3",
+     "meanTemp": null,
+     "maxTempF": "38.7",
+     "minTempF": "27.9",
+     "meanTempF": null,
+     "raindays": "11.2",
+     "rainfall": "60.8",
+     "climateFromMemDate": "2005-04-20"
+    }
+   ]
+  }
+ }
+}

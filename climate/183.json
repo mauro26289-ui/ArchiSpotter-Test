@@ -1,0 +1,261 @@
+{
+ "city": {
+  "lang": "en",
+  "cityName": "Tokyo",
+  "cityLatitude": "35.680000000",
+  "cityLongitude": "139.770000000",
+  "cityId": 183,
+  "isCapital": true,
+  "stationName": "Tokyo",
+  "tourismURL": "www.jnto.go.jp",
+  "tourismBoardName": "Japan National Tourist Organization",
+  "isDep": false,
+  "timeZone": "+0900",
+  "isDST": "N",
+  "member": {
+   "memId": 68,
+   "memName": "Japan",
+   "shortMemName": "",
+   "url": "www.jma.go.jp/jma/indexe.html",
+   "orgName": "Japan Meteorological Agency",
+   "logo": "japan_logo.png",
+   "ra": 2
+  },
+  "forecast": {
+   "issueDate": "2026-12-25 11:00:00",
+   "timeZone": "Local",
+   "forecastDay": [
+    {
+     "forecastDate": "2026-12-26",
+     "wxdesc": "",
+     "weather": "Cloudy",
+     "minTemp": "5",
+     "maxTemp": "9",
+     "minTempF": "41",
+     "maxTempF": "48",
+     "weatherIcon": 2301
+    },
+    {
+     "forecastDate": "2026-12-27",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "1",
+     "maxTemp": "8",
+     "minTempF": "34",
+     "maxTempF": "46",
+     "weatherIcon": 2202
+    },
+    {
+     "forecastDate": "2026-12-28",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "1",
+     "maxTemp": "11",
+     "minTempF": "34",
+     "maxTempF": "52",
+     "weatherIcon": 2202
+    },
+    {
+     "forecastDate": "2026-12-29",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "3",
+     "maxTemp": "13",
+     "minTempF": "37",
+     "maxTempF": "55",
+     "weatherIcon": 2202
+    },
+    {
+     "forecastDate": "2026-12-30",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "3",
+     "maxTemp": "12",
+     "minTempF": "37",
+     "maxTempF": "54",
+     "weatherIcon": 2202
+    },
+    {
+     "forecastDate": "2026-12-31",
+     "wxdesc": "",
+     "weather": "Mostly Cloudy",
+     "minTemp": "3",
+     "maxTemp": "11",
+     "minTempF": "37",
+     "maxTempF": "52",
+     "weatherIcon": 2302
+    },
+    {
+     "forecastDate": "2027-01-01",
+     "wxdesc": "",
+     "weather": "Mostly Cloudy",
+     "minTemp": "2",
+     "maxTemp": "12",
+     "minTempF": "36",
+     "maxTempF": "54",
+     "weatherIcon": 2302
+    }
+   ]
+  },
+  "climate": {
+   "raintype": "PPT",
+   "raindef": "1",
+   "rainunit": "mm",
+   "datab": 1991,
+   "datae": 2020,
+   "tempb": "",
+   "tempe": "",
+   "rdayb": "",
+   "rdaye": "",
+   "rainfallb": "",
+   "rainfalle": "",
+   "climatefromclino": "",
+   "climateMonth": [
+    {
+     "month": 1,
+     "maxTemp": "9.8",
+     "minTemp": "1.2",
+     "meanTemp": null,
+     "maxTempF": "49.6",
+     "minTempF": "34.2",
+     "meanTempF": null,
+     "raindays": "4.5",
+     "rainfall": "59.7",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 2,
+     "maxTemp": "10.9",
+     "minTemp": "2.1",
+     "meanTemp": null,
+     "maxTempF": "51.6",
+     "minTempF": "35.8",
+     "meanTempF": null,
+     "raindays": "5.2",
+     "rainfall": "56.5",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 3,
+     "maxTemp": "14.2",
+     "minTemp": "5.0",
+     "meanTemp": null,
+     "maxTempF": "57.6",
+     "minTempF": "41.0",
+     "meanTempF": null,
+     "raindays": "9.2",
+     "rainfall": "116.0",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 4,
+     "maxTemp": "19.4",
+     "minTemp": "9.8",
+     "meanTemp": null,
+     "maxTempF": "66.9",
+     "minTempF": "49.6",
+     "meanTempF": null,
+     "raindays": "9.5",
+     "rainfall": "133.7",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 5,
+     "maxTemp": "23.6",
+     "minTemp": "14.6",
+     "meanTemp": null,
+     "maxTempF": "74.5",
+     "minTempF": "58.3",
+     "meanTempF": null,
+     "raindays": "10.1",
+     "rainfall": "139.7",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 6,
+     "maxTemp": "26.1",
+     "minTemp": "18.5",
+     "meanTemp": null,
+     "maxTempF": "79.0",
+     "minTempF": "65.3",
+     "meanTempF": null,
+     "raindays": "11.6",
+     "rainfall": "167.8",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 7,
+     "maxTemp": "29.9",
+     "minTemp": "22.4",
+     "meanTemp": null,
+     "maxTempF": "85.8",
+     "minTempF": "72.3",
+     "meanTempF": null,
+     "raindays": "10.5",
+     "rainfall": "156.2",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 8,
+     "maxTemp": "31.3",
+     "minTemp": "23.5",
+     "meanTemp": null,
+     "maxTempF": "88.3",
+     "minTempF": "74.3",
+     "meanTempF": null,
+     "raindays": "7.9",
+     "rainfall": "154.7",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 9,
+     "maxTemp": "27.5",
+     "minTemp": "20.3",
+     "meanTemp": null,
+     "maxTempF": "81.5",
+     "minTempF": "68.5",
+     "meanTempF": null,
+     "raindays": "11.0",
+     "rainfall": "224.9",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 10,
+     "maxTemp": "22.0",
+     "minTemp": "14.8",
+     "meanTemp": null,
+     "maxTempF": "71.6",
+     "minTempF": "58.6",
+     "meanTempF": null,
+     "raindays": "10.5",
+     "rainfall": "234.8",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 11,
+     "maxTemp": "16.7",
+     "minTemp": "8.8",
+     "meanTemp": null,
+     "maxTempF": "62.1",
+     "minTempF": "47.8",
+     "meanTempF": null,
+     "raindays": "7.4",
+     "rainfall": "96.3",
+     "climateFromMemDate": "2001-10-17"
+    },
+    {
+     "month": 12,
+     "maxTemp": "12.0",
+     "minTemp": "3.8",
+     "meanTemp": null,
+     "maxTempF": "53.6",
+     "minTempF": "38.8",
+     "meanTempF": null,
+     "raindays": "5.2",
+     "rainfall": "57.9",
+     "climateFromMemDate": "2001-10-17"
+    }
+   ]
+  }
+ }
+}
