@@ -147,6 +147,24 @@
    "by": "manual",
    "tags": [
     "temples"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/chiang-mai/wat-phra-that-doi-suthep-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Phra_That_Doi_Suthep_01.jpg",
+     "artist": "ผู้สร้างสรรค์ผลงาน/ส่งข้อมูลเก็บในคลังข้อมูลเสรีวิกิมีเดียคอมมอนส์ - เทวประภาส มากคล้าย",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/chiang-mai/wat-phra-that-doi-suthep-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wat_Phra_That_Doi_Suthep_%2811899852113%29.jpg",
+     "artist": "Andrea Schaffer from Sydney, Australia",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
