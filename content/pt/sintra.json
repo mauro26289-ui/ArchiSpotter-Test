@@ -51,7 +51,16 @@
     "Piccolo cuscino di pasta sfoglia ripieno di crema di mandorle e uova, spolverato di zucchero. È il dolce più famoso di Sintra e nacque in una pasticceria del paese a metà del Novecento."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/sintra/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Travesseiro_de_Sintra_and_Queijada_de_Sintra_bakery_pastries_in_Sintra%2C_Portugal_%2855139884975%29.jpg",
+    "author": "Philip Mallis from Melbourne",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://pt.wikipedia.org/wiki/Travesseiro_de_Sintra"
