@@ -554,5 +554,22 @@
    }
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "hotelPrices": [
+  [
+   151,
+   171,
+   151,
+   158,
+   155,
+   179,
+   146,
+   150,
+   185,
+   182,
+   177,
+   137
+  ],
+  "https://traveldeals.com/prices/cologne"
+ ]
 }

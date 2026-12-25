@@ -812,5 +812,22 @@
   }
  ],
  "guideBy": "city-bot",
- "foodBy": "city-bot"
+ "foodBy": "city-bot",
+ "hotelPrices": [
+  [
+   104,
+   100,
+   120,
+   167,
+   189,
+   171,
+   161,
+   154,
+   180,
+   177,
+   152,
+   330
+  ],
+  "https://traveldeals.com/prices/prague"
+ ]
 }

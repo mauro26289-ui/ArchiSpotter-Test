@@ -708,5 +708,22 @@
   }
  ],
  "guideBy": "city-bot",
- "foodBy": "city-bot"
+ "foodBy": "city-bot",
+ "hotelPrices": [
+  [
+   111,
+   113,
+   130,
+   156,
+   186,
+   184,
+   262,
+   191,
+   199,
+   194,
+   189,
+   269
+  ],
+  "https://traveldeals.com/prices/budapest"
+ ]
 }

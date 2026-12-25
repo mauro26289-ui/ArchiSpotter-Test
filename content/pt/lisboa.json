@@ -622,5 +622,22 @@
    }
   }
  ],
- "foodBy": "city-bot"
+ "foodBy": "city-bot",
+ "hotelPrices": [
+  [
+   135,
+   136,
+   168,
+   202,
+   247,
+   226,
+   211,
+   196,
+   262,
+   241,
+   176,
+   197
+  ],
+  "https://traveldeals.com/prices/lisbon"
+ ]
 }

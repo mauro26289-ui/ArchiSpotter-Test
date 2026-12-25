@@ -746,5 +746,22 @@
     "museums"
    ]
   }
+ ],
+ "hotelPrices": [
+  [
+   245,
+   245,
+   282,
+   304,
+   354,
+   398,
+   324,
+   267,
+   406,
+   406,
+   337,
+   307
+  ],
+  "https://traveldeals.com/prices/paris"
  ]
 }

@@ -205,20 +205,20 @@
  },
  "hotelPrices": [
   [
-   100,
-   111,
-   135,
+   97,
+   113,
+   127,
+   149,
    150,
-   152,
-   123,
-   91,
-   96,
-   148,
-   177,
-   94,
-   107
+   120,
+   92,
+   95,
+   146,
+   164,
+   122,
+   182
   ],
-  "https://traveldeals.com/prices"
+  "https://traveldeals.com/prices/granada"
  ],
  "measuredSeason": {
   "values": [

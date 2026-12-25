@@ -607,5 +607,22 @@
    ]
   }
  ],
- "foodBy": "city-bot"
+ "foodBy": "city-bot",
+ "hotelPrices": [
+  [
+   123,
+   138,
+   144,
+   162,
+   180,
+   197,
+   163,
+   147,
+   232,
+   183,
+   163,
+   145
+  ],
+  "https://traveldeals.com/prices/berlin"
+ ]
 }

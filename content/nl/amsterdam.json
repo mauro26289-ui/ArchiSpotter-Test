@@ -516,5 +516,22 @@
   "artist": "Lies Thru a Lens ",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
- }
+ },
+ "hotelPrices": [
+  [
+   157,
+   166,
+   224,
+   316,
+   317,
+   296,
+   275,
+   255,
+   327,
+   303,
+   286,
+   257
+  ],
+  "https://traveldeals.com/prices/amsterdam"
+ ]
 }
