@@ -406,6 +406,24 @@
     "unesco",
     "castles",
     "palaces"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/kioto/castillo-de-nijo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Honmaru_Genkan_%28Nijo_Castle%29_20260922a.jpg",
+     "artist": "掬茶",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/kioto/castillo-de-nijo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Southeast_sumi-yagura_%28Nijo_Castle%29_20260922a.jpg",
+     "artist": "掬茶",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
