@@ -303,7 +303,11 @@ await tap('#travel-search-results .search-theme');
 await pause(400);
 const themed = await page.evaluate(() => ({map: !document.getElementById('view-map').hidden, theme: document.querySelector('#map-themes [aria-pressed="true"]')?.textContent,
   pins: document.querySelectorAll('#archi-map .leaflet-marker-icon').length, status: document.getElementById('map-status').textContent}));
-if (!themed.map || themed.theme !== 'Griegos' || themed.pins !== 11) errors.push(`Theme from the search: ${JSON.stringify(themed)}`);
+const contentDir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'content');
+const greekPins = fs.readdirSync(contentDir, {withFileTypes: true}).filter(d => d.isDirectory())
+  .flatMap(d => fs.readdirSync(path.join(contentDir, d.name)).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(contentDir, d.name, f), 'utf8'))))
+  .flatMap(c => c.monuments || []).filter(m => (m.tags || []).includes('greeks')).length;
+if (!themed.map || themed.theme !== 'Griegos' || themed.pins !== greekPins) errors.push(`Theme from the search: ${JSON.stringify(themed)}`);
 // "Todos" shows every monument on the map again
 await tap('#map-themes .map-theme');
 const all = await page.evaluate(() => document.querySelectorAll('#archi-map .leaflet-marker-icon').length);
