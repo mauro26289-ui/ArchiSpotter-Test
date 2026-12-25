@@ -409,6 +409,24 @@
     "unesco",
     "palaces",
     "medieval"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/sintra/palacio-nacional-de-sintra-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Sintra_February_2015-13a.jpg",
+     "artist": "Alvesgaspar",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/sintra/palacio-nacional-de-sintra-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Nacional%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_37.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   }
  ],
