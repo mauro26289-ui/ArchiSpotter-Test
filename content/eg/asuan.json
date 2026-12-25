@@ -234,6 +234,24 @@
    "by": "manual",
    "tags": [
     "egyptians"
+   ],
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/asuan/obelisco-inacabado-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Unfinished_Obelisk_-_Aswan_-_Egypt_%284058823772%29.jpg",
+     "artist": "David Berkowitz from New York, NY, USA",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/asuan/obelisco-inacabado-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Obelisco_inacabado%2C_Asu%C3%A1n%2C_Egipto%2C_2022-04-01%2C_DD_154.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
    ]
   },
   {
