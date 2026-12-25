@@ -570,5 +570,40 @@
    675
   ],
   "https://traveldeals.com/prices/new-york"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   0.36,
+   0.33,
+   0.4,
+   0.56,
+   0.53,
+   0.49,
+   0.58,
+   0.58,
+   0.48,
+   0.56,
+   0.42,
+   0.55
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   2,
+   0,
+   1
+  ],
+  "source": "https://www.trade.gov/i-94-arrivals-program",
+  "label": "NTTO / I-94 · visitantes de ultramar (sin Canadá ni México) que entran por Nueva York · 2025, preliminar",
+  "unit": " M",
+  "digits": 2,
+  "metric": "arrivals"
+ }
 }
