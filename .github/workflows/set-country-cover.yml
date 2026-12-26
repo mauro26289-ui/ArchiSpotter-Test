@@ -57,6 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/make-thumbs.py && git add -A preview/assets/thumbs
           git add content preview/assets/data/content.js preview/assets/data/cities preview/assets/images/countries preview/index.html
           git commit -m "Country cover for $KEY from a free-licensed photo"
           for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase; done

@@ -57,6 +57,10 @@ jobs:
         run: node scripts/contrast-preview.mjs preview
       - name: Content by city follows the rules and the app bundle is up to date
         run: node scripts/content/check.mjs content preview
+      - name: Every photo has a card-size copy
+        run: |
+          pip install -q Pillow
+          python3 scripts/make-thumbs.py --check
       - name: Studio scripts write content/ (city bot, photos, covers)
         run: |
           pip install -q Pillow
