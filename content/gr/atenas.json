@@ -358,7 +358,7 @@
    "visitMinutes": 60,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Parthenon_east_side_Acropolis_Athens%2C_Greece.jpg/1920px-Parthenon_east_side_Acropolis_Athens%2C_Greece.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/atenas/partenon-1.webp",
      "file": "File:Parthenon east side Acropolis Athens, Greece.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Parthenon_east_side_Acropolis_Athens,_Greece.jpg",
      "artist": "Jebulon",
@@ -369,7 +369,7 @@
      "sha1": "f4edb1a3e65e133de00b1ef95a73aa377ba3a2b2"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Athens_Acropolis_Parthenon_%2827828101733%29.jpg/1920px-Athens_Acropolis_Parthenon_%2827828101733%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/atenas/partenon-2.webp",
      "file": "File:Athens Acropolis Parthenon (27828101733).jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Athens_Acropolis_Parthenon_(27828101733).jpg",
      "artist": "Gary Todd  from Xinzheng, China",
@@ -503,7 +503,7 @@
    "visitMinutes": 30,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Erechtheum_Acropolis_Athens.jpg/1920px-Erechtheum_Acropolis_Athens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/atenas/erecteion-1.webp",
      "file": "File:Erechtheum Acropolis Athens.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Erechtheum_Acropolis_Athens.jpg",
      "artist": "Jebulon",
@@ -514,7 +514,7 @@
      "sha1": "a2bd0e7cba302061955b09bba265ba2478ebcd19"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Athen_Erechtheion_BW_2017-10-09_13-57-07.jpg/1920px-Athen_Erechtheion_BW_2017-10-09_13-57-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/atenas/erecteion-2.webp",
      "file": "File:Athen Erechtheion BW 2017-10-09 13-57-07.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Athen_Erechtheion_BW_2017-10-09_13-57-07.jpg",
      "artist": "Berthold Werner",
@@ -734,7 +734,7 @@
    "visitMinutes": 30,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Athen_Odeon_Herodes_Atticus_BW_2017-10-09_13-12-44.jpg/1920px-Athen_Odeon_Herodes_Atticus_BW_2017-10-09_13-12-44.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/atenas/odeon-de-herodes-atico-1.webp",
      "file": "File:Athen Odeon Herodes Atticus BW 2017-10-09 13-12-44.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Athen_Odeon_Herodes_Atticus_BW_2017-10-09_13-12-44.jpg",
      "artist": "Berthold Werner",
@@ -745,7 +745,7 @@
      "sha1": "205185f00e6fa0eccfdfbb22b504d489fe65270f"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Odeon_of_Herodes_Atticus_2019.jpg/1920px-Odeon_of_Herodes_Atticus_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/atenas/odeon-de-herodes-atico-2.webp",
      "file": "File:Odeon of Herodes Atticus 2019.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Odeon_of_Herodes_Atticus_2019.jpg",
      "artist": "Thodorisv",

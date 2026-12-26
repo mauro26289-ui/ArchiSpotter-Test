@@ -309,7 +309,7 @@
    "visitMinutes": 60,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Bel%C3%A9m_Tower_in_Lisbon.jpg/1920px-Bel%C3%A9m_Tower_in_Lisbon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/lisboa/torre-de-belem-1.webp",
      "file": "File:Belém Tower in Lisbon.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_Tower_in_Lisbon.jpg",
      "artist": "Lisbon Photoshoots",
@@ -320,7 +320,7 @@
      "sha1": "cbd944903ff628fa3da4c7b6d252fd374a8bc97a"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Belem_Tower_-_April_2019_%282%29.jpg/1920px-Belem_Tower_-_April_2019_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/lisboa/torre-de-belem-2.webp",
      "file": "File:Belem Tower - April 2019 (2).jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Belem_Tower_-_April_2019_(2).jpg",
      "artist": "Rehman Abubakr",
@@ -406,7 +406,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Jer%C3%B3nimos_Monastery_in_Bel%C3%A9m%2C_Lisbon%2C_20250604_1340_9252.jpg/1920px-Jer%C3%B3nimos_Monastery_in_Bel%C3%A9m%2C_Lisbon%2C_20250604_1340_9252.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/lisboa/monasterio-de-los-jeronimos-1.webp",
      "file": "File:Jerónimos Monastery in Belém, Lisbon, 20250604 1340 9252.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Jer%C3%B3nimos_Monastery_in_Bel%C3%A9m,_Lisbon,_20250604_1340_9252.jpg",
      "artist": "Jakub Hałun",
@@ -417,7 +417,7 @@
      "sha1": "3ee8672a9df1dc840d23310c352ba4a12fd55618"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Cloister_of_the_Jer%C3%B3nimos_Monastery_in_Bel%C3%A9m%2C_Lisbon%2C_20250604_1304_9160.jpg/1920px-Cloister_of_the_Jer%C3%B3nimos_Monastery_in_Bel%C3%A9m%2C_Lisbon%2C_20250604_1304_9160.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/lisboa/monasterio-de-los-jeronimos-2.webp",
      "file": "File:Cloister of the Jerónimos Monastery in Belém, Lisbon, 20250604 1304 9160.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Cloister_of_the_Jer%C3%B3nimos_Monastery_in_Bel%C3%A9m,_Lisbon,_20250604_1304_9160.jpg",
      "artist": "Jakub Hałun",
@@ -497,7 +497,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/S%C3%A3o_Jorge_Castle_%2833288676503%29.jpg/1920px-S%C3%A3o_Jorge_Castle_%2833288676503%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/lisboa/castillo-de-san-jorge-1.webp",
      "file": "File:São Jorge Castle (33288676503).jpg",
      "source": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Jorge_Castle_(33288676503).jpg",
      "artist": "Maria  Eklind",
@@ -508,7 +508,7 @@
      "sha1": "63f450c5d5de908318afadb84dc3cbcb77889527"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/View_of_Castelo_de_S%C3%A3o_Jorge_from_S%C3%A3o_Pedro_de_Alc%C3%A2ntara%2C_Lisbon%2C_20250604_1614_9358.jpg/1920px-View_of_Castelo_de_S%C3%A3o_Jorge_from_S%C3%A3o_Pedro_de_Alc%C3%A2ntara%2C_Lisbon%2C_20250604_1614_9358.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/lisboa/castillo-de-san-jorge-2.webp",
      "file": "File:View of Castelo de São Jorge from São Pedro de Alcântara, Lisbon, 20250604 1614 9358.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:View_of_Castelo_de_S%C3%A3o_Jorge_from_S%C3%A3o_Pedro_de_Alc%C3%A2ntara,_Lisbon,_20250604_1614_9358.jpg",
      "artist": "Jakub Hałun",
@@ -594,7 +594,7 @@
    "visitMinutes": 30,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Elevador_de_Santa_Justa%2C_Lisboa%2C_Portugal%2C_2022-07-24%2C_DD_08.jpg/1920px-Elevador_de_Santa_Justa%2C_Lisboa%2C_Portugal%2C_2022-07-24%2C_DD_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/lisboa/elevador-de-santa-justa-1.webp",
      "file": "File:Elevador de Santa Justa, Lisboa, Portugal, 2022-07-24, DD 08.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Elevador_de_Santa_Justa,_Lisboa,_Portugal,_2022-07-24,_DD_08.jpg",
      "artist": "Diego Delso",
@@ -605,7 +605,7 @@
      "sha1": "a37ca47669fe85ac202a01f5b5019709e800f0be"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Elevador_de_Santa_Justa%2C_Lisboa%2C_Portugal%2C_2022-07-24%2C_DD_09.jpg/1920px-Elevador_de_Santa_Justa%2C_Lisboa%2C_Portugal%2C_2022-07-24%2C_DD_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/lisboa/elevador-de-santa-justa-2.webp",
      "file": "File:Elevador de Santa Justa, Lisboa, Portugal, 2022-07-24, DD 09.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Elevador_de_Santa_Justa,_Lisboa,_Portugal,_2022-07-24,_DD_09.jpg",
      "artist": "Diego Delso",

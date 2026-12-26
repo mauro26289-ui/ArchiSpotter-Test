@@ -274,7 +274,7 @@
    "visitMinutes": 60,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Cologne-Cathedral-0360.jpg/1920px-Cologne-Cathedral-0360.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/colonia/catedral-de-colonia-1.webp",
      "file": "File:Cologne-Cathedral-0360.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Cologne-Cathedral-0360.jpg",
      "artist": "Source:  Rolf Heinrich, Köln , Processing:  User:MathKnight",
@@ -285,7 +285,7 @@
      "sha1": "90aef9de395d71b21077056a28366a72b683575f"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Cologne_cathedral_2022.jpg/1920px-Cologne_cathedral_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/colonia/catedral-de-colonia-2.webp",
      "file": "File:Cologne cathedral 2022.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Cologne_cathedral_2022.jpg",
      "artist": "LilacCaracal",

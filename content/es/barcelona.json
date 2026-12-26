@@ -372,7 +372,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sagrada_Familia_March_2015-3a.jpg/1920px-Sagrada_Familia_March_2015-3a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/barcelona/sagrada-familia-1.webp",
      "file": "File:Sagrada Familia March 2015-3a.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_March_2015-3a.jpg",
      "artist": "Alvesgaspar",
@@ -383,7 +383,7 @@
      "sha1": "53ee155f2bda967b1c1fea648b954867f2d9e2e0"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Sagrada_Familia_March_2015-2a.jpg/1920px-Sagrada_Familia_March_2015-2a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/barcelona/sagrada-familia-2.webp",
      "file": "File:Sagrada Familia March 2015-2a.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_March_2015-2a.jpg",
      "artist": "Alvesgaspar",
@@ -464,7 +464,7 @@
    "visitMinutes": 75,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Casa_Batll%C3%B3_Barcellona.JPG/1920px-Casa_Batll%C3%B3_Barcellona.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/barcelona/casa-batllo-1.webp",
      "file": "File:Casa Batlló Barcellona.JPG",
      "source": "https://commons.wikimedia.org/wiki/File:Casa_Batll%C3%B3_Barcellona.JPG",
      "artist": "Tulumnes",
@@ -475,7 +475,7 @@
      "sha1": "20a957041db93b3e32fe796fbbd3c16c5ed2fbb4"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Central_Lightwell_of_Casa_Batll%C3%B3%2C_Barcelona.jpg/1920px-Central_Lightwell_of_Casa_Batll%C3%B3%2C_Barcelona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/barcelona/casa-batllo-2.webp",
      "file": "File:Central Lightwell of Casa Batlló, Barcelona.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Central_Lightwell_of_Casa_Batll%C3%B3,_Barcelona.jpg",
      "artist": "Julian Lupyan",
@@ -561,7 +561,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Barcelona_-_Park_G%C3%BCell_-_Antonio_Gaud%C3%AD_-_ICE_Fisheye.jpg/1920px-Barcelona_-_Park_G%C3%BCell_-_Antonio_Gaud%C3%AD_-_ICE_Fisheye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/barcelona/parque-guell-1.webp",
      "file": "File:Barcelona - Park Güell - Antonio Gaudí - ICE Fisheye.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Park_G%C3%BCell_-_Antonio_Gaud%C3%AD_-_ICE_Fisheye.jpg",
      "artist": "Txllxt TxllxT",
@@ -572,7 +572,7 @@
      "sha1": "33f197803e0ded4cee10a5b13aac41ebb25db17e"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Park_G%C3%BCell_02.jpg/1920px-Park_G%C3%BCell_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/barcelona/parque-guell-2.webp",
      "file": "File:Park Güell 02.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_02.jpg",
      "artist": "Bernard Gagnon",
@@ -654,7 +654,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Casa_mil%C3%A0_%287448346186%29.jpg/1920px-Casa_mil%C3%A0_%287448346186%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/barcelona/casa-mila-1.webp",
      "file": "File:Casa milà (7448346186).jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Casa_mil%C3%A0_(7448346186).jpg",
      "artist": "Martin Abegglen  from Bern, Switzerland",
@@ -665,7 +665,7 @@
      "sha1": "506d4435efebfbfb6a8f747a00573f4d651bb552"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Chimneys_of_Casa_Mil%C3%A0_by_Mikani_-_IMG_2431.jpg/1920px-Chimneys_of_Casa_Mil%C3%A0_by_Mikani_-_IMG_2431.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/barcelona/casa-mila-2.webp",
      "file": "File:Chimneys of Casa Milà by Mikani - IMG 2431.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Chimneys_of_Casa_Mil%C3%A0_by_Mikani_-_IMG_2431.jpg",
      "artist": "Mikani",

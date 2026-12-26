@@ -268,7 +268,7 @@
    "visitMinutes": 30,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Bridge_Ponte_Dom_Lu%C3%ADs_I_in_Porto%2C_Portugal.jpg/1920px-Bridge_Ponte_Dom_Lu%C3%ADs_I_in_Porto%2C_Portugal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/oporto/puente-don-luis-i-1.webp",
      "file": "File:Bridge Ponte Dom Luís I in Porto, Portugal.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Bridge_Ponte_Dom_Lu%C3%ADs_I_in_Porto,_Portugal.jpg",
      "artist": "Islander61",
@@ -279,7 +279,7 @@
      "sha1": "6cd7bd41b14c188ef2c3fe898198bc0763c54e4a"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ponte_Dom_Lu%C3%ADs_I_in_Porto%2C_Portugal.jpg/1920px-Ponte_Dom_Lu%C3%ADs_I_in_Porto%2C_Portugal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/oporto/puente-don-luis-i-2.webp",
      "file": "File:Ponte Dom Luís I in Porto, Portugal.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Ponte_Dom_Lu%C3%ADs_I_in_Porto,_Portugal.jpg",
      "artist": "ThomasLendt",

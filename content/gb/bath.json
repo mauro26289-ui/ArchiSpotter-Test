@@ -262,7 +262,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/The_Roman_Baths.011_-_Bath.jpg/1920px-The_Roman_Baths.011_-_Bath.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/bath/termas-romanas-1.webp",
      "file": "File:The Roman Baths.011 - Bath.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:The_Roman_Baths.011_-_Bath.jpg",
      "artist": "Fernando Losada Rodríguez",
@@ -273,7 +273,7 @@
      "sha1": "2adaebb9b1f194bbbfc9fc50327426b08ff2c80a"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Roman_Baths%2C_Bath%2C_Somerset_79.jpg/1920px-Roman_Baths%2C_Bath%2C_Somerset_79.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/bath/termas-romanas-2.webp",
      "file": "File:Roman Baths, Bath, Somerset 79.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Roman_Baths,_Bath,_Somerset_79.jpg",
      "artist": "Simon Burchell",

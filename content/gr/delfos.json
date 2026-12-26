@@ -221,7 +221,7 @@
    "visitMinutes": 120,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Temple_of_Apollo%2C_Delphi%2C_201246.jpg/1920px-Temple_of_Apollo%2C_Delphi%2C_201246.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/delfos/templo-de-apolo-1.webp",
      "file": "File:Temple of Apollo, Delphi, 201246.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Apollo,_Delphi,_201246.jpg",
      "artist": "Zde",
@@ -232,7 +232,7 @@
      "sha1": "2703a040fdaf71d468279d89c73b45120864c32e"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Temple_of_Apollo_in_Delphi%2C_east_portico%2C_201248.jpg/1920px-Temple_of_Apollo_in_Delphi%2C_east_portico%2C_201248.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/delfos/templo-de-apolo-2.webp",
      "file": "File:Temple of Apollo in Delphi, east portico, 201248.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Apollo_in_Delphi,_east_portico,_201248.jpg",
      "artist": "Zde",
