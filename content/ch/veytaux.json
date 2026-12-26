@@ -292,7 +292,7 @@
    "visitMinutes": 120,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Chillon_Castle_01.jpg/1920px-Chillon_Castle_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/veytaux/castillo-de-chillon-1.webp",
      "file": "File:Chillon Castle 01.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Chillon_Castle_01.jpg",
      "artist": "SimonWaldherr",
@@ -303,7 +303,7 @@
      "sha1": "881fc1787097e050db785c6069e09b3c740ad0af"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Chillon_Castle_03.jpg/1920px-Chillon_Castle_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/veytaux/castillo-de-chillon-2.webp",
      "file": "File:Chillon Castle 03.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Chillon_Castle_03.jpg",
      "artist": "SimonWaldherr",

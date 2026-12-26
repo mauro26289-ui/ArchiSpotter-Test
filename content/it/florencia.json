@@ -128,7 +128,7 @@
   ],
   "photos": [
    {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Lampredotto_Sandwich.jpg/960px-Lampredotto_Sandwich.jpg",
+    "src": "./assets/images/food/commons/florencia-1.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Lampredotto_Sandwich.jpg",
     "author": "William Held",
     "license": "CC BY-SA 4.0",
@@ -149,7 +149,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
    },
    {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Schiacciata_alla_fiorentina.jpg/960px-Schiacciata_alla_fiorentina.jpg",
+    "src": "./assets/images/food/commons/florencia-4.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Schiacciata_alla_fiorentina.jpg",
     "author": "DinaBenedettoFerrandina",
     "license": "CC BY-SA 4.0",
@@ -170,14 +170,14 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
    },
    {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ribollita_toscana.JPG/960px-Ribollita_toscana.JPG",
+    "src": "./assets/images/food/commons/florencia-7.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Ribollita_toscana.JPG",
     "author": "Ithunn",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
    },
    {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Pappa_al_pomodoro_%288695992495%29.png/960px-Pappa_al_pomodoro_%288695992495%29.png",
+    "src": "./assets/images/food/commons/florencia-8.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Pappa_al_pomodoro_(8695992495).png",
     "author": "Mike65444",
     "license": "CC BY-SA 2.0",
@@ -591,7 +591,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Palazzo_Vecchio_%28Firenze%29.jpg/1920px-Palazzo_Vecchio_%28Firenze%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/florencia/palazzo-vecchio-1.webp",
      "file": "File:Palazzo Vecchio (Firenze).jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Palazzo_Vecchio_(Firenze).jpg",
      "artist": "Wikibusters",
@@ -602,7 +602,7 @@
      "sha1": "e75563c7bbb1c60e4a46715f96fdec1abda5b98a"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Binnenplaats_van_het_Palazzo_Vecchio_te_Florence%2C_RP-F-00-482.jpg/1920px-Binnenplaats_van_het_Palazzo_Vecchio_te_Florence%2C_RP-F-00-482.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/florencia/palazzo-vecchio-2.webp",
      "file": "File:Binnenplaats van het Palazzo Vecchio te Florence, RP-F-00-482.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Binnenplaats_van_het_Palazzo_Vecchio_te_Florence,_RP-F-00-482.jpg",
      "artist": "Rijksmuseum",

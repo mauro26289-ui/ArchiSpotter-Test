@@ -298,7 +298,7 @@
    "visitMinutes": 20,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg/1920px-Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/berlin/puerta-de-brandeburgo-1.webp",
      "file": "File:Brandenburg Gate - Brandenburger Tor - Berlin - Germany - 02.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_02.jpg",
      "artist": "Norbert Nagel",
@@ -309,7 +309,7 @@
      "sha1": "a7deef81fd168ca5dfe23f1fa92feed87e3df77d"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_01.jpg/1920px-Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/berlin/puerta-de-brandeburgo-2.webp",
      "file": "File:Brandenburg Gate - Brandenburger Tor - Berlin - Germany - 01.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_01.jpg",
      "artist": "Norbert Nagel",
@@ -387,7 +387,7 @@
    "visitMinutes": 60,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Berlin_Cathedral_from_Muehlendammbruecke.jpg/1920px-Berlin_Cathedral_from_Muehlendammbruecke.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/berlin/catedral-de-berlin-1.webp",
      "file": "File:Berlin Cathedral from Muehlendammbruecke.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Berlin_Cathedral_from_Muehlendammbruecke.jpg",
      "artist": "Mathias Krumbholz",
@@ -398,7 +398,7 @@
      "sha1": "8c12a3ba7132f121c6a8a5dab5fac698c5298123"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Berlin_Cathedral%2C_Evangelical_Supreme_Parish_and_Collegiate_Church.jpg/1920px-Berlin_Cathedral%2C_Evangelical_Supreme_Parish_and_Collegiate_Church.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/berlin/catedral-de-berlin-2.webp",
      "file": "File:Berlin Cathedral, Evangelical Supreme Parish and Collegiate Church.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Berlin_Cathedral,_Evangelical_Supreme_Parish_and_Collegiate_Church.jpg",
      "artist": "Unknown author Unknown author",
@@ -480,7 +480,7 @@
    "visitMinutes": 90,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Reichstag_building_Berlin_view_from_west_before_sunset.jpg/1920px-Reichstag_building_Berlin_view_from_west_before_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/berlin/edificio-del-reichstag-1.webp",
      "file": "File:Reichstag building Berlin view from west before sunset.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Reichstag_building_Berlin_view_from_west_before_sunset.jpg",
      "artist": "Jürgen Matern",
@@ -491,7 +491,7 @@
      "sha1": "d7f3cff5e18c35ee93367485d661b9f1bb1e054e"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/The_Reichstag_building%2C_Berlin%2C_Germany_2.JPG/1920px-The_Reichstag_building%2C_Berlin%2C_Germany_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/berlin/edificio-del-reichstag-2.webp",
      "file": "File:The Reichstag building, Berlin, Germany 2.JPG",
      "source": "https://commons.wikimedia.org/wiki/File:The_Reichstag_building,_Berlin,_Germany_2.JPG",
      "artist": "Nasir Khan Saikat",
@@ -576,7 +576,7 @@
    "visitMinutes": 45,
    "photos": [
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Memorial_to_the_Murdered_Jews_of_Europe_Berlin_2014-07-13.jpg/1920px-Memorial_to_the_Murdered_Jews_of_Europe_Berlin_2014-07-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/berlin/memorial-del-holocausto-1.webp",
      "file": "File:Memorial to the Murdered Jews of Europe Berlin 2014-07-13.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Memorial_to_the_Murdered_Jews_of_Europe_Berlin_2014-07-13.jpg",
      "artist": "Slaunger",
@@ -587,7 +587,7 @@
      "sha1": "715623e6f96e04f1455ae257c4882247b3c8ab4a"
     },
     {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Memorial_to_the_Murdered_Jews_of_Europe_2.jpg/1920px-Memorial_to_the_Murdered_Jews_of_Europe_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "url": "./assets/images/monuments/commons/berlin/memorial-del-holocausto-2.webp",
      "file": "File:Memorial to the Murdered Jews of Europe 2.jpg",
      "source": "https://commons.wikimedia.org/wiki/File:Memorial_to_the_Murdered_Jews_of_Europe_2.jpg",
      "artist": "Kurt Kaiser",

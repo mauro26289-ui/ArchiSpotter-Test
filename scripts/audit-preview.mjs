@@ -117,7 +117,10 @@ for(const [name,photos] of Object.entries(pairs)){
  assert(new Set(photos.map(photo=>photo.url)).size===photos.length,`Duplicate photos within gallery: ${name}`);
  for(const photo of photos){
   const localPexels=photo.url?.startsWith('./assets/photos/pexels/');
-  assert(localPexels||photo.url?.startsWith('https://'),`Invalid photo URL: ${name}`);
+  // a Wikimedia Commons photo saved in the app (its credits stay on the photo)
+  const localCommons=photo.url?.startsWith('./assets/images/monuments/commons/');
+  if(localCommons)assert(fs.existsSync(path.join(preview,photo.url))&&/^https:\/\/commons\.wikimedia\.org\//.test(photo.source||''),`Missing local Commons photo or its source: ${name}`);
+  assert(localPexels||localCommons||photo.url?.startsWith('https://'),`Invalid photo URL: ${name}`);
   if(localPexels){
    const file=path.basename(photo.url);
    assert(Boolean(photo.pexelsId)&&(/^(?:\d+|pexels-[a-z0-9-]+)\.(?:jpe?g|webp)$/i).test(file),`Invalid Pexels filename or ID: ${name}`);

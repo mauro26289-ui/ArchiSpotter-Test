@@ -165,28 +165,28 @@
   ],
   "photos": [
    {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Suppl%C3%AC_al_telefono.jpg/960px-Suppl%C3%AC_al_telefono.jpg",
+    "src": "./assets/images/food/commons/roma-1.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Suppl%C3%AC_al_telefono.jpg",
     "author": "Krista",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
    },
    {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Maritozzo_con_la_panna.jpg/960px-Maritozzo_con_la_panna.jpg",
+    "src": "./assets/images/food/commons/roma-2.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Maritozzo_con_la_panna.jpg",
     "author": "Serenapaliria",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
    },
    {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pizza_al_taglio_01.jpg/960px-Pizza_al_taglio_01.jpg",
+    "src": "./assets/images/food/commons/roma-3.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Pizza_al_taglio_01.jpg",
     "author": "Camelia.boban",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
    },
    {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Trapizzino_-_Pollo_alla_Cacciatora.jpg/960px-Trapizzino_-_Pollo_alla_Cacciatora.jpg",
+    "src": "./assets/images/food/commons/roma-4.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Trapizzino_-_Pollo_alla_Cacciatora.jpg",
     "author": "Diego Zitelli",
     "license": "CC BY 3.0",
@@ -207,7 +207,7 @@
     "licenseUrl": "https://unsplash.com/license"
    },
    {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Cacio_e_pepe.jpg/960px-Cacio_e_pepe.jpg",
+    "src": "./assets/images/food/commons/roma-7.webp",
     "original": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe.jpg",
     "author": "Popo le Chien",
     "license": "CC BY-SA 3.0",

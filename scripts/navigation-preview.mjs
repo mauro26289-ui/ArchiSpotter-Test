@@ -247,7 +247,7 @@ const credits = await page.evaluate(() => {
   const want = count(window.ArchiSpotterPhotoPairs) + (window.ArchiSpotterSplash || []).length + Object.keys(window.ArchiSpotterCityCovers || {}).length + Object.keys(window.ArchiSpotterCountryCovers || {}).length +
     Object.keys(window.ArchiSpotterCountryCardPhotos || {}).length + food;
   const lines = [...document.querySelectorAll('#settings-page .info-list li')];
-  return {want, got: lines.length - 6 /* fonts and programs */, empty: lines.filter(li => !li.textContent.replace(/[·\s]/g, '')).length};
+  return {want, got: lines.length - 7 /* fonts and programs */, empty: lines.filter(li => !li.textContent.replace(/[·\s]/g, '')).length};
 });
 if (credits.got !== credits.want) errors.push(`Credits list ${credits.got} photos, the app carries ${credits.want}`);
 if (credits.empty) errors.push(`${credits.empty} empty credit lines`);
@@ -302,7 +302,7 @@ if (!found.some(g => g.items.includes('Partenón'))) errors.push('Search for gri
 await tap('#travel-search-results .search-theme');
 await pause(400);
 const themed = await page.evaluate(() => ({map: !document.getElementById('view-map').hidden, theme: document.querySelector('#map-themes [aria-pressed="true"]')?.textContent,
-  pins: document.querySelectorAll('#archi-map .leaflet-marker-icon').length, status: document.getElementById('map-status').textContent}));
+  pins: [...document.querySelectorAll('#archi-map .leaflet-marker-icon')].reduce((n, i) => n + (i.classList.contains('archi-cluster') ? +i.textContent : 1), 0), status: document.getElementById('map-status').textContent}));
 const contentDir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'content');
 const greekPins = fs.readdirSync(contentDir, {withFileTypes: true}).filter(d => d.isDirectory())
   .flatMap(d => fs.readdirSync(path.join(contentDir, d.name)).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(contentDir, d.name, f), 'utf8'))))
@@ -310,7 +310,8 @@ const greekPins = fs.readdirSync(contentDir, {withFileTypes: true}).filter(d => 
 if (!themed.map || themed.theme !== 'Griegos' || themed.pins !== greekPins) errors.push(`Theme from the search: ${JSON.stringify(themed)}`);
 // "Todos" shows every monument on the map again
 await tap('#map-themes .map-theme');
-const all = await page.evaluate(() => document.querySelectorAll('#archi-map .leaflet-marker-icon').length);
+// monuments on the map: single pins plus the number written on each group of nearby pins
+const all = await page.evaluate(() => [...document.querySelectorAll('#archi-map .leaflet-marker-icon')].reduce((n, i) => n + (i.classList.contains('archi-cluster') ? +i.textContent : 1), 0));
 if (all < 150) errors.push(`"Todos" on the map leaves ${all} monuments`);
 await tap('[data-tab="explore"]');
 found = await searchFor('colosseum');
