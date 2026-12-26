@@ -597,5 +597,40 @@
    301
   ],
   "https://traveldeals.com/prices/venice"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   0.44,
+   0.54,
+   0.69,
+   0.9,
+   0.93,
+   0.91,
+   0.94,
+   0.93,
+   0.9,
+   0.98,
+   0.62,
+   0.61
+  ],
+  "levels": [
+   0,
+   0,
+   1,
+   1,
+   2,
+   1,
+   2,
+   2,
+   1,
+   2,
+   0,
+   0
+  ],
+  "source": "https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/Turismo/Annuario_2025.pdf",
+  "label": "Comune di Venezia · Annuario del turismo 2025 · Centro Storico",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }
