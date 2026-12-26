@@ -59,10 +59,10 @@ const fs=require('fs');const dir=process.argv[1];
 global.window=global;const cards=[];
 const html=fs.readFileSync(dir+'/index.html','utf8');
 const grid={querySelector:s=>html.includes(s.slice(1,-1))||cards.some(c=>s.includes('"'+c.attrs['data-country']+'"'))||null,appendChild(c){cards.push(c);},addEventListener(){}};
-function el(tag){return {tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},appendChild(c){this.children.push(c);}};}
+function el(tag){return {tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},addEventListener(){},appendChild(c){this.children.push(c);}};}
 global.document={createElement:el,querySelector:s=>s==='.countries-grid'?grid:null};
 eval(fs.readFileSync(dir+'/assets/data/content.js','utf8'));for(const f of fs.readdirSync(dir+'/assets/data/cities'))eval(fs.readFileSync(dir+'/assets/data/cities/'+f,'utf8'));
-eval(fs.readFileSync(dir+'/assets/js/content.js','utf8'));
+eval(fs.readFileSync(dir+'/assets/js/thumbs.js','utf8'));eval(fs.readFileSync(dir+'/assets/js/content.js','utf8'));
 const D=window.ArchiSpotterData;
 console.log(JSON.stringify({si:D.countryCitySamples.si,siNames:D.countryNames.si,lisboa:D.countryCitySamples.pt.find(c=>c[0]==='Lisboa')[4].map(p=>p[0]),
   cards:cards.map(c=>c.attrs['data-country']),coords:window.ArchiSpotterMonumentCoordinates,meta:window.ArchiSpotterMonumentMeta,
@@ -249,13 +249,13 @@ class PublishTests(unittest.TestCase):
         const fs=require('fs');const dir=process.argv[1];
         const els=[];function el(tag){const e={tag,children:[],textContent:'',hidden:false,style:{},dataset:{},
           append(...c){this.children.push(...c);},appendChild(c){this.children.push(c);return c;},
-          replaceChildren(...c){this.children=c;},get childNodes(){return this.children;},remove(){},insertBefore(){},setAttribute(){},addEventListener(){},querySelector(){return null;},
+          replaceChildren(...c){this.children=c;},get childNodes(){return this.children;},remove(){},insertBefore(){},setAttribute(){},removeAttribute(){},addEventListener(){},querySelector(){return null;},
           get classList(){return {add(){},remove(){},toggle(){}};}};els.push(e);return e;}
         global.window=global;global.sessionStorage={getItem(){return null;},setItem(){}};
         global.document={createElement:el,getElementById:()=>el('div'),createTextNode:t=>({textContent:t}),
           querySelector:()=>null,addEventListener(){}};
         eval(fs.readFileSync(dir+'/assets/data/content.js','utf8'));for(const f of fs.readdirSync(dir+'/assets/data/cities'))eval(fs.readFileSync(dir+'/assets/data/cities/'+f,'utf8'));
-        eval(fs.readFileSync(dir+'/assets/js/content.js','utf8'));
+        eval(fs.readFileSync(dir+'/assets/js/thumbs.js','utf8'));eval(fs.readFileSync(dir+'/assets/js/content.js','utf8'));
         eval(fs.readFileSync(dir+'/assets/js/food-guide.js','utf8'));
         const host=el('div');
         function click(label){const b=els.find(e=>e.tag==='button'&&(e.dataset.name===label||e.textContent===label));if(!b)throw Error('missing button '+label);els.length=0;b.onclick();}

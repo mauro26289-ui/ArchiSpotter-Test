@@ -49,6 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/make-thumbs.py && git add -A preview/assets/thumbs
           git add -A preview/assets/images/cities content preview/assets/data/content.js preview/assets/data/cities preview/index.html; if [ -d preview/assets/images/countries ]; then git add -A preview/assets/images/countries; fi
           git diff --cached --quiet && { echo "Nothing changed"; exit 0; }
           git commit -m "City covers${{ steps.download.outcome != 'success' && ' (partial)' || '' }}"

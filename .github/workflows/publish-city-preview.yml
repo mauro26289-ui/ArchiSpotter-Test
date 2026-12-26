@@ -61,6 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/make-thumbs.py && git add -A preview/assets/thumbs
           git add content preview/assets/data/content.js preview/assets/data/cities preview/assets/images/food preview/index.html
           if [ -d preview/assets/images/monuments ]; then git add preview/assets/images/monuments; fi
           if [ -d preview/assets/images/countries ]; then git add preview/assets/images/countries; fi
