@@ -117,7 +117,55 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "splendor": {
+    "year": {
+     "es": "Hacia el 1250 a. C.",
+     "en": "Around 1250 BC",
+     "it": "Intorno al 1250 a.C."
+    },
+    "model": {
+     "glb": "./assets/models/karnak.glb",
+     "orbit": "-35deg 62deg auto",
+     "exposure": "0.9",
+     "usdz": "./assets/models/karnak.usdz",
+     "scale": {
+      "es": "Escala 1:1000, unos 44 cm de largo",
+      "en": "Scale 1:1000, about 44 cm long",
+      "it": "Scala 1:1000, circa 44 cm di lunghezza"
+     }
+    },
+    "views": [
+     {
+      "label": {
+       "es": "Exterior",
+       "en": "Outside",
+       "it": "Esterno"
+      },
+      "today": "./assets/images/splendor/karnak-hoy-exterior.webp?v=1",
+      "then": "./assets/images/splendor/karnak-1250-exterior.webp?v=1",
+      "text": {
+       "es": "Así se veía el gran templo de Amón en tiempos de Ramsés II. Desde el embarcadero sobre un canal del Nilo, una avenida de esfinges con cabeza de carnero llevaba a la entrada, que entonces era el segundo pilono, pintado y con mástiles de banderas. Detrás estaban la sala hipóstila techada, otros pilonos, dos obeliscos de Tutmosis I y dos de Hatshepsut, el santuario, el lago sagrado y una muralla de adobe alrededor. Hoy se entra por el primer pilono, de unos 113 metros de ancho, que se empezó unos 900 años después y nunca se terminó: detrás todavía quedan restos de la rampa de adobe usada para construirlo. De cada par de obeliscos queda uno en pie; el de Hatshepsut mide unos 29 metros.",
+       "en": "This is how the great temple of Amun looked under Ramesses II. From the quay on a canal of the Nile, an avenue of ram-headed sphinxes led to the entrance, which was then the second pylon, painted and hung with flagpoles. Behind it were the roofed hypostyle hall, more pylons, two obelisks of Thutmose I and two of Hatshepsut, the sanctuary, the sacred lake and a mud-brick wall all round. Today you enter through the first pylon, about 113 metres wide, begun some 900 years later and never finished: behind it are still the remains of the mud-brick ramp used to build it. One obelisk of each pair still stands; Hatshepsut's is about 29 metres tall.",
+       "it": "Così appariva il grande tempio di Amon ai tempi di Ramses II. Dall’approdo su un canale del Nilo, un viale di sfingi con testa di ariete conduceva all’ingresso, che allora era il secondo pilone, dipinto e con i pennoni. Dietro c’erano la sala ipostila coperta, altri piloni, due obelischi di Thutmose I e due di Hatshepsut, il santuario, il lago sacro e un muro di mattoni crudi tutt’intorno. Oggi si entra dal primo pilone, largo circa 113 metri, iniziato circa 900 anni dopo e mai finito: dietro restano ancora i resti della rampa di mattoni crudi usata per costruirlo. Di ogni coppia di obelischi ne resta in piedi uno; quello di Hatshepsut è alto circa 29 metri."
+      }
+     },
+     {
+      "label": {
+       "es": "Sala hipóstila",
+       "en": "Hypostyle hall",
+       "it": "Sala ipostila"
+      },
+      "today": "./assets/images/splendor/karnak-hoy-interior.webp?v=1",
+      "then": "./assets/images/splendor/karnak-1250-interior.webp?v=1",
+      "text": {
+       "es": "La gran sala hipóstila, empezada por Seti I y terminada por Ramsés II, tiene 134 columnas en unos 5000 metros cuadrados. Las doce de la nave central, de unos 21 metros, sostenían un techo más alto que el de los costados, y por las ventanas de piedra calada de ese desnivel entraba una luz tenue. Todo estaba pintado: las columnas, con bandas de colores y los nombres del rey, y los muros, con escenas de culto y de batallas. Hoy el techo desapareció casi por completo, el sol entra entre las columnas y los colores solo se conservan en algunos capiteles y en las partes altas.",
+       "en": "The great hypostyle hall, begun by Seti I and finished by Ramesses II, has 134 columns over some 5,000 square metres. The twelve along the central nave, about 21 metres tall, held up a roof higher than the side aisles, and a dim light came in through the stone grilles of the clerestory between the two levels. Everything was painted: the columns with coloured bands and the king's names, the walls with scenes of worship and battle. Today the roof is almost entirely gone, sunlight falls between the columns and the colours survive only on some capitals and high up.",
+       "it": "La grande sala ipostila, iniziata da Seti I e terminata da Ramses II, ha 134 colonne su circa 5000 metri quadrati. Le dodici della navata centrale, alte circa 21 metri, reggevano un tetto più alto di quello delle navate laterali, e dalle finestre a grata di pietra di quel dislivello entrava una luce tenue. Tutto era dipinto: le colonne con fasce colorate e i nomi del re, i muri con scene di culto e di battaglie. Oggi il tetto è quasi del tutto scomparso, il sole entra tra le colonne e i colori si conservano solo su alcuni capitelli e nelle parti alte."
+      }
+     }
+    ]
+   }
   },
   {
    "id": "templo-de-luxor",
