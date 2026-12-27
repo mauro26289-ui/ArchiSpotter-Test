@@ -205,7 +205,55 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "splendor": {
+    "year": {
+     "es": "Hacia el 1250 a. C.",
+     "en": "Around 1250 BC",
+     "it": "Intorno al 1250 a.C."
+    },
+    "model": {
+     "glb": "./assets/models/luxor.glb",
+     "orbit": "-35deg 62deg auto",
+     "exposure": "0.9",
+     "usdz": "./assets/models/luxor.usdz",
+     "scale": {
+      "es": "Escala 1:600, unos 48 cm de largo",
+      "en": "Scale 1:600, about 48 cm long",
+      "it": "Scala 1:600, circa 48 cm di lunghezza"
+     }
+    },
+    "views": [
+     {
+      "label": {
+       "es": "Exterior",
+       "en": "Outside",
+       "it": "Esterno"
+      },
+      "today": "./assets/images/splendor/luxor-hoy-exterior.webp?v=1",
+      "then": "./assets/images/splendor/luxor-1250-exterior.webp?v=1",
+      "text": {
+       "es": "Así se veía la entrada en tiempos de Ramsés II, que mandó construir el gran pilono de unos 65 metros de ancho. Los relieves de la batalla de Kadesh estaban pintados, y en las cuatro ranuras de la fachada se alzaban mástiles de cedro con banderas. Delante había dos obeliscos de granito rojo, dos colosos sentados del rey y cuatro de pie. Hoy queda un solo obelisco: el otro fue regalado a Francia y desde 1836 está en la plaza de la Concordia de París. De los colosos de pie sobrevive uno. La avenida de esfinges que hoy une el templo con Karnak es posterior: la hizo construir Nectanebo I, unos 900 años más tarde.",
+       "en": "This is how the entrance looked under Ramesses II, who built the great pylon, about 65 metres wide. The reliefs of the battle of Kadesh were painted, and cedar flagpoles with pennants rose from the four slots in the facade. In front stood two red granite obelisks, two seated colossi of the king and four standing ones. Only one obelisk is left today: the other was given to France and has stood in the Place de la Concorde in Paris since 1836. One of the standing colossi survives. The avenue of sphinxes that now links the temple with Karnak came later: Nectanebo I built it some 900 years afterwards.",
+       "it": "Così appariva l’ingresso ai tempi di Ramses II, che fece costruire il grande pilone, largo circa 65 metri. I rilievi della battaglia di Qadesh erano dipinti e dalle quattro scanalature della facciata si alzavano pennoni di cedro con stendardi. Davanti c’erano due obelischi di granito rosso, due colossi seduti del re e quattro in piedi. Oggi resta un solo obelisco: l’altro fu donato alla Francia e dal 1836 si trova in Place de la Concorde a Parigi. Dei colossi in piedi ne sopravvive uno. Il viale delle sfingi che oggi unisce il tempio a Karnak è più tardo: lo fece costruire Nectanebo I, circa 900 anni dopo."
+      }
+     },
+     {
+      "label": {
+       "es": "Columnata",
+       "en": "Colonnade",
+       "it": "Colonnato"
+      },
+      "today": "./assets/images/splendor/luxor-hoy-interior.webp?v=1",
+      "then": "./assets/images/splendor/luxor-1250-interior.webp?v=1",
+      "text": {
+       "es": "La gran columnata de Amenhotep III: catorce columnas gigantes con capiteles de papiro abierto, en dos filas. Con muros a los costados y probablemente un techo de losas de piedra, formaba un pasillo en penumbra por el que avanzaba la procesión de la fiesta de Opet, cuando las barcas sagradas de Amón, Mut y Jonsu llegaban desde Karnak. Los capiteles y los relieves estaban pintados de verde, azul y rojo. Hoy los muros laterales están casi a ras del suelo, el techo desapareció y la luz del sol entra entre las columnas.",
+       "en": "The great colonnade of Amenhotep III: fourteen giant columns with open papyrus capitals, in two rows. With walls along the sides and probably a roof of stone slabs, it made a dim passage for the procession of the Opet festival, when the sacred barques of Amun, Mut and Khonsu arrived from Karnak. The capitals and reliefs were painted green, blue and red. Today the side walls are almost level with the ground, the roof is gone and sunlight falls between the columns.",
+       "it": "Il grande colonnato di Amenhotep III: quattordici colonne gigantesche con capitelli a papiro aperto, su due file. Con muri ai lati e probabilmente un tetto di lastre di pietra, formava un corridoio in penombra percorso dalla processione della festa di Opet, quando le barche sacre di Amon, Mut e Khonsu arrivavano da Karnak. I capitelli e i rilievi erano dipinti di verde, azzurro e rosso. Oggi i muri laterali sono quasi a livello del suolo, il tetto è scomparso e la luce del sole entra tra le colonne."
+      }
+     }
+    ]
+   }
   },
   {
    "id": "valle-de-los-reyes",
