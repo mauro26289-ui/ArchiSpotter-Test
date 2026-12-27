@@ -11,6 +11,7 @@ import * as zeus from './zeus.js';
 import * as luxor from './luxor.js';
 import * as hatshepsut from './hatshepsut.js';
 import * as giza from './giza.js';
+import * as karnak from './karnak.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {USDZExporter} from './USDZExporter4.js';
 import {texturize, sceneLook, draw} from './look.js';
@@ -40,6 +41,9 @@ const MONUMENTS={
   giza:{build:giza.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:32,azimuth:300,shadow:1100,far:4000,fogNear:2500,fogFar:9000},views:{
     exterior:{pos:[-1080,60,-190],look:[-260,80,390],fov:42},
     interior:{pos:[240,5,440],look:[-330,40,420],fov:52,sun:{elevation:34,azimuth:60,shadow:500,far:3000,fogNear:2500,fogFar:9000}}}},
+  karnak:{build:karnak.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:60,shadow:320,far:1500,fogNear:700,fogFar:2600},views:{
+    exterior:{pos:[-150,95,-190],look:[125,4,25],fov:36},
+    interior:{pos:[111.5,1.7,-14.1],look:[165,11,-4],fov:66,sun:{elevation:62,azimuth:60,shadow:120}}}},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 window.render=async function(name,variant,view,w,h,dbg={}){
