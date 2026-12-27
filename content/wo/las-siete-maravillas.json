@@ -139,7 +139,25 @@
       }
      }
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/gran-piramide-de-guiza-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+     "artist": "Douwe C. van der Zee",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/gran-piramide-de-guiza-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_%28Pyramid_of_Cheops_or_Khufu%29_%2814823042753%29.jpg",
+     "artist": "Jorge Láscar from Melbourne, Australia",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "jardines-colgantes-de-babilonia",
