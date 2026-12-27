@@ -548,7 +548,25 @@
       }
      }
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/estatua-de-zeus-en-olimpia-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Standbeeld_van_Zeus_in_Olympia%2C_RP-P-2005-214-26-2_%28cropped%29.jpg",
+     "artist": "Rijksmuseum",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/estatua-de-zeus-en-olimpia-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Zeus_in_Olympia_-_2.jpg",
+     "artist": "Annatsach",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "mausoleo-de-halicarnaso",
