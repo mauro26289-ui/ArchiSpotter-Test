@@ -817,7 +817,25 @@
       }
      }
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/coloso-de-rodas-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kolos_van_Rhodos%2C_RP-P-2005-214-26-2_%28cropped_2%29.jpg",
+     "artist": "Rijksmuseum",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/coloso-de-rodas-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Port_of_Rhodes_%286057540448%29.jpg",
+     "artist": "xlibber",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "faro-de-alejandria",
