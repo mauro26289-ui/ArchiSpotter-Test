@@ -12,6 +12,7 @@ import * as luxor from './luxor.js';
 import * as hatshepsut from './hatshepsut.js';
 import * as giza from './giza.js';
 import * as karnak from './karnak.js';
+import * as philae from './philae.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {USDZExporter} from './USDZExporter4.js';
 import {texturize, sceneLook, draw} from './look.js';
@@ -44,6 +45,9 @@ const MONUMENTS={
   karnak:{build:karnak.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:60,shadow:320,far:1500,fogNear:700,fogFar:2600},views:{
     exterior:{pos:[-150,95,-190],look:[125,4,25],fov:36},
     interior:{pos:[111.5,1.7,-14.1],look:[165,11,-4],fov:66,sun:{elevation:62,azimuth:60,shadow:120}}}},
+  filae:{build:philae.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:38,azimuth:70,shadow:300,far:1500,fogNear:900,fogFar:3000},views:{
+    exterior:{pos:[115,32,150],look:[5,6,40],fov:50},
+    interior:{pos:[0,5.7,128],look:[0,14,50],fov:62}}},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 window.render=async function(name,variant,view,w,h,dbg={}){
