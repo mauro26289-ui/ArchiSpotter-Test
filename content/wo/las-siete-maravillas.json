@@ -275,7 +275,25 @@
       }
      }
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/jardines-colgantes-de-babilonia-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ruins_of_Babylon%2C_Mesopotamia%2C_Iraq.jpg",
+     "artist": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/jardines-colgantes-de-babilonia-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ruins_of_the_so-called_North_Palace_of_king_Nebuchadnezzar_II_at_Babylon%2C_Iraq.jpg",
+     "artist": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "templo-de-artemisa",
