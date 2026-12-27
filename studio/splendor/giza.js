@@ -53,7 +53,7 @@ export function build(variant, opts = {}) {
     khafre: {x: -330, z: 390, b: 215.3, h: 143.5, now: 136.4},
     menkaure: {x: -560, z: 760, b: 104.6, h: 65, now: 61}
   };
-  for (const [name, P] of Object.entries(PY)) {
+  if (opts.only !== 'sphinx') for (const [name, P] of Object.entries(PY)) {
     if (!ruin) {
       if (name === 'menkaure') { smooth('granite', P.x, P.z, P.b, P.h, 0, 16); smooth('marble', P.x, P.z, P.b, P.h, 16, P.h); }
       else smooth('marble', P.x, P.z, P.b, P.h);
@@ -94,21 +94,46 @@ export function build(variant, opts = {}) {
     const s = P.b / 2 + 12; for (const [w, d, dx, dz] of [[s * 2, 2, 0, -s], [s * 2, 2, 0, s], [2, s * 2, -s, 0], [2, s * 2, s, 0]]) box('stone2', w, 7, d, P.x + dx, 3.5, P.z + dz);
   }
 
-  /* the Sphinx: a lion about 73 m long and 20 m high, carved from the bedrock in a hollow, facing east */
+  /* the Sphinx: a lion about 73 m long and 20 m high, carved from the bedrock in a hollow, facing east. The face is
+     about 4 m wide; traces of red paint survive on it. The beard, now in pieces, was added later and is left out. */
   {
+    if (opts.only === 'sphinx') for (const k of Object.keys(buckets)) delete buckets[k];   // the 3D model of the Sphinx alone
     const sx = 140, sz = 470, F = T(sx, 0, sz);
     const sb = (key, w, h, d, x, y, z) => put(key, new THREE.BoxGeometry(w, h, d), F.clone().multiply(T(x, y, z)));
-    if (!lite && far) { box('plateau', 110, 0.3, 70, sx - 5, -0.1, sz); }
-    sb(ruin ? 'stone' : 'stone', 52, 11, 15, -8, 5.5, 0);                 // body
-    sb('stone', 13, 5, 18, -36, 3, 0);                                    // haunches
-    for (const s of [-1, 1]) sb('stone', 26, 3, 4.2, 24, 1.5, s * 5);    // forepaws
-    sb(ruin ? 'stone' : 'red', 7, 13, 9, 12, 13, 0);                      // chest and neck
-    sb(ruin ? 'stone' : 'red', 5.5, 5.2, 4.8, 15, 17.5, 0);               // the face
-    if (!ruin) sb('dark', 0.4, 0.5, 3.2, 17.9, 18.6, 0);                  // painted eyes
-    sb(ruin ? 'stone' : 'blue', 7.5, 6, 10, 11.5, 18.6, 0);               // nemes headdress
-    if (!ruin) for (let k = 0; k < 6; k++) sb('ochre', 7.6, 0.35, 10.1, 11.5, 16 + k * 1, 0);
-    if (!ruin) { sb('stone', 0.7, 3.8, 1.2, 18, 13.4, 0); sb('red', 1.4, 1.2, 1.4, 18.3, 15.6, 0); }   // beard and nose
+    const ell = (key, rx, ry, rz, x, y, z, segs = 20) => { const g = new THREE.SphereGeometry(1, segs, Math.round(segs * 0.6)); g.scale(rx, ry, rz); put(key, g, F.clone().multiply(T(x, y, z))); };
+    const body = 'stone', paint = ruin ? 'stone' : 'red';
+    sb(body, 50, 9, 15, -9, 4.5, 0); ell(body, 26, 3.6, 7.5, -9, 9, 0, 24);            // flanks and the long, flat back
+    for (const s of [-1, 1]) ell(body, 8, 4.2, 4.0, -30, 5.5, s * 4.6, 16);            // haunches
+    for (const s of [-1, 1]) { sb(body, 22, 3.2, 4.2, 19, 1.6, s * 5.3); ell(body, 2.4, 1.7, 2.2, 30, 1.6, s * 5.3, 12); }   // forepaws
+    ell(paint === 'red' ? body : body, 6.5, 8.5, 7, 11, 8.5, 0);                        // chest
+    sb(body, 6, 5, 6.4, 13.5, 13, 0);                                                   // neck
+    // the head: the nemes headdress with its lappets, the face, the uraeus on the brow
+    const nem = ruin ? 'stone' : 'blue';
+    { const g = new THREE.BoxGeometry(7, 6.5, 9.2), p = g.attributes.position;
+      for (let v = 0; v < p.count; v++) if (p.getY(v) > 0) { p.setZ(v, p.getZ(v) * 0.62); p.setX(v, p.getX(v) * 0.85); }
+      put(nem, g, F.clone().multiply(T(14, 18.2, 0)), true); }
+    for (const sd of [-1, 1]) sb(nem, 2.4, 6.5, 1.3, 16.6, 13.8, sd * 3.3);
+    if (!ruin && !lite) for (let k = 0; k < 6; k++) for (const sd of [-1, 1]) sb('ochre', 2.5, 0.35, 1.36, 16.62, 11.4 + k * 0.95, sd * 3.3);   // stripes on the lappets
+    sb(paint, 2.2, 5.4, 4.2, 17.2, 17.2, 0);                                            // the face
+    if (!lite) {
+      sb('dark', 0.3, 0.45, 1.0, 18.35, 18.3, -1.05); sb('dark', 0.3, 0.45, 1.0, 18.35, 18.3, 1.05);   // eyes (painted or carved)
+      sb(ruin ? 'stone' : 'dark', 0.4, 0.3, 2.0, 18.3, 15.6, 0);                                   // mouth
+      if (!ruin) { const n = new THREE.ConeGeometry(0.55, 1.3, 4); n.rotateZ(-Math.PI / 2); put(paint, n, F.clone().multiply(T(18.7, 16.9, 0))); }   // the nose, lost long ago
+      if (!ruin) { sb('gold', 0.6, 1.4, 0.6, 17.6, 20.6, 0); }                                     // the uraeus cobra
+    }
+    sb(body, 18, 1.0, 1.0, -26, 0.5, 8.4);                                              // the tail, curled along the right flank
+    if (ruin) {
+      sb('stone2', 52, 2.2, 15.6, -9, 1.1, 0);                                         // the lower body refaced with modern blocks
+      if (!lite) { sb('granite', 0.7, 3.6, 2.4, 14.5, 1.8, 0); }                        // the Dream Stele of Thutmose IV, between the paws
+    }
+    // the hollow cut around it, open to the east
+    for (const [w, d, x, z] of [[84, 6, -6, -22], [84, 6, -6, 22], [6, 50, -46, 0]]) sb('plateau', w, 7, d, x, 3.5, z);
+    if (!lite && far) sb('plateau', 110, 0.3, 50, -2, -0.1, 0);
+    // the Sphinx temple in front of it
+    if (!ruin) { sb('stone', 40, 9, 44, 54, 4.5, 0); sb('dark', 4, 6, 6, 33.8, 3, 0); }
+    else { sb('paving', 40, 0.6, 44, 54, 0.3, 0); if (!lite) for (let k = 0; k < 16; k++) sb('granite', 1.2, 1 + R() * 4, 1.2, 38 + (k % 8) * 4.4, 1.5, -12 + Math.floor(k / 8) * 24); }
   }
+  if (opts.only === 'sphinx') { box('base', 130, 1.2, 54, 140 + 4, -0.6, 470); return finish(); }
 
   /* mastaba fields west and east of Khufu's pyramid */
   for (const [x0, z0, nx, nz] of [[-310, -140, 9, 7], [150, -150, 4, 6]]) for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
@@ -165,6 +190,8 @@ export function build(variant, opts = {}) {
   }
   if (lite) box('base', 930, 2.5, 1090, -195, -1.25, 365);
 
+  return finish();
+  function finish() {
   const group = new THREE.Group();
   for (const key of Object.keys(buckets)) {
     let g = mergeGeometries(buckets[key], false);
@@ -176,4 +203,5 @@ export function build(variant, opts = {}) {
     group.add(mesh);
   }
   return group;
+  }
 }
