@@ -48,6 +48,9 @@ const MONUMENTS={
   filae:{build:philae.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:38,azimuth:70,shadow:300,far:1500,fogNear:900,fogFar:3000},views:{
     exterior:{pos:[115,32,150],look:[5,6,40],fov:50},
     interior:{pos:[0,5.7,128],look:[0,14,50],fov:62}}},
+  esfinge:{build:(v,o)=>giza.build(v,{...o,only:o.lite?'sphinx':null}),straight:true,wear:{today:1,splendor:0.1},look:{elevation:30,azimuth:70,shadow:300,far:3000,fogNear:2500,fogFar:9000},views:{
+    exterior:{pos:[226,22,500],look:[150,12,468],fov:46},
+    interior:{pos:[132,17,526],look:[134,8,462],fov:56}}},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 window.render=async function(name,variant,view,w,h,dbg={}){
