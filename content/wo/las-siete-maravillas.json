@@ -411,7 +411,25 @@
       }
      }
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/templo-de-artemisa-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:TR.IZ.Selcuk_Ephesus_2011-10-04_Temple-of-Artemis_07_3x2-R_5K.jpg",
+     "artist": "Roy Egloff",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/las-siete-maravillas/templo-de-artemisa-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ruins_of_the_Temple_of_Artemis_at_Ephesus%2C_Selcuk%2C_Turkiye_%2853521083551%29.jpg",
+     "artist": "Warren LeMay from Chicago, IL, United States",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "estatua-de-zeus-en-olimpia",
