@@ -648,9 +648,27 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "wo",
+   "collection": true,
+   "names": {
+    "es": "7 maravillas del mundo antiguo",
+    "en": "Seven Wonders of the Ancient World",
+    "it": "Sette meraviglie del mondo antico"
+   },
+   "intro": {
+    "es": "Las siete obras que los viajeros griegos consideraban imprescindibles, en su lugar real: su historia, lo que queda hoy y cómo se habrían visto en su esplendor.",
+    "en": "The seven works that Greek travellers considered unmissable, in their real places: their history, what remains today and how they might have looked in their splendour.",
+    "it": "Le sette opere che i viaggiatori greci consideravano imperdibili, nel loro luogo reale: la loro storia, cosa ne resta oggi e come dovevano apparire nel loro splendore."
+   },
+   "cities": [
+    "wo/siete-maravillas"
+   ]
   }
  ],
  "listOrder": [
+  "wo",
   "it",
   "es",
   "fr",
