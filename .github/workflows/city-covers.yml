@@ -43,6 +43,7 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.49.1
           npx playwright install --with-deps chromium
           node scripts/audit-preview.mjs
+          python3 scripts/make-thumbs.py
           node scripts/smoke-preview.mjs preview
       - name: Commit (also what was downloaded before a failure, so the next run continues)
         if: always() && (github.event_name == 'push' || inputs.publish)
