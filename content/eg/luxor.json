@@ -429,7 +429,55 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "splendor": {
+    "year": {
+     "es": "Hacia el 1460 a. C.",
+     "en": "Around 1460 BC",
+     "it": "Intorno al 1460 a.C."
+    },
+    "model": {
+     "glb": "./assets/models/hatshepsut.glb",
+     "orbit": "-35deg 62deg auto",
+     "exposure": "0.9",
+     "usdz": "./assets/models/hatshepsut.usdz",
+     "scale": {
+      "es": "Escala 1:500, unos 46 cm de largo",
+      "en": "Scale 1:500, about 46 cm long",
+      "it": "Scala 1:500, circa 46 cm di lunghezza"
+     }
+    },
+    "views": [
+     {
+      "label": {
+       "es": "Exterior",
+       "en": "Outside",
+       "it": "Esterno"
+      },
+      "today": "./assets/images/splendor/hatshepsut-hoy-exterior.webp?v=1",
+      "then": "./assets/images/splendor/hatshepsut-1460-exterior.webp?v=1",
+      "text": {
+       "es": "Así se veía el templo funerario de la reina Hatshepsut, obra de su arquitecto Senenmut: tres terrazas unidas por rampas, al pie de los acantilados de Deir el-Bahari. Al templo se llegaba por una avenida de esfinges con el rostro de la reina, y delante de la terraza baja había árboles de incienso traídos en la expedición al país de Punt, plantados en hoyos que todavía se ven. Tras la muerte de Hatshepsut, Tutmosis III mandó destruir muchas de sus estatuas y borrar su nombre. Lo que ves hoy es en buena parte fruto de la restauración de la misión polaco-egipcia, que trabaja aquí desde 1961.",
+       "en": "This is how the mortuary temple of Queen Hatshepsut looked, the work of her architect Senenmut: three terraces joined by ramps at the foot of the cliffs of Deir el-Bahari. It was reached by an avenue of sphinxes with the queen's face, and in front of the lower terrace stood incense trees brought back by the expedition to the land of Punt, planted in pits that can still be seen. After Hatshepsut's death, Thutmose III had many of her statues destroyed and her name erased. Much of what you see today is the result of the restoration by the Polish-Egyptian mission, at work here since 1961.",
+       "it": "Così appariva il tempio funerario della regina Hatshepsut, opera del suo architetto Senenmut: tre terrazze unite da rampe ai piedi delle scogliere di Deir el-Bahari. Vi si arrivava da un viale di sfingi con il volto della regina e davanti alla terrazza inferiore c’erano alberi d’incenso portati dalla spedizione nel paese di Punt, piantati in buche che si vedono ancora. Dopo la morte di Hatshepsut, Thutmose III fece distruggere molte delle sue statue e cancellare il suo nome. Gran parte di ciò che vedi oggi è frutto del restauro della missione polacco-egiziana, al lavoro qui dal 1961."
+      }
+     },
+     {
+      "label": {
+       "es": "Terraza media",
+       "en": "Middle terrace",
+       "it": "Terrazza centrale"
+      },
+      "today": "./assets/images/splendor/hatshepsut-hoy-interior.webp?v=1",
+      "then": "./assets/images/splendor/hatshepsut-1460-interior.webp?v=1",
+      "text": {
+       "es": "Desde la terraza media se ve la rampa que sube al pórtico superior, donde cada pilar tenía delante una estatua de la reina con la forma de Osiris, con la corona blanca del Alto Egipto. Las estatuas y los relieves de los pórticos estaban pintados: en el de la terraza media se cuentan la expedición a Punt y el nacimiento divino de Hatshepsut. A los costados estaban las capillas de Hathor y de Anubis. Hoy los colores sobreviven sobre todo a la sombra de los pórticos, y varias de las estatuas de Osiris fueron reconstruidas a partir de sus fragmentos.",
+       "en": "From the middle terrace you see the ramp up to the upper portico, where each pillar had in front of it a statue of the queen in the form of Osiris, wearing the white crown of Upper Egypt. The statues and the reliefs of the porticoes were painted: the one on the middle terrace tells of the expedition to Punt and of Hatshepsut's divine birth. At the sides were the chapels of Hathor and Anubis. Today the colours survive mostly in the shade of the porticoes, and several of the Osiris statues have been rebuilt from their fragments.",
+       "it": "Dalla terrazza centrale si vede la rampa che sale al portico superiore, dove ogni pilastro aveva davanti una statua della regina in forma di Osiride, con la corona bianca dell’Alto Egitto. Le statue e i rilievi dei portici erano dipinti: in quello della terrazza centrale si raccontano la spedizione nel paese di Punt e la nascita divina di Hatshepsut. Ai lati c’erano le cappelle di Hathor e di Anubi. Oggi i colori sopravvivono soprattutto all’ombra dei portici e diverse statue osiriache sono state ricostruite dai loro frammenti."
+      }
+     }
+    ]
+   }
   }
  ],
  "cover": {
