@@ -142,7 +142,7 @@ export function texturize(group, wear, straight = false) {
   });
 }
 
-export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv = false, nosky = false, shadow = 260, env = 0.55} = {}) {
+export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv = false, nosky = false, shadow = 260, env = 0.55, fogNear = 420, fogFar = 1500, far = 1200} = {}) {
   const sky = new Sky(); sky.scale.setScalar(20000);
   const u = sky.material.uniforms;
   u.turbidity.value = 3; u.rayleigh.value = 2.2; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.82;
@@ -167,11 +167,11 @@ export function sceneLook(scene, renderer, {elevation = 44, azimuth = 320, noenv
   scene.backgroundIntensity = 1.0;
   scene.environmentIntensity = env;
   }
-  scene.fog = new THREE.Fog(0xd9dcd8, 420, 1500);
+  scene.fog = new THREE.Fog(0xd9dcd8, fogNear, fogFar);
   const light = new THREE.DirectionalLight(0xffe2bd, 3.4);
-  light.position.copy(sun).multiplyScalar(400);
+  light.position.copy(sun).multiplyScalar(far / 3);
   light.castShadow = true;
-  Object.assign(light.shadow.camera, {left: -shadow, right: shadow, top: shadow, bottom: -shadow, near: 10, far: 1200});
+  Object.assign(light.shadow.camera, {left: -shadow, right: shadow, top: shadow, bottom: -shadow, near: 10, far: far});
   light.shadow.mapSize.set(4096, 4096); light.shadow.bias = -0.0003; light.shadow.normalBias = 0.5;
   scene.add(light);
   scene.add(new THREE.HemisphereLight(0xcfdcec, 0x7a6650, 0.35));
