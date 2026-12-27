@@ -27,6 +27,8 @@ for (const t of content.themes || []) {
 }
 for (const r of content.routes) for (const t of r.themes || []) if (!themeIds.has(t)) bad('routes.json ' + r.id, `theme "${t}" is not in themes.json`);
 const listed = new Set(content.countries.countries.flatMap(c => c.cities));
+// a collection (the seven wonders) gathers places from all over the world in one "city": no distance rule for it
+const collected = new Set(content.countries.countries.filter(c => c.collection).flatMap(c => c.cities));
 const cityIds = new Set(), codes = new Set();
 for (const country of content.countries.countries) {
   if (codes.has(country.code)) bad(country.code, 'two countries with this code');
@@ -53,7 +55,7 @@ for (const c of content.cities) {
     full(m.names, where, 'name');
     if (m.by !== undefined && !MARKS.includes(m.by)) bad(where, `by must be ${MARKS.join(' or ')}`);
     if (!Array.isArray(m.coordinates) || m.coordinates.length !== 2 || m.coordinates.some(v => typeof v !== 'number')) bad(where, 'no coordinates');
-    else if (middle && km(middle, m.coordinates) > 40) bad(where, `coordinates ${km(middle, m.coordinates).toFixed(0)} km from the rest of the city`);
+    else if (middle && !collected.has(c.id) && km(middle, m.coordinates) > 40) bad(where, `coordinates ${km(middle, m.coordinates).toFixed(0)} km from the rest of the city`);
     if (m.editorial) { full(m.editorial.history, where, 'history'); full(m.editorial.curiosity, where, 'curiosity'); }
     else bad(where, 'no texts (editorial)');
     for (const p of m.photos || []) if (!p.url) bad(where, 'photo without url');

@@ -16,6 +16,31 @@
   ]
  },
  {
+  "id": "wonders",
+  "names": {
+   "es": "7 maravillas",
+   "en": "7 Wonders",
+   "it": "7 meraviglie"
+  },
+  "words": [
+   "7 maravillas",
+   "siete maravillas",
+   "maravillas",
+   "maravilla",
+   "maravillas del mundo",
+   "wonders",
+   "wonder",
+   "seven wonders",
+   "7 wonders",
+   "wonders of the world",
+   "meraviglie",
+   "meraviglia",
+   "sette meraviglie",
+   "7 meraviglie",
+   "meraviglie del mondo"
+  ]
+ },
+ {
   "id": "romans",
   "names": {
    "es": "Romanos",
