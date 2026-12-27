@@ -664,7 +664,15 @@
    },
    "cities": [
     "wo/las-siete-maravillas"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/wo.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Kolos_van_Rhodos%2C_RP-P-2005-214-26-2_%28cropped_2%29.jpg",
+    "artist": "Rijksmuseum",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
