@@ -956,18 +956,18 @@
    "photos": [
     {
      "url": "./assets/images/monuments/manual/las-siete-maravillas/faro-de-alejandria-1.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Alexandria_Egypt_%28235108463%29.jpeg",
-     "artist": "Ahnaf Saber",
-     "license": "CC BY 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vuurtoren_van_Alexandri%C3%AB%2C_RP-P-2005-214-24-2_%28cropped%29.jpg",
+     "artist": "Rijksmuseum",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "modifications": "Resized and converted to WebP"
     },
     {
      "url": "./assets/images/monuments/manual/las-siete-maravillas/faro-de-alejandria-2.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Qaitbay_Citadel%2C_Alexandria%2C_Egypt.jpg",
-     "artist": "Argenberg",
-     "license": "CC BY 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Alexandria_Egypt_%28235108463%29.jpeg",
+     "artist": "Ahnaf Saber",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
      "modifications": "Resized and converted to WebP"
     }
    ]
