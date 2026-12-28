@@ -744,7 +744,13 @@
    "tags": [
     "unesco",
     "museums"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "tu"
+    ],
+    "source": "https://www.openstreetmap.org/relation/7515426"
+   }
   }
  ],
  "hotelPrices": [

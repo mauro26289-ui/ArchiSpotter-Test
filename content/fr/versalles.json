@@ -290,7 +290,13 @@
     "unesco",
     "baroque",
     "palaces"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://www.openstreetmap.org/node/4265122872"
+   }
   },
   {
    "id": "grand-trianon",

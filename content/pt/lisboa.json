@@ -338,7 +338,13 @@
    "tags": [
     "unesco",
     "castles"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://www.openstreetmap.org/way/24341353"
+   }
   },
   {
    "id": "monasterio-de-los-jeronimos",
@@ -434,7 +440,13 @@
    },
    "tags": [
     "unesco"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://www.openstreetmap.org/relation/11318514"
+   }
   },
   {
    "id": "castillo-de-san-jorge",

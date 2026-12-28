@@ -415,7 +415,13 @@
    ],
    "tags": [
     "islamic"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "fr"
+    ],
+    "source": "https://www.openstreetmap.org/way/217936504"
+   }
   },
   {
    "id": "burj-al-arab",

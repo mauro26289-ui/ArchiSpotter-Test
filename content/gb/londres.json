@@ -519,7 +519,13 @@
    "tags": [
     "unesco",
     "medieval"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "su"
+    ],
+    "source": "https://www.openstreetmap.org/way/364313092"
+   }
   },
   {
    "id": "catedral-de-san-pablo",
@@ -619,7 +625,13 @@
    },
    "tags": [
     "baroque"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "su"
+    ],
+    "source": "https://www.openstreetmap.org/way/369161987"
+   }
   }
  ],
  "hotelPrices": [
