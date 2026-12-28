@@ -27,7 +27,12 @@ export function build(variant, opts = {}) {
     const F = M4().makeRotationY(-Math.PI / 2 - 0.35).setPosition(PX, B, PZ);   // facing the harbour entrance and the sea, south-west
     // local axes of the figure: x forward (the way he looks), y up, z to his right
     const SEG = lite ? 12 : 24;
-    const at = (key, g, m) => put(key, g, F.clone().multiply(m));
+    let cur = M4();   // extra pose transform for the part being built (upper body lean, head turn)
+    const at = (key, g, m) => put(key, g, F.clone().multiply(cur).multiply(m));
+    const about = (px, py, pz, r) => T(px, py, pz).multiply(r).multiply(T(-px, -py, -pz));
+    // contrapposto: the upper body leans over the weight-bearing right leg, the shoulders dip to that side
+    const UPPER = T(0, 0, 0.35).multiply(about(0, 15.8, 0, M4().makeRotationX(0.05)));
+    const HEAD = UPPER.clone().multiply(about(0.25, 29.4, 0, M4().makeRotationY(-0.22).multiply(M4().makeRotationZ(0.06))));
     const V = (p) => new THREE.Vector3(p[0], p[1], p[2]);
     const ball = (key, r, p, sx = 1, sy = 1, sz = 1) => { const g = new THREE.SphereGeometry(r, SEG, Math.round(SEG * 0.6)); g.scale(sx, sy, sz); at(key, g, T(p[0], p[1], p[2])); };
     // a tapered limb from a to b (radius r0 at a, r1 at b), flattened front to back by fx, rounded at both ends
@@ -43,6 +48,7 @@ export function build(variant, opts = {}) {
       const g = new THREE.LatheGeometry(prof.map(([y, r]) => new THREE.Vector2(r, y)), SEG * 2); g.scale(1, 1, 1); g.rotateY(Math.PI / 2);
       g.scale(depth, 1, 1); at(key, g, T(x, 0, z));
     };
+    cur = UPPER;
     // torso: hips, waist, ribcage, broad shoulders, closing at the neck
     lathe('bronze', [[14.6, 0.01], [14.7, 2.3], [15.6, 2.75], [16.8, 2.85], [18.2, 2.55], [19.6, 2.35], [21.0, 2.5], [22.6, 2.85],
       [24.2, 3.15], [25.6, 3.4], [26.6, 3.45], [27.3, 3.0], [27.8, 1.9], [28.0, 0.95], [28.05, 0.01]], 0.6);
@@ -50,8 +56,9 @@ export function build(variant, opts = {}) {
     ball('bronze', 1.5, [0.75, 20.6, 0], 0.45, 1.2, 1.15);                                                               // belly
     ball('bronze', 1.25, [-0.55, 16.6, 1.05], 0.62, 0.9, 0.9); ball('bronze', 1.25, [-0.55, 16.6, -1.05], 0.62, 0.9, 0.9);   // buttocks
     ball('bronze', 1.2, [0, 27.1, 3.35], 0.85, 0.85, 1); ball('bronze', 1.2, [0, 27.1, -3.35], 0.85, 0.85, 1);         // shoulders
-    // neck and head (Helios is young and beardless), hair, crown of seven rays
+    // neck and head (Helios is young and beardless), hair, crown of seven rays; the head turned a little to his right, raised toward the sea
     bone('bronze', [0, 27.6, 0], [0.25, 29.4, 0], 0.95, 0.82, 1, false);
+    cur = HEAD;
     ball('bronze', 1.5, [0.25, 30.9, 0], 1.0, 1.25, 0.86);                       // skull and face
     ball('bronze', 0.95, [0.75, 29.9, 0], 0.95, 0.85, 1.05);                      // jaw and chin
     ball('bronze', 1.58, [0.05, 31.25, 0], 0.98, 1.0, 0.9);                      // hair, a little fuller at the back
@@ -67,15 +74,17 @@ export function build(variant, opts = {}) {
       const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
       at('gold', g, new THREE.Matrix4().compose(new THREE.Vector3(0.15 + Math.cos(a) * 1.25, 32.0, Math.sin(a) * 1.15), q, new THREE.Vector3(1, 1, 0.45)));
     }
+    cur = M4();
     // legs: the weight on the right leg, the left relaxed, its knee a little forward and bent
-    bone('bronze', [0, 16.1, 1.55], [0.1, 8.9, 1.45], 1.95, 1.12, 0.92);           // right thigh
-    bone('bronze', [0.1, 8.9, 1.45], [-0.1, 5.2, 1.4], 1.12, 1.25, 0.92, false);  // calf
+    bone('bronze', [0, 16.25, 1.85], [0.1, 8.9, 1.5], 1.95, 1.12, 0.92);           // right thigh
+    bone('bronze', [0.1, 8.9, 1.5], [-0.1, 5.2, 1.4], 1.12, 1.25, 0.92, false);  // calf
     bone('bronze', [-0.1, 5.2, 1.4], [-0.05, 1.0, 1.35], 1.25, 0.62, 0.92);     // shin to ankle
-    bone('bronze', [0, 16.1, -1.55], [0.9, 9.1, -1.95], 1.9, 1.12, 0.92);          // left thigh
+    bone('bronze', [0, 15.75, -1.25], [0.9, 9.1, -1.95], 1.9, 1.12, 0.92);          // left thigh
     bone('bronze', [0.9, 9.1, -1.95], [0.35, 5.3, -2.15], 1.12, 1.22, 0.92, false);
     bone('bronze', [0.35, 5.3, -2.15], [-0.35, 1.05, -2.35], 1.22, 0.62, 0.92);
     ball('bronze', 1.0, [-0.45, 6.4, 1.4], 0.75, 1.6, 0.95); ball('bronze', 1.0, [0.05, 6.5, -2.1], 0.75, 1.6, 0.95);   // calves
     ball('bronze', 0.85, [0.75, 0.55, 1.45], 1.9, 0.62, 0.9); ball('bronze', 0.85, [0.4, 0.55, -2.45], 1.9, 0.62, 0.9);   // feet
+    cur = UPPER;
     // right arm raised, the hand shading the eyes; left arm lowered and bent, the cloak hanging from the forearm
     bone('bronze', [0, 27.0, 3.6], [1.9, 28.6, 5.1], 1.25, 0.95, 0.9);
     bone('bronze', [1.9, 28.6, 5.1], [2.15, 31.35, 1.55], 0.92, 0.58, 0.9);
@@ -86,22 +95,31 @@ export function build(variant, opts = {}) {
     // the cloak: over the left shoulder, around the forearm, then falling in folds to the base, where it steadies the statue
     ball('bronze', 1.25, [0, 27.4, -3.0], 1.05, 0.55, 1.15);
     bone('bronze', [-0.6, 27.2, -2.8], [-0.9, 22.0, -4.6], 0.75, 1.05, 0.7);
-    // the falling cloth: a fluted, slightly flaring loft of wavy cross-sections from the forearm to the base
+    ball('bronze', 1.05, [2.2, 19.6, -4.25], 1.6, 0.6, 1.0);                   // the cloak gathered on the forearm
+    // the falling cloth, in the figure's own frame: it starts where the forearm now is and hangs in a gentle curve,
+    // gathered and narrow at the top, opening into deep, uneven folds and spreading on the base
+    const hand = new THREE.Vector3(2.2, 19.2, -4.25).applyMatrix4(UPPER);
+    cur = M4();
     {
-      const NV = lite ? 8 : 20, NU = lite ? 24 : 64, top = [2.0, 19.4, -4.3], bot = [2.5, 0.2, -5.0], pos = [], idx = [];
+      const NV = lite ? 10 : 28, NU = lite ? 28 : 80, pos = [], idx = [];
+      const bot = [1.7, 0.15, -4.9];
       for (let j = 0; j <= NV; j++) {
-        const v = j / NV, cx = top[0] + (bot[0] - top[0]) * v, cy = top[1] + (bot[1] - top[1]) * v, cz = top[2] + (bot[2] - top[2]) * v + 0.25 * Math.sin(v * Math.PI);
-        const ra = 1.2 + 1.3 * Math.pow(v, 0.7), rb = 0.6 + 0.5 * v;
+        const v = j / NV, e = v * v * (3 - 2 * v);
+        const cx = hand.x + (bot[0] - hand.x) * e + 0.5 * Math.sin(v * Math.PI), cy = hand.y + (bot[1] - hand.y) * v;
+        const cz = hand.z + (bot[2] - hand.z) * e - 0.45 * Math.sin(v * Math.PI);
+        const ra = 0.55 + 1.9 * Math.pow(v, 0.6) + 0.45 * Math.pow(v, 6), rb = 0.35 + 0.55 * v + 0.35 * Math.pow(v, 6);
+        const tw = 0.5 * v;   // the cloth turns slowly as it falls
         for (let i = 0; i < NU; i++) {
-          const th = i / NU * Math.PI * 2, w = 1 + (0.1 + 0.08 * v) * Math.sin(th * 7 + v * 1.5);
-          pos.push(cx + Math.cos(th) * ra * w, cy, cz + Math.sin(th) * rb * w);
+          const th = i / NU * Math.PI * 2;
+          const fold = (0.08 + 0.2 * v) * Math.sin(th * 5 + v * 2.2) + (0.04 + 0.08 * v) * Math.sin(th * 11 + 1.3 + v * 4);
+          const lx = Math.cos(th) * ra * (1 + fold), lz = Math.sin(th) * rb * (1 + fold);
+          pos.push(cx + lx * Math.cos(tw) - lz * Math.sin(tw), cy, cz + lx * Math.sin(tw) + lz * Math.cos(tw));
         }
       }
       for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a0 = j * NU + i, a1 = j * NU + (i + 1) % NU, b0 = a0 + NU, b1 = a1 + NU; idx.push(a0, b0, a1, a1, b0, b1); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
       at('bronze', g, M4());
     }
-    ball('bronze', 1.05, [2.2, 19.6, -4.25], 1.6, 0.6, 1.0);                   // the cloak gathered on the forearm
     if (lite) box('base', 40, 1.0, 40, PX, -0.5, PZ);
   } else {
     // the stag and the doe on their columns at the harbour entrance
