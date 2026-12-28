@@ -712,7 +712,13 @@
     "unesco",
     "renaissance",
     "museums"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://www.openstreetmap.org/way/477279033"
+   }
   },
   {
    "id": "basilica-de-santa-croce",

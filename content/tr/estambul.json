@@ -441,7 +441,13 @@
     "unesco",
     "islamic",
     "palaces"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "tu"
+    ],
+    "source": "https://www.openstreetmap.org/node/10284696709"
+   }
   },
   {
    "id": "cisterna-basilica",

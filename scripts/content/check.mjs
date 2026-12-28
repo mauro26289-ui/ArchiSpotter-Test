@@ -59,6 +59,11 @@ for (const c of content.cities) {
     if (m.editorial) { full(m.editorial.history, where, 'history'); full(m.editorial.curiosity, where, 'curiosity'); }
     else bad(where, 'no texts (editorial)');
     for (const p of m.photos || []) if (!p.url) bad(where, 'photo without url');
+    if (m.closed !== undefined) {
+      const c = m.closed, days = ['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su'];
+      if (!c || !Array.isArray(c.days) || !c.days.length || c.days.length > 3 || !c.days.every(d => days.includes(d))) bad(where, 'closed.days must list one to three of mo tu we th fr sa su');
+      if (!c || typeof c.source !== 'string' || !/^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(c.source) && !/^https:\/\//.test(c.source)) bad(where, 'closed.source must be a link');
+    }
     if (m.practical && m.practical.entry !== undefined && !['open', 'free', 'ticket', 'book', 'must'].includes(m.practical.entry)) bad(where, `practical.entry "${m.practical.entry}" is not open, free, ticket, book or must`);
     if (m.tags !== undefined) {
       if (!Array.isArray(m.tags) || !m.tags.length) bad(where, 'tags must be a list of themes');

@@ -189,7 +189,13 @@
    "tags": [
     "baroque",
     "palaces"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "we"
+    ],
+    "source": "https://www.openstreetmap.org/relation/62237"
+   }
   },
   {
    "id": "teatro-de-san-carlos",

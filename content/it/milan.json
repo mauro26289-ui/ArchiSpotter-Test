@@ -457,7 +457,13 @@
    "tags": [
     "renaissance",
     "castles"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://www.openstreetmap.org/node/2537169197"
+   }
   },
   {
    "id": "galeria-vittorio-emanuele-ii",
