@@ -40,41 +40,41 @@ const MONUMENTS={
     exterior:{pos:[96,15,58],look:[-30,13,-18],fov:50},
     interior:{pos:[49,3.9,16.1],look:[-60,13,16.1],fov:64}}},
   luxor:{build:luxor.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:38,azimuth:120,shadow:200},views:{
-    exterior:{pos:[62,30,-95],look:[-4,12,20],fov:50},
+    exterior:{pos:[45.5,25.5,-66.2],look:[-4,12,20],fov:50},
     interior:{pos:[0,1.7,80],look:[0,12,125],fov:66,sun:{elevation:60,azimuth:120,shadow:120}}}},
   hatshepsut:{build:hatshepsut.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:100,shadow:220},views:{
-    exterior:{pos:[215,36,30],look:[-10,14,30],fov:48},
+    exterior:{pos:[150,46,12],look:[-10,6,12],fov:42},
     interior:{pos:[20,9.2,-40],look:[-15,16,4],fov:58}}},
   giza:{build:giza.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:32,azimuth:300,shadow:1100,far:4000,fogNear:2500,fogFar:9000},views:{
-    exterior:{pos:[-1080,60,-190],look:[-260,80,390],fov:42},
-    interior:{pos:[240,5,440],look:[-330,40,420],fov:52,sun:{elevation:34,azimuth:60,shadow:500,far:3000,fogNear:2500,fogFar:9000}}}},
+    exterior:{pos:[-330,110,-720],look:[-200,75,350],fov:44},
+    interior:{pos:[40.5,5,433],look:[-330,40,420],fov:52,sun:{elevation:34,azimuth:60,shadow:500,far:3000,fogNear:2500,fogFar:9000}}}},
   karnak:{build:karnak.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:60,shadow:320,far:1500,fogNear:700,fogFar:2600},views:{
-    exterior:{pos:[-150,95,-190],look:[125,4,25],fov:36},
+    exterior:{pos:[-40,58.6,-104],look:[125,4,25],fov:36},
     interior:{pos:[111.5,1.7,-14.1],look:[165,11,-4],fov:66,sun:{elevation:62,azimuth:60,shadow:120}}}},
   filae:{build:philae.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:38,azimuth:70,shadow:300,far:1500,fogNear:900,fogFar:3000},views:{
-    exterior:{pos:[115,32,150],look:[5,6,40],fov:50},
+    exterior:{pos:[76.5,22.9,111.5],look:[5,6,40],fov:50},
     interior:{pos:[0,5.7,128],look:[0,14,50],fov:62}}},
   esfinge:{build:(v,o)=>giza.build(v,{...o,only:o.lite?'sphinx':null}),straight:true,wear:{today:1,splendor:0.1},look:{elevation:30,azimuth:70,shadow:300,far:3000,fogNear:2500,fogFar:9000},views:{
-    exterior:{pos:[226,22,500],look:[150,12,468],fov:46},
+    exterior:{pos:[195.6,18,487.2],look:[150,12,468],fov:46},
     interior:{pos:[132,17,526],look:[134,8,462],fov:56}}},
   artemisa:{build:artemis.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:38,azimuth:200,shadow:260,far:1500,fogNear:900,fogFar:3200},views:{
-    exterior:{pos:[-150,30,-92],look:[-8,9,6],fov:48},
+    exterior:{pos:[-100.3,22.6,-57.7],look:[-8,9,6],fov:48},
     interior:{pos:[-78,1.7,44],look:[-50,11,0],fov:64}}},
   olimpia:{build:olympia.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:150,shadow:220,far:1500,fogNear:900,fogFar:3200},views:{
-    exterior:{pos:[88,22,58],look:[-5,7,0],fov:46},
+    exterior:{pos:[69.4,19,46.4],look:[-5,7,0],fov:46},
     interior:{pos:[4,9.2,0],look:[-19,9.6,0],fov:56,sun:{elevation:40,azimuth:100,shadow:80,env:0.6}}}},
   mausoleo:{build:mausoleum.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:150,shadow:200,far:1500,fogNear:900,fogFar:3200},views:{
-    exterior:{pos:[95,42,115],look:[0,20,0],fov:46},
+    exterior:{pos:[76,37.6,92],look:[0,20,0],fov:46},
     interior:{pos:[44,7,40],look:[0,14,0],fov:62}}},
   coloso:{build:colossus.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:38,azimuth:150,shadow:260,far:2000,fogNear:1200,fogFar:4000},views:{
-    exterior:{pos:[-45,24,95],look:[25,20,-8],fov:50},
-    interior:{pos:[74,3.4,-96],look:[30,26,-4],fov:58}}},
+    exterior:{pos:[-17,22.4,53.8],look:[25,26,-8],fov:50},
+    interior:{pos:[58.6,3.4,-63.8],look:[30,26,-4],fov:58}}},
   faro:{build:pharos.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:36,azimuth:60,shadow:320,far:2500,fogNear:1500,fogFar:5000},views:{
-    exterior:{pos:[250,52,-150],look:[-20,40,70],fov:48},
+    exterior:{pos:[160,50,-77],look:[-20,48,70],fov:48},
     interior:{pos:[-34,2.6,46],look:[0,34,0],fov:66}}},
   jardines:{build:babylon.build,straight:true,wear:{today:1,splendor:0.1},look:{elevation:40,azimuth:140,shadow:320,far:2500,fogNear:1300,fogFar:4500},views:{
-    exterior:{pos:[-320,95,230],look:[20,8,-30],fov:46},
-    interior:{pos:[-108,6,95],look:[40,10,-10],fov:60}}},
+    exterior:{pos:[-133,47.2,87],look:[20,8,-30],fov:46},
+    interior:{pos:[-85.8,6,79.3],look:[40,10,-10],fov:60}}},
 };
 function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#5f93c9');gr.addColorStop(0.6,'#a9c7e2');gr.addColorStop(1,'#e8e2d4');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 window.render=async function(name,variant,view,w,h,dbg={}){
