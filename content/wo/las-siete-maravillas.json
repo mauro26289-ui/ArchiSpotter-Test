@@ -777,10 +777,10 @@
      "it": "Intorno al 280 a.C."
     },
     "model": {
-     "glb": "./assets/models/coloso.glb",
+     "glb": "./assets/models/coloso.glb?v=2",
      "orbit": "-35deg 70deg auto",
      "exposure": "0.9",
-     "usdz": "./assets/models/coloso.usdz",
+     "usdz": "./assets/models/coloso.usdz?v=2",
      "scale": {
       "es": "Escala 1:100, unos 48 cm de alto",
       "en": "Scale 1:100, about 48 cm tall",
@@ -794,8 +794,8 @@
        "en": "The harbour",
        "it": "Il porto"
       },
-      "today": "./assets/images/splendor/coloso-hoy-exterior.webp?v=3",
-      "then": "./assets/images/splendor/coloso-280-exterior.webp?v=3",
+      "today": "./assets/images/splendor/coloso-hoy-exterior.webp?v=4",
+      "then": "./assets/images/splendor/coloso-280-exterior.webp?v=4",
       "text": {
        "es": "Una recreación posible: no se sabe cómo era la estatua ni dónde estaba exactamente. Aquí, Helios con su corona de rayos, de unos 33 metros, sobre un pedestal de mármol blanco junto a la entrada del puerto, con barcos y la ciudad detrás. Hoy, en el puerto de Mandraki, dos columnas con un ciervo y una cierva de bronce marcan la entrada, donde la leyenda sitúa al coloso.",
        "en": "One possible reconstruction: nobody knows what the statue looked like or exactly where it stood. Here, Helios with his crown of rays, about 33 metres tall, on a white marble pedestal by the entrance to the harbour, with ships and the city behind. Today, at Mandraki harbour, two columns topped with a bronze stag and doe mark the entrance, where legend places the colossus.",
@@ -808,8 +808,8 @@
        "en": "From the mole",
        "it": "Dal molo"
       },
-      "today": "./assets/images/splendor/coloso-hoy-interior.webp?v=3",
-      "then": "./assets/images/splendor/coloso-280-interior.webp?v=3",
+      "today": "./assets/images/splendor/coloso-hoy-interior.webp?v=4",
+      "then": "./assets/images/splendor/coloso-280-interior.webp?v=4",
       "text": {
        "es": "Desde el muelle, la estatua se veía enorme: solo el pedestal tenía la altura de un edificio de cinco pisos. Estaba hecha de placas de bronce sobre un armazón de hierro, con columnas de piedra en el interior para darle peso. Hoy, desde el mismo muelle, se ven las columnas del ciervo y la cierva, los yates y los molinos de viento del espigón.",
        "en": "From the mole, the statue looked enormous: the pedestal alone was as tall as a five-storey building. It was made of bronze plates over an iron frame, with stone columns inside to give it weight. Today, from the same mole, you see the columns of the stag and the doe, the yachts and the windmills on the breakwater.",

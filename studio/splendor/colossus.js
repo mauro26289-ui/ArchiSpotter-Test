@@ -23,32 +23,85 @@ export function build(variant, opts = {}) {
     const PX = 30, PZ = -4;
     cyl('marble', 9, 9, 2.0, PX, 0, PZ, 24); cyl('marble', 7.2, 7.2, 1.0, PX, 2.0, PZ, 24);
     cyl('marble', 5.8, 6.4, 11, PX, 3.0, PZ, 24); cyl('marble', 6.8, 6.8, 1.0, PX, 14, PZ, 24);
-    const B = 15, S = 33 / 33;   // the figure, about 33 m from the soles to the top of the head
+    const B = 15;   // the figure, about 33 m from the soles to the top of the head, standing in a gentle contrapposto
     const F = M4().makeRotationY(-Math.PI / 2 - 0.35).setPosition(PX, B, PZ);   // facing the harbour entrance and the sea, south-west
-    const at = (key, g, x, y, z, m) => put(key, g, F.clone().multiply(m ? T(x, y, z).multiply(m) : T(x, y, z)));
-    const lim = (key, r0, r1, len, x, y, z, rx = 0, rz = 0) => { const g = new THREE.CylinderGeometry(r1, r0, len, 14); g.translate(0, len / 2, 0); at(key, g, x, y, z, M4().makeRotationFromEuler(new THREE.Euler(rx, 0, rz))); };
-    const e = (key, a, b, c, x, y, z) => { const g = new THREE.SphereGeometry(1, 16, 10); g.scale(a, b, c); at(key, g, x, y, z); };
-    // a tapered limb or trunk, flattened front to back (x) by sx
-    const part = (key, r0, r1, len, x, y, z, rx = 0, rz = 0, sx = 1) => { const g = new THREE.CylinderGeometry(r1, r0, len, 16); g.translate(0, len / 2, 0); g.scale(sx, 1, 1); at(key, g, x, y, z, M4().makeRotationFromEuler(new THREE.Euler(rx, 0, rz))); };
-    // legs, slightly apart, the left a little forward; a support of drapery behind the right leg
-    part('bronze', 0.75, 0.55, 8.0, 0, 0.9, -1.7, 0, 0.02);  part('bronze', 1.25, 0.8, 8.3, 0, 8.9, -1.65, 0, 0.0);
-    part('bronze', 0.75, 0.55, 8.0, 1.2, 0.9, 1.7, 0, -0.08); part('bronze', 1.25, 0.8, 8.3, 0.6, 8.9, 1.6, 0, -0.07);
-    for (const [x, z] of [[0.5, -1.7], [1.7, 1.75]]) e('bronze', 1.5, 0.5, 0.75, x, 0.9, z);
-    part('bronze', 1.8, 1.5, 12, -2.0, 0, -2.4, 0, 0, 0.8);
-    // body: pelvis, torso widening to the chest, shoulders, neck, head
-    part('bronze', 2.4, 2.2, 3.2, 0.2, 16.6, 0, 0, 0, 0.62);
-    part('bronze', 2.2, 2.9, 6.4, 0.25, 19.6, 0, 0, 0, 0.55);
-    e('bronze', 1.5, 1.2, 3.6, 0.2, 25.8, 0);
-    part('bronze', 0.75, 0.7, 1.8, 0.3, 26.3, 0);
-    e('bronze', 1.45, 1.95, 1.35, 0.45, 29.3, 0);
-    e('bronze', 0.5, 0.6, 0.4, 1.8, 28.9, 0);                 // nose and brow
-    for (let k = 0; k < 9; k++) { const a = (k - 4) * 0.34, g = new THREE.ConeGeometry(0.3, 2.4, 6); g.translate(0, 1.2, 0);
-      at('gold', g, 0.3 + Math.cos(a) * 0.9, 30.6, Math.sin(a) * 1.3, M4().makeRotationX(Math.sin(a) * 0.7).multiply(M4().makeRotationZ(-Math.cos(a) * 0.5))); }   // the crown of rays
-    // right arm raised to shade the eyes; left arm down, holding the cloak
-    part('bronze', 0.7, 0.55, 5.6, 0.3, 25.9, 3.4, -1.25, 0.35); part('bronze', 0.55, 0.45, 4.8, 1.5, 29.0, 7.3, -2.45, 0.7);
-    e('bronze', 0.7, 0.35, 0.9, 1.9, 30.2, 2.6);               // the hand at the brow
-    part('bronze', 0.7, 0.55, 6.2, 0.3, 25.6, -3.5, 3.0, 0.05); part('bronze', 0.55, 0.45, 5.0, 0.6, 19.6, -3.8, 2.7, -0.2);
-    { const g = new THREE.BoxGeometry(1.0, 10, 3.2); at('bronze', g, 0.6, 14.5, -4.6, M4().makeRotationX(0.06)); }   // the cloak hanging from the arm
+    // local axes of the figure: x forward (the way he looks), y up, z to his right
+    const SEG = lite ? 12 : 24;
+    const at = (key, g, m) => put(key, g, F.clone().multiply(m));
+    const V = (p) => new THREE.Vector3(p[0], p[1], p[2]);
+    const ball = (key, r, p, sx = 1, sy = 1, sz = 1) => { const g = new THREE.SphereGeometry(r, SEG, Math.round(SEG * 0.6)); g.scale(sx, sy, sz); at(key, g, T(p[0], p[1], p[2])); };
+    // a tapered limb from a to b (radius r0 at a, r1 at b), flattened front to back by fx, rounded at both ends
+    const bone = (key, pa, pb, r0, r1, fx = 1, ends = true) => {
+      const A = V(pa), D = V(pb).sub(A), len = D.length();
+      const g = new THREE.CylinderGeometry(r1, r0, len, SEG, 4); g.translate(0, len / 2, 0); g.scale(fx, 1, 1);
+      const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), D.normalize());
+      at(key, g, new THREE.Matrix4().compose(A, q, new THREE.Vector3(1, 1, 1)));
+      if (ends) { ball(key, r0 * 0.98, pa, fx, 1, 1); ball(key, r1 * 0.98, pb, fx, 1, 1); }
+    };
+    // a body of revolution from a profile [y, half-width] with a depth/width ratio, smooth from hips to neck
+    const lathe = (key, prof, depth, x = 0, z = 0) => {
+      const g = new THREE.LatheGeometry(prof.map(([y, r]) => new THREE.Vector2(r, y)), SEG * 2); g.scale(1, 1, 1); g.rotateY(Math.PI / 2);
+      g.scale(depth, 1, 1); at(key, g, T(x, 0, z));
+    };
+    // torso: hips, waist, ribcage, broad shoulders, closing at the neck
+    lathe('bronze', [[14.6, 0.01], [14.7, 2.3], [15.6, 2.75], [16.8, 2.85], [18.2, 2.55], [19.6, 2.35], [21.0, 2.5], [22.6, 2.85],
+      [24.2, 3.15], [25.6, 3.4], [26.6, 3.45], [27.3, 3.0], [27.8, 1.9], [28.0, 0.95], [28.05, 0.01]], 0.6);
+    ball('bronze', 1.45, [0.95, 24.3, 1.35], 0.55, 0.75, 1); ball('bronze', 1.45, [0.95, 24.3, -1.35], 0.55, 0.75, 1);   // chest
+    ball('bronze', 1.5, [0.75, 20.6, 0], 0.45, 1.2, 1.15);                                                               // belly
+    ball('bronze', 1.25, [-0.55, 16.6, 1.05], 0.62, 0.9, 0.9); ball('bronze', 1.25, [-0.55, 16.6, -1.05], 0.62, 0.9, 0.9);   // buttocks
+    ball('bronze', 1.2, [0, 27.1, 3.35], 0.85, 0.85, 1); ball('bronze', 1.2, [0, 27.1, -3.35], 0.85, 0.85, 1);         // shoulders
+    // neck and head (Helios is young and beardless), hair, crown of seven rays
+    bone('bronze', [0, 27.6, 0], [0.25, 29.4, 0], 0.95, 0.82, 1, false);
+    ball('bronze', 1.5, [0.25, 30.9, 0], 1.0, 1.25, 0.86);                       // skull and face
+    ball('bronze', 0.95, [0.75, 29.9, 0], 0.95, 0.85, 1.05);                      // jaw and chin
+    ball('bronze', 1.58, [0.05, 31.25, 0], 0.98, 1.0, 0.9);                      // hair, a little fuller at the back
+    if (!lite) {
+      { const g = new THREE.ConeGeometry(0.28, 0.85, 8); g.rotateZ(-Math.PI / 2 + 0.35); at('bronze', g, T(1.55, 30.65, 0)); }   // nose
+      for (const sd of [-1, 1]) { ball('dark', 0.16, [1.42, 31.1, sd * 0.5], 0.5, 0.7, 1.2); ball('bronze', 0.32, [1.3, 31.45, sd * 0.5], 0.6, 0.35, 1.3); }   // eyes and brows
+      for (const sd of [-1, 1]) ball('bronze', 0.33, [0.05, 30.8, sd * 1.32], 0.6, 1, 0.45);   // ears
+    }
+    { const g = new THREE.TorusGeometry(1.42, 0.16, 8, SEG * 2); g.rotateX(Math.PI / 2); g.scale(1.02, 1, 0.9); at('gold', g, T(0.15, 32.0, 0)); }
+    for (let k = 0; k < 7; k++) {
+      const a = (k - 3) * 0.42, g = new THREE.ConeGeometry(0.34, 3.0, 8); g.translate(0, 1.5, 0);
+      const dir = new THREE.Vector3(Math.cos(a) * 0.62, 0.78, Math.sin(a) * 0.62).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      at('gold', g, new THREE.Matrix4().compose(new THREE.Vector3(0.15 + Math.cos(a) * 1.25, 32.0, Math.sin(a) * 1.15), q, new THREE.Vector3(1, 1, 0.45)));
+    }
+    // legs: the weight on the right leg, the left relaxed, its knee a little forward and bent
+    bone('bronze', [0, 16.1, 1.55], [0.1, 8.9, 1.45], 1.95, 1.12, 0.92);           // right thigh
+    bone('bronze', [0.1, 8.9, 1.45], [-0.1, 5.2, 1.4], 1.12, 1.25, 0.92, false);  // calf
+    bone('bronze', [-0.1, 5.2, 1.4], [-0.05, 1.0, 1.35], 1.25, 0.62, 0.92);     // shin to ankle
+    bone('bronze', [0, 16.1, -1.55], [0.9, 9.1, -1.95], 1.9, 1.12, 0.92);          // left thigh
+    bone('bronze', [0.9, 9.1, -1.95], [0.35, 5.3, -2.15], 1.12, 1.22, 0.92, false);
+    bone('bronze', [0.35, 5.3, -2.15], [-0.35, 1.05, -2.35], 1.22, 0.62, 0.92);
+    ball('bronze', 1.0, [-0.45, 6.4, 1.4], 0.75, 1.6, 0.95); ball('bronze', 1.0, [0.05, 6.5, -2.1], 0.75, 1.6, 0.95);   // calves
+    ball('bronze', 0.85, [0.75, 0.55, 1.45], 1.9, 0.62, 0.9); ball('bronze', 0.85, [0.4, 0.55, -2.45], 1.9, 0.62, 0.9);   // feet
+    // right arm raised, the hand shading the eyes; left arm lowered and bent, the cloak hanging from the forearm
+    bone('bronze', [0, 27.0, 3.6], [1.9, 28.6, 5.1], 1.25, 0.95, 0.9);
+    bone('bronze', [1.9, 28.6, 5.1], [2.15, 31.35, 1.55], 0.92, 0.58, 0.9);
+    ball('bronze', 0.62, [2.05, 31.7, 0.85], 0.55, 0.35, 1.25);                  // hand over the brow
+    bone('bronze', [0, 26.9, -3.6], [0.25, 21.6, -4.35], 1.25, 0.95, 0.9);
+    bone('bronze', [0.25, 21.6, -4.35], [2.45, 19.4, -4.0], 0.92, 0.6, 0.9);
+    ball('bronze', 0.6, [2.85, 19.2, -3.95], 1.1, 0.7, 0.65);                    // hand
+    // the cloak: over the left shoulder, around the forearm, then falling in folds to the base, where it steadies the statue
+    ball('bronze', 1.25, [0, 27.4, -3.0], 1.05, 0.55, 1.15);
+    bone('bronze', [-0.6, 27.2, -2.8], [-0.9, 22.0, -4.6], 0.75, 1.05, 0.7);
+    // the falling cloth: a fluted, slightly flaring loft of wavy cross-sections from the forearm to the base
+    {
+      const NV = lite ? 8 : 20, NU = lite ? 24 : 64, top = [2.0, 19.4, -4.3], bot = [2.5, 0.2, -5.0], pos = [], idx = [];
+      for (let j = 0; j <= NV; j++) {
+        const v = j / NV, cx = top[0] + (bot[0] - top[0]) * v, cy = top[1] + (bot[1] - top[1]) * v, cz = top[2] + (bot[2] - top[2]) * v + 0.25 * Math.sin(v * Math.PI);
+        const ra = 1.2 + 1.3 * Math.pow(v, 0.7), rb = 0.6 + 0.5 * v;
+        for (let i = 0; i < NU; i++) {
+          const th = i / NU * Math.PI * 2, w = 1 + (0.1 + 0.08 * v) * Math.sin(th * 7 + v * 1.5);
+          pos.push(cx + Math.cos(th) * ra * w, cy, cz + Math.sin(th) * rb * w);
+        }
+      }
+      for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a0 = j * NU + i, a1 = j * NU + (i + 1) % NU, b0 = a0 + NU, b1 = a1 + NU; idx.push(a0, b0, a1, a1, b0, b1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+      at('bronze', g, M4());
+    }
+    ball('bronze', 1.05, [2.2, 19.6, -4.25], 1.6, 0.6, 1.0);                   // the cloak gathered on the forearm
     if (lite) box('base', 40, 1.0, 40, PX, -0.5, PZ);
   } else {
     // the stag and the doe on their columns at the harbour entrance
