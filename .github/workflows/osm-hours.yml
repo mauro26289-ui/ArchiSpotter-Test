@@ -1,0 +1,27 @@
+name: OpenStreetMap hours
+# Reads from OpenStreetMap the opening hours near every monument with paid entry, and pushes the raw
+# answers to the osm-hours branch, where the closing days are chosen by hand.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hours:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python studio/osm_hours.py ../osm-hours.json
+      - name: Push to the osm-hours branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan osm-hours
+          git rm -rq --cached . 2>/dev/null || true
+          cp ../osm-hours.json osm-hours.json
+          git add osm-hours.json
+          git commit -qm "OpenStreetMap hours"
+          git push -f origin osm-hours
