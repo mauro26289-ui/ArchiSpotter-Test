@@ -8,13 +8,16 @@ permissions:
 jobs:
   hours:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Earlier answers
+        run: git fetch origin osm-hours && git show origin/osm-hours:osm-hours.json > ../osm-hours.json || true
       - run: python studio/osm_hours.py ../osm-hours.json
+        continue-on-error: true
       - name: Push to the osm-hours branch
         run: |
           git config user.name "github-actions[bot]"
