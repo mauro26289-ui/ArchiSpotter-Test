@@ -687,18 +687,18 @@
    "photos": [
     {
      "url": "./assets/images/monuments/manual/las-siete-maravillas/mausoleo-de-halicarnaso-1.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:The_ruins_of_the_Mausoleum_of_Halicarnassus%2C_constructed_for_King_Mausolus_during_the_mid-4th_century_BC_at_Halicarnassus_in_Caria%2C_Bodrum%2C_Turkey_%2816862317094%29.jpg",
-     "artist": "Carole Raddato from FRANKFURT, Germany",
-     "license": "CC BY-SA 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_van_Halicarnassus_Mavsolevm_%28titel_op_object%29_De_acht_wereldwonderen_%28serietitel%29%2C_RP-P-1904-3303.jpg",
+     "artist": "Rijksmuseum",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "modifications": "Resized and converted to WebP"
     },
     {
      "url": "./assets/images/monuments/manual/las-siete-maravillas/mausoleo-de-halicarnaso-2.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_at_Halikarnassos%2C_horse_statue.jpg",
-     "artist": "JRennocks",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:The_ruins_of_the_Mausoleum_of_Halicarnassus%2C_constructed_for_King_Mausolus_during_the_mid-4th_century_BC_at_Halicarnassus_in_Caria%2C_Bodrum%2C_Turkey_%2816862317094%29.jpg",
+     "artist": "Carole Raddato from FRANKFURT, Germany",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "modifications": "Resized and converted to WebP"
     }
    ]
