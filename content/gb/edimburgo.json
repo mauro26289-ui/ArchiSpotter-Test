@@ -505,5 +505,40 @@
    377
   ],
   "https://traveldeals.com/prices/edinburgh"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   119980,
+   137610,
+   161730,
+   253300,
+   298250,
+   307570,
+   399080,
+   436910,
+   301730,
+   291960,
+   224830,
+   263740
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   1
+  ],
+  "source": "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/guestnightsnightsandstaysforshorttermletsmonthlyuk",
+  "label": "ONS · ciudad de Edimburgo · 2025",
+  "unit": "",
+  "digits": 0,
+  "metric": "shortLets"
+ }
 }

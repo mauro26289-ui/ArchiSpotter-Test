@@ -559,5 +559,40 @@
    ]
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "measuredSeason": {
+  "values": [
+   6.14,
+   5.79,
+   6.87,
+   8.05,
+   8.14,
+   8.36,
+   8.62,
+   8.09,
+   7.67,
+   8.2,
+   6.87,
+   7.57
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   0,
+   1
+  ],
+  "source": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en",
+  "label": "Eurostat · Isla de Francia (incluye París) · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }

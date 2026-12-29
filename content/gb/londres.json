@@ -650,5 +650,40 @@
    374
   ],
   "https://traveldeals.com/prices/london"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   1.19,
+   1.23,
+   1.42,
+   1.78,
+   1.72,
+   2.03,
+   2.48,
+   2.19,
+   1.78,
+   1.9,
+   1.67,
+   2.16
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   2
+  ],
+  "source": "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/guestnightsnightsandstaysforshorttermletsmonthlyuk",
+  "label": "ONS · Londres · 2025",
+  "unit": " M",
+  "digits": 2,
+  "metric": "shortLets"
+ }
 }

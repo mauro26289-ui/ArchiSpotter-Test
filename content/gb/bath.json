@@ -554,5 +554,40 @@
    ]
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "measuredSeason": {
+  "values": [
+   35950,
+   43960,
+   49330,
+   65710,
+   73540,
+   67540,
+   89650,
+   93260,
+   71350,
+   66400,
+   53310,
+   68560
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   0,
+   1
+  ],
+  "source": "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/guestnightsnightsandstaysforshorttermletsmonthlyuk",
+  "label": "ONS · Bath y noreste de Somerset · 2025",
+  "unit": "",
+  "digits": 0,
+  "metric": "shortLets"
+ }
 }

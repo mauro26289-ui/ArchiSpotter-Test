@@ -375,6 +375,11 @@ await run(() => document.querySelector('#travel-preview .planner-next').click())
 const dates = await page.evaluate(() => ({empty: [...document.querySelectorAll('#travel-preview .planner-calendar dd')].filter(d => d.textContent === 'Sin datos verificados').length,
   flights: document.querySelectorAll('#travel-preview .planner-flights').length, climate: /°C/.test(document.querySelector('#travel-preview .planner-calendar')?.textContent || '')}));
 if (dates.empty || dates.flights !== 1 || !dates.climate) errors.push(`Dates step: ${JSON.stringify(dates)}`);
+// Each figure sits next to its own label, also in a city without season data (Atenas may lack that row).
+const rows = await page.evaluate(() => [...document.querySelectorAll('#travel-preview .planner-calendar-city dt')].map(d => [d.textContent, d.nextElementSibling?.textContent || '']));
+const kinds = {Temporada: /^(Baja|Media|Alta)/, Alojamiento: /USD/, Clima: /°C/};
+for (const [label, value] of rows) if (!kinds[label]?.test(value)) errors.push(`Dates step: "${label}" shows "${value}"`);
+if (!rows.some(r => r[0] === 'Alojamiento')) errors.push('Dates step: Atenas shows no hotel price');
 await run(() => document.querySelector('#travel-preview .planner-next').click());
 await run(() => document.querySelector('#travel-preview .plan-route-add')?.click());
 const picked = await page.evaluate(() => ({cards: document.querySelectorAll('#travel-preview .plan-pick').length, on: document.querySelectorAll('#travel-preview .plan-pick[aria-pressed="true"]').length}));

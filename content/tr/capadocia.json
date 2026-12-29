@@ -501,5 +501,40 @@
    34.3,
    48.4
   ]
+ },
+ "measuredSeason": {
+  "values": [
+   55180,
+   41404,
+   70516,
+   129533,
+   152122,
+   110234,
+   93232,
+   115702,
+   126265,
+   148775,
+   96555,
+   47498
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   0
+  ],
+  "source": "https://www.aa.com.tr/tr/kultur/goreme-acik-hava-muzesi-2025te-1-milyon-187-bin-16-ziyaretci-agirladi/3807449",
+  "label": "Anadolu / Ministerio de Cultura de Turquía · Museo al Aire Libre de Göreme · 2025",
+  "unit": "",
+  "digits": 0,
+  "metric": "siteVisits"
  }
 }

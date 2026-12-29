@@ -573,5 +573,40 @@
    275
   ],
   "https://traveldeals.com/prices/vienna"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   1.12,
+   1.11,
+   1.35,
+   1.8,
+   1.77,
+   1.7,
+   1.8,
+   1.91,
+   1.75,
+   1.87,
+   1.7,
+   2.19
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   2,
+   2,
+   1,
+   2,
+   1,
+   2
+  ],
+  "source": "https://b2b.wien.info/resource/blob/933288/0f61f61dbf08ecc538b8f9c0225b8977/standortbericht-2025-data.pdf",
+  "label": "WienTourismus / Statistik Austria · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }

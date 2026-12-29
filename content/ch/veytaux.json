@@ -323,5 +323,39 @@
    ]
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "measuredSeason": {
+  "values": [
+   21130,
+   24926,
+   23444,
+   33570,
+   50539,
+   54858,
+   59140,
+   58113,
+   49683,
+   38040,
+   30880,
+   52248
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   2
+  ],
+  "source": "https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-1003020000_201/",
+  "label": "OFS (Suiza) · Montreux, municipio vecino · 2025",
+  "unit": "",
+  "digits": 0
+ }
 }

@@ -692,5 +692,40 @@
    173
   ],
   "https://traveldeals.com/prices/naples"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   0.63,
+   0.63,
+   1.0,
+   1.63,
+   2.28,
+   2.95,
+   3.55,
+   3.87,
+   3.06,
+   2.4,
+   1.04,
+   0.99
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0
+  ],
+  "source": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en",
+  "label": "Eurostat · región de Campania · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }
