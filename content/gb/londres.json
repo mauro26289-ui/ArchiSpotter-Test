@@ -876,7 +876,25 @@
    "tags": [
     "museums"
    ],
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/londres/museo-britanico-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2.JPG",
+     "artist": "Ham",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/londres/museo-britanico-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:British_Museum_Great_Court,_London,_UK_-_Diliff.jpg",
+     "artist": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "national-gallery",
