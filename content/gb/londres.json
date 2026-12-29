@@ -789,7 +789,25 @@
    "tags": [
     "palaces"
    ],
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/londres/palacio-de-buckingham-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Buckingham_Palace,_London_-_April_2009.jpg",
+     "artist": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/londres/palacio-de-buckingham-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Buckingham_Palace_from_side,_London,_UK_-_Diliff.jpg",
+     "artist": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "museo-britanico",
