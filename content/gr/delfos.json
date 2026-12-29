@@ -518,5 +518,40 @@
    ]
   }
  ],
- "foodBy": "manual"
+ "foodBy": "manual",
+ "measuredSeason": {
+  "values": [
+   27620,
+   33683,
+   78985,
+   90610,
+   80669,
+   58267,
+   47946,
+   59066,
+   75283,
+   70279,
+   34226,
+   22914
+  ],
+  "levels": [
+   0,
+   0,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   1,
+   0,
+   0
+  ],
+  "source": "https://www.statistics.gr/en/statistics/-/publication/SCI21/2025-M12",
+  "label": "ELSTAT · museo y sitio arqueológico de Delfos · 2025",
+  "unit": "",
+  "digits": 0,
+  "metric": "siteVisits"
+ }
 }

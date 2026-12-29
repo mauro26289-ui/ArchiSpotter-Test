@@ -571,5 +571,40 @@
    137
   ],
   "https://traveldeals.com/prices/cologne"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   0.76,
+   0.86,
+   1.11,
+   1.22,
+   1.4,
+   1.34,
+   1.38,
+   1.49,
+   1.37,
+   1.4,
+   1.22,
+   1.23
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   2,
+   1,
+   2,
+   2,
+   1,
+   2,
+   0,
+   1
+  ],
+  "source": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en",
+  "label": "Eurostat · región de Colonia · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }

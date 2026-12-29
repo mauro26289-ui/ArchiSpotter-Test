@@ -423,5 +423,39 @@
    118.3,
    156.9
   ]
+ },
+ "measuredSeason": {
+  "values": [
+   75517,
+   74558,
+   79837,
+   63490,
+   64757,
+   65154,
+   91115,
+   81982,
+   80623,
+   94632,
+   87635,
+   81305
+  ],
+  "levels": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   2,
+   2,
+   1,
+   2,
+   2,
+   1
+  ],
+  "source": "https://www.indec.gob.ar/indec/web/Institucional-Indec-InformesTecnicos-149",
+  "label": "INDEC (EOH) · ciudad de Córdoba · dic. 2024–nov. 2025",
+  "unit": "",
+  "digits": 0
  }
 }

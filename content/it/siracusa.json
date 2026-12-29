@@ -577,5 +577,40 @@
   }
  ],
  "guideBy": "city-bot",
- "foodBy": "city-bot"
+ "foodBy": "city-bot",
+ "measuredSeason": {
+  "values": [
+   0.57,
+   0.61,
+   0.93,
+   1.82,
+   2.27,
+   2.82,
+   3.61,
+   4.21,
+   3.06,
+   2.11,
+   0.76,
+   0.59
+  ],
+  "levels": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0
+  ],
+  "source": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en",
+  "label": "Eurostat · toda Sicilia · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }

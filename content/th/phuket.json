@@ -496,5 +496,40 @@
    216
   ],
   "https://traveldeals.com/prices/phuket"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   80.0,
+   81.0,
+   81.2,
+   83.9,
+   75.5,
+   76.4,
+   74.7,
+   76.2,
+   73.8,
+   75.6,
+   79.7,
+   85.3
+  ],
+  "levels": [
+   1,
+   2,
+   2,
+   2,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   2
+  ],
+  "source": "https://www.mots.go.th/news/category/760",
+  "label": "Ministerio de Turismo de Tailandia · provincia de Phuket · 2024",
+  "unit": "%",
+  "digits": 1,
+  "metric": "roomOccupancy"
+ }
 }

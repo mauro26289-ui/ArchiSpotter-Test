@@ -651,5 +651,40 @@
    197
   ],
   "https://traveldeals.com/prices/lisbon"
- ]
+ ],
+ "measuredSeason": {
+  "values": [
+   1.09,
+   1.19,
+   1.58,
+   1.77,
+   1.92,
+   1.8,
+   1.99,
+   2.14,
+   1.92,
+   1.94,
+   1.46,
+   1.24
+  ],
+  "levels": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   0,
+   0
+  ],
+  "source": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en",
+  "label": "Eurostat · Gran Lisboa · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }
