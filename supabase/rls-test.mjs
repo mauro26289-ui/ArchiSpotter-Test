@@ -18,9 +18,10 @@ async function rest(u, method, path, body, extra = {}) {
 const rpc = (u, fn, args) => rest(u, 'POST', 'rpc/' + fn, args);
 const a = await user(), b = await user(), c = await user();
 try {
-  let r = await rest(a, 'POST', 'trips', {title: 'Roma', monuments: ['it/roma/coliseo']});
+  // The app makes the id itself and does not ask for the row back (works with either version of the read rule).
+  const trip = crypto.randomUUID();
+  let r = await rest(a, 'POST', 'trips', {id: trip, title: 'Roma', monuments: ['it/roma/coliseo']}, {Prefer: 'return=minimal'});
   check('A crea un viaje', r.status === 201);
-  const trip = r.data[0].id;
   r = await rest(a, 'GET', 'trip_members?select=user_id&trip_id=eq.' + trip);
   check('A queda como miembro', r.data.length === 1 && r.data[0].user_id === a.id);
   check('A guarda su perfil', (await rest(a, 'POST', 'profiles', {id: a.id, display_name: 'Ana'})).status === 201);

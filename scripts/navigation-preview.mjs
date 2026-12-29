@@ -247,7 +247,7 @@ const credits = await page.evaluate(() => {
   const want = count(window.ArchiSpotterPhotoPairs) + (window.ArchiSpotterSplash || []).length + Object.keys(window.ArchiSpotterCityCovers || {}).length + Object.keys(window.ArchiSpotterCountryCovers || {}).length +
     Object.keys(window.ArchiSpotterCountryCardPhotos || {}).length + food;
   const lines = [...document.querySelectorAll('#settings-page .info-list li')];
-  return {want, got: lines.length - 7 /* fonts and programs */, empty: lines.filter(li => !li.textContent.replace(/[·\s]/g, '')).length};
+  return {want, got: lines.length - 8 /* fonts and programs */, empty: lines.filter(li => !li.textContent.replace(/[·\s]/g, '')).length};
 });
 if (credits.got !== credits.want) errors.push(`Credits list ${credits.got} photos, the app carries ${credits.want}`);
 if (credits.empty) errors.push(`${credits.empty} empty credit lines`);

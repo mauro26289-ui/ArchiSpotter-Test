@@ -127,7 +127,8 @@ create policy "user_data: own" on public.user_data for all to authenticated
   using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
 drop policy if exists "trips: members read" on public.trips;
-create policy "trips: members read" on public.trips for select to authenticated using (public.is_trip_member(id));
+create policy "trips: members read" on public.trips for select to authenticated
+  using (owner = (select auth.uid()) or public.is_trip_member(id));   -- the owner too: right after creating it, before the trigger adds them
 drop policy if exists "trips: create own" on public.trips;
 create policy "trips: create own" on public.trips for insert to authenticated with check (owner = (select auth.uid()));
 drop policy if exists "trips: members edit" on public.trips;
