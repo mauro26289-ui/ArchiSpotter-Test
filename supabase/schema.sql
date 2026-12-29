@@ -106,9 +106,12 @@ alter table public.trips enable row level security;
 alter table public.trip_members enable row level security;
 alter table public.trip_invites enable row level security;
 
-revoke all on public.profiles, public.user_data, public.trips, public.trip_members, public.trip_invites from anon;
-revoke all on public.trip_invites from authenticated;
-revoke insert, update on public.trip_members from authenticated;
+-- Permisos: Supabase ya no los da solos en las tablas nuevas. Las reglas de abajo deciden qué filas.
+revoke all on public.profiles, public.user_data, public.trips, public.trip_members, public.trip_invites from anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.user_data to authenticated;
+grant select, insert, update, delete on public.trips to authenticated;
+grant select on public.trip_members to authenticated;
 
 drop policy if exists "profiles: own or co-member" on public.profiles;
 create policy "profiles: own or co-member" on public.profiles for select to authenticated
