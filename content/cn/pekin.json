@@ -212,6 +212,12 @@
    ],
    "audio": {
     "id": "ciudad-prohibida"
+   },
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://english.beijing.gov.cn/latest/news/202306/t20230629_3150036.html"
    }
   },
   {
@@ -390,6 +396,12 @@
    ],
    "audio": {
     "id": "templo-del-cielo"
+   },
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://english.beijing.gov.cn/specials/parktours/informationvisitors/focus/202609/t20260904_4850656.html"
    }
   },
   {

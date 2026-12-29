@@ -230,7 +230,13 @@
    },
    "tags": [
     "palaces"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "tu"
+    ],
+    "source": "https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_1_1_1.jsp?cid=264337"
+   }
   },
   {
    "id": "changdeokgung",
@@ -320,7 +326,13 @@
    "tags": [
     "unesco",
     "palaces"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_1_1_1.jsp?cid=264348"
+   }
   },
   {
    "id": "bukchon-hanok",
