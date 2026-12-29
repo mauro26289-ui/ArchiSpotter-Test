@@ -193,7 +193,13 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "closed": {
+    "days": [
+     "fr"
+    ],
+    "source": "https://tajmahal.gov.in/visiting-hours.aspx"
+   }
   },
   {
    "id": "fuerte-de-agra",

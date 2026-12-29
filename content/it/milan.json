@@ -634,7 +634,13 @@
    "tags": [
     "unesco",
     "renaissance"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://cenacolovinciano.org/en/info/"
+   }
   }
  ],
  "foodBy": "manual"

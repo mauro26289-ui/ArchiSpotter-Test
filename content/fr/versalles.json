@@ -387,7 +387,13 @@
     "unesco",
     "baroque",
     "palaces"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://en.chateauversailles.fr/plan-your-visit/practical-information"
+   }
   },
   {
    "id": "petit-trianon",
@@ -472,7 +478,13 @@
    "tags": [
     "unesco",
     "palaces"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://en.chateauversailles.fr/plan-your-visit/practical-information"
+   }
   },
   {
    "id": "aldea-de-la-reina",
@@ -556,7 +568,13 @@
    },
    "tags": [
     "unesco"
-   ]
+   ],
+   "closed": {
+    "days": [
+     "mo"
+    ],
+    "source": "https://en.chateauversailles.fr/plan-your-visit/practical-information"
+   }
   }
  ],
  "foodBy": "manual",
