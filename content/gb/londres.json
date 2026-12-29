@@ -963,7 +963,25 @@
    "tags": [
     "museums"
    ],
-   "by": "manual"
+   "by": "manual",
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/londres/national-gallery-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_National_Gallery_-_Trafalgar_Square,_London_(6427142555).jpg",
+     "artist": "Elliott Brown from Birmingham, United Kingdom",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/londres/national-gallery-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_National_Gallery_-_Trafalgar_Square,_London_-_statues_and_sculptures_(6427133563).jpg",
+     "artist": "Elliott Brown from Birmingham, United Kingdom",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "hotelPrices": [
