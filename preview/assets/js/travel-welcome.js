@@ -27,7 +27,7 @@ function compactSources(card,l){
  var W={es:['Fuentes','Temporada','Alojamiento','Clima'],en:['Sources','Season','Accommodation','Climate'],it:['Fonti','Stagione','Alloggio','Clima']}[l],dl=card.querySelector('dl');if(!dl)return;
  var det=document.createElement('details');det.className='planner-sources';var sum=document.createElement('summary');sum.textContent=W[0];det.append(sum);
  function row(label,nodes){if(!nodes.length)return;var p=document.createElement('p');var b=document.createElement('b');b.textContent=label+': ';p.append(b);nodes.forEach(function(n,i){if(i)p.append(' · ');n.removeAttribute('style');p.append(n);});det.append(p);}
- var dts=[].slice.call(dl.querySelectorAll('dt'));dts.forEach(function(dt,i){var dd=dt.nextElementSibling;if(!dd)return;dt.textContent=W[1+i]||dt.textContent;var sm=dd.querySelector('small');if(sm){var br=dd.querySelector('br');if(br)br.remove();row(W[1],[sm]);}});
+ var dts=[].slice.call(dl.querySelectorAll('dt'));dts.forEach(function(dt){var dd=dt.nextElementSibling;if(!dd)return;var at=calendarWords[l].indexOf(dt.textContent);if(at>=1&&at<=3)dt.textContent=W[at];var sm=dd.querySelector('small');if(sm){var br=dd.querySelector('br');if(br)br.remove();row(W[1],[sm]);}});
  var notes=[].slice.call(card.children).filter(function(n){return n!==dl&&n.tagName!=='H4'&&(n.tagName==='SMALL'||n.tagName==='A');});
  notes.forEach(function(n){var label=n.tagName==='SMALL'?W[2]:W[3];if(n.tagName==='A'){var src=document.createElement('a');src.href=n.href;src.target='_blank';src.rel='noopener noreferrer';src.textContent=n.textContent;n.remove();row(label,[src]);}else{n.remove();row(label,[n]);}});
  if(det.children.length>1)card.append(det);
