@@ -1,0 +1,533 @@
+{
+ "found": {
+  "fr/paris/museo-del-louvre/gioconda": {
+   "wikidata": "Q12418",
+   "label": "Mona Lisa",
+   "where": [
+    "département des peintures du musée du Louvre / Department of Paintings of the Louvre / dipartimento di pittura del museo del Louvre / Departamento de Pinturas del Museo del Louvre / schilderijcollectie Louvre",
+    "salle 711 / Salle des États, Louvre / Salle des États / dipinti italiani, sala 6 / staatszaal van het Louvre, zaal 6",
+    "Museo del Louvre / Louvre / Museo del Louvre / Musée du Louvre / Louvre"
+   ],
+   "url": "./assets/images/highlights/museo-del-louvre/gioconda.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+   "artist": "Leonardo da Vinci",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "fr/paris/museo-del-louvre/libertad-guiando-al-pueblo": {
+   "wikidata": "Q29530",
+   "label": "Liberty Leading the People",
+   "where": [
+    "Luxembourg Museum / musée du Luxembourg / Musée du Luxembourg / musée du Luxembourg / Musée du Luxembourg",
+    "département des peintures du musée du Louvre / Department of Paintings of the Louvre / dipartimento di pittura del museo del Louvre / Departamento de Pinturas del Museo del Louvre / schilderijcollectie Louvre",
+    "salle 700 / Room 700 / Franse schilderijen, expositieruimte 700 / pittura francese, sala 700 / Sala 700"
+   ],
+   "url": "./assets/images/highlights/museo-del-louvre/libertad-guiando-al-pueblo.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ALa_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+   "artist": "Eugène Delacroix",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "fr/paris/museo-del-louvre/balsa-de-la-medusa": {
+   "wikidata": "Q212616",
+   "label": "The Raft of the Medusa",
+   "where": [
+    "département des peintures du musée du Louvre / Department of Paintings of the Louvre / dipartimento di pittura del museo del Louvre / Departamento de Pinturas del Museo del Louvre / schilderijcollectie Louvre",
+    "salle 700 / Room 700 / Franse schilderijen, expositieruimte 700 / pittura francese, sala 700 / Sala 700"
+   ],
+   "url": "./assets/images/highlights/museo-del-louvre/balsa-de-la-medusa.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AJEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg",
+   "artist": "Théodore Géricault",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "fr/paris/museo-del-louvre/coronacion-de-napoleon": {
+   "wikidata": "Q1231009",
+   "label": "The Coronation of Napoleon",
+   "where": [
+    "département des peintures du musée du Louvre / Department of Paintings of the Louvre / dipartimento di pittura del museo del Louvre / Departamento de Pinturas del Museo del Louvre / schilderijcollectie Louvre",
+    "salle 702 / Room 702 / Sala 702",
+    "salle du Sacre / Sacre Hall / Salle du Sacre"
+   ],
+   "url": "./assets/images/highlights/museo-del-louvre/coronacion-de-napoleon.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ALe_Sacre_de_Napol%C3%A9on_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3699_%3B_MR_1437.jpg",
+   "artist": "Jacques-Louis David",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "fr/paris/museo-del-louvre/bodas-de-cana": {
+   "wikidata": "Q185255",
+   "label": "The Wedding at Cana",
+   "where": [
+    "département des peintures du musée du Louvre / Department of Paintings of the Louvre / dipartimento di pittura del museo del Louvre / Departamento de Pinturas del Museo del Louvre / schilderijcollectie Louvre",
+    "salle 711 / Salle des États, Louvre / Salle des États / dipinti italiani, sala 6 / staatszaal van het Louvre, zaal 6",
+    "Refettorio del monastero di San Giorgio Maggiore / Refectory of the Monastery of San Giorgio Maggiore / Réfectoire du monastère de San Giorgio Maggiore"
+   ],
+   "url": "./assets/images/highlights/museo-del-louvre/bodas-de-cana.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ALes_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg",
+   "artist": "Paolo Veronese",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/museo-britanico/piedra-de-rosetta": {
+   "wikidata": "Q48584",
+   "label": "Rosetta Stone",
+   "where": [
+    "British Museum / British Museum / Museo Británico / British Museum / British Museum"
+   ],
+   "url": "./assets/images/highlights/museo-britanico/piedra-de-rosetta.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARosetta_Stone_-_front_face_-_corrected_image.jpg",
+   "artist": "Awikimate",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/museo-britanico/ajedrez-de-lewis": {
+   "wikidata": "Q217796",
+   "label": "Lewis chessmen",
+   "where": [
+    "National Museum of Scotland / Museo de Escocia / musée national d'Écosse / National Museum of Scotland / Museo nazionale di Scozia",
+    "British Museum / British Museum / Museo Británico / British Museum / British Museum",
+    "Isle of Lewis / Isla de Lewis / île de Lewis / Lewis"
+   ],
+   "url": "./assets/images/highlights/museo-britanico/ajedrez-de-lewis.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ANMSLewisChessmen28.jpg",
+   "artist": "National Museums Scotland",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/museo-britanico/casco-de-sutton-hoo": {
+   "wikidata": "Q1603141",
+   "label": "Sutton Hoo helmet",
+   "where": [
+    "British Museum / British Museum / Museo Británico / British Museum / British Museum"
+   ],
+   "url": "./assets/images/highlights/museo-britanico/casco-de-sutton-hoo.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASutton_Hoo_helmet_2016.png",
+   "artist": "user:Geni",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/museo-britanico/hoa-hakananaia": {
+   "wikidata": "Q2040958",
+   "label": "Hoa Hakananai'a",
+   "where": [
+    "British Museum / British Museum / Museo Británico / British Museum / British Museum",
+    "Orongo / Orongo / Orongo / Orongo / Orongo"
+   ],
+   "url": "./assets/images/highlights/museo-britanico/hoa-hakananaia.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAngled_View_of_the_Hoa_Hakananai%27a_Statue.JPG",
+   "artist": "James Miles",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/museo-britanico/estandarte-de-ur": {
+   "wikidata": "Q524447",
+   "label": "Standard of Ur",
+   "where": [
+    "British Museum / British Museum / Museo Británico / British Museum / British Museum"
+   ],
+   "url": "./assets/images/highlights/museo-britanico/estandarte-de-ur.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ADenis_Bourez_-_British_Museum%2C_London_%288747049029%29_%282%29.jpg",
+   "artist": "Denis Bourez from France",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/museo-britanico/vaso-portland": {
+   "wikidata": "Q609292",
+   "label": "Portland Vase",
+   "where": [
+    "British Museum / British Museum / Museo Británico / British Museum / British Museum"
+   ],
+   "url": "./assets/images/highlights/museo-britanico/vaso-portland.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3APortland_Vase_BM_Gem4036_n4.jpg",
+   "artist": "Unknown artistUnknown artist",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/museo-britanico/caza-del-leon-de-asurbanipal": {
+   "wikidata": "Q27920165",
+   "label": "Lion Hunt of Ashurbanipal",
+   "where": [
+    "British Museum / British Museum / Museo Británico / British Museum / British Museum"
+   ],
+   "url": "./assets/images/highlights/museo-britanico/caza-del-leon-de-asurbanipal.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AExhibition_I_am_Ashurbanipal_king_of_the_world%2C_king_of_Assyria%2C_British_Museum_%2845972455081%29.jpg",
+   "artist": "Carole Raddato from FRANKFURT, Germany",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/national-gallery/matrimonio-arnolfini": {
+   "wikidata": "Q220859",
+   "label": "Arnolfini Portrait",
+   "where": [
+    "National Gallery / National Gallery de Londres / National Gallery / National Gallery / National Gallery",
+    "Room 52 - Creating Illusion: Netherlandish Painting 1420–1480"
+   ],
+   "url": "./assets/images/highlights/national-gallery/matrimonio-arnolfini.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AVan_Eyck_-_Arnolfini_Portrait.jpg",
+   "artist": "Jan van Eyck",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/national-gallery/venus-del-espejo": {
+   "wikidata": "Q275349",
+   "label": "Rokeby Venus",
+   "where": [
+    "National Gallery / National Gallery de Londres / National Gallery / National Gallery / National Gallery"
+   ],
+   "url": "./assets/images/highlights/national-gallery/venus-del-espejo.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ADiego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg",
+   "artist": "Diego Velázquez",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/national-gallery/el-temerario": {
+   "wikidata": "Q257580",
+   "label": "The Fighting Temeraire",
+   "where": [
+    "National Gallery / National Gallery de Londres / National Gallery / National Gallery / National Gallery"
+   ],
+   "url": "./assets/images/highlights/national-gallery/el-temerario.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATurner%2C_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken.jpg",
+   "artist": "J. M. W. Turner",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/national-gallery/el-carro-de-heno": {
+   "wikidata": "Q2366825",
+   "label": "The Hay Wain",
+   "where": [
+    "National Gallery / National Gallery de Londres / National Gallery / National Gallery / National Gallery"
+   ],
+   "url": "./assets/images/highlights/national-gallery/el-carro-de-heno.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AJohn_Constable_-_The_Hay_Wain_%281821%29_-_National_Gallery.jpg",
+   "artist": "John Constable",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/national-gallery/banistas-en-asnieres": {
+   "wikidata": "Q1090837",
+   "label": "Bathers at Asnières",
+   "where": [
+    "National Gallery / National Gallery de Londres / National Gallery / National Gallery / National Gallery",
+    "Post-Impressionism: French Painting 1850–1900 - room 44"
+   ],
+   "url": "./assets/images/highlights/national-gallery/banistas-en-asnieres.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABaigneurs_a_Asnieres.jpg",
+   "artist": "Georges Seurat",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/national-gallery/lluvia-vapor-y-velocidad": {
+   "wikidata": "Q2339059",
+   "label": "Rain, Steam and Speed – The Great Western Railway",
+   "where": [
+    "National Gallery / National Gallery de Londres / National Gallery / National Gallery / National Gallery"
+   ],
+   "url": "./assets/images/highlights/national-gallery/lluvia-vapor-y-velocidad.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AJ._M._W._Turner_-_Rain%2C_Steam_and_Speed_%E2%80%93_The_Great_Western_Railway.jpg",
+   "artist": "J. M. W. Turner",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "gb/londres/national-gallery/diptico-de-wilton": {
+   "wikidata": "Q1813497",
+   "label": "Wilton Diptych",
+   "where": [
+    "National Gallery / National Gallery de Londres / National Gallery / National Gallery / National Gallery",
+    "Reino Unido / Verenigd Koninkrijk / United Kingdom / Royaume-Uni / Regno Unito"
+   ],
+   "url": "./assets/images/highlights/national-gallery/diptico-de-wilton.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWilton_Diptych.jpg",
+   "artist": "anonymous",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "it/florencia/galeria-uffizi/nacimiento-de-venus": {
+   "wikidata": "Q151047",
+   "label": "The Birth of Venus",
+   "where": [
+    "Galleria degli Uffizi / Uffizi Gallery / Galería Uffizi / galerie des Offices / Uffizi",
+    "Uffizi Gallery - Room 11-12, Botticelli's, Florence, Italy / galerie des Offices, salle 11-12 Botticelli, Florence, Italie",
+    "villa Medicea di Castello / Villa Castello / Villa di Castello / Villa medicea di Castello / Villa medicea di Castello",
+    "palais Medici-Riccardi / Palazzo Medici Riccardi / Palacio Medici Riccardi / Palazzo Medici Riccardi / Palazzo Medici-Riccardi",
+    "Bedroom of Lorenzo il Magnifico of Palazzo Medici"
+   ],
+   "url": "./assets/images/highlights/galeria-uffizi/nacimiento-de-venus.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+   "artist": "Sandro Botticelli",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "it/florencia/galeria-uffizi/primavera": {
+   "wikidata": "Q549847",
+   "label": "Primavera",
+   "where": [
+    "Galleria degli Uffizi / Uffizi Gallery / Galería Uffizi / galerie des Offices / Uffizi",
+    "musée des Offices / Uffizi Gallery / Uffizi / Galleria delle pitture e delle statue degli Uffizi / Galería Uffizi",
+    "palais Medici-Riccardi / Palazzo Medici Riccardi / Palacio Medici Riccardi / Palazzo Medici Riccardi / Palazzo Medici-Riccardi",
+    "Bedroom of Lorenzo il Magnifico of Palazzo Medici"
+   ],
+   "url": "./assets/images/highlights/galeria-uffizi/primavera.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASandro_Botticelli_-_La_Primavera_-_Google_Art_Project.jpg",
+   "artist": "Sandro Botticelli",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "it/florencia/galeria-uffizi/tondo-doni": {
+   "wikidata": "Q1473546",
+   "label": "Doni Tondo",
+   "where": [
+    "Galleria degli Uffizi / Uffizi Gallery / Galería Uffizi / galerie des Offices / Uffizi"
+   ],
+   "url": "./assets/images/highlights/galeria-uffizi/tondo-doni.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATondo_Doni_2015.png",
+   "artist": "Michelangelo",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "it/florencia/galeria-uffizi/venus-de-urbino": {
+   "wikidata": "Q727875",
+   "label": "Venus of Urbino",
+   "where": [
+    "Galleria degli Uffizi / Uffizi Gallery / Galería Uffizi / galerie des Offices / Uffizi"
+   ],
+   "url": "./assets/images/highlights/galeria-uffizi/venus-de-urbino.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATiziano%27s_Venere_di_Urbino_%28from_The_History_BLog%29.jpg",
+   "artist": "Titian",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "it/florencia/galeria-uffizi/virgen-del-jilguero": {
+   "wikidata": "Q2344505",
+   "label": "Madonna of the Goldfinch",
+   "where": [
+    "Galleria degli Uffizi / Uffizi Gallery / Galería Uffizi / galerie des Offices / Uffizi",
+    "Palazzo Nasi / Palazzo Nasi / Palazzo Nasi / Palazzo Nasi",
+    "villa médicéenne de Poggio a Caiano / Villa medicea di Poggio a Caiano / Villa Medicea of Poggio a Caiano / Villa Medici / Villa medicea de Poggio a Caiano",
+    "Poppi Castle / castello dei Conti Guidi / Poppi Castle / château de Poppi",
+    "Tesoro dei Granduchi / Tesoro dei Granduchi / Tesoro dei Granduchi / Tesoro dei Granduchi",
+    "réserves / museum storage / museumdepot / deposito del museo / almacén de museo"
+   ],
+   "url": "./assets/images/highlights/galeria-uffizi/virgen-del-jilguero.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMadonna_of_the_Goldfinch_%28by_Raffaello_Sanzio%29_%E2%80%93_Galleria_degli_Uffizi%2C_Florence.jpg",
+   "artist": "{{creator:Raffaello Sanzio]}}",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "nl/amsterdam/rijksmuseum/ronda-de-noche": {
+   "wikidata": "Q219831",
+   "label": "The Night Watch",
+   "where": [
+    "Rijksmuseum / Rijksmuseum / Rijksmuseum / Rijksmuseum Amsterdam / Rijksmuseum",
+    "Amsterdam Museum / Amsterdam Museum / musée d'Amsterdam / Amsterdams Historisch Museum / Museo de Ámsterdam",
+    "Kloveniersdoelen / Kloveniersdoelen / Kloveniersdoelen / Kloveniersdoelen",
+    "palais royal d'Amsterdam / Palacio Real de Ámsterdam / Royal Palace of Amsterdam / Palazzo Reale / Paleis op de Dam",
+    "Trippenhuis / Trippenhuis / Trippenhuis / Trippenhuis / Trippenhuis",
+    "Nachtwachtzaal / Nightwatch hall"
+   ],
+   "url": "./assets/images/highlights/rijksmuseum/ronda-de-noche.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ALa_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg",
+   "artist": "Rembrandt",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "nl/amsterdam/rijksmuseum/la-novia-judia": {
+   "wikidata": "Q766782",
+   "label": "The Jewish Bride",
+   "where": [
+    "Rijksmuseum / Rijksmuseum / Rijksmuseum / Rijksmuseum Amsterdam / Rijksmuseum",
+    "Amsterdam Museum / Amsterdam Museum / musée d'Amsterdam / Amsterdams Historisch Museum / Museo de Ámsterdam",
+    "collection Adriaan van der Hoop / collectie Adriaan van der Hoop / Museum van der Hoop / Museum van der Hoop / Museum van der Hoop",
+    "Eregalerij Rijksmuseum / Gallery of Honour"
+   ],
+   "url": "./assets/images/highlights/rijksmuseum/la-novia-judia.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_Harmensz._van_Rijn_-_Portret_van_een_paar_als_oudtestamentische_figuren%2C_genaamd_%27Het_Joodse_bruidje%27_-_Google_Art_Project.jpg",
+   "artist": "Rembrandt",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "nl/amsterdam/rijksmuseum/la-callejuela": {
+   "wikidata": "Q586035",
+   "label": "The Little Street",
+   "where": [
+    "Rijksmuseum / Rijksmuseum / Rijksmuseum / Rijksmuseum Amsterdam / Rijksmuseum",
+    "Eregalerij Rijksmuseum / Gallery of Honour"
+   ],
+   "url": "./assets/images/highlights/rijksmuseum/la-callejuela.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AJohannes_Vermeer_-_Gezicht_op_huizen_in_Delft%2C_bekend_als_%27Het_straatje%27_-_Google_Art_Project.jpg",
+   "artist": "Johannes Vermeer",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "nl/amsterdam/rijksmuseum/el-alegre-bebedor": {
+   "wikidata": "Q650635",
+   "label": "A Militiaman Holding a Berkemeyer, Known as the ‘Merry Drinker’",
+   "where": [
+    "Rijksmuseum / Rijksmuseum / Rijksmuseum / Rijksmuseum Amsterdam / Rijksmuseum"
+   ],
+   "url": "./assets/images/highlights/rijksmuseum/el-alegre-bebedor.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFrans_Hals_002.jpg",
+   "artist": "Frans Hals",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "nl/amsterdam/rijksmuseum/los-sindicos": {
+   "wikidata": "Q1170480",
+   "label": "Syndics of the Drapers' Guild",
+   "where": [
+    "Rijksmuseum / Rijksmuseum / Rijksmuseum / Rijksmuseum Amsterdam / Rijksmuseum",
+    "Amsterdam Museum / Amsterdam Museum / musée d'Amsterdam / Amsterdams Historisch Museum / Museo de Ámsterdam",
+    "Staalhof / Staalhof / Staalhof / Staalhof / Staalhof",
+    "palais royal d'Amsterdam / Palacio Real de Ámsterdam / Royal Palace of Amsterdam / Palazzo Reale / Paleis op de Dam",
+    "Trippenhuis / Trippenhuis / Trippenhuis / Trippenhuis / Trippenhuis",
+    "Eregalerij Rijksmuseum / Gallery of Honour"
+   ],
+   "url": "./assets/images/highlights/rijksmuseum/los-sindicos.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_-_De_Staalmeesters-_het_college_van_staalmeesters_%28waardijns%29_van_het_Amsterdamse_lakenbereidersgilde_-_Google_Art_Project.jpg",
+   "artist": "Rembrandt",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "modifications": "Resized and converted to WebP"
+  },
+  "eg/el-cairo/gran-museo-egipcio/mascara-de-tutankamon": {
+   "wikidata": "Q9048095",
+   "label": "mask of Tutankhamun",
+   "where": [
+    "musée égyptien du Caire / Museo Egipcio de El Cairo / Museo di antichità egiziane / Egyptian Museum / Egyptisch museum"
+   ],
+   "url": "./assets/images/highlights/gran-museo-egipcio/mascara-de-tutankamon.webp",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFunerary_mask_of_Tutankhamun_-_2015.jpg",
+   "artist": "Wael Mostafa",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "modifications": "Resized and converted to WebP"
+  }
+ },
+ "missing": [
+  {
+   "work": "fr/paris/museo-del-louvre/venus-de-milo",
+   "why": "ValueError: license not free enough: CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en "
+  },
+  {
+   "work": "fr/paris/museo-del-louvre/victoria-de-samotracia",
+   "why": "ValueError: license not free enough: CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en "
+  },
+  {
+   "work": "fr/paris/museo-del-louvre/escriba-sentado",
+   "why": "ValueError: license not free enough: CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en "
+  },
+  {
+   "work": "fr/paris/museo-del-louvre/codigo-de-hammurabi",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "fr/paris/museo-del-louvre/esclavo-moribundo",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "gb/londres/museo-britanico/esculturas-del-partenon",
+   "why": "ValueError: no author"
+  },
+  {
+   "work": "gb/londres/museo-britanico/juego-real-de-ur",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "gb/londres/museo-britanico/joven-memnon",
+   "why": "ValueError: no author"
+  },
+  {
+   "work": "gb/londres/national-gallery/virgen-de-las-rocas",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "gb/londres/national-gallery/girasoles",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "gb/londres/national-gallery/los-embajadores",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "it/florencia/galeria-uffizi/anunciacion-leonardo",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "it/florencia/galeria-uffizi/medusa-caravaggio",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "it/florencia/galeria-uffizi/baco-caravaggio",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "it/florencia/galeria-uffizi/duques-de-urbino",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "it/florencia/galeria-uffizi/adoracion-de-los-magos",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "nl/amsterdam/rijksmuseum/la-lechera",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "nl/amsterdam/rijksmuseum/mujer-leyendo-una-carta",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "nl/amsterdam/rijksmuseum/el-cisne-amenazado",
+   "why": "ValueError: license not free enough: CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en "
+  },
+  {
+   "work": "nl/amsterdam/rijksmuseum/autorretrato-van-gogh",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "nl/amsterdam/rijksmuseum/batalla-de-waterloo",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "eg/el-cairo/gran-museo-egipcio/trono-de-tutankamon",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "eg/el-cairo/gran-museo-egipcio/coloso-de-ramses-ii",
+   "why": "no Wikidata item with an image in this museum"
+  },
+  {
+   "work": "eg/el-cairo/gran-museo-egipcio/barca-de-keops",
+   "why": "no Wikidata item with an image in this museum"
+  }
+ ]
+}
