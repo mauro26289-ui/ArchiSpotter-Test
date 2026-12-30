@@ -42,6 +42,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "el-capricho",
+   "names": {
+    "es": "Parque de El Capricho",
+    "en": "El Capricho park",
+    "it": "Parco di El Capricho"
+   },
+   "text": {
+    "es": "El jardín romántico que la duquesa de Osuna se hizo construir a fines del siglo XVIII, con un palacete, un templete, una ermita y un estanque. Durante la Guerra Civil escondió un búnker bajo tierra. Abre solo los fines de semana y feriados.",
+    "en": "The romantic garden that the Duchess of Osuna had built in the late eighteenth century, with a small palace, a temple, a hermitage and a pond. During the Civil War it hid an underground bunker. It opens only at weekends and on public holidays.",
+    "it": "Il giardino romantico che la duchessa di Osuna si fece costruire alla fine del Settecento, con una palazzina, un tempietto, un eremo e uno stagno. Durante la Guerra civile nascose un bunker sotterraneo. Apre solo nei fine settimana e nei festivi."
+   },
+   "coordinates": [
+    40.4547,
+    -3.5994
+   ],
+   "source": "https://en.wikipedia.org/wiki/El_Capricho_(park)"
+  },
+  {
+   "id": "anden-0-chamberi",
+   "names": {
+    "es": "Andén 0, la estación fantasma de Chamberí",
+    "en": "Andén 0, the Chamberí ghost station",
+    "it": "Andén 0, la stazione fantasma di Chamberí"
+   },
+   "text": {
+    "es": "Una estación de metro de 1919 que cerró en 1966 porque los trenes nuevos, más largos, ya no cabían en su andén. Quedó tal cual, con sus azulejos y carteles publicitarios de la época, y hoy se visita como museo.",
+    "en": "A metro station from 1919 that closed in 1966 because the new, longer trains no longer fitted its platform. It was left just as it was, with its tiles and period advertising posters, and today it is visited as a museum.",
+    "it": "Una stazione della metro del 1919 chiusa nel 1966 perché i treni nuovi, più lunghi, non entravano più nella banchina. È rimasta com'era, con le piastrelle e i manifesti pubblicitari dell'epoca, e oggi si visita come museo."
+   },
+   "coordinates": [
+    40.4325,
+    -3.7012
+   ],
+   "source": "https://en.wikipedia.org/wiki/Chamberí_(Madrid_Metro)"
+  },
+  {
+   "id": "museo-cerralbo",
+   "names": {
+    "es": "Museo Cerralbo",
+    "en": "Cerralbo Museum",
+    "it": "Museo Cerralbo"
+   },
+   "text": {
+    "es": "El palacio del marqués de Cerralbo, coleccionista y arqueólogo, conservado como era a fines del siglo XIX: salones de baile con espejos, armaduras, pinturas y miles de objetos en su lugar original. Una casa noble madrileña, intacta.",
+    "en": "The palace of the Marquis of Cerralbo, a collector and archaeologist, kept as it was at the end of the nineteenth century: mirrored ballrooms, armour, paintings and thousands of objects in their original places. A noble Madrid house, intact.",
+    "it": "Il palazzo del marchese di Cerralbo, collezionista e archeologo, conservato com'era alla fine dell'Ottocento: saloni da ballo con specchi, armature, dipinti e migliaia di oggetti al loro posto originale. Una casa nobile madrilena, intatta."
+   },
+   "coordinates": [
+    40.4239,
+    -3.7146
+   ],
+   "source": "https://en.wikipedia.org/wiki/Museo_Cerralbo"
+  }
+ ],
  "food": [
   [
    "Cocido madrileño",

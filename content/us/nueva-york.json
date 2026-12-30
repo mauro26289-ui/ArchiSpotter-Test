@@ -29,6 +29,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "whispering-gallery",
+   "names": {
+    "es": "La galería de los susurros",
+    "en": "The Whispering Gallery",
+    "it": "La galleria dei sussurri"
+   },
+   "text": {
+    "es": "Bajo las bóvedas de azulejos frente al Oyster Bar de la estación Grand Central, dos personas se paran en esquinas opuestas, de cara a la pared. Si una susurra, la otra la oye perfectamente, como si estuviera al lado.",
+    "en": "Under the tiled vaults outside the Oyster Bar in Grand Central Terminal, two people stand in opposite corners, facing the wall. If one whispers, the other hears perfectly, as if standing next to them.",
+    "it": "Sotto le volte piastrellate davanti all'Oyster Bar della stazione Grand Central, due persone si mettono negli angoli opposti, rivolte al muro. Se una sussurra, l'altra sente perfettamente, come se fosse accanto."
+   },
+   "coordinates": [
+    40.7524,
+    -73.9772
+   ],
+   "source": "https://en.wikipedia.org/wiki/Grand_Central_Terminal"
+  },
+  {
+   "id": "greenacre-park",
+   "names": {
+    "es": "Greenacre Park",
+    "en": "Greenacre Park",
+    "it": "Greenacre Park"
+   },
+   "text": {
+    "es": "Un parque de bolsillo entre dos edificios de Midtown, abierto en 1971, con una cascada de unos ocho metros que tapa el ruido de la ciudad. Sillas, sombra de árboles y un café: el mejor descanso de Manhattan.",
+    "en": "A pocket park between two buildings in Midtown, opened in 1971, with a waterfall about eight metres high that drowns out the noise of the city. Chairs, the shade of trees and a café: the best rest in Manhattan.",
+    "it": "Un parco tascabile tra due palazzi di Midtown, aperto nel 1971, con una cascata di circa otto metri che copre il rumore della città. Sedie, ombra degli alberi e un caffè: la pausa migliore di Manhattan."
+   },
+   "coordinates": [
+    40.7564,
+    -73.969
+   ],
+   "source": "https://en.wikipedia.org/wiki/Greenacre_Park"
+  },
+  {
+   "id": "roosevelt-island-tram",
+   "names": {
+    "es": "Teleférico de Roosevelt Island",
+    "en": "Roosevelt Island Tramway",
+    "it": "Funivia di Roosevelt Island"
+   },
+   "text": {
+    "es": "Un teleférico que cruza el East River desde 1976, colgado junto al puente de Queensboro, por el precio de un boleto de metro. A mitad de camino, el skyline de Manhattan queda a la altura de los ojos.",
+    "en": "An aerial tram that has crossed the East River since 1976, hanging beside the Queensboro Bridge, for the price of a subway ride. Halfway across, the Manhattan skyline is at eye level.",
+    "it": "Una funivia che attraversa l'East River dal 1976, sospesa accanto al ponte di Queensboro, al prezzo di un biglietto della metro. A metà strada, lo skyline di Manhattan è all'altezza degli occhi."
+   },
+   "coordinates": [
+    40.7612,
+    -73.9641
+   ],
+   "source": "https://en.wikipedia.org/wiki/Roosevelt_Island_Tramway"
+  }
+ ],
  "guideBy": "manual",
  "food": [
   [

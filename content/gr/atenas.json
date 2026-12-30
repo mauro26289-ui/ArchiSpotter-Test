@@ -37,6 +37,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "anafiotika",
+   "names": {
+    "es": "Anafiotika",
+    "en": "Anafiotika",
+    "it": "Anafiotika"
+   },
+   "text": {
+    "es": "Un pueblito de las Cícladas pegado a la ladera de la Acrópolis: casas blancas, buganvillas y pasajes de un metro de ancho. Lo levantaron en el siglo XIX albañiles de la isla de Anafi que llegaron a construir la Atenas moderna.",
+    "en": "A Cycladic village clinging to the slope of the Acropolis: white houses, bougainvillea and passages a metre wide. It was built in the nineteenth century by builders from the island of Anafi who came to build modern Athens.",
+    "it": "Un villaggio delle Cicladi aggrappato al pendio dell'Acropoli: case bianche, buganvillee e passaggi larghi un metro. Lo costruirono nell'Ottocento muratori dell'isola di Anafi arrivati per costruire l'Atene moderna."
+   },
+   "coordinates": [
+    37.9727,
+    23.7297
+   ],
+   "source": "https://en.wikipedia.org/wiki/Anafiotika"
+  },
+  {
+   "id": "kerameikos",
+   "names": {
+    "es": "Cerámico",
+    "en": "Kerameikos",
+    "it": "Ceramico"
+   },
+   "text": {
+    "es": "El gran cementerio de la Atenas antigua, junto al barrio de los alfareros que le dio nombre. Entre tortugas, olivos y estelas funerarias, aquí empezaba la procesión de las Panateneas y Pericles pronunció su famoso discurso fúnebre.",
+    "en": "The great cemetery of ancient Athens, next to the potters' quarter that gave it its name. Among tortoises, olive trees and grave stelae, this is where the Panathenaic procession began and where Pericles gave his famous funeral oration.",
+    "it": "Il grande cimitero dell'Atene antica, accanto al quartiere dei vasai che gli diede il nome. Tra tartarughe, ulivi e stele funerarie, qui cominciava la processione delle Panatenee e Pericle pronunciò il suo celebre discorso funebre."
+   },
+   "coordinates": [
+    37.9781,
+    23.7186
+   ],
+   "source": "https://en.wikipedia.org/wiki/Kerameikos"
+  },
+  {
+   "id": "filopapo",
+   "names": {
+    "es": "Colina de Filopapo",
+    "en": "Philopappos Hill",
+    "it": "Collina di Filopappo"
+   },
+   "text": {
+    "es": "Frente a la Acrópolis, un monte de pinos y senderos de piedra coronado por el monumento funerario de Filopapo, un príncipe de Comagene, del siglo II. Al atardecer es el mejor lugar para ver el Partenón.",
+    "en": "Facing the Acropolis, a hill of pines and stone paths crowned by the funerary monument of Philopappos, a prince of Commagene, from the second century. At sunset it is the best place to see the Parthenon.",
+    "it": "Di fronte all'Acropoli, un colle di pini e sentieri di pietra coronato dal monumento funebre di Filopappo, principe di Commagene, del II secolo. Al tramonto è il posto migliore per vedere il Partenone."
+   },
+   "coordinates": [
+    37.968,
+    23.7218
+   ],
+   "source": "https://en.wikipedia.org/wiki/Philopappos_Monument"
+  }
+ ],
  "food": [
   [
    "Souvlaki",

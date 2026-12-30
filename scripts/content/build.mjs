@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {read} from './store.mjs';
 
-export const CITY_FIELDS = ['guide'];                    // moved to the details file
+export const CITY_FIELDS = ['guide', 'secrets'];                    // moved to the details file
 export const MONUMENT_FIELDS = ['editorial', 'practical', 'highlights'];
 
 export function version(text) {

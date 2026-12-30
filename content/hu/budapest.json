@@ -36,6 +36,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "gul-baba",
+   "names": {
+    "es": "Tumba de Gül Baba",
+    "en": "Tomb of Gül Baba",
+    "it": "Tomba di Gül Baba"
+   },
+   "text": {
+    "es": "El pequeño mausoleo octogonal de un derviche otomano del siglo XVI, en lo alto de una calle empedrada de Buda, con un jardín de rosas. Es uno de los lugares de peregrinación islámica más al norte de Europa.",
+    "en": "The small octagonal mausoleum of a sixteenth-century Ottoman dervish, at the top of a cobbled street in Buda, with a rose garden. It is one of the northernmost places of Islamic pilgrimage in Europe.",
+    "it": "Il piccolo mausoleo ottagonale di un derviscio ottomano del Cinquecento, in cima a una strada acciottolata di Buda, con un giardino di rose. È uno dei luoghi di pellegrinaggio islamico più a nord d'Europa."
+   },
+   "coordinates": [
+    47.515,
+    19.0349
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tomb_of_Gül_Baba"
+  },
+  {
+   "id": "hospital-en-la-roca",
+   "names": {
+    "es": "Hospital en la Roca",
+    "en": "Hospital in the Rock",
+    "it": "Ospedale nella roccia"
+   },
+   "text": {
+    "es": "Bajo el castillo de Buda, en las cuevas naturales de la colina, funcionó un hospital secreto durante la Segunda Guerra Mundial y la revolución de 1956, y más tarde un búnker nuclear. Se recorre con visita guiada.",
+    "en": "Under Buda Castle, in the hill's natural caves, a secret hospital worked during the Second World War and the 1956 revolution, and later a nuclear bunker. It is seen on a guided tour.",
+    "it": "Sotto il castello di Buda, nelle grotte naturali della collina, funzionò un ospedale segreto durante la Seconda guerra mondiale e la rivoluzione del 1956, e più tardi un bunker nucleare. Si visita con una guida."
+   },
+   "coordinates": [
+    47.5014,
+    19.0333
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hospital_in_the_Rock"
+  },
+  {
+   "id": "szimpla-kert",
+   "names": {
+    "es": "Szimpla Kert",
+    "en": "Szimpla Kert",
+    "it": "Szimpla Kert"
+   },
+   "text": {
+    "es": "El primero de los famosos ruin bars de Budapest: un edificio abandonado del barrio judío convertido en bar, lleno de muebles viejos, bicicletas colgadas y un auto partido al medio. Los domingos por la mañana hay mercado de productores.",
+    "en": "The first of Budapest's famous ruin bars: an abandoned building in the Jewish Quarter turned into a bar, full of old furniture, hanging bicycles and a car cut in half. On Sunday mornings there is a farmers' market.",
+    "it": "Il primo dei famosi ruin bar di Budapest: un edificio abbandonato del quartiere ebraico trasformato in bar, pieno di mobili vecchi, biciclette appese e un'auto tagliata a metà. La domenica mattina c'è il mercato dei produttori."
+   },
+   "coordinates": [
+    47.497,
+    19.0633
+   ],
+   "source": "https://en.wikipedia.org/wiki/Szimpla_Kert"
+  }
+ ],
  "foodCatalog": {
   "groups": [
    [

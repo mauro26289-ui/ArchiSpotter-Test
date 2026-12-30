@@ -36,6 +36,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "jardin-vrtba",
+   "names": {
+    "es": "Jardín Vrtba",
+    "en": "Vrtba Garden",
+    "it": "Giardino Vrtba"
+   },
+   "text": {
+    "es": "Un jardín barroco en terrazas de la década de 1720, escondido detrás de una puerta de Malá Strana. Escaleras, estatuas y balaustradas suben por la ladera hasta un mirador sobre los tejados rojos y el castillo.",
+    "en": "A terraced Baroque garden from the 1720s, hidden behind a door in Malá Strana. Steps, statues and balustrades climb the slope up to a viewpoint over the red roofs and the castle.",
+    "it": "Un giardino barocco a terrazze degli anni Venti del Settecento, nascosto dietro una porta di Malá Strana. Scalinate, statue e balaustre salgono sul pendio fino a un belvedere sui tetti rossi e sul castello."
+   },
+   "coordinates": [
+    50.0866,
+    14.4036
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vrtba_Garden"
+  },
+  {
+   "id": "farola-cubista",
+   "names": {
+    "es": "La farola cubista",
+    "en": "The Cubist lamp post",
+    "it": "Il lampione cubista"
+   },
+   "text": {
+    "es": "En un rincón de la plaza Jungmann hay una farola de 1913 hecha de prismas de piedra: es la única farola cubista del mundo. Praga fue la única ciudad donde el cubismo pasó de los cuadros a la arquitectura.",
+    "en": "In a corner of Jungmann Square stands a lamp post from 1913 made of stone prisms: it is the only Cubist lamp post in the world. Prague was the only city where Cubism moved from paintings into architecture.",
+    "it": "In un angolo di piazza Jungmann c'è un lampione del 1913 fatto di prismi di pietra: è l'unico lampione cubista al mondo. Praga fu l'unica città in cui il cubismo passò dai quadri all'architettura."
+   },
+   "coordinates": [
+    50.0832,
+    14.4234
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cubist_lamppost"
+  },
+  {
+   "id": "jardin-franciscano",
+   "names": {
+    "es": "Jardín Franciscano",
+    "en": "Franciscan Garden",
+    "it": "Giardino francescano"
+   },
+   "text": {
+    "es": "A un paso de la plaza de Wenceslao, cruzando un pasaje, aparece el antiguo huerto de un convento franciscano, con rosales, bancos y la iglesia gótica de Nuestra Señora de las Nieves. Un respiro en pleno centro.",
+    "en": "A step from Wenceslas Square, through a passage, the old garden of a Franciscan convent appears, with rose beds, benches and the Gothic church of Our Lady of the Snows. A breather right in the centre.",
+    "it": "A due passi da piazza San Venceslao, attraverso un passaggio, appare il vecchio orto di un convento francescano, con roseti, panchine e la chiesa gotica di Nostra Signora della Neve. Una pausa in pieno centro."
+   },
+   "coordinates": [
+    50.083,
+    14.4237
+   ],
+   "source": "https://en.wikipedia.org/wiki/Franciscan_Garden"
+  }
+ ],
  "foodCatalog": {
   "groups": [
    [

@@ -29,6 +29,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "gotokuji",
+   "names": {
+    "es": "Templo Gōtoku-ji",
+    "en": "Gōtoku-ji",
+    "it": "Tempio Gōtoku-ji"
+   },
+   "text": {
+    "es": "Un templo zen de barrio, en Setagaya, que dice ser el origen del maneki-neko, el gato que saluda con la pata. Miles de gatitos blancos de cerámica, dejados por los visitantes, llenan los estantes de un rincón del jardín.",
+    "en": "A neighbourhood Zen temple in Setagaya that claims to be the birthplace of the maneki-neko, the beckoning cat. Thousands of little white ceramic cats, left by visitors, fill the shelves in a corner of the garden.",
+    "it": "Un tempio zen di quartiere, a Setagaya, che si dice sia l'origine del maneki-neko, il gatto che saluta con la zampa. Migliaia di gattini bianchi di ceramica, lasciati dai visitatori, riempiono gli scaffali in un angolo del giardino."
+   },
+   "coordinates": [
+    35.6489,
+    139.6474
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gōtoku-ji"
+  },
+  {
+   "id": "yanaka",
+   "names": {
+    "es": "Yanaka",
+    "en": "Yanaka",
+    "it": "Yanaka"
+   },
+   "text": {
+    "es": "Uno de los pocos barrios de Tokio que se salvó del terremoto de 1923 y de los bombardeos de la guerra. Templos, casas de madera, un cementerio arbolado y la calle comercial Yanaka Ginza, famosa por sus gatos.",
+    "en": "One of the few districts of Tokyo spared by the 1923 earthquake and the wartime bombing. Temples, wooden houses, a tree-lined cemetery and the Yanaka Ginza shopping street, famous for its cats.",
+    "it": "Uno dei pochi quartieri di Tokyo scampati al terremoto del 1923 e ai bombardamenti della guerra. Templi, case di legno, un cimitero alberato e la via commerciale Yanaka Ginza, famosa per i suoi gatti."
+   },
+   "coordinates": [
+    35.7277,
+    139.766
+   ],
+   "source": "https://en.wikipedia.org/wiki/Yanaka,_Tokyo"
+  },
+  {
+   "id": "todoroki",
+   "names": {
+    "es": "Valle de Todoroki",
+    "en": "Todoroki Valley",
+    "it": "Valle di Todoroki"
+   },
+   "text": {
+    "es": "Un barranco verde de un kilómetro en pleno Setagaya: bajas unas escaleras desde la calle y el ruido desaparece. Un sendero junto al arroyo pasa entre árboles, un pequeño templo y una cascada.",
+    "en": "A green ravine a kilometre long in the middle of Setagaya: you go down some steps from the street and the noise disappears. A path along the stream runs among trees, a small temple and a waterfall.",
+    "it": "Un burrone verde lungo un chilometro in piena Setagaya: scendi qualche gradino dalla strada e il rumore sparisce. Un sentiero lungo il ruscello passa tra alberi, un piccolo tempio e una cascata."
+   },
+   "coordinates": [
+    35.607,
+    139.6487
+   ],
+   "source": "https://en.wikipedia.org/wiki/Todoroki_Valley"
+  }
+ ],
  "guideBy": "manual",
  "food": [
   [

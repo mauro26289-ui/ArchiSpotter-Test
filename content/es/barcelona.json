@@ -42,6 +42,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "bunkers-carmel",
+   "names": {
+    "es": "Búnkeres del Carmel",
+    "en": "Bunkers del Carmel",
+    "it": "Bunker del Carmel"
+   },
+   "text": {
+    "es": "En la cima del Turó de la Rovira quedan las bases de una batería antiaérea de la Guerra Civil. Hoy es el mirador más amplio de Barcelona: la ciudad entera, del mar a la sierra, en trescientos sesenta grados.",
+    "en": "At the top of the Turó de la Rovira lie the bases of a Civil War anti-aircraft battery. Today it is Barcelona's widest viewpoint: the whole city, from the sea to the hills, in three hundred and sixty degrees.",
+    "it": "In cima al Turó de la Rovira restano le basi di una batteria antiaerea della Guerra civile. Oggi è il belvedere più ampio di Barcellona: tutta la città, dal mare alle colline, a trecentosessanta gradi."
+   },
+   "coordinates": [
+    41.4192,
+    2.1617
+   ],
+   "source": "https://en.wikipedia.org/wiki/Turó_de_la_Rovira"
+  },
+  {
+   "id": "sant-felip-neri",
+   "names": {
+    "es": "Plaza de Sant Felip Neri",
+    "en": "Plaça de Sant Felip Neri",
+    "it": "Plaça de Sant Felip Neri"
+   },
+   "text": {
+    "es": "Una placita silenciosa del Barrio Gótico con una fuente y una iglesia barroca. Las marcas en la fachada son de la metralla de un bombardeo de 1938, que mató a decenas de personas, muchas de ellas niños, que se refugiaban allí.",
+    "en": "A quiet little square in the Gothic Quarter with a fountain and a Baroque church. The marks on the façade come from the shrapnel of a 1938 bombing, which killed dozens of people sheltering there, many of them children.",
+    "it": "Una piazzetta silenziosa del Barrio Gotico con una fontana e una chiesa barocca. I segni sulla facciata sono le schegge di un bombardamento del 1938, che uccise decine di persone rifugiate lì, molte delle quali bambini."
+   },
+   "coordinates": [
+    41.3833,
+    2.1747
+   ],
+   "source": "https://en.wikipedia.org/wiki/Plaça_de_Sant_Felip_Neri"
+  },
+  {
+   "id": "laberint-horta",
+   "names": {
+    "es": "Laberinto de Horta",
+    "en": "Labyrinth Park of Horta",
+    "it": "Labirinto di Horta"
+   },
+   "text": {
+    "es": "El jardín más antiguo que se conserva en Barcelona, de fines del siglo XVIII: terrazas neoclásicas, templetes y, en el centro, un laberinto de cipreses recortados. Hay que encontrar la estatua de Eros escondida en el medio.",
+    "en": "The oldest surviving garden in Barcelona, from the late eighteenth century: neoclassical terraces, small temples and, at its heart, a maze of clipped cypresses. You have to find the statue of Eros hidden in the middle.",
+    "it": "Il giardino più antico conservato a Barcellona, della fine del Settecento: terrazze neoclassiche, tempietti e, al centro, un labirinto di cipressi potati. Bisogna trovare la statua di Eros nascosta nel mezzo."
+   },
+   "coordinates": [
+    41.4398,
+    2.1465
+   ],
+   "source": "https://en.wikipedia.org/wiki/Parc_del_Laberint_d'Horta"
+  }
+ ],
  "food": [
   [
    "Pa amb tomàquet",

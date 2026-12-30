@@ -37,6 +37,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "ventanitas-del-vino",
+   "names": {
+    "es": "Ventanitas del vino",
+    "en": "Wine windows",
+    "it": "Buchette del vino"
+   },
+   "text": {
+    "es": "Pequeñas ventanas con forma de arco en las fachadas de los palacios, por donde las familias nobles vendían el vino de sus fincas sin abrir la puerta. Se usaron en la peste de 1630 para evitar contagios, y algunas volvieron a abrir en 2020. Busca una en el Palacio Antinori.",
+    "en": "Small arched windows in the fronts of palaces, through which noble families sold the wine from their estates without opening the door. They were used during the plague of 1630 to avoid contagion, and some reopened in 2020. Look for one at Palazzo Antinori.",
+    "it": "Piccole finestre ad arco nelle facciate dei palazzi, da cui le famiglie nobili vendevano il vino delle loro tenute senza aprire la porta. Furono usate durante la peste del 1630 per evitare il contagio, e alcune hanno riaperto nel 2020. Cercane una a Palazzo Antinori."
+   },
+   "coordinates": [
+    43.7724,
+    11.2516
+   ],
+   "source": "https://buchettedelvino.org/"
+  },
+  {
+   "id": "giardino-delle-rose",
+   "names": {
+    "es": "Jardín de las Rosas",
+    "en": "Rose Garden",
+    "it": "Giardino delle Rose"
+   },
+   "text": {
+    "es": "Un jardín gratuito en la ladera que sube a la Piazzale Michelangelo, con cientos de variedades de rosas, esculturas de Jean-Michel Folon y una vista de la ciudad sin multitudes. Florece sobre todo en mayo.",
+    "en": "A free garden on the slope that climbs to Piazzale Michelangelo, with hundreds of varieties of roses, sculptures by Jean-Michel Folon and a view of the city without the crowds. It blooms above all in May.",
+    "it": "Un giardino gratuito sul pendio che sale a piazzale Michelangelo, con centinaia di varietà di rose, sculture di Jean-Michel Folon e una vista sulla città senza folla. Fiorisce soprattutto a maggio."
+   },
+   "coordinates": [
+    43.7637,
+    11.261
+   ],
+   "source": "https://en.wikipedia.org/wiki/Giardino_delle_Rose"
+  },
+  {
+   "id": "farmacia-santa-maria-novella",
+   "names": {
+    "es": "Farmacia de Santa María Novella",
+    "en": "Santa Maria Novella Pharmacy",
+    "it": "Officina Profumo-Farmaceutica di Santa Maria Novella"
+   },
+   "text": {
+    "es": "Los frailes dominicos empezaron a preparar remedios con hierbas de su huerto y en 1612 abrieron la farmacia al público: es una de las más antiguas del mundo. Entra aunque no compres nada, por sus salas con frescos y vitrinas de madera.",
+    "en": "The Dominican friars began making remedies from the herbs in their garden, and in 1612 they opened the pharmacy to the public: it is one of the oldest in the world. Go in even if you buy nothing, for its frescoed rooms and wooden cabinets.",
+    "it": "I frati domenicani cominciarono a preparare rimedi con le erbe del loro orto e nel 1612 aprirono la farmacia al pubblico: è una delle più antiche al mondo. Entra anche se non compri nulla, per le sale affrescate e le vetrine di legno."
+   },
+   "coordinates": [
+    43.7739,
+    11.2493
+   ],
+   "source": "https://en.wikipedia.org/wiki/Officina_Profumo-Farmaceutica_di_Santa_Maria_Novella"
+  }
+ ],
  "food": [
   [
    "Bistecca alla fiorentina",

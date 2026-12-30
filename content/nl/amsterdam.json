@@ -29,6 +29,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "begijnhof",
+   "names": {
+    "es": "Begijnhof",
+    "en": "Begijnhof",
+    "it": "Begijnhof"
+   },
+   "text": {
+    "es": "Detrás de una puerta discreta junto a la plaza Spui se abre un patio silencioso, rodeado de casas donde vivían las beguinas, mujeres que hacían vida religiosa sin ser monjas. Allí está Het Houten Huis, una de las dos casas de madera medievales que quedan en la ciudad.",
+    "en": "Behind a discreet door by the Spui square opens a quiet courtyard, surrounded by the houses where the Beguines lived, women who led a religious life without being nuns. There stands Het Houten Huis, one of the two medieval wooden houses left in the city.",
+    "it": "Dietro una porta discreta accanto alla piazza Spui si apre un cortile silenzioso, circondato dalle case dove vivevano le beghine, donne che facevano vita religiosa senza essere suore. Lì c'è Het Houten Huis, una delle due case di legno medievali rimaste in città."
+   },
+   "coordinates": [
+    52.3693,
+    4.8901
+   ],
+   "source": "https://en.wikipedia.org/wiki/Begijnhof,_Amsterdam"
+  },
+  {
+   "id": "ons-lieve-heer-op-solder",
+   "names": {
+    "es": "Nuestro Señor en el Ático",
+    "en": "Our Lord in the Attic",
+    "it": "Nostro Signore in soffitta"
+   },
+   "text": {
+    "es": "Cuando el culto católico estaba prohibido en público, un comerciante escondió una iglesia entera en el desván de su casa del canal, en el siglo XVII. Tiene altar, órgano y galerías para unas ciento cincuenta personas.",
+    "en": "When Catholic worship was banned in public, a merchant hid a whole church in the attic of his canal house, in the seventeenth century. It has an altar, an organ and galleries for about a hundred and fifty people.",
+    "it": "Quando il culto cattolico era vietato in pubblico, un mercante nascose un'intera chiesa nella soffitta della sua casa sul canale, nel Seicento. Ha altare, organo e gallerie per circa centocinquanta persone."
+   },
+   "coordinates": [
+    52.3749,
+    4.9
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ons'_Lieve_Heer_op_Solder"
+  },
+  {
+   "id": "het-schip",
+   "names": {
+    "es": "Het Schip",
+    "en": "Het Schip",
+    "it": "Het Schip"
+   },
+   "text": {
+    "es": "Un edificio de viviendas obreras con forma de barco, terminado en 1921 por Michel de Klerk: la obra maestra de la Escuela de Ámsterdam. Ladrillo en curvas, una torre sin función y hasta una oficina de correos de la época que se visita.",
+    "en": "A ship-shaped block of workers' housing, finished in 1921 by Michel de Klerk: the masterpiece of the Amsterdam School. Curving brick, a tower with no purpose and even a post office of the time that you can visit.",
+    "it": "Un caseggiato di case operaie a forma di nave, terminato nel 1921 da Michel de Klerk: il capolavoro della Scuola di Amsterdam. Mattoni curvi, una torre senza funzione e perfino un ufficio postale d'epoca che si può visitare."
+   },
+   "coordinates": [
+    52.3906,
+    4.8749
+   ],
+   "source": "https://en.wikipedia.org/wiki/Het_Schip"
+  }
+ ],
  "guideBy": "manual",
  "food": [
   [

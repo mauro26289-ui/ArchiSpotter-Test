@@ -29,6 +29,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "strudlhofstiege",
+   "names": {
+    "es": "Strudlhofstiege",
+    "en": "Strudlhofstiege",
+    "it": "Strudlhofstiege"
+   },
+   "text": {
+    "es": "Una escalinata art nouveau de 1910, con rampas curvas, farolas y una fuente, que une dos calles a distinta altura en el barrio de Alsergrund. Le dio título a una novela de Heimito von Doderer.",
+    "en": "An Art Nouveau stairway from 1910, with curving flights, lamps and a fountain, that links two streets at different heights in the Alsergrund district. It gave its title to a novel by Heimito von Doderer.",
+    "it": "Una scalinata liberty del 1910, con rampe curve, lampioni e una fontana, che collega due strade a quote diverse nel quartiere di Alsergrund. Dà il titolo a un romanzo di Heimito von Doderer."
+   },
+   "coordinates": [
+    48.2235,
+    16.3576
+   ],
+   "source": "https://en.wikipedia.org/wiki/Strudlhofstiege"
+  },
+  {
+   "id": "zentralfriedhof",
+   "names": {
+    "es": "Cementerio Central",
+    "en": "Vienna Central Cemetery",
+    "it": "Cimitero centrale"
+   },
+   "text": {
+    "es": "Uno de los cementerios más grandes de Europa, abierto en 1874, con avenidas, ardillas y tumbas de arte. En el sector de los músicos descansan Beethoven, Schubert, Brahms y Johann Strauss hijo, con un monumento a Mozart.",
+    "en": "One of the largest cemeteries in Europe, opened in 1874, with avenues, squirrels and artful tombs. In the musicians' section lie Beethoven, Schubert, Brahms and Johann Strauss II, with a monument to Mozart.",
+    "it": "Uno dei cimiteri più grandi d'Europa, aperto nel 1874, con viali, scoiattoli e tombe d'arte. Nella sezione dei musicisti riposano Beethoven, Schubert, Brahms e Johann Strauss figlio, con un monumento a Mozart."
+   },
+   "coordinates": [
+    48.152,
+    16.44
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vienna_Central_Cemetery"
+  },
+  {
+   "id": "steinhof",
+   "names": {
+    "es": "Iglesia de Steinhof",
+    "en": "Steinhof Church",
+    "it": "Chiesa di Steinhof"
+   },
+   "text": {
+    "es": "La iglesia que Otto Wagner terminó en 1907 para un hospital psiquiátrico, en lo alto de una colina: una cúpula dorada, mosaicos y vitrales de Koloman Moser. Hasta los bancos y el suelo inclinado se pensaron para los pacientes.",
+    "en": "The church Otto Wagner finished in 1907 for a psychiatric hospital, on top of a hill: a golden dome, mosaics and stained glass by Koloman Moser. Even the pews and the sloping floor were designed with the patients in mind.",
+    "it": "La chiesa che Otto Wagner terminò nel 1907 per un ospedale psichiatrico, in cima a una collina: una cupola dorata, mosaici e vetrate di Koloman Moser. Perfino i banchi e il pavimento inclinato furono pensati per i pazienti."
+   },
+   "coordinates": [
+    48.2104,
+    16.2771
+   ],
+   "source": "https://en.wikipedia.org/wiki/Kirche_am_Steinhof"
+  }
+ ],
  "guideBy": "manual",
  "foodCatalog": {
   "groups": [
