@@ -746,5 +746,12 @@
   "unit": " M",
   "digits": 2,
   "allAccommodation": true
+ },
+ "cover": {
+  "url": "./assets/images/cities/zurich.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_view_Quaibr%C3%BCcke_20200702.jpg",
+  "artist": "Daniel Kraft",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  }
 }

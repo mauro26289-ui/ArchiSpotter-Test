@@ -702,5 +702,12 @@
    344
   ],
   "https://traveldeals.com/prices/cape-town"
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/ciudad-del-cabo.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Stolov%C3%A1_hora_ze_Signal_Hill%2C_Kapsk%C3%A9_m%C4%9Bsto_-_Table_Mountain_from_Signal_Hill_-_panoramio.jpg",
+  "artist": "Pavel Špindler",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ }
 }
