@@ -1,0 +1,268 @@
+{
+ "museums": [
+  {
+   "key": "fr/paris/museo-del-louvre",
+   "match": [
+    "Louvre"
+   ],
+   "works": [
+    {
+     "id": "gioconda",
+     "query": "Mona Lisa"
+    },
+    {
+     "id": "venus-de-milo",
+     "query": "Venus de Milo"
+    },
+    {
+     "id": "victoria-de-samotracia",
+     "query": "Winged Victory of Samothrace"
+    },
+    {
+     "id": "libertad-guiando-al-pueblo",
+     "query": "Liberty Leading the People"
+    },
+    {
+     "id": "balsa-de-la-medusa",
+     "query": "The Raft of the Medusa"
+    },
+    {
+     "id": "coronacion-de-napoleon",
+     "query": "The Coronation of Napoleon"
+    },
+    {
+     "id": "escriba-sentado",
+     "query": "The Seated Scribe"
+    },
+    {
+     "id": "codigo-de-hammurabi",
+     "query": "Code of Hammurabi"
+    },
+    {
+     "id": "bodas-de-cana",
+     "query": "The Wedding at Cana"
+    },
+    {
+     "id": "esclavo-moribundo",
+     "query": "Dying Slave Michelangelo"
+    }
+   ]
+  },
+  {
+   "key": "gb/londres/museo-britanico",
+   "match": [
+    "British Museum"
+   ],
+   "works": [
+    {
+     "id": "piedra-de-rosetta",
+     "query": "Rosetta Stone"
+    },
+    {
+     "id": "esculturas-del-partenon",
+     "query": "Elgin Marbles"
+    },
+    {
+     "id": "ajedrez-de-lewis",
+     "query": "Lewis chessmen"
+    },
+    {
+     "id": "casco-de-sutton-hoo",
+     "query": "Sutton Hoo helmet"
+    },
+    {
+     "id": "hoa-hakananaia",
+     "query": "Hoa Hakananai'a"
+    },
+    {
+     "id": "estandarte-de-ur",
+     "query": "Standard of Ur"
+    },
+    {
+     "id": "juego-real-de-ur",
+     "query": "Royal Game of Ur"
+    },
+    {
+     "id": "vaso-portland",
+     "query": "Portland Vase"
+    },
+    {
+     "id": "joven-memnon",
+     "query": "Younger Memnon"
+    },
+    {
+     "id": "caza-del-leon-de-asurbanipal",
+     "query": "Lion Hunt of Ashurbanipal"
+    }
+   ]
+  },
+  {
+   "key": "gb/londres/national-gallery",
+   "match": [
+    "National Gallery"
+   ],
+   "works": [
+    {
+     "id": "matrimonio-arnolfini",
+     "query": "Arnolfini Portrait"
+    },
+    {
+     "id": "venus-del-espejo",
+     "query": "Rokeby Venus"
+    },
+    {
+     "id": "virgen-de-las-rocas",
+     "query": "Virgin of the Rocks London"
+    },
+    {
+     "id": "el-temerario",
+     "query": "The Fighting Temeraire"
+    },
+    {
+     "id": "girasoles",
+     "query": "Sunflowers Van Gogh"
+    },
+    {
+     "id": "los-embajadores",
+     "query": "The Ambassadors Holbein"
+    },
+    {
+     "id": "el-carro-de-heno",
+     "query": "The Hay Wain"
+    },
+    {
+     "id": "banistas-en-asnieres",
+     "query": "Bathers at Asnieres"
+    },
+    {
+     "id": "lluvia-vapor-y-velocidad",
+     "query": "Rain, Steam and Speed"
+    },
+    {
+     "id": "diptico-de-wilton",
+     "query": "Wilton Diptych"
+    }
+   ]
+  },
+  {
+   "key": "it/florencia/galeria-uffizi",
+   "match": [
+    "Uffizi"
+   ],
+   "works": [
+    {
+     "id": "nacimiento-de-venus",
+     "query": "The Birth of Venus"
+    },
+    {
+     "id": "primavera",
+     "query": "Primavera Botticelli"
+    },
+    {
+     "id": "anunciacion-leonardo",
+     "query": "Annunciation Leonardo"
+    },
+    {
+     "id": "tondo-doni",
+     "query": "Doni Tondo"
+    },
+    {
+     "id": "venus-de-urbino",
+     "query": "Venus of Urbino"
+    },
+    {
+     "id": "medusa-caravaggio",
+     "query": "Medusa Caravaggio"
+    },
+    {
+     "id": "baco-caravaggio",
+     "query": "Bacchus Caravaggio"
+    },
+    {
+     "id": "duques-de-urbino",
+     "query": "Diptych of the Duke and Duchess of Urbino"
+    },
+    {
+     "id": "adoracion-de-los-magos",
+     "query": "Adoration of the Magi Gentile da Fabriano"
+    },
+    {
+     "id": "virgen-del-jilguero",
+     "query": "Madonna of the Goldfinch"
+    }
+   ]
+  },
+  {
+   "key": "nl/amsterdam/rijksmuseum",
+   "match": [
+    "Rijksmuseum"
+   ],
+   "works": [
+    {
+     "id": "ronda-de-noche",
+     "query": "The Night Watch"
+    },
+    {
+     "id": "la-lechera",
+     "query": "The Milkmaid Vermeer"
+    },
+    {
+     "id": "la-novia-judia",
+     "query": "The Jewish Bride"
+    },
+    {
+     "id": "mujer-leyendo-una-carta",
+     "query": "Woman Reading a Letter Vermeer"
+    },
+    {
+     "id": "la-callejuela",
+     "query": "The Little Street"
+    },
+    {
+     "id": "el-cisne-amenazado",
+     "query": "The Threatened Swan"
+    },
+    {
+     "id": "autorretrato-van-gogh",
+     "query": "Self-portrait Van Gogh 1887 Rijksmuseum"
+    },
+    {
+     "id": "el-alegre-bebedor",
+     "query": "The Merry Drinker"
+    },
+    {
+     "id": "los-sindicos",
+     "query": "Syndics of the Drapers' Guild"
+    },
+    {
+     "id": "batalla-de-waterloo",
+     "query": "The Battle of Waterloo Pieneman"
+    }
+   ]
+  },
+  {
+   "key": "eg/el-cairo/gran-museo-egipcio",
+   "match": [
+    "Egyptian Museum"
+   ],
+   "works": [
+    {
+     "id": "mascara-de-tutankamon",
+     "query": "Mask of Tutankhamun"
+    },
+    {
+     "id": "trono-de-tutankamon",
+     "query": "Golden throne of Tutankhamun"
+    },
+    {
+     "id": "coloso-de-ramses-ii",
+     "query": "Statue of Ramesses II Grand Egyptian Museum"
+    },
+    {
+     "id": "barca-de-keops",
+     "query": "Khufu ship"
+    }
+   ]
+  }
+ ]
+}
