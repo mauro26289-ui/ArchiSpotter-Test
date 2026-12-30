@@ -1644,7 +1644,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Conciergerie"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/conciergerie-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Conciergerie%2C_Par%C3%ADs%2C_Francia%2C_2022-10-29%2C_DD_134.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/conciergerie-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Paris%2C_Conciergerie%2C_Horloge_de_Charles_V_--_2014_--_1324.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "hotelPrices": [
