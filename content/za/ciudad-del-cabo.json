@@ -426,7 +426,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Bo-Kaap"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/bo-kaap-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Bo-Kaap%2C_Cape_Town_-_BoKaap3893.jpg",
+     "artist": "lumoplank",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/bo-kaap-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Bo-Kaap_houses_Feb_2016.jpg",
+     "artist": "Kotivalo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "kirstenbosch",
