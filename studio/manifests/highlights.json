@@ -36,7 +36,8 @@
     },
     {
      "id": "codigo-de-hammurabi",
-     "query": "Code of Hammurabi"
+     "query": "Code of Hammurabi",
+     "title": "hammurabi"
     },
     {
      "id": "bodas-de-cana",
@@ -44,9 +45,12 @@
     },
     {
      "id": "esclavo-moribundo",
-     "query": "Dying Slave Michelangelo"
+     "query": "Dying Slave Michelangelo",
+     "title": "dying slave",
+     "creator": "Michelangelo"
     }
-   ]
+   ],
+   "qid": "Q19675"
   },
   {
    "key": "gb/londres/museo-britanico",
@@ -60,7 +64,8 @@
     },
     {
      "id": "esculturas-del-partenon",
-     "query": "Elgin Marbles"
+     "query": "Elgin Marbles",
+     "title": "parthenon"
     },
     {
      "id": "ajedrez-de-lewis",
@@ -80,7 +85,8 @@
     },
     {
      "id": "juego-real-de-ur",
-     "query": "Royal Game of Ur"
+     "query": "Royal Game of Ur",
+     "title": "game of ur"
     },
     {
      "id": "vaso-portland",
@@ -88,13 +94,15 @@
     },
     {
      "id": "joven-memnon",
-     "query": "Younger Memnon"
+     "query": "Younger Memnon",
+     "title": "memnon"
     },
     {
      "id": "caza-del-leon-de-asurbanipal",
      "query": "Lion Hunt of Ashurbanipal"
     }
-   ]
+   ],
+   "qid": "Q6373"
   },
   {
    "key": "gb/londres/national-gallery",
@@ -112,7 +120,9 @@
     },
     {
      "id": "virgen-de-las-rocas",
-     "query": "Virgin of the Rocks London"
+     "query": "Virgin of the Rocks London",
+     "title": "virgin of the rocks",
+     "creator": "Leonardo da Vinci"
     },
     {
      "id": "el-temerario",
@@ -120,11 +130,15 @@
     },
     {
      "id": "girasoles",
-     "query": "Sunflowers Van Gogh"
+     "query": "Sunflowers Van Gogh",
+     "title": "sunflowers",
+     "creator": "Vincent van Gogh"
     },
     {
      "id": "los-embajadores",
-     "query": "The Ambassadors Holbein"
+     "query": "The Ambassadors Holbein",
+     "title": "ambassadors",
+     "creator": "Hans Holbein the Younger"
     },
     {
      "id": "el-carro-de-heno",
@@ -142,7 +156,8 @@
      "id": "diptico-de-wilton",
      "query": "Wilton Diptych"
     }
-   ]
+   ],
+   "qid": "Q180788"
   },
   {
    "key": "it/florencia/galeria-uffizi",
@@ -160,7 +175,9 @@
     },
     {
      "id": "anunciacion-leonardo",
-     "query": "Annunciation Leonardo"
+     "query": "Annunciation Leonardo",
+     "title": "annunciation",
+     "creator": "Leonardo da Vinci"
     },
     {
      "id": "tondo-doni",
@@ -172,25 +189,34 @@
     },
     {
      "id": "medusa-caravaggio",
-     "query": "Medusa Caravaggio"
+     "query": "Medusa Caravaggio",
+     "title": "medusa",
+     "creator": "Caravaggio"
     },
     {
      "id": "baco-caravaggio",
-     "query": "Bacchus Caravaggio"
+     "query": "Bacchus Caravaggio",
+     "title": "bacchus",
+     "creator": "Caravaggio"
     },
     {
      "id": "duques-de-urbino",
-     "query": "Diptych of the Duke and Duchess of Urbino"
+     "query": "Diptych of the Duke and Duchess of Urbino",
+     "title": "urbino",
+     "creator": "Piero della Francesca"
     },
     {
      "id": "adoracion-de-los-magos",
-     "query": "Adoration of the Magi Gentile da Fabriano"
+     "query": "Adoration of the Magi Gentile da Fabriano",
+     "title": "adoration of the magi",
+     "creator": "Gentile da Fabriano"
     },
     {
      "id": "virgen-del-jilguero",
      "query": "Madonna of the Goldfinch"
     }
-   ]
+   ],
+   "qid": "Q51252"
   },
   {
    "key": "nl/amsterdam/rijksmuseum",
@@ -204,7 +230,9 @@
     },
     {
      "id": "la-lechera",
-     "query": "The Milkmaid Vermeer"
+     "query": "The Milkmaid Vermeer",
+     "title": "milkmaid",
+     "creator": "Johannes Vermeer"
     },
     {
      "id": "la-novia-judia",
@@ -212,7 +240,9 @@
     },
     {
      "id": "mujer-leyendo-una-carta",
-     "query": "Woman Reading a Letter Vermeer"
+     "query": "Woman Reading a Letter Vermeer",
+     "title": "reading a letter",
+     "creator": "Johannes Vermeer"
     },
     {
      "id": "la-callejuela",
@@ -224,7 +254,9 @@
     },
     {
      "id": "autorretrato-van-gogh",
-     "query": "Self-portrait Van Gogh 1887 Rijksmuseum"
+     "query": "Self-portrait Van Gogh 1887 Rijksmuseum",
+     "title": "self-portrait",
+     "creator": "Vincent van Gogh"
     },
     {
      "id": "el-alegre-bebedor",
@@ -236,9 +268,12 @@
     },
     {
      "id": "batalla-de-waterloo",
-     "query": "The Battle of Waterloo Pieneman"
+     "query": "The Battle of Waterloo Pieneman",
+     "title": "waterloo",
+     "creator": "Jan Willem Pieneman"
     }
-   ]
+   ],
+   "qid": "Q190804"
   },
   {
    "key": "eg/el-cairo/gran-museo-egipcio",
@@ -252,17 +287,21 @@
     },
     {
      "id": "trono-de-tutankamon",
-     "query": "Golden throne of Tutankhamun"
+     "query": "Golden throne of Tutankhamun",
+     "title": "throne"
     },
     {
      "id": "coloso-de-ramses-ii",
-     "query": "Statue of Ramesses II Grand Egyptian Museum"
+     "query": "Statue of Ramesses II Grand Egyptian Museum",
+     "title": "ramesses"
     },
     {
      "id": "barca-de-keops",
-     "query": "Khufu ship"
+     "query": "Khufu ship",
+     "title": "khufu"
     }
-   ]
+   ],
+   "search": "Grand Egyptian Museum"
   }
  ]
 }

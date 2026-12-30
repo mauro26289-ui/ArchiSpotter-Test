@@ -14,7 +14,7 @@ import argparse, io, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 UA = "DimmiHighlights/1.0 (travel guide; museum highlights)"
-FREE = re.compile(r"https://creativecommons\.org/(licenses/(by|by-sa)/\d\.\d|publicdomain/(zero/1\.0|mark/1\.0))/?$")
+FREE = re.compile(r"https://creativecommons\.org/(licenses/(by|by-sa)/\d\.\d|publicdomain/(zero/1\.0|mark/1\.0))(/deed\.[\w-]+)?/?$")
 MAX = 1000
 
 
@@ -67,6 +67,26 @@ def find(work, match):
     return None
 
 
+def search_id(name):
+    hits = api("www.wikidata.org", action="wbsearchentities", search=name, language="en", type="item", limit=1)["search"]
+    return hits[0]["id"] if hits else None
+
+
+def sparql(museum, title, creator=None):
+    """The museum's work (collection or location) whose English label contains the title, by that creator."""
+    by = f"wdt:P170 wd:{creator}; " if creator else ""
+    q = f"""SELECT ?item ?label ?img WHERE {{ ?item {by}wdt:P18 ?img; rdfs:label ?label.
+      {{ ?item wdt:P195 wd:{museum} }} UNION {{ ?item wdt:P276 wd:{museum} }}
+      FILTER(LANG(?label) = "en" && CONTAINS(LCASE(?label), "{title.lower()}")) }} LIMIT 5"""
+    time.sleep(1)
+    rows = json.loads(get("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q)))["results"]["bindings"]
+    if not rows:
+        return None
+    r = rows[0]
+    file = urllib.parse.unquote(r["img"]["value"].rsplit("/", 1)[1]).replace("_", " ")
+    return r["item"]["value"].rsplit("/", 1)[1], r["label"]["value"], file, []
+
+
 def commons(file):
     title = "File:" + file
     d = api("commons.wikimedia.org", action="query", titles=title, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=MAX)
@@ -76,7 +96,7 @@ def commons(file):
     pd = lic.lower().startswith("public domain") or lic.upper().startswith("PD")
     if m.get("Restrictions") or not (pd or FREE.match(url)):
         raise ValueError(f"license not free enough: {lic} {url} {m.get('Restrictions', '')}")
-    artist = re.sub(r"\s+", " ", m.get("Artist", "")).strip() or ("Unknown author" if pd else "")
+    artist = re.sub(r"\s+", " ", m.get("Artist", "") or m.get("Attribution", "") or m.get("Credit", "")).strip() or ("Unknown author" if pd else "")
     if not artist:
         raise ValueError("no author")
     return {"source": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
@@ -99,13 +119,21 @@ def main():
     args = a.parse_args()
     man = json.loads(Path(args.manifest).read_text())
     found, missing = {}, []
+    report = Path(args.manifest).with_name("highlights-found.json")
+    done = json.loads(report.read_text())["found"] if report.exists() else {}  # a rerun only looks for what is missing
     for mus in man["museums"]:
         folder = Path(args.preview) / "assets/images/highlights" / mus["key"].split("/")[-1]
         folder.mkdir(parents=True, exist_ok=True)
         for w in mus["works"]:
             key = mus["key"] + "/" + w["id"]
+            if key in done:
+                found[key] = done[key]; continue
             try:
-                hit = find(w, mus["match"])
+                hit = None if w.get("title") else find(w, mus["match"])
+                if not hit and w.get("title"):
+                    museum = mus.get("qid") or search_id(mus["search"])
+                    creator = search_id(w["creator"]) if w.get("creator") else None
+                    hit = sparql(museum, w["title"], creator) if museum and (creator or not w.get("creator")) else None
                 if not hit:
                     missing.append({"work": key, "why": "no Wikidata item with an image in this museum"}); print("MISS", key); continue
                 qid, label, file, where = hit
