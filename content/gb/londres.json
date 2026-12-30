@@ -1720,7 +1720,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Victoria_and_Albert_Museum"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/londres/victoria-and-albert-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:At_Victoria_and_Albert_Museum_2024_023.jpg",
+     "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/londres/victoria-and-albert-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:At_Victoria_and_Albert_Museum_2024_001.jpg",
+     "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "shakespeares-globe",
