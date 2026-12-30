@@ -730,7 +730,25 @@
      "https://en.wikipedia.org/wiki/Neues_Museum",
      "https://en.wikipedia.org/wiki/Nefertiti_Bust"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/berlin/neues-museum-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Neues_Museum_-_Joy_of_Museums.jpg",
+     "artist": "Joyofmuseums",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/berlin/neues-museum-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg",
+     "artist": "Philip Pikart",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "east-side-gallery",
