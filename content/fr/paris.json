@@ -1177,7 +1177,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Sainte-Chapelle"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/sainte-chapelle-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:PA00085991_-_Sainte_Chapelle_%28vitraux_et_chandeliers%29.jpg",
+     "artist": "Luiza Fediuc",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/sainte-chapelle-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ceiling_%40_Chapelle_Haute_%40_Sainte-Chapelle_%40_Paris_%2829435766164%29.jpg",
+     "artist": "Guilhem Vellut from Paris, France",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "opera-garnier",
