@@ -959,7 +959,25 @@
      "https://en.wikipedia.org/wiki/Plaza_Mayor,_Madrid",
      "https://en.wikipedia.org/wiki/Place_des_Vosges"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/madrid/plaza-mayor-madrid-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor%2C_Madrid_20180720.jpg",
+     "artist": "Suicasmo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/madrid/plaza-mayor-madrid-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Madrid_-_01.jpg",
+     "artist": "Carlos Delgado",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "parque-del-retiro",
