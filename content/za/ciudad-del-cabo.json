@@ -472,7 +472,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/kirstenbosch-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kirstenbosch_National_Botanical_Garden_2024_3rd_batch_16.jpg",
+     "artist": "Discott",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/kirstenbosch-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kirstenbosch_National_Botanical_Garden_2024_14.jpg",
+     "artist": "Discott",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "zeitz-mocaa",
