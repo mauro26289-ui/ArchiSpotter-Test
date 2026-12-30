@@ -1567,7 +1567,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Natural_History_Museum,_London"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/londres/museo-de-historia-natural-londres-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_Jan_2006.jpg",
+     "artist": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/londres/museo-de-historia-natural-londres-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Museo_de_Historia_Natural%2C_Londres%2C_Inglaterra%2C_2022-11-25%2C_DD_50-52_HDR.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "tate-modern",
