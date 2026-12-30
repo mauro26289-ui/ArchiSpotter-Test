@@ -500,7 +500,25 @@
      "https://en.wikipedia.org/wiki/Lindenhof",
      "https://en.wikipedia.org/wiki/Lindenhof_hill"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/zurich/lindenhof-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:View_from_the_Lindenhof_Hill_in_Zurich%2C_20250330_1225_7911.jpg",
+     "artist": "Jakub Hałun",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/zurich/lindenhof-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_-_Lindenhof_2011-08-01.jpg",
+     "artist": "Roland zh",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "san-pedro-zurich",
