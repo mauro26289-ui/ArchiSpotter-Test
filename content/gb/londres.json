@@ -1784,7 +1784,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Shakespeare%27s_Globe"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/londres/shakespeares-globe-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Shakespeare%27s_Globe%2C_London.jpg",
+     "artist": "Tristan Surtel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/londres/shakespeares-globe-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Shakespeare%27s_Globe%2C_London%2C_UK_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg",
+     "artist": "Ank Kumar",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "hotelPrices": [
