@@ -718,7 +718,252 @@
      "mo"
     ],
     "source": "https://www.openstreetmap.org/way/477279033"
-   }
+   },
+   "highlights": [
+    {
+     "id": "nacimiento-de-venus",
+     "names": {
+      "es": "El nacimiento de Venus",
+      "en": "The Birth of Venus",
+      "it": "La nascita di Venere"
+     },
+     "by": {
+      "es": "Sandro Botticelli · c. 1484–1486",
+      "en": "Sandro Botticelli · c. 1484–1486",
+      "it": "Sandro Botticelli · c. 1484–1486"
+     },
+     "text": {
+      "es": "La diosa llega a la orilla sobre una concha, empujada por los vientos. Fue uno de los primeros grandes desnudos de tema pagano del Renacimiento, pintado para la familia Médici.",
+      "en": "The goddess comes ashore on a shell, pushed by the winds. It was one of the first great pagan-themed nudes of the Renaissance, painted for the Medici family.",
+      "it": "La dea giunge a riva su una conchiglia, spinta dai venti. Fu uno dei primi grandi nudi di soggetto pagano del Rinascimento, dipinto per la famiglia Medici."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/nacimiento-de-venus.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+      "artist": "Sandro Botticelli",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q151047",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "primavera",
+     "names": {
+      "es": "La Primavera",
+      "en": "Primavera",
+      "it": "La Primavera"
+     },
+     "by": {
+      "es": "Sandro Botticelli · c. 1480",
+      "en": "Sandro Botticelli · c. 1480",
+      "it": "Sandro Botticelli · c. 1480"
+     },
+     "text": {
+      "es": "Venus en un jardín de naranjos, con las Tres Gracias bailando y Flora sembrando flores. Los botánicos identificaron cerca de doscientas especies de plantas en la pradera.",
+      "en": "Venus in an orange grove, with the Three Graces dancing and Flora scattering flowers. Botanists have identified around two hundred plant species in the meadow.",
+      "it": "Venere in un giardino di aranci, con le Tre Grazie che danzano e Flora che sparge fiori. I botanici hanno identificato circa duecento specie di piante nel prato."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/primavera.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ASandro_Botticelli_-_La_Primavera_-_Google_Art_Project.jpg",
+      "artist": "Sandro Botticelli",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q549847",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "anunciacion-leonardo",
+     "names": {
+      "es": "La Anunciación",
+      "en": "Annunciation",
+      "it": "Annunciazione"
+     },
+     "by": {
+      "es": "Leonardo da Vinci · c. 1472–1476",
+      "en": "Leonardo da Vinci · c. 1472–1476",
+      "it": "Leonardo da Vinci · c. 1472–1476"
+     },
+     "text": {
+      "es": "Una de las primeras obras de Leonardo, pintada cuando todavía trabajaba en el taller de Verrocchio. Mira las alas del ángel: están estudiadas a partir de las de un pájaro real.",
+      "en": "One of Leonardo's earliest works, painted while he was still working in Verrocchio's workshop. Look at the angel's wings: they are based on those of a real bird.",
+      "it": "Una delle prime opere di Leonardo, dipinta quando lavorava ancora nella bottega del Verrocchio. Guarda le ali dell'angelo: sono studiate su quelle di un uccello vero."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/anunciacion-leonardo.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AAnnunciation_%28Leonardo%29_%28cropped%29.jpg",
+      "artist": "Leonardo da Vinci",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q1217213",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "tondo-doni",
+     "names": {
+      "es": "Tondo Doni",
+      "en": "Doni Tondo",
+      "it": "Tondo Doni"
+     },
+     "by": {
+      "es": "Miguel Ángel · c. 1505–1507",
+      "en": "Michelangelo · c. 1505–1507",
+      "it": "Michelangelo · c. 1505–1507"
+     },
+     "text": {
+      "es": "La única pintura sobre tabla de Miguel Ángel terminada que se conserva, hecha para el casamiento de Agnolo Doni. Los cuerpos parecen esculturas, y el marco original de madera tallada sigue en su lugar.",
+      "en": "The only finished panel painting by Michelangelo to survive, made for the wedding of Agnolo Doni. The bodies look like sculptures, and the original carved wooden frame is still in place.",
+      "it": "L'unico dipinto su tavola finito di Michelangelo giunto fino a noi, realizzato per le nozze di Agnolo Doni. I corpi sembrano sculture, e la cornice originale in legno intagliato è ancora al suo posto."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/tondo-doni.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ATondo_Doni_2015.png",
+      "artist": "Michelangelo",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q1473546",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "venus-de-urbino",
+     "names": {
+      "es": "Venus de Urbino",
+      "en": "Venus of Urbino",
+      "it": "Venere di Urbino"
+     },
+     "by": {
+      "es": "Tiziano · 1538",
+      "en": "Titian · 1538",
+      "it": "Tiziano · 1538"
+     },
+     "text": {
+      "es": "Una mujer recostada mira al espectador sin pudor, mientras dos criadas buscan ropa en un baúl. Inspiró a muchos pintores posteriores, entre ellos a Manet con su Olympia.",
+      "en": "A reclining woman looks straight at the viewer, while two maids search a chest for clothes. It inspired many later painters, among them Manet with his Olympia.",
+      "it": "Una donna sdraiata guarda lo spettatore senza pudore, mentre due ancelle cercano vestiti in un cassone. Ispirò molti pittori successivi, tra cui Manet con la sua Olympia."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/venus-de-urbino.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ATiziano%27s_Venere_di_Urbino_%28from_The_History_BLog%29.jpg",
+      "artist": "Titian",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q727875",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "medusa-caravaggio",
+     "names": {
+      "es": "Medusa",
+      "en": "Medusa",
+      "it": "Medusa"
+     },
+     "by": {
+      "es": "Caravaggio · c. 1597",
+      "en": "Caravaggio · c. 1597",
+      "it": "Caravaggio · c. 1597"
+     },
+     "text": {
+      "es": "La cabeza de la Gorgona, recién cortada, pintada sobre un escudo redondo de madera. Se cree que Caravaggio usó su propio rostro como modelo.",
+      "en": "The head of the Gorgon, just cut off, painted on a round wooden shield. Caravaggio is thought to have used his own face as the model.",
+      "it": "La testa della Gorgone, appena recisa, dipinta su uno scudo rotondo di legno. Si pensa che Caravaggio abbia usato il proprio volto come modello."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/medusa-caravaggio.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ACaravaggio_-_Medusa_-_Google_Art_Project.jpg",
+      "artist": "Caravaggio",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q2293905",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "baco-caravaggio",
+     "names": {
+      "es": "Baco",
+      "en": "Bacchus",
+      "it": "Bacco"
+     },
+     "by": {
+      "es": "Caravaggio · c. 1596",
+      "en": "Caravaggio · c. 1596",
+      "it": "Caravaggio · c. 1596"
+     },
+     "text": {
+      "es": "Un joven dios del vino ofrece una copa, con frutas algo pasadas delante. En la jarra de vino se descubrió el pequeño reflejo de un pintor trabajando, quizás el propio Caravaggio.",
+      "en": "A young god of wine offers a glass, with slightly overripe fruit in front. In the wine flask a tiny reflection of a painter at work was discovered, perhaps Caravaggio himself.",
+      "it": "Un giovane dio del vino offre un calice, con della frutta un po' sfatta davanti. Nella caraffa di vino è stato scoperto il minuscolo riflesso di un pittore al lavoro, forse Caravaggio stesso."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/baco-caravaggio.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABacchus_by_Caravaggio_1.jpg",
+      "artist": "Caravaggio",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q2011510",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "adoracion-de-los-magos",
+     "names": {
+      "es": "Adoración de los Magos",
+      "en": "Adoration of the Magi",
+      "it": "Adorazione dei Magi"
+     },
+     "by": {
+      "es": "Gentile da Fabriano · 1423",
+      "en": "Gentile da Fabriano · 1423",
+      "it": "Gentile da Fabriano · 1423"
+     },
+     "text": {
+      "es": "Un cortejo lujoso de reyes, caballos, monos y halcones avanza hacia el Niño. Está lleno de oro en relieve: es la gran obra del gótico internacional en Florencia.",
+      "en": "A lavish procession of kings, horses, monkeys and falcons advances towards the Child. It is full of raised gold: the masterpiece of International Gothic in Florence.",
+      "it": "Un sontuoso corteo di re, cavalli, scimmie e falconi avanza verso il Bambino. È pieno d'oro in rilievo: il capolavoro del gotico internazionale a Firenze."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/adoracion-de-los-magos.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AGentile_da_Fabriano_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
+      "artist": "Gentile da Fabriano",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q1055117",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "virgen-del-jilguero",
+     "names": {
+      "es": "La Virgen del jilguero",
+      "en": "Madonna of the Goldfinch",
+      "it": "Madonna del cardellino"
+     },
+     "by": {
+      "es": "Rafael · c. 1505–1506",
+      "en": "Raphael · c. 1505–1506",
+      "it": "Raffaello · c. 1505–1506"
+     },
+     "text": {
+      "es": "La Virgen con el Niño y el pequeño Juan el Bautista, que le ofrece un jilguero, símbolo de la Pasión. En 1547 la casa de su dueño se derrumbó y la tabla se partió en pedazos; su última restauración terminó en 2008.",
+      "en": "The Virgin with the Child and the young John the Baptist, who offers him a goldfinch, a symbol of the Passion. In 1547 its owner's house collapsed and the panel broke into pieces; its latest restoration was finished in 2008.",
+      "it": "La Vergine con il Bambino e il piccolo Giovanni Battista, che gli porge un cardellino, simbolo della Passione. Nel 1547 la casa del proprietario crollò e la tavola andò in pezzi; l'ultimo restauro si è concluso nel 2008."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/galeria-uffizi/virgen-del-jilguero.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AMadonna_of_the_Goldfinch_%28by_Raffaello_Sanzio%29_%E2%80%93_Galleria_degli_Uffizi%2C_Florence.jpg",
+      "artist": "Raffaello Sanzio",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q2344505",
+      "modifications": "Resized and converted to WebP"
+     }
+    }
+   ]
   },
   {
    "id": "basilica-de-santa-croce",
