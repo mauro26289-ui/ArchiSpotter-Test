@@ -177,7 +177,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Elbphilharmonie"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/elbphilharmonie-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_Hafen%2C_Elbphilharmonie_--_2016_--_3129.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/elbphilharmonie-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Elbphilharmonie_-_Hamburg_03.jpg",
+     "artist": "H. Zell",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "speicherstadt",
