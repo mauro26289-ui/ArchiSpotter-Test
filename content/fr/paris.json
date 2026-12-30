@@ -1244,7 +1244,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Palais_Garnier"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/opera-garnier-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Principal_facade_of_the_Op%C3%A9ra_Garnier_20150803.jpg",
+     "artist": "Suicasmo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/opera-garnier-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Opera_Garnier_Grand_Escalier.jpg",
+     "artist": "Benh LIEU SONG",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "los-invalidos",
