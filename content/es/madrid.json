@@ -738,7 +738,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Museo_del_Prado"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/madrid/museo-del-prado-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Museo_del_Prado_2016_%2825185969599%29.jpg",
+     "artist": "Emilio J. Rodríguez Posada",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/madrid/museo-del-prado-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Museo_del_Prado_Entrance_2024.jpg",
+     "artist": "Fernando",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "museo-reina-sofia",
