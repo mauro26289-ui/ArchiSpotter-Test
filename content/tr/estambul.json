@@ -29,6 +29,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "rustem-pasa",
+   "names": {
+    "es": "Mezquita de Rüstem Pachá",
+    "en": "Rüstem Pasha Mosque",
+    "it": "Moschea di Rüstem Pascià"
+   },
+   "text": {
+    "es": "Una pequeña mezquita de Mimar Sinan, terminada hacia 1563, levantada sobre una terraza encima de unas tiendas, cerca del Bazar de las Especias. Casi todas sus paredes están cubiertas de azulejos de Iznik con diseños florales distintos.",
+    "en": "A small mosque by Mimar Sinan, finished around 1563, raised on a terrace above some shops, near the Spice Bazaar. Almost every wall is covered in İznik tiles with different floral designs.",
+    "it": "Una piccola moschea di Mimar Sinan, terminata verso il 1563, costruita su una terrazza sopra alcune botteghe, vicino al Bazar delle spezie. Quasi tutte le pareti sono rivestite di piastrelle di İznik con diversi motivi floreali."
+   },
+   "coordinates": [
+    41.0177,
+    28.9707
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rüstem_Pasha_Mosque"
+  },
+  {
+   "id": "balat",
+   "names": {
+    "es": "Barrio de Balat",
+    "en": "Balat",
+    "it": "Quartiere di Balat"
+   },
+   "text": {
+    "es": "Un barrio junto al Cuerno de Oro que fue el centro de la comunidad judía de Estambul y tuvo también muchos vecinos armenios. Casas repintadas de colores y, en el límite con Fener, la iglesia de hierro de San Esteban de los Búlgaros, prefabricada en Viena y traída por el Danubio.",
+    "en": "A quarter by the Golden Horn that was the centre of Istanbul's Jewish community and also had many Armenian residents. Houses repainted in bright colours and, where it meets Fener, the iron church of St Stephen of the Bulgars, prefabricated in Vienna and shipped down the Danube.",
+    "it": "Un quartiere sul Corno d'Oro che fu il centro della comunità ebraica di Istanbul ed ebbe anche molti abitanti armeni. Case ridipinte a colori vivaci e, al confine con Fener, la chiesa di ferro di Santo Stefano dei Bulgari, prefabbricata a Vienna e arrivata lungo il Danubio."
+   },
+   "coordinates": [
+    41.0328,
+    28.9456
+   ],
+   "source": "https://en.wikipedia.org/wiki/Balat,_Fatih"
+  },
+  {
+   "id": "pierre-loti",
+   "names": {
+    "es": "Colina de Pierre Loti",
+    "en": "Pierre Loti Hill",
+    "it": "Collina di Pierre Loti"
+   },
+   "text": {
+    "es": "En lo alto de la colina de Eyüp, el café Pierre Loti, que lleva el nombre del escritor francés del siglo XIX, ofrece una vista panorámica del Cuerno de Oro. Se sube en teleférico desde la orilla o a pie, por el sendero que cruza el cementerio.",
+    "en": "At the top of the Eyüp hill, the Pierre Loti Café, named after the nineteenth-century French writer, offers a panoramic view of the Golden Horn. You go up by cable car from the shore or on foot, along the path through the cemetery.",
+    "it": "In cima alla collina di Eyüp, il caffè Pierre Loti, che porta il nome dello scrittore francese dell'Ottocento, offre una vista panoramica sul Corno d'Oro. Si sale in funivia dalla riva o a piedi, lungo il sentiero che attraversa il cimitero."
+   },
+   "coordinates": [
+    41.0539,
+    28.9338
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ey%C3%BCpsultan"
+  }
+ ],
  "guideBy": "manual",
  "food": [
   [

@@ -29,6 +29,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "whispering-gallery",
+   "names": {
+    "es": "La galería de los susurros",
+    "en": "The Whispering Gallery",
+    "it": "La galleria dei sussurri"
+   },
+   "text": {
+    "es": "En la estación Grand Central, bajo unos arcos de azulejos del nivel inferior, dos personas se paran en esquinas opuestas, de cara a la pared. Si una habla bajito, la otra la oye como si estuviera al lado.",
+    "en": "In Grand Central Terminal, under some tiled arches on the lower level, two people stand in opposite corners, facing the wall. If one speaks softly, the other hears as if standing next to them.",
+    "it": "Nella stazione Grand Central, sotto alcuni archi piastrellati del livello inferiore, due persone si mettono negli angoli opposti, rivolte al muro. Se una parla piano, l'altra la sente come se fosse accanto."
+   },
+   "coordinates": [
+    40.7524,
+    -73.9772
+   ],
+   "source": "https://en.wikipedia.org/wiki/Grand_Central_Terminal"
+  },
+  {
+   "id": "greenacre-park",
+   "names": {
+    "es": "Greenacre Park",
+    "en": "Greenacre Park",
+    "it": "Greenacre Park"
+   },
+   "text": {
+    "es": "Un parque de bolsillo entre dos edificios de Midtown, regalo de 1971 de Abby Rockefeller Mauzé, con una cascada de 7,6 metros que tapa el ruido de la ciudad, mesas, sillas y sombra de árboles.",
+    "en": "A pocket park between two buildings in Midtown, a 1971 gift from Abby Rockefeller Mauzé, with a 7.6-metre waterfall that drowns out the noise of the city, tables, chairs and the shade of trees.",
+    "it": "Un parco tascabile tra due palazzi di Midtown, dono del 1971 di Abby Rockefeller Mauzé, con una cascata di 7,6 metri che copre il rumore della città, tavoli, sedie e l'ombra degli alberi."
+   },
+   "coordinates": [
+    40.7564,
+    -73.969
+   ],
+   "source": "https://en.wikipedia.org/wiki/Greenacre_Park"
+  },
+  {
+   "id": "roosevelt-island-tram",
+   "names": {
+    "es": "Teleférico de Roosevelt Island",
+    "en": "Roosevelt Island Tramway",
+    "it": "Funivia di Roosevelt Island"
+   },
+   "text": {
+    "es": "Desde 1976, un teleférico cruza el East River por el costado norte del puente de Queensboro, con la misma tarifa que el metro y los colectivos. Fue el primer teleférico para viajeros diarios de Estados Unidos.",
+    "en": "Since 1976, an aerial tram has crossed the East River along the north side of the Queensboro Bridge, for the same fare as the subway and buses. It was the first commuter aerial tramway in the United States.",
+    "it": "Dal 1976 una funivia attraversa l'East River lungo il lato nord del ponte di Queensboro, con la stessa tariffa della metro e degli autobus. Fu la prima funivia per pendolari degli Stati Uniti."
+   },
+   "coordinates": [
+    40.7612,
+    -73.9641
+   ],
+   "source": "https://en.wikipedia.org/wiki/Roosevelt_Island_Tramway"
+  }
+ ],
  "guideBy": "manual",
  "food": [
   [

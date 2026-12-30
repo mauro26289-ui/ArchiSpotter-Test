@@ -37,6 +37,44 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "sao-roque",
+   "names": {
+    "es": "Iglesia de San Roque",
+    "en": "Church of São Roque",
+    "it": "Chiesa di São Roque"
+   },
+   "text": {
+    "es": "Una iglesia jesuita que guarda una joya: la capilla de San Juan Bautista, construida en Roma en la década de 1740 con mármoles, piedras preciosas y lapislázuli, desarmada, enviada por mar y vuelta a armar en Lisboa. En su época se decía que era la capilla más cara de Europa.",
+    "en": "A Jesuit church that holds a jewel: the Chapel of St John the Baptist, built in Rome in the 1740s with marble, precious stones and lapis lazuli, taken apart, shipped and put together again in Lisbon. At the time it was said to be the most expensive chapel in Europe.",
+    "it": "Una chiesa gesuita che custodisce un gioiello: la cappella di San Giovanni Battista, costruita a Roma negli anni Quaranta del Settecento con marmi, pietre preziose e lapislazzuli, smontata, spedita via mare e rimontata a Lisbona. All'epoca si diceva fosse la cappella più cara d'Europa."
+   },
+   "coordinates": [
+    38.7136,
+    -9.1434
+   ],
+   "source": "https://en.wikipedia.org/wiki/Igreja_de_S%C3%A3o_Roque"
+  },
+  {
+   "id": "museo-azulejo",
+   "names": {
+    "es": "Museo Nacional del Azulejo",
+    "en": "National Tile Museum",
+    "it": "Museo nazionale dell'azulejo"
+   },
+   "text": {
+    "es": "En el antiguo convento de Madre de Deus, lejos del circuito turístico, una de las mayores colecciones de cerámica del mundo. Además de los azulejos, mira el claustro manierista del siglo XVI y la iglesia, cubierta de pinturas y azulejos.",
+    "en": "In the former Madre de Deus convent, far from the tourist trail, one of the largest collections of ceramics in the world. Besides the tiles, look at the sixteenth-century Mannerist cloister and the church, covered in paintings and tiles.",
+    "it": "Nell'antico convento di Madre de Deus, lontano dai percorsi turistici, una delle più grandi collezioni di ceramica al mondo. Oltre agli azulejos, guarda il chiostro manierista del Cinquecento e la chiesa, coperta di dipinti e piastrelle."
+   },
+   "coordinates": [
+    38.7247,
+    -9.1137
+   ],
+   "source": "https://en.wikipedia.org/wiki/National_Museum_of_the_Azulejo"
+  }
+ ],
  "food": [
   [
    "Bacalhau à Brás",

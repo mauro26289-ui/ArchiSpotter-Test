@@ -29,6 +29,44 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "gotokuji",
+   "names": {
+    "es": "Templo Gōtoku-ji",
+    "en": "Gōtoku-ji",
+    "it": "Tempio Gōtoku-ji"
+   },
+   "text": {
+    "es": "Un templo zen de la escuela Sōtō, en Setagaya, que es uno de los lugares que se disputan ser el origen del maneki-neko, el gato que saluda con la pata. Cuenta la leyenda que un gato del templo llamó con la pata a un señor feudal y lo salvó de un rayo.",
+    "en": "A Sōtō Zen temple in Setagaya that is one of the places claiming to be the birthplace of the maneki-neko, the beckoning cat. Legend says a temple cat beckoned a feudal lord with its paw and saved him from lightning.",
+    "it": "Un tempio zen della scuola Sōtō, a Setagaya, che è uno dei luoghi che si contendono l'origine del maneki-neko, il gatto che saluta con la zampa. La leggenda racconta che un gatto del tempio chiamò con la zampa un feudatario e lo salvò da un fulmine."
+   },
+   "coordinates": [
+    35.6489,
+    139.6474
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maneki-neko"
+  },
+  {
+   "id": "yanaka",
+   "names": {
+    "es": "Yanaka",
+    "en": "Yanaka",
+    "it": "Yanaka"
+   },
+   "text": {
+    "es": "Uno de los pocos barrios de Tokio que sobrevivió al terremoto de 1923 y a los bombardeos incendiarios de 1945, y donde todavía se siente el aire del viejo Tokio popular. Tiene un gran cementerio arbolado.",
+    "en": "One of the few districts of Tokyo that survived the 1923 earthquake and the fire bombing of 1945, where you can still feel the air of the old working-class Tokyo. It has a large cemetery.",
+    "it": "Uno dei pochi quartieri di Tokyo sopravvissuti al terremoto del 1923 e ai bombardamenti incendiari del 1945, dove si respira ancora l'aria della vecchia Tokyo popolare. Ha un grande cimitero."
+   },
+   "coordinates": [
+    35.7238,
+    139.7684
+   ],
+   "source": "https://en.wikipedia.org/wiki/Yanaka,_Tokyo"
+  }
+ ],
  "guideBy": "manual",
  "food": [
   [

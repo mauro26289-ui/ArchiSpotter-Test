@@ -29,6 +29,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "strudlhofstiege",
+   "names": {
+    "es": "Strudlhofstiege",
+    "en": "Strudlhofstiege",
+    "it": "Strudlhofstiege"
+   },
+   "text": {
+    "es": "Una escalinata art nouveau de piedra caliza, inaugurada en 1910, que une dos calles a distinta altura en Alsergrund, con dos fuentes en su parte baja. Le dio título a una novela de Heimito von Doderer de 1951.",
+    "en": "An Art Nouveau limestone stairway, opened in 1910, that links two streets at different heights in Alsergrund, with two fountains in its lower part. It gave its title to a 1951 novel by Heimito von Doderer.",
+    "it": "Una scalinata liberty di pietra calcarea, inaugurata nel 1910, che collega due strade a quote diverse ad Alsergrund, con due fontane nella parte bassa. Dà il titolo a un romanzo del 1951 di Heimito von Doderer."
+   },
+   "coordinates": [
+    48.2235,
+    16.3576
+   ],
+   "source": "https://en.wikipedia.org/wiki/Strudlhofstiege"
+  },
+  {
+   "id": "zentralfriedhof",
+   "names": {
+    "es": "Cementerio Central",
+    "en": "Vienna Central Cemetery",
+    "it": "Cimitero centrale"
+   },
+   "text": {
+    "es": "Uno de los cementerios más grandes del mundo por número de sepultados, abierto en 1874. Allí descansan Beethoven, Schubert, Brahms, Salieri y Johann Strauss hijo, y un cenotafio recuerda a Mozart.",
+    "en": "One of the largest cemeteries in the world by number of people buried, opened in 1874. Beethoven, Schubert, Brahms, Salieri and Johann Strauss II lie here, and a cenotaph honours Mozart.",
+    "it": "Uno dei cimiteri più grandi del mondo per numero di sepolti, aperto nel 1874. Vi riposano Beethoven, Schubert, Brahms, Salieri e Johann Strauss figlio, e un cenotafio ricorda Mozart."
+   },
+   "coordinates": [
+    48.152,
+    16.44
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vienna_Central_Cemetery"
+  },
+  {
+   "id": "steinhof",
+   "names": {
+    "es": "Iglesia de Steinhof",
+    "en": "Steinhof Church",
+    "it": "Chiesa di Steinhof"
+   },
+   "text": {
+    "es": "La iglesia que Otto Wagner construyó entre 1903 y 1907 para un hospital psiquiátrico, en lo alto de una colina, con mosaicos y vitrales de Koloman Moser. Se pensó para los pacientes: casi no tiene esquinas filosas y tiene salidas de emergencia en los costados.",
+    "en": "The church Otto Wagner built between 1903 and 1907 for a psychiatric hospital, on top of a hill, with mosaics and stained glass by Koloman Moser. It was designed for the patients: it has almost no sharp edges and has emergency exits in the side walls.",
+    "it": "La chiesa che Otto Wagner costruì tra il 1903 e il 1907 per un ospedale psichiatrico, in cima a una collina, con mosaici e vetrate di Koloman Moser. Fu pensata per i pazienti: quasi non ha spigoli vivi e ha uscite di emergenza nelle pareti laterali."
+   },
+   "coordinates": [
+    48.2104,
+    16.2771
+   ],
+   "source": "https://en.wikipedia.org/wiki/Kirche_am_Steinhof"
+  }
+ ],
  "guideBy": "manual",
  "foodCatalog": {
   "groups": [

@@ -13,6 +13,8 @@ id           "it/roma"                  país/ciudad, sin acentos
 names        {es, en, it}
 cover, caption, guide, food, foodCatalog, foodPlaces, climate, hotelPrices, …   (los que tenga)
 guideBy      "city-bot" o "manual" si la guía la escribió el bot o se agregó a mano (sin marca: escrita a mano)
+secrets      Rincones secretos: lugares poco conocidos de la ciudad, con id, names, text (es/en/it), coordinates y
+             source (la página que respalda cada dato; verificados con studio/wiki_extracts.py). Van al archivo de detalles.
 foodBy       lo mismo para la guía gastronómica
 monuments    lista, en el orden de la app; cada monumento:
   id           "coliseo"

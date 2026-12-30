@@ -37,6 +37,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "coulee-verte",
+   "names": {
+    "es": "Coulée verte René-Dumont",
+    "en": "Coulée verte René-Dumont",
+    "it": "Coulée verte René-Dumont"
+   },
+   "text": {
+    "es": "Un parque de 4,7 kilómetros sobre un antiguo viaducto ferroviario, inaugurado en 1993: fue el primer proyecto del mundo en convertir una vía elevada en jardín, dieciséis años antes que la High Line de Nueva York. Debajo, en el Viaducto de las Artes, hay tiendas de artesanos.",
+    "en": "A park 4.7 kilometres long on an old railway viaduct, opened in 1993: it was the first project in the world to turn an elevated line into a garden, sixteen years before New York's High Line. Below, in the Viaduc des Arts, there are craftspeople's shops.",
+    "it": "Un parco lungo 4,7 chilometri su un vecchio viadotto ferroviario, inaugurato nel 1993: fu il primo progetto al mondo a trasformare una ferrovia sopraelevata in giardino, sedici anni prima della High Line di New York. Sotto, nel Viaduc des Arts, ci sono botteghe di artigiani."
+   },
+   "coordinates": [
+    48.849383,
+    2.371556
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coulée_verte_René-Dumont"
+  },
+  {
+   "id": "vida-romantica",
+   "names": {
+    "es": "Museo de la Vida Romántica",
+    "en": "Museum of Romantic Life",
+    "it": "Museo della Vita romantica"
+   },
+   "text": {
+    "es": "La casa del pintor Ary Scheffer, al pie de Montmartre, adonde George Sand llegaba con Chopin y se encontraba con Delacroix, Liszt y Rossini. Hoy guarda recuerdos de George Sand: retratos, joyas y objetos de su familia.",
+    "en": "The house of the painter Ary Scheffer, at the foot of Montmartre, where George Sand came with Chopin and met Delacroix, Liszt and Rossini. Today it keeps mementos of George Sand: portraits, jewellery and family belongings.",
+    "it": "La casa del pittore Ary Scheffer, ai piedi di Montmartre, dove George Sand arrivava con Chopin e incontrava Delacroix, Liszt e Rossini. Oggi custodisce ricordi di George Sand: ritratti, gioielli e oggetti di famiglia."
+   },
+   "coordinates": [
+    48.8811,
+    2.3335
+   ],
+   "source": "https://en.wikipedia.org/wiki/Musée_de_la_Vie_romantique"
+  },
+  {
+   "id": "arenas-de-lutecia",
+   "names": {
+    "es": "Arenas de Lutecia",
+    "en": "Arènes de Lutèce",
+    "it": "Arene di Lutezia"
+   },
+   "text": {
+    "es": "Un anfiteatro romano del siglo I, con lugar para unas 15.000 personas, escondido entre los edificios del Barrio Latino. Reapareció en la década de 1860, al abrir la calle Monge, y Victor Hugo encabezó la campaña para salvarlo.",
+    "en": "A first-century Roman amphitheatre, with room for some 15,000 people, hidden among the buildings of the Latin Quarter. It reappeared in the 1860s, when Rue Monge was being laid out, and Victor Hugo led the campaign to save it.",
+    "it": "Un anfiteatro romano del I secolo, con posto per circa 15.000 persone, nascosto tra i palazzi del Quartiere Latino. Riapparve negli anni Sessanta dell'Ottocento, durante l'apertura di rue Monge, e Victor Hugo guidò la campagna per salvarlo."
+   },
+   "coordinates": [
+    48.8452,
+    2.3527
+   ],
+   "source": "https://en.wikipedia.org/wiki/Arènes_de_Lutèce"
+  }
+ ],
  "food": [
   [
    "Soupe à l'oignon",

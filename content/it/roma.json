@@ -42,6 +42,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "ojo-de-la-cerradura",
+   "names": {
+    "es": "El ojo de la cerradura del Aventino",
+    "en": "The Aventine Keyhole",
+    "it": "Il buco della serratura dell'Aventino"
+   },
+   "text": {
+    "es": "En la plaza de los Caballeros de Malta, diseñada por Piranesi en 1765, el portón del número 3 tiene una cerradura famosa. Acerca el ojo: al fondo aparece, perfectamente encuadrada, la cúpula de San Pedro.",
+    "en": "On the Piazza dei Cavalieri di Malta, designed by Piranesi in 1765, the gate at number 3 has a famous keyhole. Put your eye to it: at the far end, the dome of St Peter's appears, perfectly framed.",
+    "it": "In piazza dei Cavalieri di Malta, progettata da Piranesi nel 1765, il portone del numero 3 ha un buco della serratura famoso. Avvicina l'occhio: in fondo appare, perfettamente inquadrata, la cupola di San Pietro."
+   },
+   "coordinates": [
+    41.8833,
+    12.4787
+   ],
+   "source": "https://en.wikipedia.org/wiki/Santa_Maria_del_Priorato"
+  },
+  {
+   "id": "san-clemente",
+   "names": {
+    "es": "Basílica de San Clemente",
+    "en": "Basilica of San Clemente",
+    "it": "Basilica di San Clemente"
+   },
+   "text": {
+    "es": "Una basílica de alrededor del año 1100 construida sobre otra del siglo IV, que a su vez ocupa la casa de un noble romano donde ya se reunían cristianos en el siglo I. Bajando escaleras se llega a un santuario del dios Mitra, del siglo II.",
+    "en": "A basilica from around 1100 built on top of a fourth-century one, which in turn took over the house of a Roman nobleman where Christians were already meeting in the first century. Going down the stairs you reach a sanctuary of the god Mithras, from the second century.",
+    "it": "Una basilica di circa il 1100 costruita sopra una del IV secolo, che a sua volta occupa la casa di un nobile romano dove i cristiani si riunivano già nel I secolo. Scendendo le scale si arriva a un santuario del dio Mitra, del II secolo."
+   },
+   "coordinates": [
+    41.8894,
+    12.4975
+   ],
+   "source": "https://en.wikipedia.org/wiki/San_Clemente,_Rome"
+  },
+  {
+   "id": "quartiere-coppede",
+   "names": {
+    "es": "Barrio Coppedè",
+    "en": "Quartiere Coppedè",
+    "it": "Quartiere Coppedè"
+   },
+   "text": {
+    "es": "Un barrio de cuento proyectado desde 1915: el arquitecto Gino Coppedè mezcló art nouveau, gótico y fantasía en palacetes como el Palazzo del Ragno, el de la araña, y lo dejó inconcluso al morir en 1927. En el centro, la Fuente de las Ranas, de 1924.",
+    "en": "A fairy-tale quarter planned from 1915: the architect Gino Coppedè mixed Art Nouveau, Gothic and fantasy in mansions such as the Palazzo del Ragno, the spider's palace, and left it unfinished when he died in 1927. At its heart, the Fountain of the Frogs, from 1924.",
+    "it": "Un quartiere da fiaba progettato dal 1915: l'architetto Gino Coppedè mescolò liberty, gotico e fantasia in palazzine come il Palazzo del Ragno, e lo lasciò incompiuto alla sua morte nel 1927. Al centro, la Fontana delle Rane, del 1924."
+   },
+   "coordinates": [
+    41.9175,
+    12.5039
+   ],
+   "source": "https://it.wikipedia.org/wiki/Quartiere_Copped%C3%A8"
+  }
+ ],
  "food": [
   [
    "Carbonara",

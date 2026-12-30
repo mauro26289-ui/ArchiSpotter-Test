@@ -37,6 +37,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "hackesche-hoefe",
+   "names": {
+    "es": "Hackesche Höfe y Haus Schwarzenberg",
+    "en": "Hackesche Höfe and Haus Schwarzenberg",
+    "it": "Hackesche Höfe e Haus Schwarzenberg"
+   },
+   "text": {
+    "es": "Ocho patios encadenados, empezados en 1906, a los que se entra por un arco en la Rosenthaler Straße 40. El arquitecto August Endell decoró el primero con una fachada art nouveau de ladrillo vidriado de colores.",
+    "en": "Eight linked courtyards, begun in 1906, entered through an arch at Rosenthaler Straße 40. The architect August Endell decorated the first with an Art Nouveau façade of coloured glazed brick.",
+    "it": "Otto cortili collegati, iniziati nel 1906, a cui si accede da un arco al numero 40 di Rosenthaler Straße. L'architetto August Endell decorò il primo con una facciata liberty di mattoni smaltati colorati."
+   },
+   "coordinates": [
+    52.5243,
+    13.4022
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hackesche_Höfe"
+  },
+  {
+   "id": "teufelsberg",
+   "names": {
+    "es": "Teufelsberg",
+    "en": "Teufelsberg",
+    "it": "Teufelsberg"
+   },
+   "text": {
+    "es": "Una colina artificial hecha con escombros, en el bosque de Grunewald, que tapa una escuela militar nazi sin terminar. En la cima quedan las ruinas de una estación de escucha estadounidense y británica de la Guerra Fría, hoy cubiertas de grafitis.",
+    "en": "An artificial hill made of rubble, in the Grunewald forest, covering an unfinished Nazi military college. At the top stand the ruins of an American and British Cold War listening station, now covered in graffiti.",
+    "it": "Una collina artificiale fatta di macerie, nel bosco di Grunewald, che copre una scuola militare nazista mai finita. In cima restano le rovine di una stazione d'ascolto americana e britannica della Guerra fredda, oggi coperte di graffiti."
+   },
+   "coordinates": [
+    52.4977,
+    13.241
+   ],
+   "source": "https://en.wikipedia.org/wiki/Teufelsberg"
+  },
+  {
+   "id": "tempelhofer-feld",
+   "names": {
+    "es": "Tempelhofer Feld",
+    "en": "Tempelhofer Feld",
+    "it": "Tempelhofer Feld"
+   },
+   "text": {
+    "es": "El aeropuerto de Tempelhof cerró en 2008 y sus pistas se convirtieron en un parque enorme. En el bloqueo de 1948 y 1949, los aviones del puente aéreo llegaron a aterrizar aquí cada 90 segundos.",
+    "en": "Tempelhof Airport closed in 2008 and its runways became a huge park. During the 1948–1949 blockade, the airlift planes sometimes landed here every 90 seconds.",
+    "it": "L'aeroporto di Tempelhof chiuse nel 2008 e le sue piste diventarono un parco enorme. Durante il blocco del 1948 e 1949, gli aerei del ponte aereo arrivavano ad atterrare qui ogni 90 secondi."
+   },
+   "coordinates": [
+    52.476,
+    13.395
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tempelhofer_Feld"
+  }
+ ],
  "food": [
   [
    "Currywurst",

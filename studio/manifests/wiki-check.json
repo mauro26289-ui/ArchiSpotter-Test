@@ -1,0 +1,31 @@
+[
+ {
+  "id": "ojo-de-la-cerradura",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Aventine_Hill",
+   "https://it.wikipedia.org/wiki/Piazza_dei_Cavalieri_di_Malta",
+   "https://en.wikipedia.org/wiki/Santa_Maria_del_Priorato"
+  ]
+ },
+ {
+  "id": "gotokuji",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Maneki-neko",
+   "https://it.wikipedia.org/wiki/G%C5%8Dtoku-ji"
+  ]
+ },
+ {
+  "id": "pierre-loti",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Ey%C3%BCp",
+   "https://en.wikipedia.org/wiki/Ey%C3%BCp_Cemetery"
+  ]
+ },
+ {
+  "id": "lx-factory",
+  "pages": [
+   "https://es.wikipedia.org/wiki/LX_Factory",
+   "https://it.wikipedia.org/wiki/LX_Factory"
+  ]
+ }
+]

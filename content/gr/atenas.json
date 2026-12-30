@@ -37,6 +37,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "anafiotika",
+   "names": {
+    "es": "Anafiotika",
+    "en": "Anafiotika",
+    "it": "Anafiotika"
+   },
+   "text": {
+    "es": "Un barrio diminuto de la Plaka, pegado a la ladera noreste de la Acrópolis, con aire de isla. Sus primeras casas las levantaron, en tiempos del rey Otón, en el siglo XIX, obreros de la isla de Anafi que vinieron a trabajar en el palacio real.",
+    "en": "A tiny quarter of the Plaka, clinging to the north-east slope of the Acropolis, with the air of an island. Its first houses were built in the time of King Otto, in the nineteenth century, by workers from the island of Anafi who came to work on the royal palace.",
+    "it": "Un quartiere minuscolo della Plaka, aggrappato al pendio nord-est dell'Acropoli, con un'aria da isola. Le prime case le costruirono, ai tempi di re Ottone, nell'Ottocento, operai dell'isola di Anafi venuti a lavorare al palazzo reale."
+   },
+   "coordinates": [
+    37.9727,
+    23.7297
+   ],
+   "source": "https://en.wikipedia.org/wiki/Anafiotika"
+  },
+  {
+   "id": "kerameikos",
+   "names": {
+    "es": "Cerámico",
+    "en": "Kerameikos",
+    "it": "Ceramico"
+   },
+   "text": {
+    "es": "El barrio de los alfareros de la Atenas antigua, que dio origen a la palabra cerámica, y su gran cementerio a lo largo de la Vía Sagrada. Por aquí pasaba la procesión de las Panateneas, y aquí Pericles pronunció su famoso discurso fúnebre en el 431 a. C.",
+    "en": "The potters' quarter of ancient Athens, which gave us the word ceramic, and its great cemetery along the Sacred Way. The Panathenaic procession passed through here, and here Pericles gave his famous funeral oration in 431 BC.",
+    "it": "Il quartiere dei vasai dell'Atene antica, da cui viene la parola ceramica, e il suo grande cimitero lungo la Via Sacra. Da qui passava la processione delle Panatenee, e qui Pericle pronunciò il suo celebre discorso funebre nel 431 a.C."
+   },
+   "coordinates": [
+    37.9781,
+    23.7186
+   ],
+   "source": "https://en.wikipedia.org/wiki/Kerameikos"
+  },
+  {
+   "id": "filopapo",
+   "names": {
+    "es": "Colina de Filopapo",
+    "en": "Philopappos Hill",
+    "it": "Collina di Filopappo"
+   },
+   "text": {
+    "es": "Frente a la Acrópolis, en la colina de las Musas, se alza el mausoleo de Filopapo, un príncipe de Comagene que murió en Atenas en el año 116. Desde ahí se ve el Partenón de frente.",
+    "en": "Facing the Acropolis, on the Hill of the Muses, stands the mausoleum of Philopappos, a prince of Commagene who died in Athens in 116. From there you see the Parthenon straight ahead.",
+    "it": "Di fronte all'Acropoli, sulla collina delle Muse, si trova il mausoleo di Filopappo, principe di Commagene morto ad Atene nel 116. Da lì si vede il Partenone di fronte."
+   },
+   "coordinates": [
+    37.968,
+    23.7218
+   ],
+   "source": "https://en.wikipedia.org/wiki/Philopappos_Monument"
+  }
+ ],
  "food": [
   [
    "Souvlaki",

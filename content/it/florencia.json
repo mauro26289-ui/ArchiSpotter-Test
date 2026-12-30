@@ -37,6 +37,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "ventanitas-del-vino",
+   "names": {
+    "es": "Ventanitas del vino",
+    "en": "Wine windows",
+    "it": "Buchette del vino"
+   },
+   "text": {
+    "es": "Pequeñas aberturas en los muros de los palacios del centro, por donde se vendía vino directamente a la calle. En las epidemias de peste servían para comerciar con menos riesgo de contagio, y en 2020, con la pandemia, algunos bares las volvieron a abrir.",
+    "en": "Small openings in the walls of the palaces in the centre, through which wine was sold straight onto the street. During the plague epidemics they allowed trade with less risk of contagion, and in 2020, with the pandemic, some bars opened them again.",
+    "it": "Piccole aperture nei muri dei palazzi del centro, da cui si vendeva il vino direttamente in strada. Durante le epidemie di peste permettevano di commerciare con meno rischio di contagio, e nel 2020, con la pandemia, alcuni locali le hanno riaperte."
+   },
+   "coordinates": [
+    43.7724,
+    11.2516
+   ],
+   "source": "https://it.wikipedia.org/wiki/Buchette_del_vino_a_Firenze"
+  },
+  {
+   "id": "giardino-delle-rose",
+   "names": {
+    "es": "Jardín de las Rosas",
+    "en": "Rose Garden",
+    "it": "Giardino delle Rose"
+   },
+   "text": {
+    "es": "Un jardín en la ladera bajo la Piazzale Michelangelo, con unas 400 especies de rosas, doce esculturas de Jean-Michel Folon desde 2011 y una vista de la ciudad sin multitudes.",
+    "en": "A garden on the slope below Piazzale Michelangelo, with some 400 species of roses, twelve sculptures by Jean-Michel Folon since 2011 and a view of the city without the crowds.",
+    "it": "Un giardino sul pendio sotto piazzale Michelangelo, con circa 400 specie di rose, dodici sculture di Jean-Michel Folon dal 2011 e una vista sulla città senza folla."
+   },
+   "coordinates": [
+    43.7637,
+    11.261
+   ],
+   "source": "https://it.wikipedia.org/wiki/Giardino_delle_Rose"
+  },
+  {
+   "id": "farmacia-santa-maria-novella",
+   "names": {
+    "es": "Farmacia de Santa María Novella",
+    "en": "Santa Maria Novella Pharmacy",
+    "it": "Officina Profumo-Farmaceutica di Santa Maria Novella"
+   },
+   "text": {
+    "es": "La farmacia nacida de la tradición de los frailes dominicos de Santa María Novella: se considera que abrió al público en 1612 y se la describe como la farmacia más antigua del mundo. Entra aunque no compres nada, por sus salas con frescos.",
+    "en": "The pharmacy born from the tradition of the Dominican friars of Santa Maria Novella: it is considered to have opened to the public in 1612 and is described as the oldest pharmacy in the world. Go in even if you buy nothing, for its frescoed rooms.",
+    "it": "La farmacia nata dalla tradizione dei frati domenicani di Santa Maria Novella: si considera aperta al pubblico nel 1612 ed è descritta come la farmacia più antica del mondo. Entra anche se non compri nulla, per le sue sale affrescate."
+   },
+   "coordinates": [
+    43.7739,
+    11.2493
+   ],
+   "source": "https://en.wikipedia.org/wiki/Officina_Profumo-Farmaceutica_di_Santa_Maria_Novella"
+  }
+ ],
  "food": [
   [
    "Bistecca alla fiorentina",

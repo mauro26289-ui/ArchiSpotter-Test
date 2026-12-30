@@ -36,6 +36,44 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "jardin-vrtba",
+   "names": {
+    "es": "Jardín Vrtba",
+    "en": "Vrtba Garden",
+    "it": "Giardino Vrtba"
+   },
+   "text": {
+    "es": "Un jardín barroco en terrazas trazado en las décadas de 1710 y 1720, escondido en Malá Strana. Conserva su trazado barroco y las estatuas originales de Matthias Bernard Braun.",
+    "en": "A terraced Baroque garden laid out in the 1710s and 1720s, hidden in Malá Strana. It keeps its Baroque layout and the original statues by Matthias Bernard Braun.",
+    "it": "Un giardino barocco a terrazze disegnato tra gli anni Dieci e Venti del Settecento, nascosto a Malá Strana. Conserva il suo impianto barocco e le statue originali di Matthias Bernard Braun."
+   },
+   "coordinates": [
+    50.0866,
+    14.4036
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vrtba_Garden"
+  },
+  {
+   "id": "jardin-franciscano",
+   "names": {
+    "es": "Jardín Franciscano",
+    "en": "Franciscan Garden",
+    "it": "Giardino francescano"
+   },
+   "text": {
+    "es": "A un paso de la plaza de Wenceslao, cruzando un pasaje, aparece un jardín creado en 1348, cuando se fundó la Ciudad Nueva: setos, rosales en arcos y bancos, junto a la iglesia de Nuestra Señora de las Nieves.",
+    "en": "A step from Wenceslas Square, through a passage, a garden created in 1348, when the New Town was founded, appears: hedges, roses on arches and benches, beside the church of Our Lady of the Snows.",
+    "it": "A due passi da piazza San Venceslao, attraverso un passaggio, appare un giardino creato nel 1348, quando fu fondata la Città Nuova: siepi, rose sugli archi e panchine, accanto alla chiesa di Nostra Signora della Neve."
+   },
+   "coordinates": [
+    50.083,
+    14.4237
+   ],
+   "source": "https://en.wikipedia.org/wiki/Franciscan_Garden,_Prague"
+  }
+ ],
  "foodCatalog": {
   "groups": [
    [

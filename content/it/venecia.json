@@ -29,6 +29,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "acqua-alta",
+   "names": {
+    "es": "Librería Acqua Alta",
+    "en": "Libreria Acqua Alta",
+    "it": "Libreria Acqua Alta"
+   },
+   "text": {
+    "es": "Una librería de libros usados y nuevos donde muchos se guardan en bañeras y góndolas, para salvarlos cuando sube el agua. Al fondo, una escalera hecha toda de libros deja asomarse a los canales.",
+    "en": "A bookshop of used and new books where many are kept in bathtubs and gondolas, to save them when the water rises. At the back, a staircase made entirely of books lets you look out over the canals.",
+    "it": "Una libreria di libri usati e nuovi dove molti sono conservati in vasche da bagno e gondole, per salvarli quando sale l'acqua. In fondo, una scala fatta tutta di libri permette di affacciarsi sui canali."
+   },
+   "coordinates": [
+    45.438,
+    12.3425
+   ],
+   "source": "https://en.wikipedia.org/wiki/Libreria_Acqua_Alta"
+  },
+  {
+   "id": "scala-bovolo",
+   "names": {
+    "es": "Escalera Contarini del Bovolo",
+    "en": "Scala Contarini del Bovolo",
+    "it": "Scala Contarini del Bovolo"
+   },
+   "text": {
+    "es": "Una escalera de caracol de arcos, pegada por fuera a un pequeño palacio del siglo XV de la familia Contarini, escondida en un patio. En véneto, bovolo quiere decir caracol.",
+    "en": "A spiral staircase of arches built onto the outside of a small fifteenth-century palace of the Contarini family, hidden in a courtyard. In Venetian, bovolo means snail.",
+    "it": "Una scala a chiocciola di archi addossata all'esterno di un piccolo palazzo quattrocentesco dei Contarini, nascosta in una corte. In veneziano, bovolo vuol dire chiocciola."
+   },
+   "coordinates": [
+    45.4352,
+    12.3343
+   ],
+   "source": "https://en.wikipedia.org/wiki/Palazzo_Contarini_del_Bovolo"
+  },
+  {
+   "id": "squero-san-trovaso",
+   "names": {
+    "es": "Squero di San Trovaso",
+    "en": "Squero di San Trovaso",
+    "it": "Squero di San Trovaso"
+   },
+   "text": {
+    "es": "Uno de los astilleros de góndolas más antiguos y famosos de Venecia, del siglo XVII. Su casa de madera parece de montaña, algo excepcional en la ciudad, porque muchos maestros carpinteros venían del Cadore, en los Alpes.",
+    "en": "One of the oldest and best-known gondola boatyards in Venice, from the seventeenth century. Its wooden house looks like a mountain house, something exceptional in the city, because many master carpenters came from the Cadore, in the Alps.",
+    "it": "Uno degli squeri più antichi e famosi di Venezia, del Seicento. La sua casa di legno ha la forma delle case di montagna, cosa eccezionale in città, perché molti maestri d'ascia venivano dal Cadore."
+   },
+   "coordinates": [
+    45.4305,
+    12.327
+   ],
+   "source": "https://it.wikipedia.org/wiki/Squero_di_San_Trovaso"
+  }
+ ],
  "guideBy": "manual",
  "food": [
   [

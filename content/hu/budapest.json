@@ -36,6 +36,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "gul-baba",
+   "names": {
+    "es": "Tumba de Gül Baba",
+    "en": "Tomb of Gül Baba",
+    "it": "Tomba di Gül Baba"
+   },
+   "text": {
+    "es": "El mausoleo octogonal de Gül Baba, un derviche otomano que murió en Buda en 1541, construido entre 1543 y 1548 en lo alto de una colina de Buda. Es el lugar de peregrinación islámica más al norte del mundo.",
+    "en": "The octagonal mausoleum of Gül Baba, an Ottoman dervish who died in Buda in 1541, built between 1543 and 1548 on a hill in Buda. It is the northernmost Islamic pilgrimage site in the world.",
+    "it": "Il mausoleo ottagonale di Gül Baba, derviscio ottomano morto a Buda nel 1541, costruito tra il 1543 e il 1548 su una collina di Buda. È il luogo di pellegrinaggio islamico più a nord del mondo."
+   },
+   "coordinates": [
+    47.515,
+    19.0349
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tomb_of_Gül_Baba"
+  },
+  {
+   "id": "hospital-en-la-roca",
+   "names": {
+    "es": "Hospital en la Roca",
+    "en": "Hospital in the Rock",
+    "it": "Ospedale nella roccia"
+   },
+   "text": {
+    "es": "En las cuevas bajo el castillo de Buda funcionó un hospital de emergencia terminado en 1944, que volvió a usarse en la revolución de 1956 y después fue búnker nuclear. Hoy es museo.",
+    "en": "In the caves under Buda Castle an emergency hospital, finished in 1944, was at work; it was used again in the 1956 revolution and later became a nuclear bunker. Today it is a museum.",
+    "it": "Nelle grotte sotto il castello di Buda funzionò un ospedale d'emergenza terminato nel 1944, usato di nuovo durante la rivoluzione del 1956 e poi diventato bunker nucleare. Oggi è un museo."
+   },
+   "coordinates": [
+    47.5014,
+    19.0333
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hospital_in_the_Rock"
+  },
+  {
+   "id": "szimpla-kert",
+   "names": {
+    "es": "Szimpla Kert",
+    "en": "Szimpla Kert",
+    "it": "Szimpla Kert"
+   },
+   "text": {
+    "es": "Un ruin bar, un bar en un edificio en ruinas, en el barrio judío de Budapest. Además de bar es centro de la comunidad: cine, música en vivo, una galería, un mercado de productores y un mercado de bicicletas usadas.",
+    "en": "A ruin bar, a bar in a derelict building, in Budapest's Jewish Quarter. Besides a bar it is a community hub: films, live music, a gallery, a farmers' market and a second-hand bicycle market.",
+    "it": "Un ruin bar, un bar in un edificio in rovina, nel quartiere ebraico di Budapest. Oltre a bar è un centro della comunità: cinema, musica dal vivo, una galleria, un mercato dei produttori e un mercatino di biciclette usate."
+   },
+   "coordinates": [
+    47.497,
+    19.0633
+   ],
+   "source": "https://en.wikipedia.org/wiki/Szimpla_Kert"
+  }
+ ],
  "foodCatalog": {
   "groups": [
    [

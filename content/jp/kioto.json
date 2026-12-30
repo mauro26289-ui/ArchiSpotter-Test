@@ -29,6 +29,44 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "otagi-nenbutsu-ji",
+   "names": {
+    "es": "Otagi Nenbutsu-ji",
+    "en": "Otagi Nenbutsu-ji",
+    "it": "Otagi Nenbutsu-ji"
+   },
+   "text": {
+    "es": "Un templo en la ladera de Arashiyama rodeado de unas 1.200 estatuas de piedra de discípulos de Buda cubiertas de musgo. La gran renovación del templo empezó en 1981 y duró una década.",
+    "en": "A temple on the hillside of Arashiyama surrounded by some 1,200 moss-covered stone statues of Buddha's disciples. The temple's great renovation began in 1981 and lasted a decade.",
+    "it": "Un tempio sul pendio di Arashiyama circondato da circa 1.200 statue di pietra di discepoli del Buddha coperte di muschio. Il grande restauro del tempio cominciò nel 1981 e durò dieci anni."
+   },
+   "coordinates": [
+    35.031375,
+    135.661122
+   ],
+   "source": "https://en.wikipedia.org/wiki/Otagi_Nenbutsu-ji"
+  },
+  {
+   "id": "daitoku-ji",
+   "names": {
+    "es": "Daitoku-ji",
+    "en": "Daitoku-ji",
+    "it": "Daitoku-ji"
+   },
+   "text": {
+    "es": "Un gran complejo zen con más de veinte subtemplos. El templo principal y muchos subtemplos no se visitan, pero algunos abren al público con sus jardines de piedra; el más famoso es Daisen-in.",
+    "en": "A large Zen complex with more than twenty sub-temples. The main temple and many sub-temples are closed to visitors, but some open to the public with their stone gardens; the best known is Daisen-in.",
+    "it": "Un grande complesso zen con più di venti sottotempli. Il tempio principale e molti sottotempli non sono visitabili, ma alcuni aprono al pubblico con i loro giardini di pietra; il più famoso è Daisen-in."
+   },
+   "coordinates": [
+    35.044,
+    135.7466
+   ],
+   "source": "https://en.wikipedia.org/wiki/Daitoku-ji"
+  }
+ ],
  "guideBy": "manual",
  "food": [
   [

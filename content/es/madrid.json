@@ -42,6 +42,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "el-capricho",
+   "names": {
+    "es": "Parque de El Capricho",
+    "en": "El Capricho park",
+    "it": "Parco di El Capricho"
+   },
+   "text": {
+    "es": "El jardín romántico que la duquesa de Osuna se hizo construir desde 1783, con su palacio, un templete, una ermita, un lago y un laberinto. Durante la Guerra Civil se construyó un búnker. La entrada es gratuita, pero abre solo los fines de semana y feriados.",
+    "en": "The romantic garden that the Duchess of Osuna had built from 1783 on, with her palace, a temple, a hermitage, a lake and a maze. During the Civil War a bunker was built there. Entry is free, but it opens only at weekends and on public holidays.",
+    "it": "Il giardino romantico che la duchessa di Osuna si fece costruire dal 1783, con il suo palazzo, un tempietto, un eremo, un lago e un labirinto. Durante la Guerra civile vi fu costruito un bunker. L'ingresso è gratuito, ma apre solo nei fine settimana e nei festivi."
+   },
+   "coordinates": [
+    40.4547,
+    -3.5994
+   ],
+   "source": "https://es.wikipedia.org/wiki/Parque_de_El_Capricho"
+  },
+  {
+   "id": "anden-0-chamberi",
+   "names": {
+    "es": "Andén 0, la estación fantasma de Chamberí",
+    "en": "Andén 0, the Chamberí ghost station",
+    "it": "Andén 0, la stazione fantasma di Chamberí"
+   },
+   "text": {
+    "es": "Una estación de metro de 1919, obra de Antonio Palacios, que cerró en 1966 porque no se podía ampliar: estaba en curva y muy cerca de las vecinas. Quedó tapiada, con sus azulejos blancos y azules y sus carteles publicitarios de la época, y desde 2008 es museo.",
+    "en": "A metro station from 1919, designed by Antonio Palacios, that closed in 1966 because it could not be enlarged: it lay on a curve and very close to its neighbours. It was bricked up, with its white and blue tiles and its period advertising posters, and since 2008 it has been a museum.",
+    "it": "Una stazione della metro del 1919, opera di Antonio Palacios, chiusa nel 1966 perché non si poteva ampliare: era in curva e molto vicina alle stazioni accanto. Rimase murata, con le piastrelle bianche e blu e i manifesti pubblicitari dell'epoca, e dal 2008 è un museo."
+   },
+   "coordinates": [
+    40.4323,
+    -3.69772
+   ],
+   "source": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_de_Chamber%C3%AD"
+  },
+  {
+   "id": "museo-cerralbo",
+   "names": {
+    "es": "Museo Cerralbo",
+    "en": "Cerralbo Museum",
+    "it": "Museo Cerralbo"
+   },
+   "text": {
+    "es": "La casa palacio del marqués de Cerralbo, que la abrió como galería privada en 1893. Sus colecciones de arte y objetos históricos siguen en la casa, que conserva en gran parte su aspecto original: una casa noble madrileña del siglo XIX.",
+    "en": "The palace-house of the Marquis of Cerralbo, who opened it as a private gallery in 1893. His collections of art and historical objects are still in the house, which keeps much of its original look: a noble Madrid house of the nineteenth century.",
+    "it": "La casa palazzo del marchese di Cerralbo, che la aprì come galleria privata nel 1893. Le sue collezioni d'arte e di oggetti storici sono ancora nella casa, che conserva in gran parte il suo aspetto originale: una casa nobile madrilena dell'Ottocento."
+   },
+   "coordinates": [
+    40.4239,
+    -3.7146
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cerralbo_Museum"
+  }
+ ],
  "food": [
   [
    "Cocido madrileño",

@@ -37,6 +37,62 @@
    ]
   ]
  },
+ "secrets": [
+  {
+   "id": "leadenhall-market",
+   "names": {
+    "es": "Mercado de Leadenhall",
+    "en": "Leadenhall Market",
+    "it": "Mercato di Leadenhall"
+   },
+   "text": {
+    "es": "Un mercado cubierto con techos de hierro pintados de verde, granate y crema, diseñado en 1881 por Horace Jones, en pleno distrito financiero. En Harry Potter y la piedra filosofal hace de la zona del Caldero Chorreante, la entrada al Callejón Diagon.",
+    "en": "A covered market with iron roofs painted green, maroon and cream, designed in 1881 by Horace Jones, in the middle of the financial district. In Harry Potter and the Philosopher's Stone it plays the area around the Leaky Cauldron, the way into Diagon Alley.",
+    "it": "Un mercato coperto con tetti di ferro dipinti di verde, granata e crema, progettato nel 1881 da Horace Jones, in pieno quartiere finanziario. In Harry Potter e la pietra filosofale fa da zona del Paiolo Magico, l'ingresso a Diagon Alley."
+   },
+   "coordinates": [
+    51.5128,
+    -0.0835
+   ],
+   "source": "https://en.wikipedia.org/wiki/Leadenhall_Market"
+  },
+  {
+   "id": "st-dunstan-in-the-east",
+   "names": {
+    "es": "St Dunstan-in-the-East",
+    "en": "St Dunstan-in-the-East",
+    "it": "St Dunstan-in-the-East"
+   },
+   "text": {
+    "es": "Una iglesia muy dañada por las bombas en 1941 cuyas ruinas son hoy un jardín público: los árboles y las plantas crecen entre sus muros. El campanario, diseñado por Christopher Wren, sigue en pie.",
+    "en": "A church badly damaged by bombs in 1941 whose ruins are now a public garden: trees and plants grow among its walls. The steeple, designed by Christopher Wren, still stands.",
+    "it": "Una chiesa gravemente danneggiata dalle bombe nel 1941 le cui rovine sono oggi un giardino pubblico: alberi e piante crescono tra i suoi muri. Il campanile, progettato da Christopher Wren, è ancora in piedi."
+   },
+   "coordinates": [
+    51.5097,
+    -0.083
+   ],
+   "source": "https://en.wikipedia.org/wiki/St_Dunstan-in-the-East"
+  },
+  {
+   "id": "museo-soane",
+   "names": {
+    "es": "Museo de Sir John Soane",
+    "en": "Sir John Soane's Museum",
+    "it": "Museo di Sir John Soane"
+   },
+   "text": {
+    "es": "La casa del arquitecto John Soane, convertida en museo a su muerte en 1837: miles de dibujos, esculturas y antigüedades apiñados en salas iluminadas desde arriba. Guarda el sarcófago del faraón Seti I y los ocho cuadros de La carrera del libertino, de Hogarth. La entrada es gratuita.",
+    "en": "The house of the architect John Soane, which became a museum on his death in 1837: thousands of drawings, sculptures and antiquities crammed into top-lit rooms. It holds the sarcophagus of the pharaoh Seti I and Hogarth's eight paintings of A Rake's Progress. Entry is free.",
+    "it": "La casa dell'architetto John Soane, diventata museo alla sua morte nel 1837: migliaia di disegni, sculture e antichità stipati in sale illuminate dall'alto. Custodisce il sarcofago del faraone Seti I e gli otto dipinti della Carriera di un libertino di Hogarth. L'ingresso è gratuito."
+   },
+   "coordinates": [
+    51.517,
+    -0.1174
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sir_John_Soane%27s_Museum"
+  }
+ ],
  "food": [
   [
    "Fish and chips",
