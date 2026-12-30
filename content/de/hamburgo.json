@@ -330,7 +330,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Chilehaus"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/chilehaus-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_Kontorhausviertel%2C_Chilehaus_--_2016_--_3397.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/chilehaus-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_Kontorhausviertel%2C_Chilehaus_--_2016_--_3428-34.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "ayuntamiento-de-hamburgo",
