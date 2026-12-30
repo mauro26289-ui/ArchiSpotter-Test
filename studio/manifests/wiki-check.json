@@ -1,87 +1,266 @@
 [
  {
-  "id": "orsay",
+  "id": "roma-0",
   "pages": [
-   "https://en.wikipedia.org/wiki/Musée_d'Orsay",
-   "https://es.wikipedia.org/wiki/Museo_de_Orsay"
+   "https://en.wikipedia.org/wiki/Piazza_Navona"
   ]
  },
  {
-  "id": "sainte-chapelle",
+  "id": "roma-1",
   "pages": [
-   "https://en.wikipedia.org/wiki/Sainte-Chapelle"
+   "https://en.wikipedia.org/wiki/Spanish_Steps"
   ]
  },
  {
-  "id": "garnier",
+  "id": "roma-2",
   "pages": [
-   "https://en.wikipedia.org/wiki/Palais_Garnier"
+   "https://en.wikipedia.org/wiki/Baths_of_Caracalla"
   ]
  },
  {
-  "id": "invalides",
+  "id": "roma-3",
   "pages": [
-   "https://en.wikipedia.org/wiki/Les_Invalides",
-   "https://en.wikipedia.org/wiki/Tomb_of_Napoleon"
+   "https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran"
   ]
  },
  {
-  "id": "hamburgo",
+  "id": "paris-0",
   "pages": [
-   "https://en.wikipedia.org/wiki/Hamburg",
-   "https://es.wikipedia.org/wiki/Hamburgo"
+   "https://en.wikipedia.org/wiki/Panthéon"
   ]
  },
  {
-  "id": "elbphilharmonie",
+  "id": "paris-1",
   "pages": [
-   "https://en.wikipedia.org/wiki/Elbphilharmonie"
+   "https://en.wikipedia.org/wiki/Luxembourg_Garden"
   ]
  },
  {
-  "id": "speicherstadt",
+  "id": "paris-2",
   "pages": [
-   "https://en.wikipedia.org/wiki/Speicherstadt",
-   "https://en.wikipedia.org/wiki/Speicherstadt_and_Kontorhaus_District_with_Chilehaus"
+   "https://en.wikipedia.org/wiki/Centre_Pompidou"
   ]
  },
  {
-  "id": "chilehaus",
+  "id": "paris-3",
   "pages": [
-   "https://en.wikipedia.org/wiki/Chilehaus"
+   "https://en.wikipedia.org/wiki/Place_des_Vosges"
   ]
  },
  {
-  "id": "rathaus",
+  "id": "madrid-0",
   "pages": [
-   "https://en.wikipedia.org/wiki/Hamburg_Rathaus"
+   "https://en.wikipedia.org/wiki/Museo_del_Prado"
   ]
  },
  {
-  "id": "michel",
+  "id": "madrid-1",
   "pages": [
-   "https://en.wikipedia.org/wiki/St._Michael's_Church,_Hamburg"
+   "https://en.wikipedia.org/wiki/Museo_Reina_Sofía"
   ]
  },
  {
-  "id": "elbtunnel",
+  "id": "madrid-2",
   "pages": [
-   "https://en.wikipedia.org/wiki/St._Pauli_Elbe_Tunnel"
+   "https://en.wikipedia.org/wiki/Thyssen-Bornemisza_Museum"
   ]
  },
  {
-  "id": "wunderland",
+  "id": "madrid-3",
   "pages": [
-   "https://en.wikipedia.org/wiki/Miniatur_Wunderland"
+   "https://en.wikipedia.org/wiki/Plaza_Mayor,_Madrid"
   ]
  },
  {
-  "id": "comida-hh",
+  "id": "madrid-4",
   "pages": [
-   "https://en.wikipedia.org/wiki/Franzbrötchen",
-   "https://en.wikipedia.org/wiki/Fischbrötchen",
-   "https://en.wikipedia.org/wiki/Labskaus",
-   "https://en.wikipedia.org/wiki/Rote_Grütze"
+   "https://en.wikipedia.org/wiki/Buen_Retiro_Park"
+  ]
+ },
+ {
+  "id": "londres-0",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Natural_History_Museum,_London"
+  ]
+ },
+ {
+  "id": "londres-1",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Tate_Modern"
+  ]
+ },
+ {
+  "id": "londres-2",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Victoria_and_Albert_Museum"
+  ]
+ },
+ {
+  "id": "londres-3",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Shakespeare's_Globe"
+  ]
+ },
+ {
+  "id": "berlin-0",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Pergamon_Museum"
+  ]
+ },
+ {
+  "id": "berlin-1",
+  "pages": [
+   "https://en.wikipedia.org/wiki/East_Side_Gallery"
+  ]
+ },
+ {
+  "id": "berlin-2",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Checkpoint_Charlie"
+  ]
+ },
+ {
+  "id": "berlin-3",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"
+  ]
+ },
+ {
+  "id": "berlin-4",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Charlottenburg_Palace"
+  ]
+ },
+ {
+  "id": "zurich-0",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Zürich"
+  ]
+ },
+ {
+  "id": "zurich-1",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Grossmünster"
+  ]
+ },
+ {
+  "id": "zurich-2",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Fraumünster"
+  ]
+ },
+ {
+  "id": "zurich-3",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Kunsthaus_Zürich"
+  ]
+ },
+ {
+  "id": "zurich-4",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Swiss_National_Museum"
+  ]
+ },
+ {
+  "id": "zurich-5",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Lindenhof_(Zürich)"
+  ]
+ },
+ {
+  "id": "zurich-6",
+  "pages": [
+   "https://en.wikipedia.org/wiki/St._Peter,_Zürich"
+  ]
+ },
+ {
+  "id": "zurich-7",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Zürcher_Geschnetzeltes"
+  ]
+ },
+ {
+  "id": "zurich-8",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Rösti"
+  ]
+ },
+ {
+  "id": "zurich-9",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Luxemburgerli"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-0",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Cape_Town"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-1",
+  "pages": [
+   "https://en.wikipedia.org/wiki/South_Africa"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-2",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Table_Mountain"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-3",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Robben_Island"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-4",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-5",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Bo-Kaap"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-6",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-7",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-8",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Bobotie"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-9",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Bunny_chow"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-10",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Malva_pudding"
+  ]
+ },
+ {
+  "id": "ciudad-del-cabo-11",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Bredie"
   ]
  }
 ]
