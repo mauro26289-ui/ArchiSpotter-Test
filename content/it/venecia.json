@@ -38,9 +38,9 @@
     "it": "Libreria Acqua Alta"
    },
    "text": {
-    "es": "Una librería de viejo donde los libros se guardan en bañeras, barcas y hasta en una góndola, para salvarlos cuando sube el agua. En el patio, una escalera hecha de libros viejos deja asomarse al canal.",
-    "en": "A second-hand bookshop where the books are kept in bathtubs, boats and even a gondola, to save them when the water rises. In the courtyard, a staircase made of old books lets you look out over the canal.",
-    "it": "Una libreria dell'usato dove i libri stanno in vasche da bagno, barche e perfino in una gondola, per salvarli quando sale l'acqua. Nel cortile, una scala fatta di libri vecchi permette di affacciarsi sul canale."
+    "es": "Una librería de libros usados y nuevos donde muchos se guardan en bañeras y góndolas, para salvarlos cuando sube el agua. Al fondo, una escalera hecha toda de libros deja asomarse a los canales.",
+    "en": "A bookshop of used and new books where many are kept in bathtubs and gondolas, to save them when the water rises. At the back, a staircase made entirely of books lets you look out over the canals.",
+    "it": "Una libreria di libri usati e nuovi dove molti sono conservati in vasche da bagno e gondole, per salvarli quando sale l'acqua. In fondo, una scala fatta tutta di libri permette di affacciarsi sui canali."
    },
    "coordinates": [
     45.438,
@@ -56,15 +56,15 @@
     "it": "Scala Contarini del Bovolo"
    },
    "text": {
-    "es": "Una escalera de caracol de arcos blancos pegada por fuera a un palacio de fines del siglo XV, escondida en un patio a pocos pasos de San Marcos. En véneto, bovolo quiere decir caracol. Desde arriba se ven los tejados de la ciudad.",
-    "en": "A spiral staircase of white arches built onto the outside of a late fifteenth-century palace, hidden in a courtyard a few steps from St Mark's. In Venetian, bovolo means snail. From the top you see the city's rooftops.",
-    "it": "Una scala a chiocciola di archi bianchi addossata all'esterno di un palazzo di fine Quattrocento, nascosta in una corte a pochi passi da San Marco. In veneziano, bovolo vuol dire chiocciola. Dall'alto si vedono i tetti della città."
+    "es": "Una escalera de caracol de arcos, pegada por fuera a un pequeño palacio del siglo XV de la familia Contarini, escondida en un patio. En véneto, bovolo quiere decir caracol.",
+    "en": "A spiral staircase of arches built onto the outside of a small fifteenth-century palace of the Contarini family, hidden in a courtyard. In Venetian, bovolo means snail.",
+    "it": "Una scala a chiocciola di archi addossata all'esterno di un piccolo palazzo quattrocentesco dei Contarini, nascosta in una corte. In veneziano, bovolo vuol dire chiocciola."
    },
    "coordinates": [
     45.4352,
     12.3343
    ],
-   "source": "https://en.wikipedia.org/wiki/Scala_Contarini_del_Bovolo"
+   "source": "https://en.wikipedia.org/wiki/Palazzo_Contarini_del_Bovolo"
   },
   {
    "id": "squero-san-trovaso",
@@ -74,15 +74,15 @@
     "it": "Squero di San Trovaso"
    },
    "text": {
-    "es": "Uno de los últimos astilleros de góndolas que siguen trabajando, con casas de madera que parecen de los Alpes porque los primeros carpinteros venían de la montaña. Se mira desde la otra orilla del canal, sin entrar.",
-    "en": "One of the last gondola boatyards still at work, with wooden houses that look Alpine because the first carpenters came from the mountains. You watch it from the other side of the canal, without going in.",
-    "it": "Uno degli ultimi squeri di gondole ancora in attività, con case di legno che sembrano alpine perché i primi carpentieri venivano dalla montagna. Si guarda dall'altra riva del canale, senza entrare."
+    "es": "Uno de los astilleros de góndolas más antiguos y famosos de Venecia, del siglo XVII. Su casa de madera parece de montaña, algo excepcional en la ciudad, porque muchos maestros carpinteros venían del Cadore, en los Alpes.",
+    "en": "One of the oldest and best-known gondola boatyards in Venice, from the seventeenth century. Its wooden house looks like a mountain house, something exceptional in the city, because many master carpenters came from the Cadore, in the Alps.",
+    "it": "Uno degli squeri più antichi e famosi di Venezia, del Seicento. La sua casa di legno ha la forma delle case di montagna, cosa eccezionale in città, perché molti maestri d'ascia venivano dal Cadore."
    },
    "coordinates": [
     45.4305,
     12.327
    ],
-   "source": "https://en.wikipedia.org/wiki/Squero_di_San_Trovaso"
+   "source": "https://it.wikipedia.org/wiki/Squero_di_San_Trovaso"
   }
  ],
  "guideBy": "manual",

@@ -46,9 +46,9 @@
     "it": "Hackesche Höfe e Haus Schwarzenberg"
    },
    "text": {
-    "es": "Ocho patios encadenados de 1906, con fachadas de azulejos art nouveau en el primero. Al lado, el pasaje de Haus Schwarzenberg está cubierto de arte callejero y guarda el museo del taller de Otto Weidt, que escondió a obreros judíos durante el nazismo.",
-    "en": "Eight linked courtyards from 1906, with Art Nouveau tiled façades in the first. Next door, the Haus Schwarzenberg passage is covered in street art and holds the museum of Otto Weidt's workshop, where he hid Jewish workers during the Nazi era.",
-    "it": "Otto cortili collegati del 1906, con facciate di piastrelle liberty nel primo. Accanto, il passaggio di Haus Schwarzenberg è coperto di street art e ospita il museo del laboratorio di Otto Weidt, che nascose operai ebrei durante il nazismo."
+    "es": "Ocho patios encadenados, empezados en 1906, a los que se entra por un arco en la Rosenthaler Straße 40. El arquitecto August Endell decoró el primero con una fachada art nouveau de ladrillo vidriado de colores.",
+    "en": "Eight linked courtyards, begun in 1906, entered through an arch at Rosenthaler Straße 40. The architect August Endell decorated the first with an Art Nouveau façade of coloured glazed brick.",
+    "it": "Otto cortili collegati, iniziati nel 1906, a cui si accede da un arco al numero 40 di Rosenthaler Straße. L'architetto August Endell decorò il primo con una facciata liberty di mattoni smaltati colorati."
    },
    "coordinates": [
     52.5243,
@@ -64,9 +64,9 @@
     "it": "Teufelsberg"
    },
    "text": {
-    "es": "Una colina hecha con los escombros de la Berlín bombardeada, en el bosque de Grunewald. En la cima, las cúpulas blancas de una antigua estación de escucha estadounidense de la Guerra Fría, hoy cubiertas de grafitis, con vista a toda la ciudad.",
-    "en": "A hill made from the rubble of bombed Berlin, in the Grunewald forest. At the top stand the white domes of a former American Cold War listening station, now covered in graffiti, with a view of the whole city.",
-    "it": "Una collina fatta con le macerie della Berlino bombardata, nel bosco di Grunewald. In cima, le cupole bianche di un'ex stazione d'ascolto americana della Guerra fredda, oggi coperte di graffiti, con vista su tutta la città."
+    "es": "Una colina artificial hecha con escombros, en el bosque de Grunewald, que tapa una escuela militar nazi sin terminar. En la cima quedan las ruinas de una estación de escucha estadounidense y británica de la Guerra Fría, hoy cubiertas de grafitis.",
+    "en": "An artificial hill made of rubble, in the Grunewald forest, covering an unfinished Nazi military college. At the top stand the ruins of an American and British Cold War listening station, now covered in graffiti.",
+    "it": "Una collina artificiale fatta di macerie, nel bosco di Grunewald, che copre una scuola militare nazista mai finita. In cima restano le rovine di una stazione d'ascolto americana e britannica della Guerra fredda, oggi coperte di graffiti."
    },
    "coordinates": [
     52.4977,
@@ -82,13 +82,13 @@
     "it": "Tempelhofer Feld"
    },
    "text": {
-    "es": "El aeropuerto de Tempelhof cerró en 2008 y sus pistas se convirtieron en un parque enorme. Los berlineses pasean, andan en bici o en patines y remontan barriletes donde antes aterrizaban los aviones del puente aéreo de 1948.",
-    "en": "Tempelhof Airport closed in 2008 and its runways became a huge park. Berliners stroll, cycle, skate and fly kites where the planes of the 1948 airlift once landed.",
-    "it": "L'aeroporto di Tempelhof chiuse nel 2008 e le sue piste diventarono un parco enorme. I berlinesi passeggiano, vanno in bici o sui pattini e fanno volare aquiloni dove un tempo atterravano gli aerei del ponte aereo del 1948."
+    "es": "El aeropuerto de Tempelhof cerró en 2008 y sus pistas se convirtieron en un parque enorme. En el bloqueo de 1948 y 1949, los aviones del puente aéreo llegaron a aterrizar aquí cada 90 segundos.",
+    "en": "Tempelhof Airport closed in 2008 and its runways became a huge park. During the 1948–1949 blockade, the airlift planes sometimes landed here every 90 seconds.",
+    "it": "L'aeroporto di Tempelhof chiuse nel 2008 e le sue piste diventarono un parco enorme. Durante il blocco del 1948 e 1949, gli aerei del ponte aereo arrivavano ad atterrare qui ogni 90 secondi."
    },
    "coordinates": [
-    52.4733,
-    13.4011
+    52.476,
+    13.395
    ],
    "source": "https://en.wikipedia.org/wiki/Tempelhofer_Feld"
   }

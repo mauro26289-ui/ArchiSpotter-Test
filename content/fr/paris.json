@@ -46,13 +46,13 @@
     "it": "Coulée verte René-Dumont"
    },
    "text": {
-    "es": "Un parque de casi cinco kilómetros sobre un antiguo viaducto ferroviario, abierto en 1993: fue el primero de su tipo en el mundo e inspiró la High Line de Nueva York. Debajo, en los arcos del Viaducto de las Artes, trabajan artesanos.",
-    "en": "A park almost five kilometres long on an old railway viaduct, opened in 1993: it was the first of its kind in the world and inspired New York's High Line. Below, in the arches of the Viaduc des Arts, craftspeople have their workshops.",
-    "it": "Un parco lungo quasi cinque chilometri su un vecchio viadotto ferroviario, aperto nel 1993: fu il primo del suo genere al mondo e ispirò la High Line di New York. Sotto, negli archi del Viaduc des Arts, lavorano gli artigiani."
+    "es": "Un parque de 4,7 kilómetros sobre un antiguo viaducto ferroviario, inaugurado en 1993: fue el primer proyecto del mundo en convertir una vía elevada en jardín, dieciséis años antes que la High Line de Nueva York. Debajo, en el Viaducto de las Artes, hay tiendas de artesanos.",
+    "en": "A park 4.7 kilometres long on an old railway viaduct, opened in 1993: it was the first project in the world to turn an elevated line into a garden, sixteen years before New York's High Line. Below, in the Viaduc des Arts, there are craftspeople's shops.",
+    "it": "Un parco lungo 4,7 chilometri su un vecchio viadotto ferroviario, inaugurato nel 1993: fu il primo progetto al mondo a trasformare una ferrovia sopraelevata in giardino, sedici anni prima della High Line di New York. Sotto, nel Viaduc des Arts, ci sono botteghe di artigiani."
    },
    "coordinates": [
-    48.8487,
-    2.3786
+    48.849383,
+    2.371556
    ],
    "source": "https://en.wikipedia.org/wiki/Coulée_verte_René-Dumont"
   },
@@ -64,9 +64,9 @@
     "it": "Museo della Vita romantica"
    },
    "text": {
-    "es": "La casa del pintor Ary Scheffer, al pie de Montmartre, donde se reunían Chopin, George Sand y Delacroix. Tiene un jardín escondido con un salón de té, y su colección permanente se visita gratis.",
-    "en": "The house of the painter Ary Scheffer, at the foot of Montmartre, where Chopin, George Sand and Delacroix used to meet. It has a hidden garden with a tea room, and its permanent collection is free to visit.",
-    "it": "La casa del pittore Ary Scheffer, ai piedi di Montmartre, dove si riunivano Chopin, George Sand e Delacroix. Ha un giardino nascosto con una sala da tè, e la collezione permanente si visita gratis."
+    "es": "La casa del pintor Ary Scheffer, al pie de Montmartre, adonde George Sand llegaba con Chopin y se encontraba con Delacroix, Liszt y Rossini. Hoy guarda recuerdos de George Sand: retratos, joyas y objetos de su familia.",
+    "en": "The house of the painter Ary Scheffer, at the foot of Montmartre, where George Sand came with Chopin and met Delacroix, Liszt and Rossini. Today it keeps mementos of George Sand: portraits, jewellery and family belongings.",
+    "it": "La casa del pittore Ary Scheffer, ai piedi di Montmartre, dove George Sand arrivava con Chopin e incontrava Delacroix, Liszt e Rossini. Oggi custodisce ricordi di George Sand: ritratti, gioielli e oggetti di famiglia."
    },
    "coordinates": [
     48.8811,
@@ -82,9 +82,9 @@
     "it": "Arene di Lutezia"
    },
    "text": {
-    "es": "Un anfiteatro romano del siglo I escondido entre los edificios del Barrio Latino. Reapareció en la década de 1860 al abrir una calle, y Victor Hugo luchó para salvarlo. Hoy los vecinos juegan a la petanca donde antes luchaban gladiadores.",
-    "en": "A first-century Roman amphitheatre hidden among the buildings of the Latin Quarter. It reappeared in the 1860s when a street was being laid out, and Victor Hugo campaigned to save it. Today locals play pétanque where gladiators once fought.",
-    "it": "Un anfiteatro romano del I secolo nascosto tra i palazzi del Quartiere Latino. Riapparve negli anni Sessanta dell'Ottocento durante l'apertura di una strada, e Victor Hugo si batté per salvarlo. Oggi gli abitanti giocano a bocce dove un tempo combattevano i gladiatori."
+    "es": "Un anfiteatro romano del siglo I, con lugar para unas 15.000 personas, escondido entre los edificios del Barrio Latino. Reapareció en la década de 1860, al abrir la calle Monge, y Victor Hugo encabezó la campaña para salvarlo.",
+    "en": "A first-century Roman amphitheatre, with room for some 15,000 people, hidden among the buildings of the Latin Quarter. It reappeared in the 1860s, when Rue Monge was being laid out, and Victor Hugo led the campaign to save it.",
+    "it": "Un anfiteatro romano del I secolo, con posto per circa 15.000 persone, nascosto tra i palazzi del Quartiere Latino. Riapparve negli anni Sessanta dell'Ottocento, durante l'apertura di rue Monge, e Victor Hugo guidò la campagna per salvarlo."
    },
    "coordinates": [
     48.8452,

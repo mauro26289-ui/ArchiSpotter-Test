@@ -38,15 +38,15 @@
     "it": "Tempio Gōtoku-ji"
    },
    "text": {
-    "es": "Un templo zen de barrio, en Setagaya, que dice ser el origen del maneki-neko, el gato que saluda con la pata. Miles de gatitos blancos de cerámica, dejados por los visitantes, llenan los estantes de un rincón del jardín.",
-    "en": "A neighbourhood Zen temple in Setagaya that claims to be the birthplace of the maneki-neko, the beckoning cat. Thousands of little white ceramic cats, left by visitors, fill the shelves in a corner of the garden.",
-    "it": "Un tempio zen di quartiere, a Setagaya, che si dice sia l'origine del maneki-neko, il gatto che saluta con la zampa. Migliaia di gattini bianchi di ceramica, lasciati dai visitatori, riempiono gli scaffali in un angolo del giardino."
+    "es": "Un templo zen de la escuela Sōtō, en Setagaya, que es uno de los lugares que se disputan ser el origen del maneki-neko, el gato que saluda con la pata. Cuenta la leyenda que un gato del templo llamó con la pata a un señor feudal y lo salvó de un rayo.",
+    "en": "A Sōtō Zen temple in Setagaya that is one of the places claiming to be the birthplace of the maneki-neko, the beckoning cat. Legend says a temple cat beckoned a feudal lord with its paw and saved him from lightning.",
+    "it": "Un tempio zen della scuola Sōtō, a Setagaya, che è uno dei luoghi che si contendono l'origine del maneki-neko, il gatto che saluta con la zampa. La leggenda racconta che un gatto del tempio chiamò con la zampa un feudatario e lo salvò da un fulmine."
    },
    "coordinates": [
     35.6489,
     139.6474
    ],
-   "source": "https://en.wikipedia.org/wiki/Gōtoku-ji"
+   "source": "https://en.wikipedia.org/wiki/Maneki-neko"
   },
   {
    "id": "yanaka",
@@ -56,33 +56,15 @@
     "it": "Yanaka"
    },
    "text": {
-    "es": "Uno de los pocos barrios de Tokio que se salvó del terremoto de 1923 y de los bombardeos de la guerra. Templos, casas de madera, un cementerio arbolado y la calle comercial Yanaka Ginza, famosa por sus gatos.",
-    "en": "One of the few districts of Tokyo spared by the 1923 earthquake and the wartime bombing. Temples, wooden houses, a tree-lined cemetery and the Yanaka Ginza shopping street, famous for its cats.",
-    "it": "Uno dei pochi quartieri di Tokyo scampati al terremoto del 1923 e ai bombardamenti della guerra. Templi, case di legno, un cimitero alberato e la via commerciale Yanaka Ginza, famosa per i suoi gatti."
+    "es": "Uno de los pocos barrios de Tokio que sobrevivió al terremoto de 1923 y a los bombardeos incendiarios de 1945, y donde todavía se siente el aire del viejo Tokio popular. Tiene un gran cementerio arbolado.",
+    "en": "One of the few districts of Tokyo that survived the 1923 earthquake and the fire bombing of 1945, where you can still feel the air of the old working-class Tokyo. It has a large cemetery.",
+    "it": "Uno dei pochi quartieri di Tokyo sopravvissuti al terremoto del 1923 e ai bombardamenti incendiari del 1945, dove si respira ancora l'aria della vecchia Tokyo popolare. Ha un grande cimitero."
    },
    "coordinates": [
-    35.7277,
-    139.766
+    35.7238,
+    139.7684
    ],
    "source": "https://en.wikipedia.org/wiki/Yanaka,_Tokyo"
-  },
-  {
-   "id": "todoroki",
-   "names": {
-    "es": "Valle de Todoroki",
-    "en": "Todoroki Valley",
-    "it": "Valle di Todoroki"
-   },
-   "text": {
-    "es": "Un barranco verde de un kilómetro en pleno Setagaya: bajas unas escaleras desde la calle y el ruido desaparece. Un sendero junto al arroyo pasa entre árboles, un pequeño templo y una cascada.",
-    "en": "A green ravine a kilometre long in the middle of Setagaya: you go down some steps from the street and the noise disappears. A path along the stream runs among trees, a small temple and a waterfall.",
-    "it": "Un burrone verde lungo un chilometro in piena Setagaya: scendi qualche gradino dalla strada e il rumore sparisce. Un sentiero lungo il ruscello passa tra alberi, un piccolo tempio e una cascata."
-   },
-   "coordinates": [
-    35.607,
-    139.6487
-   ],
-   "source": "https://en.wikipedia.org/wiki/Todoroki_Valley"
   }
  ],
  "guideBy": "manual",

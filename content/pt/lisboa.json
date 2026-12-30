@@ -46,15 +46,15 @@
     "it": "Chiesa di São Roque"
    },
    "text": {
-    "es": "Por fuera es una iglesia sobria; por dentro, una de las más ricas de Lisboa. Su capilla de San Juan Bautista se construyó en Roma con mármoles, lapislázuli y oro, se bendijo allí, se desarmó y viajó en barco hasta Lisboa a mediados del siglo XVIII.",
-    "en": "From outside it is a plain church; inside, one of the richest in Lisbon. Its Chapel of St John the Baptist was built in Rome with marble, lapis lazuli and gold, blessed there, taken apart and shipped to Lisbon in the mid eighteenth century.",
-    "it": "Fuori è una chiesa sobria; dentro, una delle più ricche di Lisbona. La sua cappella di San Giovanni Battista fu costruita a Roma con marmi, lapislazzuli e oro, benedetta lì, smontata e spedita via mare a Lisbona a metà Settecento."
+    "es": "Una iglesia jesuita que guarda una joya: la capilla de San Juan Bautista, construida en Roma en la década de 1740 con mármoles, piedras preciosas y lapislázuli, desarmada, enviada por mar y vuelta a armar en Lisboa. En su época se decía que era la capilla más cara de Europa.",
+    "en": "A Jesuit church that holds a jewel: the Chapel of St John the Baptist, built in Rome in the 1740s with marble, precious stones and lapis lazuli, taken apart, shipped and put together again in Lisbon. At the time it was said to be the most expensive chapel in Europe.",
+    "it": "Una chiesa gesuita che custodisce un gioiello: la cappella di San Giovanni Battista, costruita a Roma negli anni Quaranta del Settecento con marmi, pietre preziose e lapislazzuli, smontata, spedita via mare e rimontata a Lisbona. All'epoca si diceva fosse la cappella più cara d'Europa."
    },
    "coordinates": [
     38.7136,
     -9.1434
    ],
-   "source": "https://en.wikipedia.org/wiki/Church_of_São_Roque"
+   "source": "https://en.wikipedia.org/wiki/Igreja_de_S%C3%A3o_Roque"
   },
   {
    "id": "museo-azulejo",
@@ -64,33 +64,15 @@
     "it": "Museo nazionale dell'azulejo"
    },
    "text": {
-    "es": "En un convento del siglo XVI, lejos del circuito turístico, cinco siglos de azulejos portugueses. No te pierdas el gran panel de Lisboa antes del terremoto de 1755, de más de veinte metros, ni la iglesia dorada de Madre de Deus.",
-    "en": "In a sixteenth-century convent, far from the tourist trail, five centuries of Portuguese tiles. Don't miss the great panel of Lisbon before the 1755 earthquake, more than twenty metres long, or the gilded church of Madre de Deus.",
-    "it": "In un convento del Cinquecento, lontano dai percorsi turistici, cinque secoli di azulejos portoghesi. Non perderti il grande pannello di Lisbona prima del terremoto del 1755, lungo più di venti metri, né la chiesa dorata di Madre de Deus."
+    "es": "En el antiguo convento de Madre de Deus, lejos del circuito turístico, una de las mayores colecciones de cerámica del mundo. Además de los azulejos, mira el claustro manierista del siglo XVI y la iglesia, cubierta de pinturas y azulejos.",
+    "en": "In the former Madre de Deus convent, far from the tourist trail, one of the largest collections of ceramics in the world. Besides the tiles, look at the sixteenth-century Mannerist cloister and the church, covered in paintings and tiles.",
+    "it": "Nell'antico convento di Madre de Deus, lontano dai percorsi turistici, una delle più grandi collezioni di ceramica al mondo. Oltre agli azulejos, guarda il chiostro manierista del Cinquecento e la chiesa, coperta di dipinti e piastrelle."
    },
    "coordinates": [
     38.7247,
     -9.1137
    ],
-   "source": "https://en.wikipedia.org/wiki/Museu_Nacional_do_Azulejo"
-  },
-  {
-   "id": "lx-factory",
-   "names": {
-    "es": "LX Factory",
-    "en": "LX Factory",
-    "it": "LX Factory"
-   },
-   "text": {
-    "es": "Un complejo industrial del siglo XIX, bajo el puente 25 de Abril, convertido en un barrio de librerías, talleres, murales y restaurantes. La librería Ler Devagar ocupa una antigua imprenta, con estanterías hasta el techo.",
-    "en": "A nineteenth-century industrial complex under the 25 de Abril Bridge, turned into a quarter of bookshops, workshops, murals and restaurants. The Ler Devagar bookshop fills an old printing works, with shelves up to the ceiling.",
-    "it": "Un complesso industriale dell'Ottocento, sotto il ponte 25 de Abril, diventato un quartiere di librerie, laboratori, murales e ristoranti. La libreria Ler Devagar occupa una vecchia tipografia, con scaffali fino al soffitto."
-   },
-   "coordinates": [
-    38.7036,
-    -9.1784
-   ],
-   "source": "https://en.wikipedia.org/wiki/LX_Factory"
+   "source": "https://en.wikipedia.org/wiki/National_Museum_of_the_Azulejo"
   }
  ],
  "food": [

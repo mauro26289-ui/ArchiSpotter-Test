@@ -38,33 +38,15 @@
     "it": "Otagi Nenbutsu-ji"
    },
    "text": {
-    "es": "Un templo al final de Arashiyama con unas mil doscientas estatuas de piedra de discípulos de Buda, cada una con una cara distinta: ríen, beben, tocan instrumentos. Las tallaron aficionados a partir de 1981, y el musgo ya las cubre.",
-    "en": "A temple at the far end of Arashiyama with some twelve hundred stone statues of Buddha's disciples, each with a different face: they laugh, drink and play instruments. Amateurs carved them from 1981 on, and moss already covers them.",
-    "it": "Un tempio in fondo ad Arashiyama con circa milleduecento statue di pietra di discepoli del Buddha, ognuna con un volto diverso: ridono, bevono, suonano strumenti. Le scolpirono dilettanti a partire dal 1981, e il muschio già le ricopre."
+    "es": "Un templo en la ladera de Arashiyama rodeado de unas 1.200 estatuas de piedra de discípulos de Buda cubiertas de musgo. La gran renovación del templo empezó en 1981 y duró una década.",
+    "en": "A temple on the hillside of Arashiyama surrounded by some 1,200 moss-covered stone statues of Buddha's disciples. The temple's great renovation began in 1981 and lasted a decade.",
+    "it": "Un tempio sul pendio di Arashiyama circondato da circa 1.200 statue di pietra di discepoli del Buddha coperte di muschio. Il grande restauro del tempio cominciò nel 1981 e durò dieci anni."
    },
    "coordinates": [
-    35.0294,
-    135.663
+    35.031375,
+    135.661122
    ],
    "source": "https://en.wikipedia.org/wiki/Otagi_Nenbutsu-ji"
-  },
-  {
-   "id": "gio-ji",
-   "names": {
-    "es": "Giō-ji",
-    "en": "Giō-ji",
-    "it": "Giō-ji"
-   },
-   "text": {
-    "es": "Un templo diminuto con techo de paja en un bosque de arces de Arashiyama, rodeado por un jardín de musgo que parece una alfombra verde. Cuenta la historia de Giō, una bailarina que se retiró aquí tras perder el favor de su señor.",
-    "en": "A tiny thatched temple in a maple wood in Arashiyama, surrounded by a moss garden that looks like a green carpet. It tells the story of Giō, a dancer who withdrew here after losing her lord's favour.",
-    "it": "Un tempio minuscolo dal tetto di paglia in un bosco di aceri ad Arashiyama, circondato da un giardino di muschio che sembra un tappeto verde. Racconta la storia di Giō, una danzatrice che si ritirò qui dopo aver perso il favore del suo signore."
-   },
-   "coordinates": [
-    35.0233,
-    135.6672
-   ],
-   "source": "https://en.wikipedia.org/wiki/Giō-ji"
   },
   {
    "id": "daitoku-ji",
@@ -74,9 +56,9 @@
     "it": "Daitoku-ji"
    },
    "text": {
-    "es": "Un gran complejo zen con más de veinte subtemplos, algunos abiertos al público, cada uno con su jardín de piedra y arena rastrillada. Daisen-in cuenta en piedras el curso de un río, de la montaña al mar.",
-    "en": "A large Zen complex with more than twenty sub-temples, some of them open to the public, each with its garden of stone and raked sand. Daisen-in tells the course of a river in stones, from the mountain to the sea.",
-    "it": "Un grande complesso zen con più di venti sottotempli, alcuni aperti al pubblico, ognuno con il suo giardino di pietre e sabbia rastrellata. Daisen-in racconta con le pietre il corso di un fiume, dalla montagna al mare."
+    "es": "Un gran complejo zen con más de veinte subtemplos. El templo principal y muchos subtemplos no se visitan, pero algunos abren al público con sus jardines de piedra; el más famoso es Daisen-in.",
+    "en": "A large Zen complex with more than twenty sub-temples. The main temple and many sub-temples are closed to visitors, but some open to the public with their stone gardens; the best known is Daisen-in.",
+    "it": "Un grande complesso zen con più di venti sottotempli. Il tempio principale e molti sottotempli non sono visitabili, ma alcuni aprono al pubblico con i loro giardini di pietra; il più famoso è Daisen-in."
    },
    "coordinates": [
     35.044,
