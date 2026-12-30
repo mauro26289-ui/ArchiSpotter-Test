@@ -900,7 +900,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Checkpoint_Charlie"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/berlin/checkpoint-charlie-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Checkpoint_Charlie_memorial%2C_Berlin.jpg",
+     "artist": "Christian David",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/berlin/checkpoint-charlie-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Checkpoint_Charlie_-_panneau_%28Berlin%29.jpg",
+     "artist": "Gzen92",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "torre-de-television-berlin",
