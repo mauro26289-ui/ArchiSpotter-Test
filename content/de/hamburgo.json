@@ -244,7 +244,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Speicherstadt"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/speicherstadt-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_Speicherstadt%2C_Wasserschloss_--_2016_--_3265-71.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/speicherstadt-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Blick_%C3%BCber_den_Brooksfleet_auf_die_Speicher_am_Brook-1000288.jpg",
+     "artist": "Frank Schulenburg",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "chilehaus",
