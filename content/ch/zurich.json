@@ -262,7 +262,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Fraum%C3%BCnster"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/zurich/fraumunster-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Switzerland-M%C3%BCnsterbr%C3%BCcke-and-Fraum%C3%BCnster-01_%28cropped%29.jpg",
+     "artist": "CEphoto, Uwe Aranas",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/zurich/fraumunster-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Fraum%C3%BCnster%2C_M%C3%BCnsterbr%C3%BCcke_and_St._Peter%2C_Z%C3%BCrich%2C_20250330_1243_7934.jpg",
+     "artist": "Jakub Hałun",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "kunsthaus-zurich",
