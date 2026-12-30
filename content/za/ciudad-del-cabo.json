@@ -77,7 +77,32 @@
     "Un budino soffice al forno con marmellata di albicocche e consistenza caramellata. Appena sfornato ci si versa sopra una salsa di panna, e si serve tiepido con crema fredda o gelato. Si pensa che sia di origine olandese e capo-olandese, e lo offrono molti ristoranti sudafricani."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/cape-town/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Bobotie_South_Africa.jpg",
+    "author": "Olivier Lemoine Photographe professionnel vigne / vin, Beaune, Bourgogne, (https://Photo-Terroir.fr)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/cape-town/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Tamatie_Bredie.jpg",
+    "author": "Craigfraser",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/cape-town/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Malva_pudding_1.jpg",
+    "author": "Valereee",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Bobotie"
