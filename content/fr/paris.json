@@ -1092,7 +1092,25 @@
      "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
      "https://es.wikipedia.org/wiki/Museo_de_Orsay"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/museo-de-orsay-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:MuseeDOrsay.jpg",
+     "artist": "Sanchezn",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/museo-de-orsay-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%27Orsay%2C_vue_interne_-_GT_2024_08_28.jpg",
+     "artist": "Terragio67",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "sainte-chapelle",
