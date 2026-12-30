@@ -1653,7 +1653,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Piazza_Navona"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/plaza-navona-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:PiazzaNavona1.jpg",
+     "artist": "Meshari Alawfi",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/plaza-navona-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Piazza_Navona_in_Rome_04.jpg",
+     "artist": "Krzysztof Golik",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "plaza-de-espana-roma",
