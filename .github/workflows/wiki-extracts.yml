@@ -1,0 +1,26 @@
+name: Wikipedia extracts
+# Run by hand on a branch: reads the Wikipedia pages listed in studio/manifests/wiki-check.json (text only, through
+# the MediaWiki API, slowly) and commits studio/manifests/wiki-extracts.json to that same branch, to check facts.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wiki-extracts-${{ github.ref }}
+jobs:
+  extracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python studio/wiki_extracts.py studio/manifests/wiki-check.json studio/manifests/wiki-extracts.json
+      - name: Commit to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studio/manifests/wiki-extracts.json
+          git commit -m "Wikipedia extracts for fact checking" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
