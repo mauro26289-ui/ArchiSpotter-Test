@@ -77,7 +77,32 @@
     "Carne salata o corned beef con patate e cipolla, spesso con barbabietola, cetriolini e aringa a parte. Era il cibo dei marinai all'epoca della vela."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/hamburg/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Bismarck-Br%C3%B6tchen.jpg",
+    "author": "Dr. Bernd Gross",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/hamburg/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Franzbr%C3%B6tchen.jpg",
+    "author": "Ben Meyer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/hamburg/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Hamburger_Labskaus_1.jpg",
+    "author": "GeoTrinity",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Fischbr%C3%B6tchen"
