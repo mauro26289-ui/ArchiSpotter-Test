@@ -3,7 +3,7 @@
 --
 -- Tablas
 --   profiles      nombre visible de cada cuenta (lo ven solo quienes comparten un viaje con ella)
---   user_data     favoritos, pasaporte e intereses de cada cuenta (solo la dueña)
+--   user_data     favoritos, pasaporte, intereses y bitácora de cada cuenta (solo la dueña)
 --   trips         un viaje: el itinerario y los monumentos guardados (todos sus miembros)
 --   trip_members  quién está en cada viaje
 --   trip_invites  códigos para sumarse a un viaje (sin acceso directo: solo por las funciones)
