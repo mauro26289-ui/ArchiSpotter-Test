@@ -690,7 +690,15 @@
    },
    "cities": [
     "za/ciudad-del-cabo"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/za.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg",
+    "artist": "Danie van der Merwe from Cape Town, South Africa",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
