@@ -415,7 +415,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Hamburg_City_Hall"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/ayuntamiento-de-hamburgo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_Rathaus_--_2023_--_6597.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/ayuntamiento-de-hamburgo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_Rathaus%2C_Turm_--_2023_--_6590.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "san-miguel-michel",
