@@ -1738,7 +1738,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Spanish_Steps"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/plaza-de-espana-roma-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:0_L%27%C3%A9glise_de_la_Trinit%C3%A0_dei_Monti_%C3%A0_Rome_2.JPG",
+     "artist": "Jean-Pol GRANDMONT",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/plaza-de-espana-roma-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:L06_778_Spanische_Treppe%2C_Santa_Trinit%C3%A0_dei_Monti.jpg",
+     "artist": "Falk2",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "termas-de-caracalla",
