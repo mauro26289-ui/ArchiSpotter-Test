@@ -1110,7 +1110,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "museo-de-orsay"
+   }
   },
   {
    "id": "sainte-chapelle",
@@ -1195,7 +1198,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "sainte-chapelle"
+   }
   },
   {
    "id": "opera-garnier",
@@ -1280,7 +1286,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "opera-garnier"
+   }
   },
   {
    "id": "los-invalidos",
@@ -1367,7 +1376,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "los-invalidos"
+   }
   }
  ],
  "hotelPrices": [
