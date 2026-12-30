@@ -1443,7 +1443,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Panth%C3%A9on"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/panteon-de-paris-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Panth%C3%A9on_de_Paris_in_July_2022_%282%29.jpg",
+     "artist": "Maksim Sokolov (maxergon.com)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/panteon-de-paris-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Panth%C3%A9on_Paris_1.jpg",
+     "artist": "Chabe01",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "jardin-de-luxemburgo",
