@@ -26,16 +26,6 @@
    "timeZone": "Local",
    "forecastDay": [
     {
-     "forecastDate": "2026-12-30",
-     "wxdesc": "",
-     "weather": "Clear",
-     "minTemp": "16",
-     "maxTemp": "25",
-     "minTempF": "61",
-     "maxTempF": "77",
-     "weatherIcon": 2502
-    },
-    {
      "forecastDate": "2026-12-31",
      "wxdesc": "",
      "weather": "Rain",
