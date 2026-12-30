@@ -414,7 +414,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Swiss_National_Museum"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/zurich/museo-nacional-suizo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Landesmuseum_Z%C3%BCrich%2C_2017.jpg",
+     "artist": "Burkhard Mücke",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/zurich/museo-nacional-suizo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Switzerland-Landesmuseum-Z%C3%BCrich-02.jpg",
+     "artist": "CEphoto, Uwe Aranas",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "lindenhof",
