@@ -931,7 +931,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/berlin/torre-de-television-berlin-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Berliner_Fernsehturm_June_2023_01.jpg",
+     "artist": "ArildV",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/berlin/torre-de-television-berlin-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Berlin_Mitte_June_2023_01.jpg",
+     "artist": "ArildV",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-de-charlottenburg",
