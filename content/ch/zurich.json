@@ -329,7 +329,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Kunsthaus_Z%C3%BCrich"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/zurich/kunsthaus-zurich-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kunsthaus_Z%C3%BCrich_2011-08-06_18-44-30_ShiftN2.jpg",
+     "artist": "Roland zh",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/zurich/kunsthaus-zurich-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kunsthaus_Zurich_interior_1.jpg",
+     "artist": "Gre regiment",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "museo-nacional-suizo",
