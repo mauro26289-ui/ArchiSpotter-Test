@@ -515,5 +515,103 @@
     ]
    }
   }
- ]
+ ],
+ "climate": {
+  "source": "https://worldweather.wmo.int/en/city.html?cityId=312",
+  "label": "OMM / WMO · Zurich · 1961–1990",
+  "min": [
+   -2.8,
+   -1.9,
+   0.6,
+   3.7,
+   7.7,
+   10.8,
+   12.8,
+   12.4,
+   10.0,
+   6.2,
+   1.4,
+   -1.7
+  ],
+  "max": [
+   2.0,
+   4.2,
+   8.3,
+   12.6,
+   17.3,
+   20.5,
+   23.0,
+   22.0,
+   18.8,
+   13.3,
+   6.9,
+   2.9
+  ],
+  "rain": [
+   67,
+   70,
+   69,
+   87,
+   103,
+   124,
+   117,
+   133,
+   92,
+   69,
+   82,
+   73
+  ]
+ },
+ "hotelPrices": [
+  [
+   272,
+   269,
+   286,
+   300,
+   346,
+   378,
+   347,
+   345,
+   368,
+   339,
+   334,
+   389
+  ],
+  "https://traveldeals.com/prices/zurich"
+ ],
+ "measuredSeason": {
+  "values": [
+   0.46,
+   0.4,
+   0.51,
+   0.57,
+   0.69,
+   0.73,
+   0.76,
+   0.77,
+   0.69,
+   0.63,
+   0.53,
+   0.63
+  ],
+  "levels": [
+   0,
+   0,
+   0,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   1
+  ],
+  "source": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en",
+  "label": "Eurostat · Cantón de Zúrich · 2025",
+  "unit": " M",
+  "digits": 2,
+  "allAccommodation": true
+ }
 }
