@@ -1025,6 +1025,277 @@
      }
     }
    ]
+  },
+  {
+   "id": "museo-de-orsay",
+   "names": {
+    "es": "Museo de Orsay",
+    "en": "Musée d'Orsay",
+    "it": "Museo d'Orsay"
+   },
+   "meta": {
+    "es": "Museo de arte · antigua estación · 1986",
+    "en": "Art museum · former station · 1986",
+    "it": "Museo d'arte · ex stazione · 1986"
+   },
+   "coordinates": [
+    48.859972,
+    2.326527
+   ],
+   "practical": {
+    "visit": [
+     120,
+     180
+    ],
+    "entry": "book",
+    "go": "Metro · Solférino · RER C Musée d'Orsay",
+    "tip": {
+     "es": "Reserva la entrada con horario: es el segundo museo de arte más visitado de Francia y las filas son largas.",
+     "en": "Book a timed ticket: it is the second most visited art museum in France and the queues are long.",
+     "it": "Prenota il biglietto con orario: è il secondo museo d'arte più visitato di Francia e le code sono lunghe."
+    }
+   },
+   "visitMinutes": 150,
+   "tags": [
+    "museums"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante el Museo de Orsay, en la orilla izquierda del Sena, justo enfrente del Louvre. El edificio fue primero una estación de tren, la Gare d'Orsay, construida entre 1898 y 1900 para la compañía de ferrocarril París-Orleans y terminada a tiempo para la Exposición Universal de 1900. Sus trenes quedaron chicos con los años y en 1970 se aprobó demolerla, pero el gobierno frenó el plan de levantar un hotel en su lugar y en 1978 la estación fue protegida como monumento histórico. Entonces surgió la idea de convertirla en museo, un puente entre el Louvre y el arte moderno del Centro Pompidou. La arquitecta italiana Gae Aulenti diseñó el interior, aprovechando la gran nave de la estación, y el presidente François Mitterrand lo inauguró en diciembre de 1986. Hoy guarda sobre todo arte francés de 1848 a 1914: pintura, escultura, muebles y fotografía. Es la colección de obras impresionistas y postimpresionistas más grande del mundo, con Monet, Manet, Renoir, Degas, Cézanne, Gauguin y Van Gogh. Aquí cuelgan el Almuerzo sobre la hierba y la Olympia de Manet.",
+     "en": "You are in front of the Musée d'Orsay, on the Left Bank of the Seine, right across from the Louvre. The building was first a railway station, the Gare d'Orsay, built from 1898 to 1900 for the Paris–Orléans railway company and finished in time for the 1900 World's Fair. Over the years its trains outgrew it, and in 1970 its demolition was approved, but the government stopped plans for a hotel on the site, and in 1978 the station was protected as a historic monument. Then came the idea of turning it into a museum, a bridge between the Louvre and the modern art of the Centre Pompidou. The Italian architect Gae Aulenti designed the interior, making use of the station's great hall, and President François Mitterrand opened it in December 1986. Today it holds mainly French art from 1848 to 1914: painting, sculpture, furniture and photography. It is the largest collection of Impressionist and Post-Impressionist works in the world, with Monet, Manet, Renoir, Degas, Cézanne, Gauguin and Van Gogh. Manet's Luncheon on the Grass and Olympia hang here.",
+     "it": "Sei davanti al Museo d'Orsay, sulla riva sinistra della Senna, proprio di fronte al Louvre. L'edificio fu prima una stazione ferroviaria, la Gare d'Orsay, costruita tra il 1898 e il 1900 per la compagnia ferroviaria Parigi-Orléans e terminata in tempo per l'Esposizione universale del 1900. Con gli anni i treni diventarono troppo grandi per lei e nel 1970 se ne approvò la demolizione, ma il governo bloccò il progetto di un albergo al suo posto e nel 1978 la stazione fu protetta come monumento storico. Nacque allora l'idea di trasformarla in museo, un ponte tra il Louvre e l'arte moderna del Centre Pompidou. L'architetta italiana Gae Aulenti progettò gli interni, sfruttando la grande navata della stazione, e il presidente François Mitterrand lo inaugurò nel dicembre 1986. Oggi custodisce soprattutto arte francese dal 1848 al 1914: pittura, scultura, mobili e fotografia. È la più grande collezione al mondo di opere impressioniste e postimpressioniste, con Monet, Manet, Renoir, Degas, Cézanne, Gauguin e Van Gogh. Qui sono appesi la Colazione sull'erba e l'Olympia di Manet."
+    },
+    "curiosity": {
+     "es": "Bajo un piso de vidrio del museo hay una maqueta a escala 1:100 del barrio de la Ópera de París: los visitantes caminan por encima de ella.",
+     "en": "Under a glass floor in the museum there is a 1:100 scale model of the area around the Paris Opera: visitors walk over it.",
+     "it": "Sotto un pavimento di vetro del museo c'è un plastico in scala 1:100 del quartiere dell'Opéra di Parigi: i visitatori ci camminano sopra."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: estación Beaux-Arts de 1900, obra de Victor Laloux, Lucien Magne y Émile Bénard.",
+      "La gran nave con bóveda de cañón es el corazón del museo: los andenes se convirtieron en salas de escultura.",
+      "Elemento destacado: los grandes relojes de la antigua estación."
+     ],
+     "en": [
+      "Style: a Beaux-Arts station of 1900, by Victor Laloux, Lucien Magne and Émile Bénard.",
+      "The great barrel-vaulted hall is the heart of the museum: the platforms became sculpture galleries.",
+      "Highlight: the great clocks of the old station."
+     ],
+     "it": [
+      "Stile: stazione Beaux-Arts del 1900, opera di Victor Laloux, Lucien Magne ed Émile Bénard.",
+      "La grande navata con volta a botte è il cuore del museo: i binari sono diventati sale di scultura.",
+      "Elemento di spicco: i grandi orologi della vecchia stazione."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+     "https://es.wikipedia.org/wiki/Museo_de_Orsay"
+    ]
+   }
+  },
+  {
+   "id": "sainte-chapelle",
+   "names": {
+    "es": "Sainte-Chapelle",
+    "en": "Sainte-Chapelle",
+    "it": "Sainte-Chapelle"
+   },
+   "meta": {
+    "es": "Capilla real gótica · 1238–1248",
+    "en": "Gothic royal chapel · 1238–1248",
+    "it": "Cappella reale gotica · 1238–1248"
+   },
+   "coordinates": [
+    48.85528,
+    2.345
+   ],
+   "practical": {
+    "visit": [
+     30,
+     60
+    ],
+    "entry": "ticket",
+    "go": "Metro · Cité",
+    "tip": {
+     "es": "Ve en un día de sol: la luz que atraviesa los vitrales de la capilla alta es lo que hace única la visita.",
+     "en": "Go on a sunny day: the light coming through the stained glass of the upper chapel is what makes the visit unique.",
+     "it": "Vai in una giornata di sole: la luce che attraversa le vetrate della cappella alta è ciò che rende unica la visita."
+    }
+   },
+   "visitMinutes": 45,
+   "tags": [
+    "medieval"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante la Sainte-Chapelle, la capilla del antiguo palacio real en la isla de la Cité, donde vivieron los reyes de Francia hasta el siglo catorce. La mandó construir el rey Luis IX entre 1238 y 1248 para guardar su colección de reliquias de la Pasión, entre ellas la Corona de Espinas, una de las más importantes de la cristiandad medieval. Luis las había comprado al emperador latino de Constantinopla por 135.000 libras, mucho más de lo que costó toda la capilla, que fue de 40.000. Cuando las reliquias llegaron a París en 1239, el propio rey las cargó en el último tramo, descalzo y vestido de penitente. La capilla tiene dos niveles: el de abajo era para los sirvientes, soldados y gente del palacio, y el de arriba, donde estaban las reliquias, estaba reservado a la familia real y sus invitados. Durante la Revolución se retiraron las reliquias, que hoy se exhiben en Notre-Dame, y el edificio sufrió daños, pero en el siglo diecinueve fue restaurado. Junto con la Conciergerie, es uno de los pocos restos del palacio de los reyes capetos.",
+     "en": "You are in front of the Sainte-Chapelle, the chapel of the old royal palace on the Île de la Cité, where the kings of France lived until the fourteenth century. King Louis IX had it built between 1238 and 1248 to hold his collection of relics of the Passion, among them the Crown of Thorns, one of the most important relics of medieval Christendom. Louis had bought them from the Latin emperor of Constantinople for 135,000 livres, far more than the whole chapel cost, which was 40,000. When the relics reached Paris in 1239, the king himself carried them for the last stretch, barefoot and dressed as a penitent. The chapel has two levels: the lower one was for the servants, soldiers and people of the palace, and the upper one, where the relics were kept, was reserved for the royal family and their guests. During the Revolution the relics were removed, and they are now shown at Notre-Dame; the building was damaged, but it was restored in the nineteenth century. Together with the Conciergerie, it is one of the few survivors of the palace of the Capetian kings.",
+     "it": "Sei davanti alla Sainte-Chapelle, la cappella dell'antico palazzo reale sull'Île de la Cité, dove vissero i re di Francia fino al Trecento. La fece costruire il re Luigi IX tra il 1238 e il 1248 per custodire la sua collezione di reliquie della Passione, tra cui la Corona di spine, una delle più importanti della cristianità medievale. Luigi le aveva comprate dall'imperatore latino di Costantinopoli per 135.000 lire, molto più di quanto costò tutta la cappella, cioè 40.000. Quando le reliquie arrivarono a Parigi nel 1239, il re stesso le portò nell'ultimo tratto, scalzo e vestito da penitente. La cappella ha due livelli: quello in basso era per i servitori, i soldati e la gente del palazzo, e quello in alto, dove stavano le reliquie, era riservato alla famiglia reale e ai suoi ospiti. Durante la Rivoluzione le reliquie furono portate via, e oggi sono esposte a Notre-Dame; l'edificio fu danneggiato, ma nell'Ottocento venne restaurato. Insieme alla Conciergerie, è uno dei pochi resti del palazzo dei re capetingi."
+    },
+    "curiosity": {
+     "es": "La escena del rey llevando descalzo las reliquias está representada en uno de los vitrales del lado sur de la capilla.",
+     "en": "The scene of the king carrying the relics barefoot is shown in one of the stained-glass windows on the south side of the chapel.",
+     "it": "La scena del re che porta scalzo le reliquie è raffigurata in una delle vetrate sul lato sud della cappella."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: gótico radiante, una de sus obras cumbre.",
+      "Los vitrales de la capilla alta son una de las colecciones más amplias de vidrio original del siglo XIII.",
+      "Elemento destacado: el rosetón de la fachada oeste, rehecho a fines del siglo XV en gótico flamígero."
+     ],
+     "en": [
+      "Style: Rayonnant Gothic, one of its masterpieces.",
+      "The stained glass of the upper chapel is one of the largest collections of original thirteenth-century glass.",
+      "Highlight: the rose window of the west front, remade at the end of the fifteenth century in Flamboyant Gothic."
+     ],
+     "it": [
+      "Stile: gotico radiante, uno dei suoi capolavori.",
+      "Le vetrate della cappella alta sono una delle più ampie raccolte di vetro originale del Duecento.",
+      "Elemento di spicco: il rosone della facciata ovest, rifatto alla fine del Quattrocento in gotico fiammeggiante."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sainte-Chapelle"
+    ]
+   }
+  },
+  {
+   "id": "opera-garnier",
+   "names": {
+    "es": "Ópera Garnier",
+    "en": "Palais Garnier",
+    "it": "Opéra Garnier"
+   },
+   "meta": {
+    "es": "Teatro de ópera · 1861–1875",
+    "en": "Opera house · 1861–1875",
+    "it": "Teatro d'opera · 1861–1875"
+   },
+   "coordinates": [
+    48.87194,
+    2.33167
+   ],
+   "practical": {
+    "visit": [
+     60,
+     90
+    ],
+    "entry": "ticket",
+    "go": "Metro · Opéra",
+    "tip": {
+     "es": "Si no vas a ver una función, puedes hacer la visita sin guía, que incluye la biblioteca-museo de la Ópera.",
+     "en": "If you are not seeing a performance, you can take the unguided visit, which includes the Opera's library-museum.",
+     "it": "Se non vai a vedere uno spettacolo, puoi fare la visita senza guida, che comprende la biblioteca-museo dell'Opéra."
+    }
+   },
+   "visitMinutes": 75,
+   "tags": [
+    "palaces"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante el Palacio Garnier, la ópera más famosa de París, con 1.979 butacas. Se construyó entre 1861 y 1875 por encargo del emperador Napoleón III, y al principio se lo llamaba simplemente la nueva Ópera. Pronto tomó el nombre de su arquitecto, Charles Garnier, por su lujo extraordinario. Se cuenta que Garnier le dijo a la emperatriz Eugenia que su estilo era el estilo Napoleón III: una mezcla de barroco, Palladio y Renacimiento, sin un rincón libre de decoración. Solo en la fachada usó diecisiete materiales distintos, y en su ornamentación trabajaron catorce pintores y mosaiquistas y setenta y tres escultores. Fue la sala principal de la Ópera de París y de su ballet hasta 1989, cuando se inauguró la Ópera de la Bastilla; desde entonces se usa sobre todo para ballet. Su fama creció con la novela El fantasma de la ópera, de Gaston Leroux, de 1910, que transcurre aquí, y con sus películas y el musical de 1986. Adentro te espera la gran escalera de mármol blanco, que se abre en dos tramos hacia el Gran Foyer.",
+     "en": "You are in front of the Palais Garnier, the most famous opera house in Paris, with 1,979 seats. It was built from 1861 to 1875 for Emperor Napoleon III, and at first it was simply called the new Opera. It soon took the name of its architect, Charles Garnier, for its extraordinary opulence. Garnier is said to have told Empress Eugénie that its style was the Napoleon III style: a blend of Baroque, Palladio and the Renaissance, with no corner left undecorated. On the façade alone he used seventeen different materials, and fourteen painters and mosaicists and seventy-three sculptors worked on its ornament. It was the main house of the Paris Opera and its ballet until 1989, when the Opéra Bastille opened; since then it has been used mainly for ballet. Its fame grew with Gaston Leroux's 1910 novel The Phantom of the Opera, which is set here, and with its films and the 1986 musical. Inside, the grand staircase of white marble awaits you, dividing into two flights that lead to the Grand Foyer.",
+     "it": "Sei davanti al Palais Garnier, il teatro d'opera più famoso di Parigi, con 1.979 posti. Fu costruito tra il 1861 e il 1875 per volere dell'imperatore Napoleone III, e all'inizio lo si chiamava semplicemente la nuova Opéra. Presto prese il nome del suo architetto, Charles Garnier, per il suo lusso straordinario. Si racconta che Garnier disse all'imperatrice Eugenia che il suo stile era lo stile Napoleone III: un misto di barocco, Palladio e Rinascimento, senza un angolo privo di decorazione. Solo per la facciata usò diciassette materiali diversi, e alla sua decorazione lavorarono quattordici pittori e mosaicisti e settantatré scultori. Fu la sala principale dell'Opéra di Parigi e del suo balletto fino al 1989, quando fu inaugurata l'Opéra Bastille; da allora si usa soprattutto per il balletto. La sua fama crebbe con il romanzo Il fantasma dell'Opera di Gaston Leroux, del 1910, ambientato qui, e con i suoi film e il musical del 1986. Dentro ti aspetta il grande scalone di marmo bianco, che si divide in due rampe verso il Grand Foyer."
+    },
+    "curiosity": {
+     "es": "En 1964 se colocó sobre el techo original de la sala un nuevo techo pintado por Marc Chagall, montado en un marco desmontable.",
+     "en": "In 1964 a new ceiling painted by Marc Chagall was installed over the hall's original ceiling, on a removable frame.",
+     "it": "Nel 1964 sopra il soffitto originale della sala fu installato un nuovo soffitto dipinto da Marc Chagall, su un telaio rimovibile."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: Napoleón III, ecléctico, con estructura de hierro escondida.",
+      "La fachada principal cierra la perspectiva de la avenida de la Ópera.",
+      "Elemento destacado: los grupos dorados de la Armonía y la Poesía, en lo alto de la fachada."
+     ],
+     "en": [
+      "Style: Napoleon III, eclectic, with a hidden iron frame.",
+      "The main façade closes the view down the Avenue de l'Opéra.",
+      "Highlight: the gilded groups of Harmony and Poetry, at the top of the façade."
+     ],
+     "it": [
+      "Stile: Napoleone III, eclettico, con struttura in ferro nascosta.",
+      "La facciata principale chiude la prospettiva dell'avenue de l'Opéra.",
+      "Elemento di spicco: i gruppi dorati dell'Armonia e della Poesia, in cima alla facciata."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Palais_Garnier"
+    ]
+   }
+  },
+  {
+   "id": "los-invalidos",
+   "names": {
+    "es": "Los Inválidos",
+    "en": "Les Invalides",
+    "it": "Les Invalides"
+   },
+   "meta": {
+    "es": "Hospital militar y tumba de Napoleón · desde 1670",
+    "en": "Military hospital and Napoleon's tomb · from 1670",
+    "it": "Ospedale militare e tomba di Napoleone · dal 1670"
+   },
+   "coordinates": [
+    48.855,
+    2.3125
+   ],
+   "practical": {
+    "visit": [
+     90,
+     150
+    ],
+    "entry": "ticket",
+    "go": "Metro · Varenne · La Tour-Maubourg",
+    "tip": {
+     "es": "Además de la tumba de Napoleón, reserva tiempo para el Museo del Ejército: está en el mismo conjunto.",
+     "en": "Besides Napoleon's tomb, save time for the Army Museum: it is in the same complex.",
+     "it": "Oltre alla tomba di Napoleone, tieni del tempo per il Museo dell'Esercito: è nello stesso complesso."
+    }
+   },
+   "visitMinutes": 120,
+   "tags": [
+    "baroque",
+    "museums"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante Los Inválidos, el conjunto que Luis XIV mandó levantar en 1670 como hogar y hospital para los soldados viejos y heridos de sus guerras. Cuando se terminó, en 1676, su fachada sobre el Sena medía 196 metros y tenía quince patios. Jules Hardouin-Mansart diseñó la iglesia y, detrás, una capilla real con una cúpula dorada que, con 107 metros, es la iglesia más alta de París; se terminó en 1706. La mañana del 14 de julio de 1789 una multitud entró aquí y se llevó los cañones y fusiles guardados en los sótanos, que esa misma tarde se usaron contra la Bastilla. En 1840 los restos de Napoleón volvieron desde la isla de Santa Elena y fueron llevados bajo la cúpula con una gran ceremonia. Su tumba tardó veinte años en terminarse: el arquitecto Louis Visconti abrió una cripta circular bajo la cúpula, y en 1861 Napoleón III trasladó allí los restos de su tío. Hoy el conjunto alberga el Museo del Ejército y sigue funcionando en parte como hospital y residencia de veteranos.",
+     "en": "You are in front of Les Invalides, the complex Louis XIV ordered in 1670 as a home and hospital for the old and wounded soldiers of his wars. When it was finished, in 1676, its façade on the Seine was 196 metres long and it had fifteen courtyards. Jules Hardouin-Mansart designed the church and, behind it, a royal chapel with a golden dome which, at 107 metres, is the tallest church in Paris; it was finished in 1706. On the morning of 14 July 1789 a crowd broke in and took the cannons and muskets stored in the cellars, which were used against the Bastille that same afternoon. In 1840 Napoleon's remains came back from the island of Saint Helena and were brought under the dome with a grand ceremony. His tomb took twenty years to finish: the architect Louis Visconti opened a circular crypt under the dome, and in 1861 Napoleon III moved his uncle's remains there. Today the complex houses the Army Museum and still works in part as a hospital and home for veterans.",
+     "it": "Sei davanti agli Invalides, il complesso che Luigi XIV fece costruire nel 1670 come casa e ospedale per i soldati anziani e feriti delle sue guerre. Quando fu terminato, nel 1676, la sua facciata sulla Senna misurava 196 metri e aveva quindici cortili. Jules Hardouin-Mansart progettò la chiesa e, dietro, una cappella reale con una cupola dorata che, con 107 metri, è la chiesa più alta di Parigi; fu terminata nel 1706. La mattina del 14 luglio 1789 una folla entrò qui e portò via i cannoni e i fucili custoditi nei sotterranei, usati quello stesso pomeriggio contro la Bastiglia. Nel 1840 i resti di Napoleone tornarono dall'isola di Sant'Elena e furono portati sotto la cupola con una grande cerimonia. La sua tomba richiese vent'anni: l'architetto Louis Visconti aprì una cripta circolare sotto la cupola, e nel 1861 Napoleone III vi trasferì i resti dello zio. Oggi il complesso ospita il Museo dell'Esercito e funziona ancora in parte come ospedale e casa per i veterani."
+    },
+    "curiosity": {
+     "es": "El sarcófago de Napoleón suele describirse como de pórfido rojo, pero en realidad es de cuarcita púrpura traída de Carelia, en Rusia.",
+     "en": "Napoleon's sarcophagus is often described as red porphyry, but it is actually purple quartzite brought from Karelia, in Russia.",
+     "it": "Il sarcofago di Napoleone viene spesso descritto come di porfido rosso, ma in realtà è di quarzite viola portata dalla Carelia, in Russia."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: barroco francés, con la cúpula como gran símbolo de la monarquía absoluta.",
+      "El patio de honor se diseñó para los desfiles militares.",
+      "Elemento destacado: la cúpula dorada, pintada por dentro por Charles de La Fosse."
+     ],
+     "en": [
+      "Style: French Baroque, with the dome as a great symbol of absolute monarchy.",
+      "The main courtyard was designed for military parades.",
+      "Highlight: the golden dome, painted inside by Charles de La Fosse."
+     ],
+     "it": [
+      "Stile: barocco francese, con la cupola come grande simbolo della monarchia assoluta.",
+      "Il cortile d'onore fu progettato per le parate militari.",
+      "Elemento di spicco: la cupola dorata, dipinta all'interno da Charles de La Fosse."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Les_Invalides",
+     "https://en.wikipedia.org/wiki/Napoleon%27s_tomb"
+    ]
+   }
   }
  ],
  "hotelPrices": [
