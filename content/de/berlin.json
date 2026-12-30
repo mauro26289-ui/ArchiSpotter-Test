@@ -1017,7 +1017,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Schloss_Charlottenburg"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/berlin/palacio-de-charlottenburg-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Berlin-Charlottenburg%2C_Schloss_Charlottenburg_Dm09040610_IMG_5565_2024-09-06_11.48.jpg",
+     "artist": "Michielverbeek",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/berlin/palacio-de-charlottenburg-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Berlin_Schloss_Charlottenburg_%28S41_2558%29.jpg",
+     "artist": "Michael.F.H.Barth",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "foodBy": "city-bot",
