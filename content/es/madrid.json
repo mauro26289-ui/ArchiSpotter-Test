@@ -1044,7 +1044,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Buen_Retiro_Park"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/madrid/parque-del-retiro-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Estanque_del_Parque_del_Retiro_-_01.jpg",
+     "artist": "Carlos Delgado",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/madrid/parque-del-retiro-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Estanque_del_Retiro_%28945097728%29.jpg",
+     "artist": "Gonzopowers",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ]
 }
