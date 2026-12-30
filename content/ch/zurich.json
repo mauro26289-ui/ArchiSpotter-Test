@@ -77,7 +77,32 @@
     "Avena ammollata la sera prima e servita con mela fresca, noci, succo di limone e latte condensato. La creò intorno al 1900 il medico svizzero Maximilian Bircher-Benner per i pazienti della sua clinica a Zurigo, da cui il nome."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/zurich/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:AIMG_1101_Z%C3%BCrcher_Geschnetzeltes_mit_R%C3%B6sti.JPG",
+    "author": "Xocolatl (talk) 21:28, 12 April 2022 (UTC)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/zurich/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:R%C3%B6sti_in_der_Pfanne.jpg",
+    "author": "Poupou l'quourouce",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/zurich/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Birchermuesli_TLodico.jpg",
+    "author": "Bricetofly",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Z%C3%BCrcher_Geschnetzeltes"
