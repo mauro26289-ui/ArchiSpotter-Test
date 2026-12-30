@@ -22,41 +22,41 @@
    "ra": 6
   },
   "forecast": {
-   "issueDate": "2026-12-20 12:00:00",
+   "issueDate": "2026-12-30 12:00:00",
    "timeZone": "Local",
    "forecastDay": [
     {
-     "forecastDate": "2026-12-21",
+     "forecastDate": "2026-12-31",
      "wxdesc": "",
      "weather": "Rain",
-     "minTemp": "8",
+     "minTemp": "3",
      "maxTemp": "9",
-     "minTempF": "46",
+     "minTempF": "37",
      "maxTempF": "48",
      "weatherIcon": 1401
     },
     {
-     "forecastDate": "2026-12-22",
+     "forecastDate": "2027-01-01",
+     "wxdesc": "",
+     "weather": "Partly Cloudy",
+     "minTemp": "3",
+     "maxTemp": "9",
+     "minTempF": "37",
+     "maxTempF": "48",
+     "weatherIcon": 2202
+    },
+    {
+     "forecastDate": "2027-01-02",
      "wxdesc": "",
      "weather": "Rain",
-     "minTemp": "6",
-     "maxTemp": "8",
-     "minTempF": "43",
-     "maxTempF": "46",
+     "minTemp": "3",
+     "maxTemp": "6",
+     "minTempF": "37",
+     "maxTempF": "43",
      "weatherIcon": 1401
     },
     {
-     "forecastDate": "2026-12-23",
-     "wxdesc": "",
-     "weather": "Overcast",
-     "minTemp": "5",
-     "maxTemp": "7",
-     "minTempF": "41",
-     "maxTempF": "45",
-     "weatherIcon": 2001
-    },
-    {
-     "forecastDate": "2026-12-24",
+     "forecastDate": "2027-01-03",
      "wxdesc": "",
      "weather": "Rain",
      "minTemp": "0",
@@ -66,14 +66,14 @@
      "weatherIcon": 1401
     },
     {
-     "forecastDate": "2026-12-25",
+     "forecastDate": "2027-01-04",
      "wxdesc": "",
-     "weather": "Partly Cloudy",
-     "minTemp": "3",
-     "maxTemp": "6",
-     "minTempF": "37",
-     "maxTempF": "43",
-     "weatherIcon": 2202
+     "weather": "Sleet",
+     "minTemp": "0",
+     "maxTemp": "1",
+     "minTempF": "32",
+     "maxTempF": "34",
+     "weatherIcon": 801
     }
    ]
   },
