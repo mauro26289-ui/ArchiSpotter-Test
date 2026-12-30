@@ -326,7 +326,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/castillo-de-buena-esperanza-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope_Entrance_%281682%29.jpg",
+     "artist": "Martinvl",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/castillo-de-buena-esperanza-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kat_Balcony%2C_Castle_of_Good_Hope.jpg",
+     "artist": "Martinvl",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "bo-kaap",
