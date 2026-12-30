@@ -824,7 +824,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Museo_Reina_Sof%C3%ADa"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/madrid/museo-reina-sofia-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Museum_Reina_Sof%C3%ADa_Madrid_Spain_Espana_this_is_a_front_photo_close_up_at_the_Queen_Sofia_Museum_in_2011_month_of_June.jpg",
+     "artist": "Daytonarolexboston",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/madrid/museo-reina-sofia-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Lift_van_het_museum_Sofia_Reina_1.jpg",
+     "artist": "Coralma*",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "museo-thyssen",
