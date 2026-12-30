@@ -9,17 +9,17 @@ window.DimmiWalk = (function () {
   'use strict';
   var W = {
     es: {stop: 'Parada', of: 'de', close: 'Terminar paseo', next: 'Siguiente parada', prev: 'Anterior', here: 'Ya llegué', there: 'Cómo llegar',
-      listen: 'Escuchar audioguía', pause: 'Pausar audioguía', open: 'Ver ficha', arrived: 'Llegaste a', youAre: 'Estás en', away: 'a', walkMin: 'min a pie',
+      listen: 'Escuchar audioguía', pause: 'Pausar audioguía', open: 'Ver ficha', arrived: 'Llegaste a', youAre: 'Estás en', away: 'a', walkMin: 'min a pie', rideMin: 'min en taxi o transporte',
       locating: 'Buscando tu ubicación…', noGps: 'Sin ubicación: avanza con «Ya llegué».', denied: 'No diste permiso de ubicación: avanza con «Ya llegué».',
       auto: 'Audioguía automática al llegar', awake: 'Mantener la pantalla encendida', done: '¡Paseo completado!', summary: '{n} paradas · {km} km caminados · {t}',
       finish: 'Cerrar', confirmClose: '¿Terminar el paseo?', keep: 'Seguir', first: 'Empieza en', noAudio: 'Esta parada no tiene audioguía.', you: 'Tú'},
     en: {stop: 'Stop', of: 'of', close: 'End walk', next: 'Next stop', prev: 'Previous', here: "I'm here", there: 'Directions',
-      listen: 'Play audio guide', pause: 'Pause audio guide', open: 'View page', arrived: 'You have arrived at', youAre: 'You are at', away: '', walkMin: 'min on foot',
+      listen: 'Play audio guide', pause: 'Pause audio guide', open: 'View page', arrived: 'You have arrived at', youAre: 'You are at', away: '', walkMin: 'min on foot', rideMin: 'min by taxi or public transport',
       locating: 'Finding your location…', noGps: "No location: move on with \u201cI'm here\u201d.", denied: "Location not allowed: move on with \u201cI'm here\u201d.",
       auto: 'Play the audio guide on arrival', awake: 'Keep the screen on', done: 'Walk completed!', summary: '{n} stops · {km} km walked · {t}',
       finish: 'Close', confirmClose: 'End the walk?', keep: 'Keep walking', first: 'It starts at', noAudio: 'This stop has no audio guide.', you: 'You'},
     it: {stop: 'Tappa', of: 'di', close: 'Termina passeggiata', next: 'Tappa successiva', prev: 'Precedente', here: 'Sono arrivato', there: 'Indicazioni',
-      listen: 'Ascolta audioguida', pause: 'Pausa audioguida', open: 'Vedi scheda', arrived: 'Sei arrivato a', youAre: 'Sei a', away: 'a', walkMin: 'min a piedi',
+      listen: 'Ascolta audioguida', pause: 'Pausa audioguida', open: 'Vedi scheda', arrived: 'Sei arrivato a', youAre: 'Sei a', away: 'a', walkMin: 'min a piedi', rideMin: 'min in taxi o coi mezzi',
       locating: 'Cerco la tua posizione…', noGps: 'Senza posizione: vai avanti con «Sono arrivato».', denied: 'Posizione non consentita: vai avanti con «Sono arrivato».',
       auto: 'Audioguida automatica all’arrivo', awake: 'Tieni lo schermo acceso', done: 'Passeggiata completata!', summary: '{n} tappe · {km} km percorsi · {t}',
       finish: 'Chiudi', confirmClose: 'Terminare la passeggiata?', keep: 'Continua', first: 'Si comincia da', noAudio: 'Questa tappa non ha audioguida.', you: 'Tu'}
@@ -203,15 +203,16 @@ window.DimmiWalk = (function () {
     s.name.textContent = st.names[i] || st.names[0];
     var list = st.place && window.ArchiSpotterPhotos && window.ArchiSpotterPhotos.getImages(st.place), src = list && list[0];
     s.photo.hidden = !src; if (src && s.photo.dataset.src !== src) { s.photo.dataset.src = src; window.DimmiThumbs ? window.DimmiThumbs.set(s.photo, src) : (s.photo.src = src); }
-    if (s.me && !here) { var m = meters(s.me, st.at) * 1.3; s.far.textContent = (w.away ? w.away + ' ' : '') + dist(m) + ' · ' + Math.max(1, Math.round(m / 75)) + ' ' + w.walkMin; s.far.hidden = false; }
+    var far = s.me && meters(s.me, st.at) * 1.3 > 3000;   // beyond 3 km: a ride (about 20 km/h plus 10 minutes), as in the itinerary
+    if (s.me && !here) { var m = meters(s.me, st.at) * 1.3; s.far.textContent = (w.away ? w.away + ' ' : '') + dist(m) + ' · ' + (far ? '≈ ' + Math.max(15, Math.round((m / 1000 / 20 * 60 + 10) / 5) * 5) + ' ' + w.rideMin : Math.max(1, Math.round(m / 75)) + ' ' + w.walkMin); s.far.hidden = false; }
     else s.far.hidden = true;
     var how = st.walk && (st.walk[i] || st.walk[0]);
     s.how.textContent = how || ''; s.how.hidden = !how || here;
     var url = audioUrl(st);
     s.listen.hidden = !url;
-    s.listen.textContent = (!s.audio.paused && s.audioFor === st) ? '❚❚ ' + w.pause : '▶ ' + w.listen;
+    s.listen.textContent = (!s.audio.paused && s.audioFor === st) ? '❚❚ ' + w.pause : '▶︎ ' + w.listen;
     s.there.hidden = here;
-    s.there.href = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + st.at.join(',');
+    s.there.href = 'https://www.google.com/maps/dir/?api=1' + (far ? '' : '&travelmode=walking') + '&destination=' + st.at.join(',');
     s.page.hidden = !st.place;
     s.prev.disabled = s.at === 0;
     s.main.textContent = here ? (s.at < s.stops.length - 1 ? w.next + ' ›' : w.done) : w.here;
