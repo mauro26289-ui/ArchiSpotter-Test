@@ -558,7 +558,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/zeitz-mocaa-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Zeitz_Museum_of_Contemporary_Art_Africa%2C_Cape_Town_%28_1050775%29.jpg",
+     "artist": "Matti Blume",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/zeitz-mocaa-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Zeitz_mocaa_lobby.jpg",
+     "artist": "Ulysse2031",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
