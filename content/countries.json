@@ -185,9 +185,9 @@
     "it": "Svizzera"
    },
    "intro": {
-    "es": "Suiza combina lagos, montañas y castillos de cuento. A orillas del lago Lemán, Veytaux guarda el castillo de Chillon, uno de los más visitados del país, y a su lado Montreux suma hoteles de la Belle Époque, jazz y la estatua de Freddie Mercury.",
-    "en": "Switzerland combines lakes, mountains and fairy-tale castles. On the shore of Lake Geneva, Veytaux is home to Chillon Castle, one of the most visited in the country, while neighbouring Montreux adds Belle Époque hotels, jazz and the Freddie Mercury statue.",
-    "it": "La Svizzera unisce laghi, montagne e castelli da fiaba. Sulle rive del lago Lemano, Veytaux custodisce il castello di Chillon, uno dei più visitati del paese, e accanto Montreux aggiunge alberghi Belle Époque, jazz e la statua di Freddie Mercury."
+    "es": "Suiza combina lagos, montañas y ciudades con historia. Zúrich, la más grande, une un casco antiguo a orillas del Limmat con museos de primer nivel, y a orillas del lago Lemán, Veytaux guarda el castillo de Chillon, uno de los más visitados del país, junto a la Montreux de los hoteles de la Belle Époque y el jazz.",
+    "en": "Switzerland combines lakes, mountains and historic cities. Zurich, the largest, pairs an old town on the banks of the Limmat with first-class museums, and on the shore of Lake Geneva, Veytaux is home to Chillon Castle, one of the most visited in the country, next to the Montreux of Belle Époque hotels and jazz.",
+    "it": "La Svizzera unisce laghi, montagne e città ricche di storia. Zurigo, la più grande, affianca un centro storico sulle rive della Limmat a musei di primo piano, e sulle rive del lago Lemano Veytaux custodisce il castello di Chillon, uno dei più visitati del paese, accanto alla Montreux degli alberghi Belle Époque e del jazz."
    },
    "cover": {
     "url": "./assets/images/countries/ch.webp",
@@ -197,6 +197,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    },
    "cities": [
+    "ch/zurich",
     "ch/veytaux",
     "ch/montreux"
    ]
@@ -674,6 +675,30 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "za",
+   "names": {
+    "es": "Sudáfrica",
+    "en": "South Africa",
+    "it": "Sudafrica"
+   },
+   "intro": {
+    "es": "Sudáfrica, en el extremo sur de África, es un país de paisajes espectaculares, reservas de fauna, vinos muy valorados y una enorme diversidad cultural, que le valió el apodo de nación arcoíris. Ciudad del Cabo, su capital legislativa, se extiende entre el océano y la Montaña de la Mesa.",
+    "en": "South Africa, at the southern tip of Africa, is a country of spectacular landscapes, game reserves, highly regarded wines and great cultural diversity, which earned it the nickname of the rainbow nation. Cape Town, its legislative capital, stretches between the ocean and Table Mountain.",
+    "it": "Il Sudafrica, all'estremità meridionale dell'Africa, è un paese di paesaggi spettacolari, riserve faunistiche, vini molto apprezzati e una grande diversità culturale, che gli è valsa il soprannome di nazione arcobaleno. Città del Capo, la sua capitale legislativa, si stende tra l'oceano e Table Mountain."
+   },
+   "cities": [
+    "za/ciudad-del-cabo"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/za.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg",
+    "artist": "Danie van der Merwe from Cape Town, South Africa",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
@@ -703,6 +728,7 @@
   "nl",
   "au",
   "th",
-  "in"
+  "in",
+  "za"
  ]
 }

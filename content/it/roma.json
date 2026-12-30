@@ -1586,6 +1586,347 @@
     "unesco",
     "romans"
    ]
+  },
+  {
+   "id": "plaza-navona",
+   "names": {
+    "es": "Plaza Navona",
+    "en": "Piazza Navona",
+    "it": "Piazza Navona"
+   },
+   "meta": {
+    "es": "Plaza barroca · sobre el estadio de Domiciano",
+    "en": "Baroque square · on Domitian's stadium",
+    "it": "Piazza barocca · sullo stadio di Domiziano"
+   },
+   "coordinates": [
+    41.899,
+    12.4731
+   ],
+   "practical": {
+    "visit": [
+     20,
+     40
+    ],
+    "entry": "open",
+    "go": "Bus · Corso del Rinascimento",
+    "tip": {
+     "es": "Mira la forma alargada de la plaza: sigue exactamente la pista del antiguo estadio romano.",
+     "en": "Look at the long shape of the square: it follows exactly the track of the ancient Roman stadium.",
+     "it": "Guarda la forma allungata della piazza: segue esattamente la pista dell'antico stadio romano."
+    }
+   },
+   "visitMinutes": 30,
+   "tags": [
+    "baroque",
+    "romans"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás en la Plaza Navona, una de las plazas más bellas de Roma. Su forma alargada no es casual: ocupa el lugar del estadio que el emperador Domiciano empezó a construir en el año 80, donde los romanos iban a ver competencias atléticas. Tras la caída del imperio, el estadio quedó en ruinas y se usó como cantera. A fines del siglo quince el mercado de la ciudad se trasladó aquí, y en el siglo diecisiete, con el papa Inocencio X, cuya familia tenía su palacio en la plaza, se convirtió en una vitrina del barroco. En el centro está la Fuente de los Cuatro Ríos, de Gian Lorenzo Bernini, de 1651, coronada por un obelisco. Enfrente se levanta la iglesia de Santa Inés en Agone, obra de Francesco Borromini y otros arquitectos. En los extremos hay dos fuentes más: la del Moro, al sur, y la de Neptuno, al norte. Entre 1652 y 1866, los fines de semana de agosto la plaza se inundaba para las fiestas de la familia Pamphili.",
+     "en": "You are in Piazza Navona, one of the most beautiful squares in Rome. Its long shape is no accident: it occupies the site of the stadium that Emperor Domitian began building in the year 80, where Romans came to watch athletic contests. After the fall of the empire, the stadium fell into ruin and was used as a quarry. At the end of the fifteenth century the city market moved here, and in the seventeenth century, under Pope Innocent X, whose family had its palace on the square, it became a showcase of the Baroque. In the centre stands Gian Lorenzo Bernini's Fountain of the Four Rivers, from 1651, topped by an obelisk. Opposite rises the church of Sant'Agnese in Agone, by Francesco Borromini and other architects. At the ends there are two more fountains: the Moor Fountain to the south and the Neptune Fountain to the north. Between 1652 and 1866, on weekends in August, the square was flooded for the Pamphili family's celebrations.",
+     "it": "Sei in piazza Navona, una delle piazze più belle di Roma. La sua forma allungata non è un caso: occupa il luogo dello stadio che l'imperatore Domiziano cominciò a costruire nell'anno 80, dove i romani andavano a vedere le gare atletiche. Dopo la caduta dell'impero, lo stadio andò in rovina e fu usato come cava. Alla fine del Quattrocento vi fu trasferito il mercato della città, e nel Seicento, con papa Innocenzo X, la cui famiglia aveva il palazzo sulla piazza, diventò una vetrina del barocco. Al centro c'è la Fontana dei Quattro Fiumi di Gian Lorenzo Bernini, del 1651, sormontata da un obelisco. Di fronte si alza la chiesa di Sant'Agnese in Agone, opera di Francesco Borromini e di altri architetti. Alle estremità ci sono altre due fontane: quella del Moro, a sud, e quella del Nettuno, a nord. Tra il 1652 e il 1866, nei fine settimana di agosto la piazza veniva allagata per le feste della famiglia Pamphili."
+    },
+    "curiosity": {
+     "es": "El obelisco de la fuente de Bernini se trajo en pedazos desde el circo de Majencio, en la vía Apia.",
+     "en": "The obelisk on Bernini's fountain was brought in pieces from the Circus of Maxentius, on the Appian Way.",
+     "it": "L'obelisco della fontana del Bernini fu portato a pezzi dal circo di Massenzio, sull'Appia."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: barroco romano del siglo XVII.",
+      "La plaza conserva el contorno ovalado del estadio de Domiciano.",
+      "Elemento destacado: la Fuente de los Cuatro Ríos, de Bernini."
+     ],
+     "en": [
+      "Style: seventeenth-century Roman Baroque.",
+      "The square keeps the oval outline of Domitian's stadium.",
+      "Highlight: Bernini's Fountain of the Four Rivers."
+     ],
+     "it": [
+      "Stile: barocco romano del Seicento.",
+      "La piazza conserva il contorno ovale dello stadio di Domiziano.",
+      "Elemento di spicco: la Fontana dei Quattro Fiumi del Bernini."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Piazza_Navona"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/plaza-navona-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:PiazzaNavona1.jpg",
+     "artist": "Meshari Alawfi",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/plaza-navona-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Piazza_Navona_in_Rome_04.jpg",
+     "artist": "Krzysztof Golik",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  },
+  {
+   "id": "plaza-de-espana-roma",
+   "names": {
+    "es": "Escalinata de la Plaza de España",
+    "en": "Spanish Steps",
+    "it": "Scalinata di Trinità dei Monti"
+   },
+   "meta": {
+    "es": "Escalinata barroca · siglo XVIII",
+    "en": "Baroque stairway · eighteenth century",
+    "it": "Scalinata barocca · Settecento"
+   },
+   "coordinates": [
+    41.9061,
+    12.4828
+   ],
+   "practical": {
+    "visit": [
+     15,
+     30
+    ],
+    "entry": "open",
+    "go": "Metro A · Spagna",
+    "tip": {
+     "es": "Sube hasta la iglesia de la Trinità dei Monti: desde arriba ves la Via dei Condotti alineada con la escalinata.",
+     "en": "Climb to the church of Trinità dei Monti: from the top you see Via dei Condotti lined up with the steps.",
+     "it": "Sali fino alla chiesa di Trinità dei Monti: dall'alto vedi via dei Condotti allineata con la scalinata."
+    }
+   },
+   "visitMinutes": 20,
+   "tags": [
+    "baroque"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás al pie de la escalinata de la Plaza de España, 135 escalones que suben una ladera empinada de 29 metros hasta la iglesia de la Trinità dei Monti. El nombre viene de la embajada de España ante la Santa Sede, que está en la plaza; la iglesia de arriba estaba bajo la protección de los reyes de Francia. Durante generaciones se discutió cómo urbanizar esa pendiente. Un diplomático francés dejó en 1660 parte de su fortuna para construir la escalera, pero el proyecto quedó dormido décadas, hasta que el papa Clemente XI lo retomó. En 1717 un concurso lo ganó el arquitecto Francesco de Sanctis, y la escalinata se convirtió en una enorme versión de las escaleras de los jardines en terrazas. En los adornos se equilibran la flor de lis de los Borbones y el águila del papa Inocencio XIII. Abajo, en la plaza, está la Fuente de la Barcaza, de 1627 a 1629, atribuida a Pietro Bernini, padre del famoso Gian Lorenzo.",
+     "en": "You are at the foot of the Spanish Steps, 135 steps that climb a steep 29-metre slope up to the church of Trinità dei Monti. The name comes from the Spanish Embassy to the Holy See, which is on the square; the church at the top was under the patronage of the kings of France. For generations people argued about how to develop that slope. A French diplomat left part of his fortune for a stairway in 1660, but the project lay dormant for decades, until Pope Clement XI took it up again. In 1717 a competition was won by the architect Francesco de Sanctis, and the steps became a huge version of terraced garden stairs. In the ornaments, the fleur-de-lys of the Bourbons balances the eagle of Pope Innocent XIII. Below, on the square, is the Barcaccia fountain, from 1627 to 1629, credited to Pietro Bernini, father of the famous Gian Lorenzo.",
+     "it": "Sei ai piedi della scalinata di Trinità dei Monti, 135 gradini che salgono un pendio ripido di 29 metri fino alla chiesa di Trinità dei Monti. La piazza si chiama di Spagna per l'ambasciata spagnola presso la Santa Sede; la chiesa in alto era sotto la protezione dei re di Francia. Per generazioni si discusse su come sistemare quel pendio. Un diplomatico francese lasciò nel 1660 parte del suo patrimonio per costruire la scala, ma il progetto rimase fermo per decenni, finché papa Clemente XI lo riprese. Nel 1717 un concorso fu vinto dall'architetto Francesco De Sanctis, e la scalinata diventò una versione gigantesca delle scale dei giardini a terrazze. Negli ornamenti si bilanciano il giglio dei Borbone e l'aquila di papa Innocenzo XIII. In basso, nella piazza, c'è la Fontana della Barcaccia, del 1627-1629, attribuita a Pietro Bernini, padre del celebre Gian Lorenzo."
+    },
+    "curiosity": {
+     "es": "La última gran restauración, pagada por la marca de joyas Bulgari, que tiene su tienda principal a pocos pasos, empezó en 2015.",
+     "en": "The last major restoration, paid for by the jewellery brand Bulgari, whose flagship store is a few steps away, began in 2015.",
+     "it": "L'ultimo grande restauro, pagato dalla maison di gioielli Bulgari, che ha il suo negozio principale a pochi passi, cominciò nel 2015."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: barroco tardío del siglo XVIII.",
+      "Una escalera dividida y simétrica que se abre en terrazas.",
+      "Elemento destacado: la Fuente de la Barcaza, al pie de los escalones."
+     ],
+     "en": [
+      "Style: late Baroque of the eighteenth century.",
+      "A divided, symmetrical stairway opening into terraces.",
+      "Highlight: the Barcaccia fountain, at the foot of the steps."
+     ],
+     "it": [
+      "Stile: tardo barocco del Settecento.",
+      "Una scala divisa e simmetrica che si apre a terrazze.",
+      "Elemento di spicco: la Fontana della Barcaccia, ai piedi dei gradini."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Spanish_Steps"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/plaza-de-espana-roma-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:0_L%27%C3%A9glise_de_la_Trinit%C3%A0_dei_Monti_%C3%A0_Rome_2.JPG",
+     "artist": "Jean-Pol GRANDMONT",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/plaza-de-espana-roma-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:L06_778_Spanische_Treppe%2C_Santa_Trinit%C3%A0_dei_Monti.jpg",
+     "artist": "Falk2",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  },
+  {
+   "id": "termas-de-caracalla",
+   "names": {
+    "es": "Termas de Caracalla",
+    "en": "Baths of Caracalla",
+    "it": "Terme di Caracalla"
+   },
+   "meta": {
+    "es": "Baños públicos romanos · 212–216",
+    "en": "Roman public baths · 212–216",
+    "it": "Terme romane · 212–216"
+   },
+   "coordinates": [
+    41.87944,
+    12.49306
+   ],
+   "practical": {
+    "visit": [
+     60,
+     90
+    ],
+    "entry": "ticket",
+    "go": "Metro B · Circo Massimo",
+    "tip": {
+     "es": "Combínalas con el Circo Máximo: están a unos minutos a pie.",
+     "en": "Combine them with the Circus Maximus: they are a few minutes' walk away.",
+     "it": "Abbinale al Circo Massimo: sono a pochi minuti a piedi."
+    }
+   },
+   "visitMinutes": 75,
+   "tags": [
+    "romans"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás en las Termas de Caracalla, el segundo complejo de baños públicos más grande de la antigua Roma, después de las termas de Diocleciano. Se construyeron entre los años 212 y 216, en tiempos de Septimio Severo y su hijo Caracalla, sobre los antiguos jardines de un noble de la época de Augusto. Para terminarlas a tiempo, los obreros debieron colocar más de dos mil toneladas de material por día durante seis años. Un autor antiguo habla de una capacidad de 1.600 bañistas. Además de las salas de baño, el conjunto tenía bibliotecas. Funcionaron hasta el siglo sexto y después quedaron en ruinas. Aun así, sus muros gigantes inspiraron muchos edificios, desde la basílica de Majencio hasta la antigua estación Pennsylvania de Nueva York. De aquí salieron esculturas famosas como el Toro Farnesio y el Hércules Farnesio. Hace poco se abrió al público una casa noble de la época de Adriano, con techos pintados al fresco, que quedó enterrada debajo de las termas.",
+     "en": "You are in the Baths of Caracalla, the second-largest public bath complex in ancient Rome, after the Baths of Diocletian. They were built between 212 and 216, under Septimius Severus and his son Caracalla, on the former gardens of a nobleman from the time of Augustus. To finish them in time, workers had to lay more than two thousand tonnes of material a day for six years. An ancient writer mentions a capacity of 1,600 bathers. Besides the bathing halls, the complex had libraries. They worked until the sixth century and then fell into ruin. Even so, their giant walls inspired many buildings, from the Basilica of Maxentius to the old Pennsylvania Station in New York. Famous sculptures such as the Farnese Bull and the Farnese Hercules came from here. Recently a noble house from the time of Hadrian, with frescoed ceilings, buried beneath the baths, was opened to the public.",
+     "it": "Sei alle Terme di Caracalla, il secondo complesso termale pubblico più grande dell'antica Roma, dopo le Terme di Diocleziano. Furono costruite tra il 212 e il 216, sotto Settimio Severo e suo figlio Caracalla, sui vecchi giardini di un nobile dell'epoca di Augusto. Per finirle in tempo, gli operai dovettero posare più di duemila tonnellate di materiale al giorno per sei anni. Un autore antico parla di una capienza di 1.600 bagnanti. Oltre alle sale per i bagni, il complesso aveva biblioteche. Funzionarono fino al VI secolo e poi andarono in rovina. Eppure i loro muri giganteschi ispirarono molti edifici, dalla basilica di Massenzio alla vecchia Pennsylvania Station di New York. Da qui vengono sculture famose come il Toro Farnese e l'Ercole Farnese. Da poco è stata aperta al pubblico una casa nobile dell'epoca di Adriano, con soffitti affrescati, rimasta sepolta sotto le terme."
+    },
+    "curiosity": {
+     "es": "El Toro Farnesio ya estaba en este lugar antes de las termas: lo había traído el dueño de los jardines para decorarlos.",
+     "en": "The Farnese Bull was already here before the baths: the owner of the gardens had brought it to decorate them.",
+     "it": "Il Toro Farnese era già qui prima delle terme: lo aveva portato il proprietario dei giardini per decorarli."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: arquitectura termal romana de la época de los Severos.",
+      "Muros de ladrillo de gran altura que sostenían enormes bóvedas.",
+      "Elemento destacado: la casa noble del siglo II, con techos pintados, enterrada bajo las termas."
+     ],
+     "en": [
+      "Style: Roman bath architecture of the Severan period.",
+      "Very tall brick walls that held up huge vaults.",
+      "Highlight: the second-century noble house, with painted ceilings, buried under the baths."
+     ],
+     "it": [
+      "Stile: architettura termale romana dell'età dei Severi.",
+      "Muri di mattoni altissimi che reggevano enormi volte.",
+      "Elemento di spicco: la casa nobile del II secolo, con soffitti dipinti, sepolta sotto le terme."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Baths_of_Caracalla"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/termas-de-caracalla-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Rome%2C_Italy%2C_The_Baths_of_Caracalla.jpg",
+     "artist": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/termas-de-caracalla-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Rome%2C_Italy%2C_The_Baths_of_Caracalla_in_Rome.jpg",
+     "artist": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  },
+  {
+   "id": "san-juan-de-letran",
+   "names": {
+    "es": "Basílica de San Juan de Letrán",
+    "en": "Archbasilica of St John Lateran",
+    "it": "Basilica di San Giovanni in Laterano"
+   },
+   "meta": {
+    "es": "Catedral de Roma · fundada en 324",
+    "en": "Cathedral of Rome · founded 324",
+    "it": "Cattedrale di Roma · fondata nel 324"
+   },
+   "coordinates": [
+    41.88591,
+    12.50615
+   ],
+   "practical": {
+    "visit": [
+     30,
+     60
+    ],
+    "entry": "free",
+    "go": "Metro A · San Giovanni",
+    "tip": {
+     "es": "Fuera, en la plaza del palacio de Letrán, mira el obelisco: es el obelisco egipcio antiguo en pie más grande del mundo.",
+     "en": "Outside, on the square by the Lateran Palace, look at the obelisk: it is the largest standing ancient Egyptian obelisk in the world.",
+     "it": "Fuori, nella piazza del palazzo del Laterano, guarda l'obelisco: è il più grande obelisco egizio antico in piedi al mondo."
+    }
+   },
+   "visitMinutes": 40,
+   "tags": [
+    "baroque"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante San Juan de Letrán, la catedral de Roma: aquí está la cátedra del obispo de Roma, es decir, del papa. Por eso se la llama madre y cabeza de todas las iglesias de la ciudad y del mundo, y es la única archibasílica. Fundada en el año 324, es la iglesia pública más antigua de Roma y la basílica más antigua de Occidente. El nombre viene de una antigua familia romana, los Laterani, que tenía aquí su palacio, y el palacio vecino fue la residencia principal de los papas hasta la Edad Media. Aunque está a unos cuatro kilómetros del Vaticano, pertenece a la Santa Sede y tiene estatus extraterritorial desde el Tratado de Letrán de 1929. La iglesia sufrió dos incendios en el siglo catorce, fue reconstruida a fines del dieciséis, su interior se renovó en el diecisiete y la fachada se terminó en 1735, con el papa Clemente XII. En la nave, doce nichos guardan desde 1718 grandes estatuas de los apóstoles.",
+     "en": "You are in front of St John Lateran, the cathedral of Rome: here stands the cathedra of the bishop of Rome, that is, the pope. That is why it is called the mother and head of all churches of the city and the world, and it is the only archbasilica. Founded in 324, it is the oldest public church in Rome and the oldest basilica in the West. The name comes from an old Roman family, the Laterani, who had their palace here, and the neighbouring palace was the main residence of the popes until the Middle Ages. Although it is some four kilometres from the Vatican, it belongs to the Holy See and has had extraterritorial status since the Lateran Treaty of 1929. The church suffered two fires in the fourteenth century, was rebuilt at the end of the sixteenth, its interior was renewed in the seventeenth, and the façade was finished in 1735, under Pope Clement XII. In the nave, twelve niches have held large statues of the apostles since 1718.",
+     "it": "Sei davanti a San Giovanni in Laterano, la cattedrale di Roma: qui c'è la cattedra del vescovo di Roma, cioè del papa. Per questo è chiamata madre e capo di tutte le chiese della città e del mondo, ed è l'unica arcibasilica. Fondata nel 324, è la chiesa pubblica più antica di Roma e la basilica più antica d'Occidente. Il nome viene da un'antica famiglia romana, i Laterani, che qui aveva il suo palazzo, e il palazzo accanto fu la residenza principale dei papi fino al Medioevo. Anche se si trova a circa quattro chilometri dal Vaticano, appartiene alla Santa Sede e gode di extraterritorialità dai Patti Lateranensi del 1929. La chiesa subì due incendi nel Trecento, fu ricostruita alla fine del Cinquecento, il suo interno fu rinnovato nel Seicento e la facciata fu terminata nel 1735, sotto papa Clemente XII. Nella navata, dodici nicchie custodiscono dal 1718 grandi statue degli apostoli."
+    },
+    "curiosity": {
+     "es": "El presidente de Francia es, por tradición, el único canónigo de honor de la basílica, un título que tienen los jefes de Estado franceses desde el rey Enrique IV.",
+     "en": "The President of France is, by tradition, the basilica's only honorary canon, a title French heads of state have held since King Henry IV.",
+     "it": "Il presidente della Repubblica francese è, per tradizione, l'unico canonico onorario della basilica, un titolo che i capi di Stato francesi hanno dal re Enrico IV."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: fachada barroca tardía de 1735 sobre una basílica paleocristiana.",
+      "Planta de basílica con nave central y naves laterales.",
+      "Elemento destacado: las estatuas de los doce apóstoles en la nave."
+     ],
+     "en": [
+      "Style: a late Baroque façade of 1735 on an Early Christian basilica.",
+      "A basilica plan with a central nave and side aisles.",
+      "Highlight: the statues of the twelve apostles in the nave."
+     ],
+     "it": [
+      "Stile: facciata tardo barocca del 1735 su una basilica paleocristiana.",
+      "Pianta basilicale con navata centrale e navate laterali.",
+      "Elemento di spicco: le statue dei dodici apostoli nella navata."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/san-juan-de-letran-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Roma_-_Basilica_di_San_Giovanni_in_Laterano_%281%29.JPG",
+     "artist": "Cm9462",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/san-juan-de-letran-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Roma_-_Basilica_di_San_Giovanni_in_Laterano_%283%29.JPG",
+     "artist": "Cm9462",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ]
 }

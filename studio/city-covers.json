@@ -68,5 +68,7 @@
  {"city": "Asuán", "page": "https://commons.wikimedia.org/wiki/File:The_Temple_of_Isis_from_Philae%2C_First_pylon%2C_Lake_Nasser%2C_Egypt.jpg"},
  {"city": "Múnich", "page": "https://commons.wikimedia.org/wiki/File:Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG"},
  {"city": "Chiang Mai", "page": "https://commons.wikimedia.org/wiki/File:Wat_Chedi_Luang_-_Chedi_-_Dawn.jpg"},
- {"city": "Hamburgo", "page": "https://commons.wikimedia.org/wiki/File:Speicherstadt_abends.jpg"}
+ {"city": "Hamburgo", "page": "https://commons.wikimedia.org/wiki/File:Speicherstadt_abends.jpg"},
+ {"city": "Zúrich", "page": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_view_Quaibr%C3%BCcke_20200702.jpg"},
+ {"city": "Ciudad del Cabo", "page": "https://commons.wikimedia.org/wiki/File:Stolov%C3%A1_hora_ze_Signal_Hill%2C_Kapsk%C3%A9_m%C4%9Bsto_-_Table_Mountain_from_Signal_Hill_-_panoramio.jpg"}
 ]

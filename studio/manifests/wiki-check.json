@@ -1,87 +1,34 @@
 [
  {
-  "id": "orsay",
+  "id": "berlin-neues",
   "pages": [
-   "https://en.wikipedia.org/wiki/Musée_d'Orsay",
-   "https://es.wikipedia.org/wiki/Museo_de_Orsay"
+   "https://en.wikipedia.org/wiki/Neues_Museum",
+   "https://en.wikipedia.org/wiki/Nefertiti_Bust"
   ]
  },
  {
-  "id": "sainte-chapelle",
+  "id": "paris-conciergerie",
   "pages": [
-   "https://en.wikipedia.org/wiki/Sainte-Chapelle"
+   "https://en.wikipedia.org/wiki/Conciergerie"
   ]
  },
  {
-  "id": "garnier",
+  "id": "zurich-lindenhof",
   "pages": [
-   "https://en.wikipedia.org/wiki/Palais_Garnier"
+   "https://en.wikipedia.org/wiki/Lindenhof_hill",
+   "https://en.wikipedia.org/wiki/Lindenhof"
   ]
  },
  {
-  "id": "invalides",
+  "id": "zurich-bircher",
   "pages": [
-   "https://en.wikipedia.org/wiki/Les_Invalides",
-   "https://en.wikipedia.org/wiki/Tomb_of_Napoleon"
+   "https://en.wikipedia.org/wiki/Muesli"
   ]
  },
  {
-  "id": "hamburgo",
+  "id": "za-pais",
   "pages": [
-   "https://en.wikipedia.org/wiki/Hamburg",
-   "https://es.wikipedia.org/wiki/Hamburgo"
-  ]
- },
- {
-  "id": "elbphilharmonie",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Elbphilharmonie"
-  ]
- },
- {
-  "id": "speicherstadt",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Speicherstadt",
-   "https://en.wikipedia.org/wiki/Speicherstadt_and_Kontorhaus_District_with_Chilehaus"
-  ]
- },
- {
-  "id": "chilehaus",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Chilehaus"
-  ]
- },
- {
-  "id": "rathaus",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Hamburg_Rathaus"
-  ]
- },
- {
-  "id": "michel",
-  "pages": [
-   "https://en.wikipedia.org/wiki/St._Michael's_Church,_Hamburg"
-  ]
- },
- {
-  "id": "elbtunnel",
-  "pages": [
-   "https://en.wikipedia.org/wiki/St._Pauli_Elbe_Tunnel"
-  ]
- },
- {
-  "id": "wunderland",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Miniatur_Wunderland"
-  ]
- },
- {
-  "id": "comida-hh",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Franzbrötchen",
-   "https://en.wikipedia.org/wiki/Fischbrötchen",
-   "https://en.wikipedia.org/wiki/Labskaus",
-   "https://en.wikipedia.org/wiki/Rote_Grütze"
+   "https://en.wikipedia.org/wiki/Tourism_in_South_Africa"
   ]
  }
 ]

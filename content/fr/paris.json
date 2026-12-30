@@ -1380,6 +1380,343 @@
    "audio": {
     "id": "los-invalidos"
    }
+  },
+  {
+   "id": "panteon-de-paris",
+   "names": {
+    "es": "Panteón de París",
+    "en": "Panthéon",
+    "it": "Pantheon di Parigi"
+   },
+   "meta": {
+    "es": "Mausoleo de los grandes de Francia · 1758–1790",
+    "en": "Resting place of France's great · 1758–1790",
+    "it": "Mausoleo dei grandi di Francia · 1758–1790"
+   },
+   "coordinates": [
+    48.84611,
+    2.34583
+   ],
+   "practical": {
+    "visit": [
+     45,
+     75
+    ],
+    "entry": "ticket",
+    "go": "RER B · Luxembourg",
+    "tip": {
+     "es": "Baja a la cripta: allí están las tumbas de Voltaire, Rousseau y Victor Hugo.",
+     "en": "Go down to the crypt: the tombs of Voltaire, Rousseau and Victor Hugo are there.",
+     "it": "Scendi nella cripta: lì ci sono le tombe di Voltaire, Rousseau e Victor Hugo."
+    }
+   },
+   "visitMinutes": 60,
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante el Panteón, en lo alto de la colina de Santa Genoveva, en el Barrio Latino. El rey Luis XV lo mandó construir como iglesia dedicada a Santa Genoveva, patrona de París, y el arquitecto Jacques-Germain Soufflot lo diseñó; las obras duraron de 1758 a 1790 y ninguno de los dos llegó a verlo terminado. Cuando se completó ya había estallado la Revolución, y en 1791 la Asamblea decidió convertirlo en mausoleo de los grandes ciudadanos de Francia, siguiendo el ejemplo del Panteón de Roma. Ese mismo año llegaron con una gran ceremonia los restos de Voltaire, y después los de Rousseau. En el siglo diecinueve volvió dos veces a ser iglesia, hasta que en 1881 la República lo dejó definitivamente como mausoleo; en 1885 se enterró aquí a Victor Hugo. Es uno de los primeros ejemplos del neoclasicismo. En 1851 Léon Foucault colgó aquí un péndulo para mostrar la rotación de la Tierra, y una copia sigue colgando bajo la cúpula.",
+     "en": "You are in front of the Panthéon, at the top of the Montagne Sainte-Geneviève, in the Latin Quarter. King Louis XV ordered it as a church dedicated to Saint Genevieve, patron saint of Paris, and the architect Jacques-Germain Soufflot designed it; the works lasted from 1758 to 1790 and neither of them lived to see it finished. By the time it was complete the Revolution had broken out, and in 1791 the Assembly decided to turn it into a mausoleum for France's great citizens, following the example of the Pantheon in Rome. That same year Voltaire's remains arrived with great ceremony, and later those of Rousseau. In the nineteenth century it became a church twice more, until in 1881 the Republic made it a mausoleum for good; in 1885 Victor Hugo was buried here. It is one of the first examples of Neoclassicism. In 1851 Léon Foucault hung a pendulum here to show the Earth's rotation, and a copy still hangs under the dome.",
+     "it": "Sei davanti al Pantheon, in cima alla collina di Santa Genoveffa, nel Quartiere Latino. Il re Luigi XV lo fece costruire come chiesa dedicata a Santa Genoveffa, patrona di Parigi, e l'architetto Jacques-Germain Soufflot lo progettò; i lavori durarono dal 1758 al 1790 e nessuno dei due lo vide finito. Quando fu completato era già scoppiata la Rivoluzione, e nel 1791 l'Assemblea decise di trasformarlo in mausoleo per i grandi cittadini di Francia, sull'esempio del Pantheon di Roma. Quello stesso anno arrivarono con una grande cerimonia i resti di Voltaire, e poi quelli di Rousseau. Nell'Ottocento tornò due volte a essere chiesa, finché nel 1881 la Repubblica lo destinò per sempre a mausoleo; nel 1885 vi fu sepolto Victor Hugo. È uno dei primi esempi di neoclassicismo. Nel 1851 Léon Foucault vi appese un pendolo per mostrare la rotazione della Terra, e una copia pende ancora sotto la cupola."
+    },
+    "curiosity": {
+     "es": "Para darle un aire más fúnebre cuando se convirtió en mausoleo, se taparon con mampostería varias de sus ventanas originales.",
+     "en": "To give it a more funereal air when it became a mausoleum, several of its original windows were bricked up.",
+     "it": "Per dargli un'aria più funebre quando divenne mausoleo, diverse finestre originali furono murate."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: neoclasicismo temprano.",
+      "Planta de cruz griega con una gran cúpula inspirada en el Tempietto de Bramante.",
+      "Elemento destacado: la copia del péndulo de Foucault bajo la cúpula."
+     ],
+     "en": [
+      "Style: early Neoclassicism.",
+      "A Greek-cross plan with a great dome inspired by Bramante's Tempietto.",
+      "Highlight: the copy of Foucault's pendulum under the dome."
+     ],
+     "it": [
+      "Stile: primo neoclassicismo.",
+      "Pianta a croce greca con una grande cupola ispirata al Tempietto del Bramante.",
+      "Elemento di spicco: la copia del pendolo di Foucault sotto la cupola."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Panth%C3%A9on"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/panteon-de-paris-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Panth%C3%A9on_de_Paris_in_July_2022_%282%29.jpg",
+     "artist": "Maksim Sokolov (maxergon.com)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/panteon-de-paris-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Panth%C3%A9on_Paris_1.jpg",
+     "artist": "Chabe01",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  },
+  {
+   "id": "jardin-de-luxemburgo",
+   "names": {
+    "es": "Jardín de Luxemburgo",
+    "en": "Luxembourg Garden",
+    "it": "Giardino del Lussemburgo"
+   },
+   "meta": {
+    "es": "Jardín y palacio del Senado · desde 1612",
+    "en": "Garden and Senate palace · from 1612",
+    "it": "Giardino e palazzo del Senato · dal 1612"
+   },
+   "coordinates": [
+    48.84694,
+    2.33722
+   ],
+   "practical": {
+    "visit": [
+     30,
+     60
+    ],
+    "entry": "free",
+    "go": "RER B · Luxembourg",
+    "tip": {
+     "es": "Busca la Fuente de los Médici, al este del palacio, un rincón sombreado de 1620.",
+     "en": "Look for the Medici Fountain, east of the palace, a shady corner from 1620.",
+     "it": "Cerca la Fontana dei Medici, a est del palazzo, un angolo ombroso del 1620."
+    }
+   },
+   "visitMinutes": 45,
+   "tags": [
+    "palaces"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás en el Jardín de Luxemburgo, el parque que los parisinos llaman el Luco. Nació en 1612, cuando María de Médici, viuda del rey Enrique IV, mandó construir el palacio de Luxemburgo como nueva residencia, a imitación del palacio Pitti de su Florencia natal. Ese año hizo plantar dos mil olmos y encargó un jardín al estilo de los que había conocido de niña. En 1630 compró más tierras y lo amplió. Hoy el palacio es la sede del Senado francés, que también es dueño del jardín, y el parque ocupa 23 hectáreas de césped, paseos arbolados, canteros y canchas de tenis. En el gran estanque octogonal del centro, los chicos hacen navegar barquitos de vela. Desde el siglo diecinueve el jardín se llenó de estatuas: primero reinas y mujeres célebres de Francia, a lo largo de las terrazas, y después escritores y artistas, además de una pequeña maqueta de la Estatua de la Libertad hecha por su autor, Bartholdi.",
+     "en": "You are in the Luxembourg Garden, the park Parisians call the Luco. It began in 1612, when Marie de' Medici, widow of King Henry IV, had the Luxembourg Palace built as her new residence, in imitation of the Pitti Palace of her native Florence. That year she had two thousand elms planted and ordered a garden in the style she had known as a child. In 1630 she bought more land and enlarged it. Today the palace is the seat of the French Senate, which also owns the garden, and the park covers 23 hectares of lawns, tree-lined walks, flowerbeds and tennis courts. On the great octagonal pond in the middle, children sail model boats. From the nineteenth century the garden filled with statues: first queens and famous women of France, along the terraces, and later writers and artists, plus a small model of the Statue of Liberty by its creator, Bartholdi.",
+     "it": "Sei nel Giardino del Lussemburgo, il parco che i parigini chiamano il Luco. Nacque nel 1612, quando Maria de' Medici, vedova del re Enrico IV, fece costruire il palazzo del Lussemburgo come nuova residenza, a imitazione di palazzo Pitti della sua Firenze. Quell'anno fece piantare duemila olmi e commissionò un giardino nello stile che aveva conosciuto da bambina. Nel 1630 comprò altri terreni e lo ingrandì. Oggi il palazzo è la sede del Senato francese, che è anche proprietario del giardino, e il parco occupa 23 ettari di prati, viali alberati, aiuole e campi da tennis. Nella grande vasca ottagonale al centro, i bambini fanno navigare barchette a vela. Dall'Ottocento il giardino si riempì di statue: prima regine e donne celebri di Francia, lungo le terrazze, e poi scrittori e artisti, oltre a un piccolo modello della Statua della Libertà fatto dal suo autore, Bartholdi."
+    },
+    "curiosity": {
+     "es": "El apodo Luco viene del nombre latino de la colina donde está el jardín, Mons Lucotitius.",
+     "en": "The nickname Luco comes from the Latin name of the hill the garden stands on, Mons Lucotitius.",
+     "it": "Il soprannome Luco viene dal nome latino della collina dove si trova il giardino, Mons Lucotitius."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: jardín a la francesa del siglo XVII, con un sector a la inglesa.",
+      "Terrazas con balaustradas alrededor de un estanque octogonal, frente al palacio.",
+      "Elemento destacado: la Fuente de los Médici, de 1620."
+     ],
+     "en": [
+      "Style: seventeenth-century French formal garden, with an English-style section.",
+      "Terraces with balustrades around an octagonal pond, facing the palace.",
+      "Highlight: the Medici Fountain, from 1620."
+     ],
+     "it": [
+      "Stile: giardino alla francese del Seicento, con una parte all'inglese.",
+      "Terrazze con balaustre intorno a una vasca ottagonale, davanti al palazzo.",
+      "Elemento di spicco: la Fontana dei Medici, del 1620."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Jardin_du_Luxembourg"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/jardin-de-luxemburgo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Facade_of_Palais_du_Luxembourg%2C_Paris_6th_007.jpg",
+     "artist": "Moonik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/jardin-de-luxemburgo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palais_Luxembourg_Sunset_Edit.JPG",
+     "artist": "Benh LIEU SONG, crane cloned out by Sanchezn",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  },
+  {
+   "id": "plaza-de-los-vosgos",
+   "names": {
+    "es": "Plaza de los Vosgos",
+    "en": "Place des Vosges",
+    "it": "Place des Vosges"
+   },
+   "meta": {
+    "es": "Plaza real · 1605–1612",
+    "en": "Royal square · 1605–1612",
+    "it": "Piazza reale · 1605–1612"
+   },
+   "coordinates": [
+    48.85556,
+    2.36556
+   ],
+   "practical": {
+    "visit": [
+     20,
+     45
+    ],
+    "entry": "open",
+    "go": "Metro · Chemin Vert · Saint-Paul",
+    "tip": {
+     "es": "En el número 6 está la casa donde vivió Victor Hugo, hoy museo de la ciudad de París.",
+     "en": "At number 6 is the house where Victor Hugo lived, now a City of Paris museum.",
+     "it": "Al numero 6 c'è la casa dove visse Victor Hugo, oggi museo della città di Parigi."
+    }
+   },
+   "visitMinutes": 30,
+   "tags": [
+    "palaces"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás en la Plaza de los Vosgos, la plaza planificada más antigua de París, en el barrio del Marais. Se llamaba Plaza Real y la mandó construir el rey Enrique IV entre 1605 y 1612. Es un cuadrado perfecto de 140 metros por lado, y fue uno de los primeros programas de urbanismo real de Europa, poco después de la Plaza Mayor de Madrid. Se inauguró en 1612 con un gran desfile ecuestre para celebrar el compromiso de Luis XIII con Ana de Austria. La novedad era que todas las fachadas seguían el mismo diseño: ladrillo rojo con franjas de piedra, sobre arcadas abovedadas, y altos techos de pizarra azul. Dos pabellones más altos, el del Rey y el de la Reina, abren el paso a la plaza. En los siglos diecisiete y dieciocho fue el lugar más elegante y caro para vivir, y ayudó a que el Marais se pusiera de moda entre la nobleza. Victor Hugo vivió en el número 6 entre 1832 y 1848.",
+     "en": "You are in the Place des Vosges, the oldest planned square in Paris, in the Marais district. It was called the Place Royale and King Henry IV had it built between 1605 and 1612. It is a perfect square, 140 metres a side, and it was one of the first programmes of royal town planning in Europe, shortly after the Plaza Mayor in Madrid. It opened in 1612 with a great equestrian parade to celebrate the engagement of Louis XIII and Anne of Austria. What was new was that all the house-fronts followed the same design: red brick with stone strips, over vaulted arcades, and steep blue slate roofs. Two taller pavilions, the King's and the Queen's, lead into the square. In the seventeenth and eighteenth centuries it was the most fashionable and expensive place to live, and it helped make the Marais popular with the nobility. Victor Hugo lived at number 6 from 1832 to 1848.",
+     "it": "Sei in place des Vosges, la piazza progettata più antica di Parigi, nel quartiere del Marais. Si chiamava Place Royale e la fece costruire il re Enrico IV tra il 1605 e il 1612. È un quadrato perfetto di 140 metri per lato, e fu uno dei primi programmi di urbanistica reale d'Europa, poco dopo la Plaza Mayor di Madrid. Fu inaugurata nel 1612 con una grande parata a cavallo per festeggiare il fidanzamento di Luigi XIII con Anna d'Austria. La novità era che tutte le facciate seguivano lo stesso disegno: mattoni rossi con fasce di pietra, sopra portici a volta, e alti tetti di ardesia blu. Due padiglioni più alti, quello del Re e quello della Regina, danno accesso alla piazza. Nel Sei e Settecento fu il luogo più elegante e caro in cui abitare, e contribuì a mettere di moda il Marais tra la nobiltà. Victor Hugo visse al numero 6 dal 1832 al 1848."
+    },
+    "curiosity": {
+     "es": "El nombre actual es de 1800: homenajea al departamento de los Vosgos, el primero en pagar los impuestos para el ejército de la Revolución.",
+     "en": "The current name dates from 1800: it honours the Vosges department, the first to pay the taxes for the Revolutionary army.",
+     "it": "Il nome attuale è del 1800: rende omaggio al dipartimento dei Vosgi, il primo a pagare le tasse per l'esercito della Rivoluzione."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: arquitectura de Enrique IV, de ladrillo y piedra.",
+      "Fachadas iguales sobre arcadas alrededor de un cuadrado de 140 metros.",
+      "Elemento destacado: los pabellones del Rey y de la Reina."
+     ],
+     "en": [
+      "Style: Henri IV architecture in brick and stone.",
+      "Identical façades over arcades around a 140-metre square.",
+      "Highlight: the King's and Queen's pavilions."
+     ],
+     "it": [
+      "Stile: architettura di Enrico IV, in mattoni e pietra.",
+      "Facciate uguali sopra i portici intorno a un quadrato di 140 metri.",
+      "Elemento di spicco: i padiglioni del Re e della Regina."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Place_des_Vosges"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/plaza-de-los-vosgos-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_los_Vosgos%2C_Par%C3%ADs%2C_Francia%2C_2022-10-30%2C_DD_58.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/plaza-de-los-vosgos-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Paris_3e_Place_des_Vosges_Arcades_896.jpg",
+     "artist": "GFreihalter",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
+  },
+  {
+   "id": "conciergerie",
+   "names": {
+    "es": "Conciergerie",
+    "en": "Conciergerie",
+    "it": "Conciergerie"
+   },
+   "meta": {
+    "es": "Palacio real y prisión de la Revolución · siglo XIV",
+    "en": "Royal palace and Revolution prison · fourteenth century",
+    "it": "Palazzo reale e prigione della Rivoluzione · XIV secolo"
+   },
+   "coordinates": [
+    48.8564,
+    2.3456
+   ],
+   "practical": {
+    "visit": [
+     45,
+     75
+    ],
+    "entry": "ticket",
+    "go": "Metro · Cité",
+    "tip": {
+     "es": "Está pegada a la Sainte-Chapelle: formaban parte del mismo palacio real, así que conviene visitarlas el mismo día.",
+     "en": "It is right next to the Sainte-Chapelle: they were part of the same royal palace, so it makes sense to visit them on the same day.",
+     "it": "È accanto alla Sainte-Chapelle: facevano parte dello stesso palazzo reale, quindi conviene visitarle lo stesso giorno."
+    }
+   },
+   "visitMinutes": 60,
+   "tags": [
+    "medieval"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante la Conciergerie, en el extremo oeste de la isla de la Cité. Fue parte del palacio de la Cité, la residencia de los reyes de Francia, el mismo conjunto al que pertenece la Sainte-Chapelle. En este lugar ya hubo una fortaleza del gobernador romano, y a fines del siglo diez Hugo Capeto levantó aquí un gran palacio fortificado. Entre los siglos once y catorce el palacio creció y se volvió el centro de la administración del reino: el rey Felipe II le encargó la justicia a un consejo y nombró un conserje, un custodio, para cuidar el edificio, de donde viene el nombre. De aquel palacio quedan dos grandes salas medievales. Con los siglos se convirtió en tribunal y prisión. Durante la Revolución Francesa, 2.781 presos, entre ellos la reina María Antonieta, estuvieron encerrados, fueron juzgados y condenados aquí antes de ser llevados a la guillotina. Hoy es monumento nacional y museo.",
+     "en": "You are in front of the Conciergerie, at the western end of the Île de la Cité. It was part of the Palais de la Cité, the residence of the kings of France, the same complex the Sainte-Chapelle belongs to. There was already a Roman governor's fortress here, and at the end of the tenth century Hugh Capet built a large fortified palace on the site. Between the eleventh and fourteenth centuries the palace grew and became the centre of the kingdom's administration: King Philip II entrusted justice to a council and named a concierge, a custodian, to look after the building, which gave it its name. Two large medieval halls survive from that palace. Over the centuries it became a court and a prison. During the French Revolution, 2,781 prisoners, among them Queen Marie Antoinette, were held, tried and sentenced here before being taken to the guillotine. Today it is a national monument and museum.",
+     "it": "Sei davanti alla Conciergerie, all'estremità ovest dell'Île de la Cité. Faceva parte del palazzo della Cité, la residenza dei re di Francia, lo stesso complesso a cui appartiene la Sainte-Chapelle. Qui c'era già una fortezza del governatore romano, e alla fine del X secolo Ugo Capeto vi costruì un grande palazzo fortificato. Tra l'XI e il XIV secolo il palazzo crebbe e divenne il centro dell'amministrazione del regno: il re Filippo II affidò la giustizia a un consiglio e nominò un concierge, un custode, per l'edificio, da cui viene il nome. Di quel palazzo restano due grandi sale medievali. Nei secoli divenne tribunale e prigione. Durante la Rivoluzione francese, 2.781 prigionieri, tra cui la regina Maria Antonietta, furono rinchiusi, processati e condannati qui prima di essere portati alla ghigliottina. Oggi è monumento nazionale e museo."
+    },
+    "curiosity": {
+     "es": "El rey merovingio Clodoveo instaló su capital en este mismo lugar, sobre la fortaleza romana, entre el año 508 y su muerte en 511.",
+     "en": "The Merovingian king Clovis set up his capital on this very spot, on top of the Roman fortress, from 508 until his death in 511.",
+     "it": "Il re merovingio Clodoveo pose la sua capitale proprio qui, sopra la fortezza romana, dal 508 alla sua morte nel 511."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: gótico civil del palacio de los Capetos.",
+      "Una fachada con torres sobre el Sena y grandes salas abovedadas.",
+      "Elemento destacado: las dos salas medievales que quedan del palacio real."
+     ],
+     "en": [
+      "Style: civil Gothic of the Capetian palace.",
+      "A towered façade on the Seine and great vaulted halls.",
+      "Highlight: the two medieval halls left from the royal palace."
+     ],
+     "it": [
+      "Stile: gotico civile del palazzo dei Capetingi.",
+      "Una facciata con torri sulla Senna e grandi sale a volta.",
+      "Elemento di spicco: le due sale medievali rimaste del palazzo reale."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Conciergerie"
+    ]
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/conciergerie-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Conciergerie%2C_Par%C3%ADs%2C_Francia%2C_2022-10-29%2C_DD_134.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/conciergerie-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Paris%2C_Conciergerie%2C_Horloge_de_Charles_V_--_2014_--_1324.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "hotelPrices": [
