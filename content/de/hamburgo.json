@@ -500,7 +500,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/St._Michael%27s_Church,_Hamburg"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/san-miguel-michel-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_St._Michaelis_--_2023_--_6615.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/san-miguel-michel-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_St._Michaelis%2C_Kirchturm_--_2025_--_2855.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "antiguo-tunel-del-elba",
