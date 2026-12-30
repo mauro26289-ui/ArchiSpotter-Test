@@ -585,7 +585,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/St._Peter,_Zurich"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/zurich/san-pedro-zurich-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnsterbr%C3%BCcke_and_St._Peter%2C_Zurich%2C_20250330_1244_7938.jpg",
+     "artist": "Jakub Hałun",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/zurich/san-pedro-zurich-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Switzerland-St-Peter-02.jpg",
+     "artist": "CEphoto, Uwe Aranas",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
