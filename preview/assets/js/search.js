@@ -12,7 +12,7 @@
       more: 'Show more', none: 'Nothing found for “{q}”.', hint: 'Try a city, a monument, a work of art, a dish or a theme (Romans, UNESCO, castles…).'},
     it: {places: 'Paesi e città', monuments: 'Monumenti', artworks: 'Opere dei musei', dishes: 'Piatti', history: 'Itinerari e temi',
       country: 'Paese', city: 'Città', dish: 'Piatto tipico', route: 'Itinerario', stops: 'tappe', theme: 'Tema · {n} luoghi sulla mappa',
-      more: 'Mostra altri', none: 'Nessun risultato per “{q}”.', hint: 'Prova con una città, un monumento, un'opera, un piatto o un tema (romani, UNESCO, castelli…).'}
+      more: 'Mostra altri', none: 'Nessun risultato per “{q}”.', hint: 'Prova con una città, un monumento, un\'opera, un piatto o un tema (romani, UNESCO, castelli…).'}
   };
   /* Themes (UNESCO, Romanos…) and the words that lead to them, in the three languages: content/themes.json. */
   var THEMES = {};
