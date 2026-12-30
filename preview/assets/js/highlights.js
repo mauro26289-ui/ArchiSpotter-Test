@@ -4,9 +4,9 @@
    without internet once the city is saved. */
 window.DimmiHighlights = (function () {
   var T = {
-    es: {title: 'Imperdibles', sub: 'Las obras que no te puedes perder', close: 'Cerrar', of: ' de ', prev: 'Anterior', next: 'Siguiente', photo: 'Foto'},
-    en: {title: 'Must-sees', sub: 'The works you should not miss', close: 'Close', of: ' of ', prev: 'Previous', next: 'Next', photo: 'Photo'},
-    it: {title: 'Da non perdere', sub: 'Le opere che non puoi perderti', close: 'Chiudi', of: ' di ', prev: 'Precedente', next: 'Successiva', photo: 'Foto'}
+    es: {title: 'Imperdibles', sub: 'Las obras que no te puedes perder', close: 'Cerrar', of: ' de ', prev: 'Anterior', next: 'Siguiente', photo: 'Foto', pd: 'Imagen de dominio público · Wikimedia Commons'},
+    en: {title: 'Must-sees', sub: 'The works you should not miss', close: 'Close', of: ' of ', prev: 'Previous', next: 'Next', photo: 'Photo', pd: 'Public domain image · Wikimedia Commons'},
+    it: {title: 'Da non perdere', sub: 'Le opere che non puoi perderti', close: 'Chiudi', of: ' di ', prev: 'Precedente', next: 'Successiva', photo: 'Foto', pd: 'Immagine di pubblico dominio · Wikimedia Commons'}
   };
   function lang() { var l = document.documentElement.lang; return T[l] ? l : 'es'; }
   function el(tag, cls, text, parent) {
@@ -70,7 +70,7 @@ window.DimmiHighlights = (function () {
       index = (i + works.length) % works.length;
       var w = works[index];
       img.src = w.photo.url; img.alt = pick(w.names, l);
-      credit.textContent = t.photo + ': ' + w.photo.artist + ' · ' + w.photo.license;
+      credit.textContent = /^public domain/i.test(w.photo.license) ? t.pd : t.photo + ': ' + w.photo.artist + ' · ' + w.photo.license;
       h.textContent = pick(w.names, l); by.textContent = pick(w.by, l); p.textContent = pick(w.text, l);
       count.textContent = (index + 1) + t.of + works.length;
       card.scrollTop = 0;

@@ -750,7 +750,225 @@
      "tu"
     ],
     "source": "https://www.openstreetmap.org/relation/7515426"
-   }
+   },
+   "highlights": [
+    {
+     "id": "gioconda",
+     "names": {
+      "es": "La Gioconda",
+      "en": "Mona Lisa",
+      "it": "La Gioconda"
+     },
+     "by": {
+      "es": "Leonardo da Vinci · c. 1503–1519",
+      "en": "Leonardo da Vinci · c. 1503–1519",
+      "it": "Leonardo da Vinci · c. 1503–1519"
+     },
+     "text": {
+      "es": "El retrato de Lisa Gherardini, esposa de un comerciante florentino. Leonardo lo llevó consigo hasta Francia y lo siguió retocando durante años. Su fama mundial creció después de que lo robaran en 1911: estuvo desaparecido más de dos años.",
+      "en": "The portrait of Lisa Gherardini, wife of a Florentine merchant. Leonardo took it with him to France and kept retouching it for years. Its worldwide fame grew after it was stolen in 1911: it was missing for more than two years.",
+      "it": "Il ritratto di Lisa Gherardini, moglie di un mercante fiorentino. Leonardo lo portò con sé in Francia e continuò a ritoccarlo per anni. La sua fama mondiale crebbe dopo il furto del 1911: rimase introvabile per più di due anni."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/museo-del-louvre/gioconda.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AMona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+      "artist": "Leonardo da Vinci",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q12418",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "venus-de-milo",
+     "names": {
+      "es": "Venus de Milo",
+      "en": "Venus de Milo",
+      "it": "Venere di Milo"
+     },
+     "by": {
+      "es": "Escultura griega · c. 150–125 a. C.",
+      "en": "Greek sculpture · c. 150–125 BC",
+      "it": "Scultura greca · c. 150–125 a.C."
+     },
+     "text": {
+      "es": "La encontró un campesino en 1820 en la isla griega de Milo, y al año siguiente llegó al Louvre. Nadie sabe con certeza cómo eran sus brazos perdidos ni qué sostenía.",
+      "en": "A farmer found her in 1820 on the Greek island of Milos, and the following year she reached the Louvre. No one knows for sure what her lost arms looked like or what she was holding.",
+      "it": "La trovò un contadino nel 1820 sull'isola greca di Milo, e l'anno dopo arrivò al Louvre. Nessuno sa con certezza come fossero le braccia perdute né che cosa reggesse."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/museo-del-louvre/venus-de-milo.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AV%C3%A9nus_de_Milo_-_Mus%C3%A9e_du_Louvre_AGER_LL_299_%3B_N_527_%3B_Ma_399.jpg",
+      "artist": "Shonagon",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "wikidata": "https://www.wikidata.org/wiki/Q151952",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "victoria-de-samotracia",
+     "names": {
+      "es": "Victoria de Samotracia",
+      "en": "Winged Victory of Samothrace",
+      "it": "Nike di Samotracia"
+     },
+     "by": {
+      "es": "Escultura griega · c. 190 a. C.",
+      "en": "Greek sculpture · c. 190 BC",
+      "it": "Scultura greca · c. 190 a.C."
+     },
+     "text": {
+      "es": "La diosa de la victoria se posa sobre la proa de un barco, con el viento pegándole la túnica al cuerpo. Domina desde 1883 la gran escalinata Daru: mírala de costado para ver el movimiento de las alas.",
+      "en": "The goddess of victory alights on the prow of a ship, the wind pressing her tunic against her body. Since 1883 she has crowned the great Daru staircase: look at her from the side to see the movement of the wings.",
+      "it": "La dea della vittoria si posa sulla prua di una nave, con il vento che le incolla la tunica al corpo. Dal 1883 domina il grande scalone Daru: guardala di lato per vedere il movimento delle ali."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/museo-del-louvre/victoria-de-samotracia.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AVictoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg",
+      "artist": "Shonagon",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "wikidata": "https://www.wikidata.org/wiki/Q216402",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "libertad-guiando-al-pueblo",
+     "names": {
+      "es": "La Libertad guiando al pueblo",
+      "en": "Liberty Leading the People",
+      "it": "La Libertà che guida il popolo"
+     },
+     "by": {
+      "es": "Eugène Delacroix · 1830",
+      "en": "Eugène Delacroix · 1830",
+      "it": "Eugène Delacroix · 1830"
+     },
+     "text": {
+      "es": "Delacroix la pintó tras la revolución de julio de 1830 en París. La mujer con la bandera tricolor y el gorro frigio se convirtió en un símbolo de Francia, la Marianne.",
+      "en": "Delacroix painted it after the July Revolution of 1830 in Paris. The woman with the tricolour flag and the Phrygian cap became a symbol of France, Marianne.",
+      "it": "Delacroix lo dipinse dopo la rivoluzione di luglio del 1830 a Parigi. La donna con la bandiera tricolore e il berretto frigio divenne un simbolo della Francia, la Marianne."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/museo-del-louvre/libertad-guiando-al-pueblo.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ALa_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+      "artist": "Eugène Delacroix",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q29530",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "balsa-de-la-medusa",
+     "names": {
+      "es": "La balsa de la Medusa",
+      "en": "The Raft of the Medusa",
+      "it": "La zattera della Medusa"
+     },
+     "by": {
+      "es": "Théodore Géricault · 1818–1819",
+      "en": "Théodore Géricault · 1818–1819",
+      "it": "Théodore Géricault · 1818–1819"
+     },
+     "text": {
+      "es": "Cuenta un naufragio real de 1816: la fragata Medusa encalló frente a África y sus pasajeros quedaron a la deriva en una balsa durante casi dos semanas. Géricault entrevistó a los sobrevivientes antes de pintarlo, a tamaño enorme.",
+      "en": "It tells of a real shipwreck of 1816: the frigate Méduse ran aground off Africa and its passengers drifted on a raft for almost two weeks. Géricault interviewed the survivors before painting it, at an enormous size.",
+      "it": "Racconta un naufragio reale del 1816: la fregata Medusa si incagliò al largo dell'Africa e i passeggeri andarono alla deriva su una zattera per quasi due settimane. Géricault intervistò i sopravvissuti prima di dipingerla, in dimensioni enormi."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/museo-del-louvre/balsa-de-la-medusa.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AJEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg",
+      "artist": "Théodore Géricault",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q212616",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "coronacion-de-napoleon",
+     "names": {
+      "es": "La coronación de Napoleón",
+      "en": "The Coronation of Napoleon",
+      "it": "L'incoronazione di Napoleone"
+     },
+     "by": {
+      "es": "Jacques-Louis David · 1805–1807",
+      "en": "Jacques-Louis David · 1805–1807",
+      "it": "Jacques-Louis David · 1805–1807"
+     },
+     "text": {
+      "es": "Muestra la ceremonia de 1804 en Notre-Dame, en el momento en que Napoleón corona a Josefina. Es uno de los cuadros más grandes del museo, de casi diez metros de ancho.",
+      "en": "It shows the 1804 ceremony in Notre-Dame, at the moment Napoleon crowns Josephine. It is one of the largest paintings in the museum, almost ten metres wide.",
+      "it": "Mostra la cerimonia del 1804 a Notre-Dame, nel momento in cui Napoleone incorona Giuseppina. È uno dei dipinti più grandi del museo, largo quasi dieci metri."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/museo-del-louvre/coronacion-de-napoleon.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ALe_Sacre_de_Napol%C3%A9on_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3699_%3B_MR_1437.jpg",
+      "artist": "Jacques-Louis David",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q1231009",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "escriba-sentado",
+     "names": {
+      "es": "El escriba sentado",
+      "en": "The Seated Scribe",
+      "it": "Lo scriba seduto"
+     },
+     "by": {
+      "es": "Egipto, Imperio Antiguo · c. 2600–2350 a. C.",
+      "en": "Egypt, Old Kingdom · c. 2600–2350 BC",
+      "it": "Egitto, Antico Regno · c. 2600–2350 a.C."
+     },
+     "text": {
+      "es": "Un funcionario egipcio, con un papiro sobre las rodillas, listo para escribir. Fíjate en los ojos: están hechos de cristal de roca y cobre, y parecen seguirte.",
+      "en": "An Egyptian official, a papyrus on his knees, ready to write. Look at the eyes: they are made of rock crystal and copper, and seem to follow you.",
+      "it": "Un funzionario egizio, con un papiro sulle ginocchia, pronto a scrivere. Guarda gli occhi: sono fatti di cristallo di rocca e rame, e sembrano seguirti."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/museo-del-louvre/escriba-sentado.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ALe_Scribe_accroupi_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_3023.jpg",
+      "artist": "Shonagon",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "wikidata": "https://www.wikidata.org/wiki/Q378034",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "bodas-de-cana",
+     "names": {
+      "es": "Las bodas de Caná",
+      "en": "The Wedding at Cana",
+      "it": "Le nozze di Cana"
+     },
+     "by": {
+      "es": "Paolo Veronese · 1562–1563",
+      "en": "Paolo Veronese · 1562–1563",
+      "it": "Paolo Veronese · 1562–1563"
+     },
+     "text": {
+      "es": "Es el cuadro más grande del Louvre y cuelga justo enfrente de la Gioconda. Veronese convirtió el milagro del agua en vino en un banquete veneciano con más de cien personajes.",
+      "en": "It is the largest painting in the Louvre and hangs right opposite the Mona Lisa. Veronese turned the miracle of water into wine into a Venetian banquet with more than a hundred figures.",
+      "it": "È il dipinto più grande del Louvre ed è appeso proprio di fronte alla Gioconda. Veronese trasformò il miracolo dell'acqua in vino in un banchetto veneziano con più di cento personaggi."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/museo-del-louvre/bodas-de-cana.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ALes_Noces_de_Cana_-_Paolo_Veronese_-_Mus%C3%A9e_du_Louvre_Peintures_INV_142_%3B_MR_384.jpg",
+      "artist": "Paolo Veronese",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q185255",
+      "modifications": "Resized and converted to WebP"
+     }
+    }
+   ]
   }
  ],
  "hotelPrices": [

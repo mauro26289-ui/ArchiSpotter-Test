@@ -215,6 +215,278 @@
      "artist": "Dimmi",
      "at": 2
     }
+   ],
+   "highlights": [
+    {
+     "id": "ronda-de-noche",
+     "names": {
+      "es": "La ronda de noche",
+      "en": "The Night Watch",
+      "it": "La ronda di notte"
+     },
+     "by": {
+      "es": "Rembrandt · 1642",
+      "en": "Rembrandt · 1642",
+      "it": "Rembrandt · 1642"
+     },
+     "text": {
+      "es": "Una compañía de la milicia de Ámsterdam se pone en marcha. En realidad es una escena de día: el barniz oscurecido le dio su nombre. En 1715 se recortó para que entrara en una sala del ayuntamiento.",
+      "en": "A company of the Amsterdam civic guard sets off. It is actually a daytime scene: darkened varnish gave it its name. In 1715 it was cut down to fit a room in the town hall.",
+      "it": "Una compagnia della milizia di Amsterdam si mette in marcia. In realtà è una scena di giorno: la vernice scurita le diede il nome. Nel 1715 fu ritagliata per entrare in una sala del municipio."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/ronda-de-noche.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ALa_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg",
+      "artist": "Rembrandt",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q219831",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "la-lechera",
+     "names": {
+      "es": "La lechera",
+      "en": "The Milkmaid",
+      "it": "La lattaia"
+     },
+     "by": {
+      "es": "Johannes Vermeer · c. 1660",
+      "en": "Johannes Vermeer · c. 1660",
+      "it": "Johannes Vermeer · c. 1660"
+     },
+     "text": {
+      "es": "Una criada vierte leche con toda su atención, en una cocina bañada por la luz de la ventana. Fíjate en el pan: Vermeer lo pintó con puntitos de luz que lo hacen brillar.",
+      "en": "A maid pours milk with complete attention, in a kitchen bathed in light from the window. Look at the bread: Vermeer painted it with little dots of light that make it sparkle.",
+      "it": "Una domestica versa il latte con tutta la sua attenzione, in una cucina inondata dalla luce della finestra. Guarda il pane: Vermeer lo dipinse con puntini di luce che lo fanno brillare."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/la-lechera.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AJohannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
+      "artist": "Johannes Vermeer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q167605",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "la-novia-judia",
+     "names": {
+      "es": "La novia judía",
+      "en": "The Jewish Bride",
+      "it": "La sposa ebrea"
+     },
+     "by": {
+      "es": "Rembrandt · c. 1665–1669",
+      "en": "Rembrandt · c. 1665–1669",
+      "it": "Rembrandt · c. 1665–1669"
+     },
+     "text": {
+      "es": "Una pareja en un gesto de ternura. Nadie sabe quiénes eran; el nombre se lo puso un coleccionista mucho después. Van Gogh dijo que daría diez años de su vida por sentarse frente a él quince días.",
+      "en": "A couple in a tender embrace. No one knows who they were; the name was given by a collector much later. Van Gogh said he would give ten years of his life to sit in front of it for a fortnight.",
+      "it": "Una coppia in un gesto di tenerezza. Nessuno sa chi fossero; il nome lo diede un collezionista molto più tardi. Van Gogh disse che avrebbe dato dieci anni della sua vita per sedersi davanti al quadro per quindici giorni."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/la-novia-judia.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_Harmensz._van_Rijn_-_Portret_van_een_paar_als_oudtestamentische_figuren%2C_genaamd_%27Het_Joodse_bruidje%27_-_Google_Art_Project.jpg",
+      "artist": "Rembrandt",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q766782",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "mujer-leyendo-una-carta",
+     "names": {
+      "es": "Mujer de azul leyendo una carta",
+      "en": "Woman Reading a Letter",
+      "it": "Donna in azzurro che legge una lettera"
+     },
+     "by": {
+      "es": "Johannes Vermeer · c. 1663",
+      "en": "Johannes Vermeer · c. 1663",
+      "it": "Johannes Vermeer · c. 1663"
+     },
+     "text": {
+      "es": "Una mujer lee una carta de pie junto a la ventana, con el mapa de Holanda detrás. Vermeer no muestra qué dice la carta: el misterio es parte del cuadro.",
+      "en": "A woman reads a letter standing by the window, with a map of Holland behind her. Vermeer does not show what the letter says: the mystery is part of the painting.",
+      "it": "Una donna legge una lettera in piedi vicino alla finestra, con la carta dell'Olanda alle spalle. Vermeer non mostra che cosa dica la lettera: il mistero fa parte del quadro."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/mujer-leyendo-una-carta.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AVermeer%2C_Johannes_-_Woman_reading_a_letter_-_ca._1662-1663.jpg",
+      "artist": "Johannes Vermeer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q166937",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "la-callejuela",
+     "names": {
+      "es": "La callejuela",
+      "en": "The Little Street",
+      "it": "La stradina"
+     },
+     "by": {
+      "es": "Johannes Vermeer · c. 1658",
+      "en": "Johannes Vermeer · c. 1658",
+      "it": "Johannes Vermeer · c. 1658"
+     },
+     "text": {
+      "es": "Una calle tranquila de Delft, con casas de ladrillo y gente ocupada en sus tareas. En 2015 investigadores localizaron el lugar exacto, gracias a los antiguos registros de impuestos de la ciudad.",
+      "en": "A quiet street in Delft, with brick houses and people busy with their chores. In 2015 researchers located the exact spot, thanks to the city's old tax records.",
+      "it": "Una strada tranquilla di Delft, con case di mattoni e gente occupata nelle faccende. Nel 2015 alcuni ricercatori ne individuarono il luogo esatto, grazie agli antichi registri fiscali della città."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/la-callejuela.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AJohannes_Vermeer_-_Gezicht_op_huizen_in_Delft%2C_bekend_als_%27Het_straatje%27_-_Google_Art_Project.jpg",
+      "artist": "Johannes Vermeer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q586035",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "el-cisne-amenazado",
+     "names": {
+      "es": "El cisne amenazado",
+      "en": "The Threatened Swan",
+      "it": "Il cigno minacciato"
+     },
+     "by": {
+      "es": "Jan Asselijn · c. 1650",
+      "en": "Jan Asselijn · c. 1650",
+      "it": "Jan Asselijn · c. 1650"
+     },
+     "text": {
+      "es": "Un cisne defiende su nido de un perro con las alas abiertas. Fue el primer cuadro que compró la colección nacional holandesa, en 1800, y más tarde se leyó como un símbolo de la patria defendida.",
+      "en": "A swan defends its nest from a dog with its wings spread. It was the first painting bought for the Dutch national collection, in 1800, and was later read as a symbol of the defended homeland.",
+      "it": "Un cigno difende il nido da un cane ad ali spiegate. Fu il primo dipinto acquistato per la collezione nazionale olandese, nel 1800, e più tardi fu letto come simbolo della patria difesa."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/el-cisne-amenazado.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ADe_bedreigde_zwaan_Rijksmuseum_SK-A-4.jpeg",
+      "artist": "Jan Asselijn",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "wikidata": "https://www.wikidata.org/wiki/Q17319634",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "autorretrato-van-gogh",
+     "names": {
+      "es": "Autorretrato",
+      "en": "Self-portrait",
+      "it": "Autoritratto"
+     },
+     "by": {
+      "es": "Vincent van Gogh · 1887",
+      "en": "Vincent van Gogh · 1887",
+      "it": "Vincent van Gogh · 1887"
+     },
+     "text": {
+      "es": "Van Gogh lo pintó en París, donde descubrió a los impresionistas y aclaró su paleta. Como no podía pagar modelos, se usó a sí mismo: pintó más de treinta autorretratos.",
+      "en": "Van Gogh painted it in Paris, where he discovered the Impressionists and brightened his palette. As he could not afford models, he used himself: he painted more than thirty self-portraits.",
+      "it": "Van Gogh lo dipinse a Parigi, dove scoprì gli impressionisti e schiarì la tavolozza. Non potendo pagare modelli, usava se stesso: dipinse più di trenta autoritratti."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/autorretrato-van-gogh.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AZelfportret_Rijksmuseum_SK-A-3262.jpeg",
+      "artist": "Vincent van Gogh",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q17334121",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "el-alegre-bebedor",
+     "names": {
+      "es": "El alegre bebedor",
+      "en": "The Merry Drinker",
+      "it": "L'allegro bevitore"
+     },
+     "by": {
+      "es": "Frans Hals · c. 1628–1630",
+      "en": "Frans Hals · c. 1628–1630",
+      "it": "Frans Hals · c. 1628–1630"
+     },
+     "text": {
+      "es": "Un hombre levanta su copa y parece hablarte. Frans Hals pintaba con pinceladas rápidas y sueltas, que dos siglos después admirarían los impresionistas.",
+      "en": "A man raises his glass and seems to be talking to you. Frans Hals painted with quick, loose brushstrokes that the Impressionists would admire two centuries later.",
+      "it": "Un uomo alza il bicchiere e sembra parlarti. Frans Hals dipingeva con pennellate rapide e sciolte, che due secoli dopo avrebbero ammirato gli impressionisti."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/el-alegre-bebedor.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3AFrans_Hals_002.jpg",
+      "artist": "Frans Hals",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q650635",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "los-sindicos",
+     "names": {
+      "es": "Los síndicos de los pañeros",
+      "en": "The Syndics of the Drapers' Guild",
+      "it": "I sindaci dei drappieri"
+     },
+     "by": {
+      "es": "Rembrandt · 1662",
+      "en": "Rembrandt · 1662",
+      "it": "Rembrandt · 1662"
+     },
+     "text": {
+      "es": "Los inspectores del gremio de pañeros de Ámsterdam, que controlaban la calidad de las telas, levantan la vista como si acabaras de entrar a la reunión. Por eso se lo conoce como un retrato que te mira.",
+      "en": "The inspectors of the Amsterdam drapers' guild, who checked the quality of cloth, look up as if you had just walked into their meeting. That is why it is known as a portrait that looks back at you.",
+      "it": "Gli ispettori della corporazione dei drappieri di Amsterdam, che controllavano la qualità dei tessuti, alzano lo sguardo come se fossi appena entrato alla riunione. Per questo è noto come un ritratto che ti guarda."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/los-sindicos.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ARembrandt_-_De_Staalmeesters-_het_college_van_staalmeesters_%28waardijns%29_van_het_Amsterdamse_lakenbereidersgilde_-_Google_Art_Project.jpg",
+      "artist": "Rembrandt",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q1170480",
+      "modifications": "Resized and converted to WebP"
+     }
+    },
+    {
+     "id": "batalla-de-waterloo",
+     "names": {
+      "es": "La batalla de Waterloo",
+      "en": "The Battle of Waterloo",
+      "it": "La battaglia di Waterloo"
+     },
+     "by": {
+      "es": "Jan Willem Pieneman · 1824",
+      "en": "Jan Willem Pieneman · 1824",
+      "it": "Jan Willem Pieneman · 1824"
+     },
+     "text": {
+      "es": "El cuadro más grande del Rijksmuseum, de más de ocho metros de ancho. Muestra al duque de Wellington en la batalla de 1815 y, herido en una camilla, al príncipe heredero holandés.",
+      "en": "The largest painting in the Rijksmuseum, more than eight metres wide. It shows the Duke of Wellington at the battle of 1815 and, wounded on a stretcher, the Dutch crown prince.",
+      "it": "Il dipinto più grande del Rijksmuseum, largo più di otto metri. Mostra il duca di Wellington nella battaglia del 1815 e, ferito su una barella, il principe ereditario olandese."
+     },
+     "photo": {
+      "url": "./assets/images/highlights/rijksmuseum/batalla-de-waterloo.webp",
+      "source": "https://commons.wikimedia.org/wiki/File%3ADe_Slag_bij_Waterloo_Rijksmuseum_SK-A-1115.jpeg",
+      "artist": "Jan Willem Pieneman",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "wikidata": "https://www.wikidata.org/wiki/Q11688247",
+      "modifications": "Resized and converted to WebP"
+     }
+    }
    ]
   },
   {

@@ -25,6 +25,8 @@ monuments    lista, en el orden de la app; cada monumento:
   photos       fotos con autor y licencia
   ownPhotos    fotos propias de Dimmi ({url, artist, at}: at = lugar en la galería)
   by           "city-bot" o "manual" (sin marca: escrito a mano)
+  highlights   Imperdibles de un museo: obras con id, names, by (autor · fecha), text y photo (local, con autor,
+               licencia y ficha de Wikidata). Se buscan con studio/highlight_photos.py (flujo Highlight photos)
   splendor, audio, visitMinutes, …          (los que tenga)
 ```
 
