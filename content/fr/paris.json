@@ -1613,7 +1613,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Place_des_Vosges"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/plaza-de-los-vosgos-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_los_Vosgos%2C_Par%C3%ADs%2C_Francia%2C_2022-10-30%2C_DD_58.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/plaza-de-los-vosgos-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Paris_3e_Place_des_Vosges_Arcades_896.jpg",
+     "artist": "GFreihalter",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "conciergerie",
