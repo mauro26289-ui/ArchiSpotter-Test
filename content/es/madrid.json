@@ -671,6 +671,344 @@
    "tags": [
     "egyptians"
    ]
+  },
+  {
+   "id": "museo-del-prado",
+   "names": {
+    "es": "Museo del Prado",
+    "en": "Prado Museum",
+    "it": "Museo del Prado"
+   },
+   "meta": {
+    "es": "Pinacoteca nacional · desde 1819",
+    "en": "National art museum · since 1819",
+    "it": "Pinacoteca nazionale · dal 1819"
+   },
+   "coordinates": [
+    40.4139,
+    -3.6922
+   ],
+   "practical": {
+    "visit": [
+     120,
+     180
+    ],
+    "entry": "book",
+    "go": "Metro · Banco de España · Atocha",
+    "tip": {
+     "es": "Reserva entrada con horario y elige antes qué salas ver: la colección es enorme y no se ve en una sola visita.",
+     "en": "Book a timed ticket and pick your rooms beforehand: the collection is huge and cannot be seen in one visit.",
+     "it": "Prenota il biglietto con orario e scegli prima quali sale vedere: la collezione è enorme e non si vede in una sola visita."
+    }
+   },
+   "visitMinutes": 150,
+   "tags": [
+    "museums",
+    "unesco"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante el Museo del Prado, el principal museo de arte de España y la mejor colección de pintura española del mundo. El edificio lo diseñó en 1785 el arquitecto Juan de Villanueva, por orden de Carlos III, para un Gabinete de Historia Natural. Pero fue su nieto, Fernando VII, animado por la reina María Isabel de Braganza, quien decidió convertirlo en museo de pinturas y esculturas, y abrió en 1819. Su base es la antigua colección real. El artista con más obras es Francisco de Goya, y entre las grandes joyas están las obras de Velázquez, El Greco, Rubens, Tiziano y el Bosco, con El jardín de las delicias. Guarda unas 7.600 pinturas, aunque solo una parte está expuesta. Velázquez, que trabajó para el rey, ayudó a traer a España muchas de las obras de maestros italianos que hoy cuelgan aquí. Junto con el Thyssen y el Reina Sofía forma el Triángulo del Arte del Paseo del Prado, Patrimonio de la Humanidad desde 2021.",
+     "en": "You are in front of the Prado Museum, Spain's main art museum and the finest collection of Spanish painting in the world. The architect Juan de Villanueva designed the building in 1785, on the orders of Charles III, for a Natural History Cabinet. But it was his grandson, Ferdinand VII, encouraged by Queen Maria Isabel of Braganza, who decided to make it a museum of paintings and sculpture, and it opened in 1819. Its core is the old royal collection. The artist with the most works is Francisco de Goya, and among the great treasures are works by Velázquez, El Greco, Rubens, Titian and Bosch, with The Garden of Earthly Delights. It holds some 7,600 paintings, though only part are on show. Velázquez, who worked for the king, helped bring to Spain many of the Italian masters that hang here today. With the Thyssen and the Reina Sofía it forms the Golden Triangle of Art on the Paseo del Prado, a World Heritage Site since 2021.",
+     "it": "Sei davanti al Museo del Prado, il principale museo d'arte della Spagna e la migliore collezione di pittura spagnola al mondo. L'edificio lo progettò nel 1785 l'architetto Juan de Villanueva, per ordine di Carlo III, per un Gabinetto di Storia Naturale. Ma fu suo nipote, Ferdinando VII, spinto dalla regina Maria Isabella di Braganza, a decidere di farne un museo di pittura e scultura, che aprì nel 1819. La sua base è l'antica collezione reale. L'artista con più opere è Francisco Goya, e tra i grandi tesori ci sono le opere di Velázquez, El Greco, Rubens, Tiziano e Bosch, con Il giardino delle delizie. Conserva circa 7.600 dipinti, anche se solo una parte è esposta. Velázquez, che lavorava per il re, aiutò a portare in Spagna molti dei maestri italiani che oggi sono appesi qui. Con il Thyssen e il Reina Sofía forma il Triangolo dell'arte del Paseo del Prado, patrimonio dell'umanità dal 2021."
+    },
+    "curiosity": {
+     "es": "Las Pinturas negras de Goya, que el artista pintó en las paredes de su casa, llegaron al museo en 1881 como regalo de un barón.",
+     "en": "Goya's Black Paintings, which the artist painted on the walls of his house, came to the museum in 1881 as a baron's gift.",
+     "it": "Le Pitture nere di Goya, che l'artista dipinse sui muri della sua casa, arrivarono al museo nel 1881 come dono di un barone."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: neoclasicismo de Juan de Villanueva.",
+      "Un edificio largo y horizontal, pensado al principio para las ciencias naturales.",
+      "Elemento destacado: las salas de Velázquez y de Goya."
+     ],
+     "en": [
+      "Style: Juan de Villanueva's Neoclassicism.",
+      "A long, horizontal building, first meant for the natural sciences.",
+      "Highlight: the Velázquez and Goya rooms."
+     ],
+     "it": [
+      "Stile: neoclassicismo di Juan de Villanueva.",
+      "Un edificio lungo e orizzontale, pensato all'inizio per le scienze naturali.",
+      "Elemento di spicco: le sale di Velázquez e di Goya."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Museo_del_Prado"
+    ]
+   }
+  },
+  {
+   "id": "museo-reina-sofia",
+   "names": {
+    "es": "Museo Reina Sofía",
+    "en": "Reina Sofía Museum",
+    "it": "Museo Reina Sofía"
+   },
+   "meta": {
+    "es": "Arte del siglo XX · 1992",
+    "en": "Twentieth-century art · 1992",
+    "it": "Arte del Novecento · 1992"
+   },
+   "coordinates": [
+    40.4086,
+    -3.694
+   ],
+   "practical": {
+    "visit": [
+     90,
+     150
+    ],
+    "entry": "ticket",
+    "go": "Metro · Estación del Arte · Atocha",
+    "tip": {
+     "es": "Ve directo a ver el Guernica de Picasso y después recorre el resto con calma.",
+     "en": "Go straight to Picasso's Guernica and then see the rest at your own pace.",
+     "it": "Vai subito a vedere Guernica di Picasso e poi visita il resto con calma."
+    }
+   },
+   "visitMinutes": 120,
+   "tags": [
+    "museums",
+    "modern"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante el Museo Reina Sofía, el museo nacional de arte del siglo veinte de España, inaugurado el 10 de septiembre de 1992 y llamado así por la reina Sofía. Está cerca de la estación de Atocha, en el extremo sur del Triángulo del Arte, que completan el Prado y el Thyssen. El edificio ocupa el lugar del primer Hospital General de Madrid. Se dedica sobre todo al arte español, con colecciones de los dos grandes maestros españoles del siglo veinte, Pablo Picasso y Salvador Dalí, además de Joan Miró, Juan Gris, Eduardo Chillida y Antoni Tàpies. Su obra más famosa es el Guernica, que Picasso pintó en 1937. También hay arte internacional, de Francis Bacon a Alexander Calder. En 2005 se abrió una ampliación de 8.000 metros cuadrados diseñada por el arquitecto francés Jean Nouvel. En 2025 la sede principal recibió más de un millón seiscientos mil visitantes, y es uno de los museos de arte moderno más visitados del mundo.",
+     "en": "You are in front of the Reina Sofía Museum, Spain's national museum of twentieth-century art, opened on 10 September 1992 and named after Queen Sofía. It is near Atocha station, at the southern end of the Golden Triangle of Art, completed by the Prado and the Thyssen. The building stands on the site of Madrid's first General Hospital. It is devoted mainly to Spanish art, with collections of the two great Spanish masters of the twentieth century, Pablo Picasso and Salvador Dalí, as well as Joan Miró, Juan Gris, Eduardo Chillida and Antoni Tàpies. Its most famous work is Guernica, which Picasso painted in 1937. There is also international art, from Francis Bacon to Alexander Calder. In 2005 an 8,000-square-metre extension designed by the French architect Jean Nouvel opened. In 2025 the main site received more than 1.6 million visitors, and it is one of the most visited modern art museums in the world.",
+     "it": "Sei davanti al Museo Reina Sofía, il museo nazionale spagnolo dell'arte del Novecento, inaugurato il 10 settembre 1992 e chiamato così in onore della regina Sofia. È vicino alla stazione di Atocha, all'estremità sud del Triangolo dell'arte, completato dal Prado e dal Thyssen. L'edificio sorge dove c'era il primo Ospedale generale di Madrid. È dedicato soprattutto all'arte spagnola, con collezioni dei due grandi maestri spagnoli del Novecento, Pablo Picasso e Salvador Dalí, oltre a Joan Miró, Juan Gris, Eduardo Chillida e Antoni Tàpies. La sua opera più famosa è Guernica, che Picasso dipinse nel 1937. C'è anche arte internazionale, da Francis Bacon ad Alexander Calder. Nel 2005 fu aperto un ampliamento di 8.000 metri quadrati progettato dall'architetto francese Jean Nouvel. Nel 2025 la sede principale ha ricevuto più di un milione e seicentomila visitatori, ed è uno dei musei d'arte moderna più visitati al mondo."
+    },
+    "curiosity": {
+     "es": "El museo tiene una biblioteca de arte de acceso libre, con más de cien mil libros.",
+     "en": "The museum has a free-access art library with more than a hundred thousand books.",
+     "it": "Il museo ha una biblioteca d'arte ad accesso libero, con più di centomila libri."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: un antiguo hospital del siglo XVIII con una ampliación contemporánea.",
+      "El edificio histórico y el de Jean Nouvel se unen alrededor de un patio.",
+      "Elemento destacado: la sala del Guernica."
+     ],
+     "en": [
+      "Style: an old eighteenth-century hospital with a contemporary extension.",
+      "The historic building and Jean Nouvel's are joined around a courtyard.",
+      "Highlight: the Guernica room."
+     ],
+     "it": [
+      "Stile: un vecchio ospedale del Settecento con un ampliamento contemporaneo.",
+      "L'edificio storico e quello di Jean Nouvel sono uniti intorno a un cortile.",
+      "Elemento di spicco: la sala di Guernica."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Museo_Reina_Sof%C3%ADa"
+    ]
+   }
+  },
+  {
+   "id": "museo-thyssen",
+   "names": {
+    "es": "Museo Thyssen-Bornemisza",
+    "en": "Thyssen-Bornemisza Museum",
+    "it": "Museo Thyssen-Bornemisza"
+   },
+   "meta": {
+    "es": "Pinacoteca · colección privada · 1992",
+    "en": "Art museum · private collection · 1992",
+    "it": "Pinacoteca · collezione privata · 1992"
+   },
+   "coordinates": [
+    40.41604,
+    -3.69493
+   ],
+   "practical": {
+    "visit": [
+     90,
+     150
+    ],
+    "entry": "ticket",
+    "go": "Metro · Banco de España",
+    "tip": {
+     "es": "Está frente al Prado: si vas a ver los dos, deja el Thyssen para otro día o elige pocas salas.",
+     "en": "It is opposite the Prado: if you plan to see both, keep the Thyssen for another day or pick a few rooms.",
+     "it": "È di fronte al Prado: se vuoi vederli entrambi, lascia il Thyssen per un altro giorno o scegli poche sale."
+    }
+   },
+   "visitMinutes": 120,
+   "tags": [
+    "museums"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás ante el Museo Thyssen-Bornemisza, el tercer vértice del Triángulo del Arte de Madrid. Lleva el nombre del barón Heinrich Thyssen-Bornemisza, que empezó la colección en los años veinte, en parte comprando cuadros a millonarios estadounidenses golpeados por la Gran Depresión. Su hijo, el barón Hans Heinrich, la amplió enormemente, desde el arte gótico hasta Lucian Freud. La colección estaba en la casa de la familia en Lugano, en Suiza, y cuando el barón no consiguió permiso para agrandar el museo, buscó otro lugar en Europa. Así llegó a Madrid, y poco después el gobierno español compró 775 obras. Con más de 1.600 pinturas, llegó a ser la segunda colección privada más grande del mundo, después de la colección real británica. Su gracia es que completa a sus vecinos: tiene los primitivos italianos y las escuelas inglesa, holandesa y alemana que le faltan al Prado, y los impresionistas, expresionistas y la pintura del siglo veinte que no están en el Reina Sofía.",
+     "en": "You are in front of the Thyssen-Bornemisza Museum, the third corner of Madrid's Golden Triangle of Art. It is named after Baron Heinrich Thyssen-Bornemisza, who started the collection in the 1920s, partly by buying paintings from American millionaires hit by the Great Depression. His son, Baron Hans Heinrich, expanded it enormously, from Gothic art to Lucian Freud. The collection was in the family house in Lugano, in Switzerland, and when the baron could not get permission to enlarge the museum, he looked for another place in Europe. That is how it came to Madrid, and shortly afterwards the Spanish government bought 775 works. With more than 1,600 paintings, it was once the second-largest private collection in the world, after the British Royal Collection. Its charm is that it completes its neighbours: it has the Italian primitives and the English, Dutch and German schools the Prado lacks, and the Impressionists, Expressionists and twentieth-century painting missing from the Reina Sofía.",
+     "it": "Sei davanti al Museo Thyssen-Bornemisza, il terzo vertice del Triangolo dell'arte di Madrid. Porta il nome del barone Heinrich Thyssen-Bornemisza, che cominciò la collezione negli anni Venti, in parte comprando quadri da milionari americani colpiti dalla Grande Depressione. Suo figlio, il barone Hans Heinrich, la ampliò moltissimo, dall'arte gotica a Lucian Freud. La collezione era nella casa di famiglia a Lugano, in Svizzera, e quando il barone non ottenne il permesso di ingrandire il museo, cercò un altro luogo in Europa. Così arrivò a Madrid, e poco dopo il governo spagnolo comprò 775 opere. Con più di 1.600 dipinti, fu la seconda collezione privata più grande del mondo, dopo la collezione reale britannica. Il suo bello è che completa i vicini: ha i primitivi italiani e le scuole inglese, olandese e tedesca che mancano al Prado, e gli impressionisti, gli espressionisti e la pittura del Novecento che non sono al Reina Sofía."
+    },
+    "curiosity": {
+     "es": "Entre las compras del primer barón estuvo el retrato de Giovanna Tornabuoni de Ghirlandaio, que antes había pertenecido a la Morgan Library de Nueva York.",
+     "en": "Among the elder baron's purchases was Ghirlandaio's portrait of Giovanna Tornabuoni, once in the Morgan Library in New York.",
+     "it": "Tra gli acquisti del primo barone ci fu il ritratto di Giovanna Tornabuoni del Ghirlandaio, appartenuto alla Morgan Library di New York."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: un edificio histórico junto al Prado, adaptado como museo.",
+      "Paredes interiores de tono rosa salmón, elegido por Carmen Cervera.",
+      "Elemento destacado: la pintura impresionista y expresionista."
+     ],
+     "en": [
+      "Style: a historic building next to the Prado, adapted as a museum.",
+      "Salmon-pink interior walls, chosen by Carmen Cervera.",
+      "Highlight: the Impressionist and Expressionist painting."
+     ],
+     "it": [
+      "Stile: un edificio storico accanto al Prado, adattato a museo.",
+      "Pareti interne color rosa salmone, scelto da Carmen Cervera.",
+      "Elemento di spicco: la pittura impressionista ed espressionista."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Thyssen-Bornemisza_Museum"
+    ]
+   }
+  },
+  {
+   "id": "plaza-mayor-madrid",
+   "names": {
+    "es": "Plaza Mayor",
+    "en": "Plaza Mayor",
+    "it": "Plaza Mayor"
+   },
+   "meta": {
+    "es": "Plaza porticada · 1580–1619",
+    "en": "Arcaded square · 1580–1619",
+    "it": "Piazza porticata · 1580–1619"
+   },
+   "coordinates": [
+    40.41536,
+    -3.70739
+   ],
+   "practical": {
+    "visit": [
+     20,
+     40
+    ],
+    "entry": "open",
+    "go": "Metro · Sol · Ópera",
+    "tip": {
+     "es": "Sal por el Arco de Cuchilleros, al suroeste: la escalera baja hacia las calles más antiguas del centro.",
+     "en": "Leave through the Arco de Cuchilleros, to the south-west: the steps lead down to the oldest streets of the centre.",
+     "it": "Esci dall'Arco de Cuchilleros, a sud-ovest: la scala scende verso le strade più antiche del centro."
+    }
+   },
+   "visitMinutes": 30,
+   "tags": [
+    "baroque"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás en la Plaza Mayor, el corazón del Madrid antiguo. En el siglo quince este lugar se llamaba plaza del Arrabal y era el mercado más concurrido de la villa. Felipe II le encargó al arquitecto Juan de Herrera reformarla, y la plaza se construyó entre 1580 y 1619, en tiempos de Felipe III. Es un rectángulo de 129 por 94 metros rodeado de edificios de viviendas todos iguales, con 237 balcones que miran a la plaza, y se entra por diez accesos y nueve puertas con nombre propio, como el Arco de Cuchilleros. Su nombre cambió con la historia de España: fue plaza de la Constitución varias veces, plaza Real con el regreso de los Borbones y plaza de la República en 1873, hasta recibir el nombre actual después de la Guerra Civil. A lo largo de los siglos sufrió tres grandes incendios. En la fachada principal está la Casa de la Panadería, restaurada en 1880.",
+     "en": "You are in the Plaza Mayor, the heart of old Madrid. In the fifteenth century this place was called the Plaza del Arrabal and was the town's busiest market. Philip II asked the architect Juan de Herrera to remodel it, and the square was built between 1580 and 1619, in the time of Philip III. It is a rectangle 129 by 94 metres surrounded by identical residential buildings, with 237 balconies overlooking the square, and you enter through ten entrances and nine named gates, such as the Arco de Cuchilleros. Its name changed with the history of Spain: it was Plaza de la Constitución several times, Plaza Real when the Bourbons returned and Plaza de la República in 1873, until it got its present name after the Civil War. Over the centuries it suffered three great fires. On the main façade stands the Casa de la Panadería, restored in 1880.",
+     "it": "Sei in Plaza Mayor, il cuore della Madrid antica. Nel Quattrocento questo luogo si chiamava piazza dell'Arrabal ed era il mercato più frequentato della città. Filippo II incaricò l'architetto Juan de Herrera di riformarla, e la piazza fu costruita tra il 1580 e il 1619, al tempo di Filippo III. È un rettangolo di 129 per 94 metri circondato da edifici residenziali tutti uguali, con 237 balconi affacciati sulla piazza, e vi si entra da dieci accessi e nove porte con un nome proprio, come l'Arco de Cuchilleros. Il suo nome è cambiato con la storia della Spagna: fu piazza della Costituzione più volte, piazza Reale al ritorno dei Borbone e piazza della Repubblica nel 1873, finché prese il nome attuale dopo la Guerra civile. Nei secoli ha subito tre grandi incendi. Sulla facciata principale c'è la Casa de la Panadería, restaurata nel 1880."
+    },
+    "curiosity": {
+     "es": "La Plaza Mayor de Madrid se empezó antes que la Plaza de los Vosgos de París, una de las primeras plazas reales planificadas de Europa.",
+     "en": "Madrid's Plaza Mayor was begun before the Place des Vosges in Paris, one of Europe's first planned royal squares.",
+     "it": "La Plaza Mayor di Madrid fu iniziata prima di place des Vosges a Parigi, una delle prime piazze reali progettate d'Europa."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: arquitectura de los Austrias, del siglo XVII.",
+      "Un rectángulo cerrado de edificios iguales con soportales.",
+      "Elemento destacado: la Casa de la Panadería, en la fachada principal."
+     ],
+     "en": [
+      "Style: seventeenth-century Habsburg architecture.",
+      "A closed rectangle of identical buildings with arcades.",
+      "Highlight: the Casa de la Panadería, on the main façade."
+     ],
+     "it": [
+      "Stile: architettura degli Asburgo, del Seicento.",
+      "Un rettangolo chiuso di edifici uguali con portici.",
+      "Elemento di spicco: la Casa de la Panadería, sulla facciata principale."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Plaza_Mayor,_Madrid",
+     "https://en.wikipedia.org/wiki/Place_des_Vosges"
+    ]
+   }
+  },
+  {
+   "id": "parque-del-retiro",
+   "names": {
+    "es": "Parque del Retiro",
+    "en": "Retiro Park",
+    "it": "Parco del Retiro"
+   },
+   "meta": {
+    "es": "Parque real · público desde 1868",
+    "en": "Royal park · public since 1868",
+    "it": "Parco reale · pubblico dal 1868"
+   },
+   "coordinates": [
+    40.415,
+    -3.68389
+   ],
+   "practical": {
+    "visit": [
+     60,
+     120
+    ],
+    "entry": "free",
+    "go": "Metro · Retiro · Ibiza",
+    "tip": {
+     "es": "Busca la Fuente del Ángel Caído, de 1922: es una de las pocas estatuas del mundo dedicadas al diablo.",
+     "en": "Look for the Fountain of the Fallen Angel, from 1922: it is one of the few statues in the world devoted to the devil.",
+     "it": "Cerca la Fontana dell'Angelo caduto, del 1922: è una delle poche statue al mondo dedicate al diavolo."
+    }
+   },
+   "visitMinutes": 75,
+   "tags": [
+    "unesco"
+   ],
+   "by": "manual",
+   "editorial": {
+    "history": {
+     "es": "Estás en el Parque del Buen Retiro, uno de los parques más grandes de Madrid, con 1,4 kilómetros cuadrados de jardines, monumentos, galerías y un lago artificial. Nació como lugar de descanso de la corte: en el siglo dieciséis la familia real tenía aquí un retiro junto a la iglesia de San Jerónimo, en la década de 1620 el conde-duque de Olivares le regaló a Felipe IV terrenos vecinos, y en la de 1630 se construyó un gran palacio con un parque diseñado por Cosimo Lotti. De aquel palacio quedan el Casón del Buen Retiro, que era un salón de baile, y el Salón de Reinos. El parque perteneció a la monarquía hasta 1868, cuando la revolución lo abrió al público. Para las exposiciones del siglo diecinueve se levantaron pabellones que todavía siguen en pie, como el Palacio de Velázquez y el Palacio de Cristal, ambos de Ricardo Velázquez Bosco. Desde 2021 el Retiro es Patrimonio de la Humanidad, junto con el Paseo del Prado.",
+     "en": "You are in Buen Retiro Park, one of the largest parks in Madrid, with 1.4 square kilometres of gardens, monuments, galleries and an artificial lake. It began as a place of rest for the court: in the sixteenth century the royal family had a retreat here next to the church of San Jerónimo, in the 1620s the Count-Duke of Olivares gave Philip IV neighbouring land, and in the 1630s a great palace was built with a park designed by Cosimo Lotti. From that palace survive the Casón del Buen Retiro, which was a ballroom, and the Hall of Realms. The park belonged to the monarchy until 1868, when the revolution opened it to the public. For the nineteenth-century exhibitions, pavilions were built that still stand, such as the Velázquez Palace and the Crystal Palace, both by Ricardo Velázquez Bosco. Since 2021 the Retiro has been a World Heritage Site, together with the Paseo del Prado.",
+     "it": "Sei nel Parco del Buen Retiro, uno dei parchi più grandi di Madrid, con 1,4 chilometri quadrati di giardini, monumenti, gallerie e un lago artificiale. Nacque come luogo di riposo della corte: nel Cinquecento la famiglia reale aveva qui un ritiro accanto alla chiesa di San Jerónimo, negli anni Venti del Seicento il conte-duca di Olivares regalò a Filippo IV i terreni vicini, e negli anni Trenta fu costruito un grande palazzo con un parco disegnato da Cosimo Lotti. Di quel palazzo restano il Casón del Buen Retiro, che era una sala da ballo, e il Salone dei Regni. Il parco appartenne alla monarchia fino al 1868, quando la rivoluzione lo aprì al pubblico. Per le esposizioni dell'Ottocento furono costruiti padiglioni ancora in piedi, come il Palazzo di Velázquez e il Palazzo di Cristallo, entrambi di Ricardo Velázquez Bosco. Dal 2021 il Retiro è patrimonio dell'umanità, insieme al Paseo del Prado."
+    },
+    "curiosity": {
+     "es": "La estatua del Ángel Caído, de Ricardo Bellver, se inspira en El paraíso perdido de John Milton y muestra a Lucifer cayendo del cielo.",
+     "en": "The Fallen Angel statue, by Ricardo Bellver, is inspired by John Milton's Paradise Lost and shows Lucifer falling from heaven.",
+     "it": "La statua dell'Angelo caduto, di Ricardo Bellver, si ispira al Paradiso perduto di John Milton e mostra Lucifero che cade dal cielo."
+    },
+    "architecture": {
+     "es": [
+      "Estilo: parque real del siglo XVII con pabellones del XIX.",
+      "Paseos arbolados alrededor de un gran lago artificial.",
+      "Elemento destacado: el Palacio de Cristal, inspirado en el Crystal Palace de Londres."
+     ],
+     "en": [
+      "Style: a seventeenth-century royal park with nineteenth-century pavilions.",
+      "Tree-lined walks around a large artificial lake.",
+      "Highlight: the Crystal Palace, inspired by London's Crystal Palace."
+     ],
+     "it": [
+      "Stile: parco reale del Seicento con padiglioni dell'Ottocento.",
+      "Viali alberati intorno a un grande lago artificiale.",
+      "Elemento di spicco: il Palazzo di Cristallo, ispirato al Crystal Palace di Londra."
+     ]
+    },
+    "sources": [
+     "https://en.wikipedia.org/wiki/Buen_Retiro_Park"
+    ]
+   }
   }
  ]
 }
