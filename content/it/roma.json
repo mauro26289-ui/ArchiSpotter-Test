@@ -1805,7 +1805,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Baths_of_Caracalla"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/termas-de-caracalla-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Rome%2C_Italy%2C_The_Baths_of_Caracalla.jpg",
+     "artist": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/termas-de-caracalla-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Rome%2C_Italy%2C_The_Baths_of_Caracalla_in_Rome.jpg",
+     "artist": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "san-juan-de-letran",
