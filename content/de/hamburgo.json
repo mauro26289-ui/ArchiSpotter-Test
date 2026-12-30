@@ -585,7 +585,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Elbe_Tunnel_(1911)"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/antiguo-tunel-del-elba-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Zentraler_Blick_durch_den_Alten_Elbtunnel.jpg",
+     "artist": "GZagatta",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/hamburgo/antiguo-tunel-del-elba-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Hamburg%2C_Alter_Elbtunnel%2C_S%C3%BCdeingang_--_2025_--_2826.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
