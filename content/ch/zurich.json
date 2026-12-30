@@ -177,7 +177,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Grossm%C3%BCnster"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/zurich/grossmunster-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Switzerland-Grossm%C3%BCnster-01.jpg",
+     "artist": "CEphoto, Uwe Aranas",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/zurich/grossmunster-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_%28CH%29%2C_Grossm%C3%BCnster_--_2011_--_1404.jpg",
+     "artist": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "fraumunster",
