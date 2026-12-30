@@ -174,7 +174,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Table_Mountain"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/montana-de-la-mesa-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:View_of_Table_Mountain_from_Signal_Hill_3.jpg",
+     "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-del-cabo/montana-de-la-mesa-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain_from_Blouberg%2C_South_Africa_%284028515275%29.jpg",
+     "artist": "South African Tourism from South Africa",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "robben-island",
