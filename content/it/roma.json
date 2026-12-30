@@ -1890,7 +1890,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/roma/san-juan-de-letran-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Roma_-_Basilica_di_San_Giovanni_in_Laterano_%281%29.JPG",
+     "artist": "Cm9462",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/roma/san-juan-de-letran-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Roma_-_Basilica_di_San_Giovanni_in_Laterano_%283%29.JPG",
+     "artist": "Cm9462",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ]
 }
