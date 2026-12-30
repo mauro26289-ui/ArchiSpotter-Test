@@ -256,7 +256,12 @@ window.DimmiWalk = (function () {
     document.body.classList.remove('walk-open');
     document.removeEventListener('visibilitychange', onVisible);
     document.removeEventListener('keydown', onKey, true);
-    if (Object.keys(old.arrived).length) document.dispatchEvent(new CustomEvent('archispotter:saved-change'));  // Mi viaje shows the visits
+    var reached = Object.keys(old.arrived).length;
+    if (reached) {
+      var t = old.opts.title;
+      if (window.DimmiJournal) window.DimmiJournal.addWalk({title: typeof t === 'string' ? t : (t || [])[li()] || (t || [])[0] || '', stops: reached, meters: old.walked, minutes: Math.round((Date.now() - old.started) / 60000)});
+      document.dispatchEvent(new CustomEvent('archispotter:saved-change'));  // Mi viaje shows the visits
+    }
   }
   return {start: start, stop: stop, active: function () { return !!s; }};
 })();
