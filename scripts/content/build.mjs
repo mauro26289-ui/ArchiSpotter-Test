@@ -16,7 +16,7 @@ import {fileURLToPath} from 'node:url';
 import {read} from './store.mjs';
 
 export const CITY_FIELDS = ['guide'];                    // moved to the details file
-export const MONUMENT_FIELDS = ['editorial', 'practical'];
+export const MONUMENT_FIELDS = ['editorial', 'practical', 'highlights'];
 
 export function version(text) {
   return crypto.createHash('sha256').update(text).digest('hex').slice(0, 10);
@@ -33,6 +33,9 @@ export function files(content) {
     light.monuments = (c.monuments || []).map(m => {
       const lm = {}, dm = {};
       for (const [k, v] of Object.entries(m)) (MONUMENT_FIELDS.includes(k) ? dm : lm)[k] = v;
+      // the museum works' names, artists, photos and credits stay in content.js: the search finds them and the credits
+      // page lists them without the details file
+      if (m.highlights) lm.highlightPhotos = m.highlights.map(w => ({id: w.id, name: w.names, by: w.by, url: w.photo.url, source: w.photo.source, artist: w.photo.artist, license: w.photo.license, licenseUrl: w.photo.licenseUrl}));
       if (Object.keys(dm).length) details.monuments[m.id] = dm;
       return lm;
     });

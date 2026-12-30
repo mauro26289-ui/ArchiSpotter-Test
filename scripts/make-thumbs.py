@@ -10,7 +10,7 @@ import os, sys
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'preview', 'assets')
-FOLDERS = ['images/countries', 'images/cities', 'images/monuments', 'images/food', 'images/splendor', 'photos/pexels']
+FOLDERS = ['images/countries', 'images/cities', 'images/monuments', 'images/food', 'images/splendor', 'images/highlights', 'photos/pexels']
 WIDTH, QUALITY = 480, 72
 
 
