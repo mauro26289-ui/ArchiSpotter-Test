@@ -220,7 +220,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "elbphilharmonie"
+   }
   },
   {
    "id": "speicherstadt",
