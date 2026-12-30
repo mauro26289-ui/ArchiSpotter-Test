@@ -873,7 +873,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Thyssen-Bornemisza_Museum"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/madrid/museo-thyssen-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Museo_Thyssen-Bornemisza_%28Madrid%29_04.jpg",
+     "artist": "Jean-Pierre Dalbéra",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/madrid/museo-thyssen-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Madrid_Museo_Thyssen-Bornemisza_Salle_14_26022016_-_panoramio.jpg",
+     "artist": "rene boulay",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "plaza-mayor-madrid",
