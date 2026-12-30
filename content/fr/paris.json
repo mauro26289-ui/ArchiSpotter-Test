@@ -1510,7 +1510,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Jardin_du_Luxembourg"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/paris/jardin-de-luxemburgo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Facade_of_Palais_du_Luxembourg%2C_Paris_6th_007.jpg",
+     "artist": "Moonik",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/paris/jardin-de-luxemburgo-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palais_Luxembourg_Sunset_Edit.JPG",
+     "artist": "Benh LIEU SONG, crane cloned out by Sanchezn",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "plaza-de-los-vosgos",
