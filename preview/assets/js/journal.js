@@ -1,7 +1,7 @@
 /* Bitácora del viaje: a travel journal built from what the phone already knows. The passport stamps (each with
    its date), the guided walks (walk.js records each one here) and a note you can write for each day. Days close
    together (up to 3 days apart) make one trip; each trip shows its days, places, kilometres on foot and
-   countries, and can be shared as an image drawn on the phone. Everything stays on the phone
+   countries, and can be shared as an image drawn on the phone. Kept on the phone, and with an account also on your other devices
    (localStorage 'dimmi_journal': {notes: {date: text}, walks: [{date, title, stops, meters, minutes}]}). */
 window.DimmiJournal = (function () {
   'use strict';
@@ -10,25 +10,32 @@ window.DimmiJournal = (function () {
     es: {title: 'Mi bitácora', open: 'Abrir bitácora', close: 'Cerrar', empty: 'Tu bitácora se escribe sola: marca «Estuve aquí» en los monumentos que visites o haz un paseo guiado, y aquí aparecerá cada día de tu viaje.',
       trips: ['viaje', 'viajes'], days: ['día', 'días'], places: ['lugar', 'lugares'], countries: ['país', 'países'], km: 'km a pie',
       tripTo: 'Viaje a', and: 'y', note: 'Escribe algo de este día…', noteLabel: 'Nota del día', walk: 'Paseo guiado', stops: ['parada', 'paradas'],
-      share: 'Compartir este viaje', saved: 'Imagen guardada', by: 'Tu compañero de viaje', private: 'Tus notas se guardan solo en este teléfono.'},
+      share: 'Compartir este viaje', saved: 'Imagen guardada', by: 'Tu compañero de viaje', private: 'Tus notas se guardan en este teléfono y, si tienes cuenta, en tus otros dispositivos.'},
     en: {title: 'My travel journal', open: 'Open journal', close: 'Close', empty: 'Your journal writes itself: tap “I was here” on the monuments you visit or take a guided walk, and each day of your trip will show up here.',
       trips: ['trip', 'trips'], days: ['day', 'days'], places: ['place', 'places'], countries: ['country', 'countries'], km: 'km on foot',
       tripTo: 'Trip to', and: 'and', note: 'Write something about this day…', noteLabel: 'Note for the day', walk: 'Guided walk', stops: ['stop', 'stops'],
-      share: 'Share this trip', saved: 'Image saved', by: 'Your travel mate', private: 'Your notes are kept only on this phone.'},
+      share: 'Share this trip', saved: 'Image saved', by: 'Your travel mate', private: 'Your notes are kept on this phone and, if you have an account, on your other devices.'},
     it: {title: 'Il mio diario di viaggio', open: 'Apri il diario', close: 'Chiudi', empty: 'Il tuo diario si scrive da solo: tocca «Ci sono stato» sui monumenti che visiti o fai una passeggiata guidata, e qui apparirà ogni giorno del tuo viaggio.',
       trips: ['viaggio', 'viaggi'], days: ['giorno', 'giorni'], places: ['luogo', 'luoghi'], countries: ['paese', 'paesi'], km: 'km a piedi',
       tripTo: 'Viaggio in', and: 'e', note: 'Scrivi qualcosa di questo giorno…', noteLabel: 'Nota del giorno', walk: 'Passeggiata guidata', stops: ['tappa', 'tappe'],
-      share: 'Condividi questo viaggio', saved: 'Immagine salvata', by: 'Il tuo compagno di viaggio', private: 'Le tue note restano solo su questo telefono.'}
+      share: 'Condividi questo viaggio', saved: 'Immagine salvata', by: 'Il tuo compagno di viaggio', private: 'Le tue note restano su questo telefono e, se hai un account, sugli altri tuoi dispositivi.'}
   };
   function lang() { var l = document.documentElement.lang; return W[l] ? l : 'es'; }
   function li() { return {es: 0, en: 1, it: 2}[lang()]; }
   function plural(n, pair) { return n + ' ' + pair[n === 1 ? 0 : 1]; }
   function el(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  // Kept by storage.js (kind 'journal'), so that the account can carry it to your other devices (cloud.js).
   function read() {
-    try { var v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === 'object') return {notes: v.notes || {}, walks: Array.isArray(v.walks) ? v.walks : []}; } catch (e) {}
-    return {notes: {}, walks: []};
+    var S = window.ArchiSpotterStorage, v = S && S.value ? S.value('journal') : null;
+    if (!v) try { v = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    v = v && typeof v === 'object' ? v : {};
+    return {notes: v.notes && typeof v.notes === 'object' && !Array.isArray(v.notes) ? v.notes : {}, walks: Array.isArray(v.walks) ? v.walks : []};
   }
-  function write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function write(v) {
+    var S = window.ArchiSpotterStorage;
+    if (S && S.setValue) return S.setValue('journal', v);
+    try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; }
+  }
   function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
   /* walk.js calls this when a walk ends with at least one stop reached. */
@@ -259,7 +266,12 @@ window.DimmiJournal = (function () {
     else trip.insertBefore(card, document.getElementById('saved-trip'));
     draw();
     document.addEventListener('archispotter:tab', draw);
-    document.addEventListener('dimmi:data', draw);
+    document.addEventListener('dimmi:data', function (e) {
+      if (e.detail.kind !== 'journal' && e.detail.kind !== 'passport') return;
+      draw();
+      var typing = page && document.activeElement && document.activeElement.tagName === 'TEXTAREA' && page.contains(document.activeElement);
+      if (e.detail.remote && page && !typing) { var body = page.querySelector('.journal-body'); body.replaceChildren(); fill(body); }
+    });
     new MutationObserver(function () { draw(); if (page) { close(); open(); } }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
