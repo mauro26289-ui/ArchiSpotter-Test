@@ -1,266 +1,34 @@
 [
  {
-  "id": "roma-0",
+  "id": "berlin-neues",
   "pages": [
-   "https://en.wikipedia.org/wiki/Piazza_Navona"
+   "https://en.wikipedia.org/wiki/Neues_Museum",
+   "https://en.wikipedia.org/wiki/Nefertiti_Bust"
   ]
  },
  {
-  "id": "roma-1",
+  "id": "paris-conciergerie",
   "pages": [
-   "https://en.wikipedia.org/wiki/Spanish_Steps"
+   "https://en.wikipedia.org/wiki/Conciergerie"
   ]
  },
  {
-  "id": "roma-2",
+  "id": "zurich-lindenhof",
   "pages": [
-   "https://en.wikipedia.org/wiki/Baths_of_Caracalla"
+   "https://en.wikipedia.org/wiki/Lindenhof_hill",
+   "https://en.wikipedia.org/wiki/Lindenhof"
   ]
  },
  {
-  "id": "roma-3",
+  "id": "zurich-bircher",
   "pages": [
-   "https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran"
+   "https://en.wikipedia.org/wiki/Muesli"
   ]
  },
  {
-  "id": "paris-0",
+  "id": "za-pais",
   "pages": [
-   "https://en.wikipedia.org/wiki/Panthéon"
-  ]
- },
- {
-  "id": "paris-1",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Luxembourg_Garden"
-  ]
- },
- {
-  "id": "paris-2",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Centre_Pompidou"
-  ]
- },
- {
-  "id": "paris-3",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Place_des_Vosges"
-  ]
- },
- {
-  "id": "madrid-0",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Museo_del_Prado"
-  ]
- },
- {
-  "id": "madrid-1",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Museo_Reina_Sofía"
-  ]
- },
- {
-  "id": "madrid-2",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Thyssen-Bornemisza_Museum"
-  ]
- },
- {
-  "id": "madrid-3",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Plaza_Mayor,_Madrid"
-  ]
- },
- {
-  "id": "madrid-4",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Buen_Retiro_Park"
-  ]
- },
- {
-  "id": "londres-0",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Natural_History_Museum,_London"
-  ]
- },
- {
-  "id": "londres-1",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Tate_Modern"
-  ]
- },
- {
-  "id": "londres-2",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Victoria_and_Albert_Museum"
-  ]
- },
- {
-  "id": "londres-3",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Shakespeare's_Globe"
-  ]
- },
- {
-  "id": "berlin-0",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Pergamon_Museum"
-  ]
- },
- {
-  "id": "berlin-1",
-  "pages": [
-   "https://en.wikipedia.org/wiki/East_Side_Gallery"
-  ]
- },
- {
-  "id": "berlin-2",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Checkpoint_Charlie"
-  ]
- },
- {
-  "id": "berlin-3",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Fernsehturm_Berlin"
-  ]
- },
- {
-  "id": "berlin-4",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Charlottenburg_Palace"
-  ]
- },
- {
-  "id": "zurich-0",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Zürich"
-  ]
- },
- {
-  "id": "zurich-1",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Grossmünster"
-  ]
- },
- {
-  "id": "zurich-2",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Fraumünster"
-  ]
- },
- {
-  "id": "zurich-3",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Kunsthaus_Zürich"
-  ]
- },
- {
-  "id": "zurich-4",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Swiss_National_Museum"
-  ]
- },
- {
-  "id": "zurich-5",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Lindenhof_(Zürich)"
-  ]
- },
- {
-  "id": "zurich-6",
-  "pages": [
-   "https://en.wikipedia.org/wiki/St._Peter,_Zürich"
-  ]
- },
- {
-  "id": "zurich-7",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Zürcher_Geschnetzeltes"
-  ]
- },
- {
-  "id": "zurich-8",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Rösti"
-  ]
- },
- {
-  "id": "zurich-9",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Luxemburgerli"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-0",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Cape_Town"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-1",
-  "pages": [
-   "https://en.wikipedia.org/wiki/South_Africa"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-2",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Table_Mountain"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-3",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Robben_Island"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-4",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Castle_of_Good_Hope"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-5",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Bo-Kaap"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-6",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Kirstenbosch_National_Botanical_Garden"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-7",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-8",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Bobotie"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-9",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Bunny_chow"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-10",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Malva_pudding"
-  ]
- },
- {
-  "id": "ciudad-del-cabo-11",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Bredie"
+   "https://en.wikipedia.org/wiki/Tourism_in_South_Africa"
   ]
  }
 ]
