@@ -187,7 +187,25 @@
      "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon",
      "https://en.wikipedia.org/wiki/Teotihuacan"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/teotihuacan/piramide-de-la-luna-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Teotihuacan%2C_Pyramid_of_the_Moon_%2820686684795%29.jpg",
+     "artist": "Arian Zwegers from Brussels, Belgium",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/teotihuacan/piramide-de-la-luna-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Wiki_Loves_Pyramids_-_Teotihuacan_-_Pyramid_of_the_Moon_-_3.JPG",
+     "artist": "Jarek Tuszyński",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "templo-de-la-serpiente-emplumada",
