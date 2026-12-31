@@ -97,7 +97,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Tulum_(Maya_site)"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/tulum/ruinas-de-tulum-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Tulum_-_God_of_the_Winds_Temple_03.JPG",
+     "artist": "Martin Falbisoner",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/tulum/ruinas-de-tulum-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:El_Castillo_-_panoramio_%284%29.jpg",
+     "artist": "ogwen",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
