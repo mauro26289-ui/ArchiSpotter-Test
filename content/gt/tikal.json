@@ -189,7 +189,25 @@
      "https://en.wikipedia.org/wiki/Tikal_Temple_IV",
      "https://en.wikipedia.org/wiki/Tikal"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/tikal/templo-iv-de-tikal-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Tikal_Temple4_2006_08_11.JPG",
+     "artist": "Raymond Ostertag",
+     "license": "CC BY-SA 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/tikal/templo-iv-de-tikal-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Jungles_of_Tikal_as_seen_from_Tikal_Temple_IV.jpg",
+     "artist": "MusikAnimal",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ]
 }
