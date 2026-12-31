@@ -597,7 +597,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Copacabana,_Rio_de_Janeiro"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/playa-de-copacabana-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cal%C3%A7ad%C3%A3o_de_Copacabana.JPG",
+     "artist": "Mteixeira62",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/playa-de-copacabana-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cal%C3%A7ad%C3%A3o_de_Copacabana_-_Rio_de_Janeiro_%282%29.JPG",
+     "artist": "Allan Fraga",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
