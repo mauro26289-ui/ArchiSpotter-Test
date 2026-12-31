@@ -354,16 +354,16 @@
    "photos": [
     {
      "url": "./assets/images/monuments/manual/cordoba/iglesia-de-los-capuchinos-1.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Los_Capuchinos.jpg",
-     "artist": "Eremisua",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vista_lateral_de_la_Iglesia_de_los_Capuchinos%2C_C%C3%B3rdoba.JPG",
+     "artist": "Federico Gomez Aghetta",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "modifications": "Resized and converted to WebP"
     },
     {
      "url": "./assets/images/monuments/manual/cordoba/iglesia-de-los-capuchinos-2.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Detalle_de_Iglesia_los_Capuchinos.jpg",
-     "artist": "Alelazca",
+     "source": "https://commons.wikimedia.org/wiki/File:Los_Capuchinos.jpg",
+     "artist": "Eremisua",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
