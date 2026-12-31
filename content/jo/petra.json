@@ -99,7 +99,25 @@
      "https://en.wikipedia.org/wiki/Siq_(Petra)",
      "https://en.wikipedia.org/wiki/Petra"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/petra/al-khazneh-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:El_Khazneh_%C3%A0_09h33.jpg",
+     "artist": "Mikolalain",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/petra/al-khazneh-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Trying_to_get_the_%22Indiana_Jones%22_shot_of_the_Treasury_at_the_end_of_the_Siq._3.jpg",
+     "artist": "Brian Jeffery Beggerly",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "ad-deir",
