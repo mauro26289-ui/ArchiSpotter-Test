@@ -73,7 +73,7 @@ for (const c of content.cities) {
   }
 }
 for (const country of content.countries.countries) for (const id of country.cities) if (!cityIds.has(id)) bad(country.code, `lists ${id}, which has no file`);
-const spanish = content.cities.flatMap(c => c.monuments.map(m => m.names.es));
+const spanish = content.cities.flatMap(c => c.monuments.filter(m => !m.ref).map(m => m.names.es));   // a collection's copies (ref) share the name
 for (const n of new Set(spanish.filter((n, i) => spanish.indexOf(n) !== i))) bad(n, 'two monuments with this Spanish name (the app finds them by it)');
 
 // the app speaks to the traveller with "tú": no voseo in the Spanish texts

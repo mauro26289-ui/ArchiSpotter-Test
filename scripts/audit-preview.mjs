@@ -93,7 +93,8 @@ const allMonuments=content.cities.flatMap(c=>c.monuments.map(m=>({...m,city:c}))
 const byName=Object.fromEntries(allMonuments.map(m=>[m.names.es,m]));
 const data=W.ArchiSpotterData.countryCitySamples;
 const editorial=sandbox.window.ArchiSpotterEditorial;
-const names=Object.values(data).flatMap(cities=>cities.flatMap(city=>city[4].map(monument=>monument[0])));
+const refCities=new Set(content.cities.filter(c=>c.refs).map(c=>c.names.es));   // the modern wonders repeat places of their cities
+const names=Object.values(data).flatMap(cities=>cities.filter(city=>!refCities.has(city[0])).flatMap(city=>city[4].map(monument=>monument[0])));
 assert(names.length===new Set(names).size,'Duplicate monument keys');
 for(const name of names){
  const item=editorial[name];

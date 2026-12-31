@@ -1,0 +1,42 @@
+{
+ "id": "wm/siete-maravillas-modernas",
+ "country": "wm",
+ "names": {
+  "es": "7 maravillas del mundo moderno",
+  "en": "New Seven Wonders of the World",
+  "it": "Sette nuove meraviglie del mondo"
+ },
+ "guide": {
+  "es": [
+   "Las nuevas siete maravillas del mundo se eligieron en 2007 por votación popular, en una campaña de la fundación New7Wonders: la Gran Muralla China, Petra, el Cristo Redentor, Machu Picchu, Chichén Itzá, el Coliseo y el Taj Mahal. Aquí están juntas, cada una en su lugar real; todas tienen también su ficha en la ciudad o el sitio donde están.",
+   [
+    "Se eligieron en 2007 por votación popular.",
+    "Cada una tiene también su ficha en su ciudad."
+   ]
+  ],
+  "en": [
+   "The New Seven Wonders of the World were chosen in 2007 by popular vote, in a campaign by the New7Wonders Foundation: the Great Wall of China, Petra, Christ the Redeemer, Machu Picchu, Chichen Itza, the Colosseum and the Taj Mahal. Here they are together, each in its real place; each also has its page in the city or site where it stands.",
+   [
+    "They were chosen in 2007 by popular vote.",
+    "Each also has its page in its city."
+   ]
+  ],
+  "it": [
+   "Le nuove sette meraviglie del mondo furono scelte nel 2007 con un voto popolare, in una campagna della fondazione New7Wonders: la Grande Muraglia cinese, Petra, il Cristo Redentore, Machu Picchu, Chichén Itzá, il Colosseo e il Taj Mahal. Qui sono riunite, ognuna nel suo luogo reale; ognuna ha anche la sua scheda nella città o nel sito in cui si trova.",
+   [
+    "Furono scelte nel 2007 con un voto popolare.",
+    "Ognuna ha anche la sua scheda nella sua città."
+   ]
+  ]
+ },
+ "guideBy": "manual",
+ "refs": [
+  "cn/gran-muralla/mutianyu",
+  "jo/petra/al-khazneh",
+  "br/rio-de-janeiro/cristo-redentor",
+  "pe/machu-picchu/machu-picchu",
+  "mx/chichen-itza/el-castillo-chichen-itza",
+  "it/roma/coliseo",
+  "in/agra/taj-mahal"
+ ]
+}

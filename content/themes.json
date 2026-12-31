@@ -18,9 +18,9 @@
  {
   "id": "wonders",
   "names": {
-   "es": "7 maravillas",
-   "en": "7 Wonders",
-   "it": "7 meraviglie"
+   "es": "7 maravillas del mundo antiguo",
+   "en": "Seven Wonders of the Ancient World",
+   "it": "Sette meraviglie del mondo antico"
   },
   "words": [
    "7 maravillas",
@@ -37,7 +37,11 @@
    "meraviglia",
    "sette meraviglie",
    "7 meraviglie",
-   "meraviglie del mondo"
+   "meraviglie del mondo",
+   "maravillas antiguas",
+   "mundo antiguo",
+   "ancient wonders",
+   "meraviglie antiche"
   ]
  },
  {
@@ -438,6 +442,32 @@
    "aztecs",
    "aztechi",
    "azteco"
+  ]
+ },
+ {
+  "id": "modernwonders",
+  "names": {
+   "es": "7 maravillas del mundo moderno",
+   "en": "New Seven Wonders",
+   "it": "Sette nuove meraviglie"
+  },
+  "words": [
+   "7 maravillas",
+   "siete maravillas",
+   "maravillas",
+   "maravilla",
+   "maravillas modernas",
+   "nuevas maravillas",
+   "7 maravillas modernas",
+   "mundo moderno",
+   "new seven wonders",
+   "new 7 wonders",
+   "wonders",
+   "modern wonders",
+   "meraviglie",
+   "nuove meraviglie",
+   "sette meraviglie",
+   "meraviglie moderne"
   ]
  }
 ]

@@ -102,16 +102,18 @@
    "photos": [
     {
      "url": "./assets/images/monuments/manual/cordoba/manzana-jesuitica-1.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Manzana_Jesuita%2C_C%C3%B3rdoba%2C_Argentina_-_panoramio_%283%29.jpg",
-     "artist": "Nelson Pérez",
-     "license": "CC BY-SA 3.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-     "modifications": "Resized and converted to WebP"
+     "source": "https://commons.wikimedia.org/wiki/File:2011.10.19.194355_Iglesia_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs_C%C3%B3rdoba_Argentina.jpg",
+     "artist": "Hermann Luyken",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP",
+     "width": 1920,
+     "height": 1280
     },
     {
      "url": "./assets/images/monuments/manual/cordoba/manzana-jesuitica-2.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Manzana_Jesu%C3%ADtica-1.JPG",
-     "artist": "Lcsrns",
+     "source": "https://commons.wikimedia.org/wiki/File:Manzana_Jesuita%2C_C%C3%B3rdoba%2C_Argentina_-_panoramio_%283%29.jpg",
+     "artist": "Nelson Pérez",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
      "modifications": "Resized and converted to WebP"
@@ -354,16 +356,18 @@
    "photos": [
     {
      "url": "./assets/images/monuments/manual/cordoba/iglesia-de-los-capuchinos-1.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Los_Capuchinos.jpg",
-     "artist": "Eremisua",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "source": "https://commons.wikimedia.org/wiki/File:Vista_lateral_de_la_Iglesia_de_los_Capuchinos%2C_C%C3%B3rdoba.JPG",
+     "artist": "Federico Gomez Aghetta",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP",
+     "width": 4000,
+     "height": 3000
     },
     {
      "url": "./assets/images/monuments/manual/cordoba/iglesia-de-los-capuchinos-2.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Detalle_de_Iglesia_los_Capuchinos.jpg",
-     "artist": "Alelazca",
+     "source": "https://commons.wikimedia.org/wiki/File:Los_Capuchinos.jpg",
+     "artist": "Eremisua",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
