@@ -776,6 +776,55 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "jo",
+   "names": {
+    "es": "Jordania",
+    "en": "Jordan",
+    "it": "Giordania"
+   },
+   "intro": {
+    "es": "Jordania es un país árabe de Oriente Medio con capital en Ammán. Sus grandes atractivos son Petra, la ciudad tallada en la roca, las ruinas romanas de Jerash, el mar Muerto, el monte Nebo, el desierto de Wadi Rum y los arrecifes de coral del golfo de Áqaba.",
+    "en": "Jordan is an Arab country in the Middle East with its capital in Amman. Its great draws are Petra, the city carved into the rock, the Roman ruins of Jerash, the Dead Sea, Mount Nebo, the Wadi Rum desert and the coral reefs of the Gulf of Aqaba.",
+    "it": "La Giordania è un paese arabo del Medio Oriente con capitale Amman. Le sue grandi attrattive sono Petra, la città scolpita nella roccia, le rovine romane di Jerash, il Mar Morto, il monte Nebo, il deserto del Wadi Rum e le barriere coralline del golfo di Aqaba."
+   },
+   "cities": [
+    "jo/petra"
+   ]
+  },
+  {
+   "code": "pe",
+   "names": {
+    "es": "Perú",
+    "en": "Peru",
+    "it": "Perù"
+   },
+   "intro": {
+    "es": "Perú combina el legado de los incas con la Amazonía, ciudades coloniales y una de las cocinas más celebradas de América. El turismo es una de sus grandes industrias, y su destino más visitado es Machu Picchu, la ciudadela inca sobre el valle del Urubamba.",
+    "en": "Peru combines the legacy of the Incas with the Amazon, colonial cities and one of the most celebrated cuisines in the Americas. Tourism is one of its main industries, and its most visited destination is Machu Picchu, the Inca citadel above the Urubamba valley.",
+    "it": "Il Perù unisce l'eredità degli inca all'Amazzonia, a città coloniali e a una delle cucine più celebrate delle Americhe. Il turismo è una delle sue grandi industrie, e la meta più visitata è Machu Picchu, la cittadella inca sopra la valle dell'Urubamba."
+   },
+   "cities": [
+    "pe/machu-picchu"
+   ]
+  },
+  {
+   "code": "wm",
+   "names": {
+    "es": "7 maravillas del mundo moderno",
+    "en": "New Seven Wonders of the World",
+    "it": "Sette nuove meraviglie del mondo"
+   },
+   "intro": {
+    "es": "Las siete maravillas elegidas en 2007 por votación popular, cada una en su lugar real: de la Gran Muralla China a Machu Picchu.",
+    "en": "The seven wonders chosen in 2007 by popular vote, each in its real place: from the Great Wall of China to Machu Picchu.",
+    "it": "Le sette meraviglie scelte nel 2007 con un voto popolare, ognuna nel suo luogo reale: dalla Grande Muraglia cinese a Machu Picchu."
+   },
+   "cities": [
+    "wm/siete-maravillas-modernas"
+   ],
+   "collection": true
   }
  ],
  "listOrder": [
@@ -809,6 +858,9 @@
   "za",
   "br",
   "mx",
-  "gt"
+  "gt",
+  "jo",
+  "pe",
+  "wm"
  ]
 }
