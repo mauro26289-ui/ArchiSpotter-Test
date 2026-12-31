@@ -272,25 +272,19 @@
    "photos": [
     {
      "url": "./assets/images/monuments/commons/buenos-aires/obelisco-1.webp",
-     "file": "File:Obelisk of Buenos Aires (Obelisco de Buenos Aires - Buenos Aires Argentina (5269817318).jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Obelisk_of_Buenos_Aires_(Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_(5269817318).jpg",
-     "artist": "David Berkowitz  from New York, NY, USA",
-     "license": "CC BY 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-     "width": 4320,
-     "height": 3240,
-     "sha1": "2e888f2842bfffd4a0825987930c520d862d68ea"
+     "source": "https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_at_sunset.jpg",
+     "artist": "Dpalma01",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/obelisco-2.webp",
-     "file": "File:Obelisk of Buenos Aires (Obelisco de Buenos Aires - Buenos Aires Argentina (5269209835).jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Obelisk_of_Buenos_Aires_(Obelisco_de_Buenos_Aires_-_Buenos_Aires_Argentina_(5269209835).jpg",
-     "artist": "David Berkowitz  from New York, NY, USA",
+     "source": "https://commons.wikimedia.org/wiki/File:Avenida_9_de_Julio%2C_Buenos_Aires_%2840089810910%29.jpg",
+     "artist": "leonardo samrani from rosario, argentina",
      "license": "CC BY 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-     "width": 4320,
-     "height": 3240,
-     "sha1": "2707634814953155a1b97b5dbab0d7fd05a656a4"
+     "modifications": "Resized and converted to WebP"
     }
    ],
    "photoTitle": "Obelisco de Buenos Aires",
