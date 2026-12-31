@@ -79,7 +79,7 @@
   var cityById = {}, cityIdByName = {}, cityIdByMonument = {};
   content.cities.forEach(function (c) {
     cityById[c.id] = c; cityIdByName[c.names.es] = c.id;
-    (c.monuments || []).forEach(function (m) { cityIdByMonument[m.names.es] = c.id; });
+    (c.monuments || []).forEach(function (m) { if (!m.ref) cityIdByMonument[m.names.es] = c.id; });   // a collection's copy (ref) belongs to its own city
   });
   /* A details file arrived: its texts join the city (and, once the screens' structures exist, those too). */
   var loaded = {};
