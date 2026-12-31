@@ -78,5 +78,7 @@
  {"city": "Palenque", "page": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Inscriptions%2C_view_from_The_Palace_-_Palenque_Maya_Site%2C_Feb_2020.jpg"},
  {"city": "Uxmal", "page": "https://commons.wikimedia.org/wiki/File:Uxmal_Pyramid_of_the_Magician_%289785167162%29.jpg"},
  {"city": "Tulum", "page": "https://commons.wikimedia.org/wiki/File:Tulum_Maya_Ruins_%28213574097%29.jpeg"},
- {"city": "Tikal", "page": "https://commons.wikimedia.org/wiki/File:Tikal-Plaza-Mayor-Panorama.jpg"}
+ {"city": "Tikal", "page": "https://commons.wikimedia.org/wiki/File:Tikal-Plaza-Mayor-Panorama.jpg"},
+ {"city": "Petra", "page": "https://commons.wikimedia.org/wiki/File:Siq_%28d%C3%A9fil%C3%A9%29_%26_El_Khazneh.jpg"},
+ {"city": "Machu Picchu", "page": "https://commons.wikimedia.org/wiki/File:Urubamba_Jewel_-_Machu_Picchu-2_%288444768793%29.jpg"}
 ]
