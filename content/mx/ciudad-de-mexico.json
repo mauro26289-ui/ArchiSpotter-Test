@@ -77,7 +77,32 @@
     "Peperoni poblanos ripieni di un trito di carne e frutta, coperti da una salsa cremosa di noci e chicchi di melograno. I colori, verde, bianco e rosso, sono quelli della bandiera messicana. Si prepara ad agosto e settembre, nella stagione del melograno, ed è considerato un piatto nazionale."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/mexico-city/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Tacos_2.jpg",
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/mexico-city/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Mole_Poblano_i.e_the_city_of_Puebla%27s_mole.jpg",
+    "author": "jay galvin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/mexico-city/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Chiles_en_Nogada_estilo_Orizaba_01.jpg",
+    "author": "Isaacvp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Al_pastor"
