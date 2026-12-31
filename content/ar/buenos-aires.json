@@ -360,25 +360,19 @@
    "photos": [
     {
      "url": "./assets/images/monuments/commons/buenos-aires/teatro-colon-1.webp",
-     "file": "File:Teatro Colón, Buenos Aires (5423806862).jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Teatro_Col%C3%B3n,_Buenos_Aires_(5423806862).jpg",
-     "artist": "Liam Quinn  from Canada",
-     "license": "CC BY-SA 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "width": 5616,
-     "height": 3744,
-     "sha1": "300c63aa09b1ede34b40a5c9f76a9fc765346d14"
+     "source": "https://commons.wikimedia.org/wiki/File:Tomas_%C3%A1reas_de_la_fachada_posterior_del_Teatro_Col%C3%B3n_01.jpg",
+     "artist": "ProtoplasmaKid",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/teatro-colon-2.webp",
-     "file": "File:Argentina - Buenos Aires - Teatro Colón (Editatón).JPG",
-     "source": "https://commons.wikimedia.org/wiki/File:Argentina_-_Buenos_Aires_-_Teatro_Col%C3%B3n_(Editat%C3%B3n).JPG",
+     "source": "https://commons.wikimedia.org/wiki/File:Argentina_-_Buenos_Aires_-_Teatro_Col%C3%B3n_%28sala%29_02.JPG",
      "artist": "Leandro Kibisz",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "width": 6000,
-     "height": 4000,
-     "sha1": "d78e70ecf73e319d6c9a0762d2ef091f8725f11e"
+     "modifications": "Resized and converted to WebP"
     }
    ],
    "photoTitle": "Teatro Colón",
