@@ -447,25 +447,19 @@
    "photos": [
     {
      "url": "./assets/images/monuments/commons/buenos-aires/casa-rosada-1.webp",
-     "file": "File:Casa Rosada, Buenos Aires.JPG",
-     "source": "https://commons.wikimedia.org/wiki/File:Casa_Rosada,_Buenos_Aires.JPG",
-     "artist": "Nathália Buzetto",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "width": 4896,
-     "height": 3672,
-     "sha1": "7fc5ee456f7cf6311a34e9352a0c0c163af91dda"
+     "source": "https://commons.wikimedia.org/wiki/File:Casa_Rosada_Buenos_Aires.JPG",
+     "artist": "Dragan",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "modifications": "Resized and converted to WebP"
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/casa-rosada-2.webp",
-     "file": "File:Casa Rosada (7815334616).jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Casa_Rosada_(7815334616).jpg",
-     "artist": "Chris Pickel",
-     "license": "CC BY-SA 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "width": 5472,
-     "height": 3648,
-     "sha1": "f19b81b19ef357e2862599c915205f5981c17dad"
+     "source": "https://commons.wikimedia.org/wiki/File:Casa_Rosada%2C_Buenos_Aires%2C_Argentina_%284866197425%29.jpg",
+     "artist": "Sergio Carvalho from Rio de Janeiro, RJ, Brasil",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
     }
    ],
    "photoTitle": "Casa Rosada",
