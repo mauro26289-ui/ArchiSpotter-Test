@@ -430,7 +430,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Theatro_Municipal_(Rio_de_Janeiro)"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/theatro-municipal-rio-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:At_Rio_de_Janeiro_2019_207.jpg",
+     "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/theatro-municipal-rio-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:At_Rio_de_Janeiro_2019_208.jpg",
+     "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "real-gabinete-portugues",
