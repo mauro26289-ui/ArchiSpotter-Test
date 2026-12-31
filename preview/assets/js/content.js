@@ -124,6 +124,12 @@
     });
     return pending[id];
   }
+  /* Details loaded on the very first visit, before the service worker took over the page, are fetched once more
+     through it, so a city opened then is kept for offline use like any other. */
+  if (typeof navigator !== 'undefined' && navigator.serviceWorker && !navigator.serviceWorker.controller && navigator.serviceWorker.addEventListener)
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      Object.keys(loaded).forEach(function (id) { var u = detailsUrl(id); if (u && typeof fetch === 'function') fetch(u).catch(function () {}); });
+    });
   adapter.cityId = cityId;
   adapter.city = function (id) { return cityById[id] || null; };
   adapter.detailsUrl = detailsUrl;

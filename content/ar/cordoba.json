@@ -106,7 +106,9 @@
      "artist": "Hermann Luyken",
      "license": "CC0",
      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 1920,
+     "height": 1280
     },
     {
      "url": "./assets/images/monuments/manual/cordoba/manzana-jesuitica-2.webp",
@@ -358,7 +360,9 @@
      "artist": "Federico Gomez Aghetta",
      "license": "CC0",
      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4000,
+     "height": 3000
     },
     {
      "url": "./assets/images/monuments/manual/cordoba/iglesia-de-los-capuchinos-2.webp",

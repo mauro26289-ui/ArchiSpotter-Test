@@ -276,7 +276,9 @@
      "artist": "Dpalma01",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 3192,
+     "height": 1886
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/obelisco-2.webp",
@@ -284,7 +286,9 @@
      "artist": "leonardo samrani from rosario, argentina",
      "license": "CC BY 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 5616,
+     "height": 3296
     }
    ],
    "photoTitle": "Obelisco de Buenos Aires",
@@ -364,7 +368,9 @@
      "artist": "ProtoplasmaKid",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4000,
+     "height": 2250
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/teatro-colon-2.webp",
@@ -372,7 +378,9 @@
      "artist": "Leandro Kibisz",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 6000,
+     "height": 4000
     }
    ],
    "photoTitle": "Teatro Colón",
@@ -451,7 +459,9 @@
      "artist": "Dragan",
      "license": "CC BY 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4320,
+     "height": 3240
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/casa-rosada-2.webp",
@@ -459,7 +469,9 @@
      "artist": "Sergio Carvalho from Rio de Janeiro, RJ, Brasil",
      "license": "CC BY 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 2345,
+     "height": 1835
     }
    ],
    "photoTitle": "Casa Rosada",
@@ -538,7 +550,9 @@
      "artist": "Lorena Cacciola",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 2048,
+     "height": 1264
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/palacio-barolo-2.webp",
@@ -546,7 +560,9 @@
      "artist": "JonySniuk",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4128,
+     "height": 2322
     }
    ],
    "photoTitle": "Palacio Barolo",
@@ -621,7 +637,9 @@
      "artist": "Felipe Restrepo Acosta",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 5053,
+     "height": 3789
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/congreso-de-la-nacion-argentina-2.webp",
@@ -629,7 +647,9 @@
      "artist": "Miguel César",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 3960,
+     "height": 2630
     }
    ],
    "photoTitle": "Palace of the Argentine National Congress",
