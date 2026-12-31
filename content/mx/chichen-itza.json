@@ -169,7 +169,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Chichen_Itza"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/chichen-itza/gran-juego-de-pelota-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Great_Ball_Court_Chichen_Itza_03_2011_1430.jpg",
+     "artist": "Mariordo (Mario Roberto Durán Ortiz)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/chichen-itza/gran-juego-de-pelota-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Great_Ball_Court_Chichen_Itza_03_2011_1424.jpg",
+     "artist": "Mariordo (Mario Roberto Durán Ortiz)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "el-caracol-chichen-itza",
