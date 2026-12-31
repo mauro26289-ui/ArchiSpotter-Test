@@ -100,7 +100,25 @@
      "https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza",
      "https://en.wikipedia.org/wiki/Chichen_Itza"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/chichen-itza/el-castillo-chichen-itza-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg",
+     "artist": "Daniel Schwen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/chichen-itza/el-castillo-chichen-itza-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza%2C_El_Castillo_%2814366170794%29.jpg",
+     "artist": "Arian Zwegers from Brussels, Belgium",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "gran-juego-de-pelota",
