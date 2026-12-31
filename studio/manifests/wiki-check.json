@@ -1,90 +1,37 @@
 [
  {
-  "id": "rio",
+  "id": "petra",
   "pages": [
-   "https://en.wikipedia.org/wiki/Rio_de_Janeiro",
-   "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
-   "https://en.wikipedia.org/wiki/Sugarloaf_Mountain",
-   "https://en.wikipedia.org/wiki/Escadaria_Selar%C3%B3n",
-   "https://en.wikipedia.org/wiki/Theatro_Municipal_(Rio_de_Janeiro)",
-   "https://en.wikipedia.org/wiki/Royal_Portuguese_Cabinet_of_Reading",
-   "https://en.wikipedia.org/wiki/Museum_of_Tomorrow",
-   "https://en.wikipedia.org/wiki/Copacabana,_Rio_de_Janeiro",
-   "https://en.wikipedia.org/wiki/Feijoada",
-   "https://en.wikipedia.org/wiki/P%C3%A3o_de_queijo",
-   "https://en.wikipedia.org/wiki/Brigadeiro",
-   "https://en.wikipedia.org/wiki/Tourism_in_Brazil"
+   "https://en.wikipedia.org/wiki/Petra",
+   "https://en.wikipedia.org/wiki/Al-Khazneh",
+   "https://en.wikipedia.org/wiki/Ad_Deir",
+   "https://en.wikipedia.org/wiki/Siq_(Petra)",
+   "https://en.wikipedia.org/wiki/Petra_Great_Temple",
+   "https://en.wikipedia.org/wiki/Royal_Tombs_(Petra)",
+   "https://en.wikipedia.org/wiki/Nabataeans",
+   "https://en.wikipedia.org/wiki/Jordan",
+   "https://en.wikipedia.org/wiki/Tourism_in_Jordan",
+   "https://en.wikipedia.org/wiki/Wadi_Musa",
+   "https://en.wikipedia.org/wiki/Mansaf",
+   "https://en.wikipedia.org/wiki/Maqluba",
+   "https://en.wikipedia.org/wiki/Knafeh"
   ]
  },
  {
-  "id": "cdmx",
+  "id": "machu",
   "pages": [
-   "https://en.wikipedia.org/wiki/Mexico_City",
-   "https://en.wikipedia.org/wiki/Templo_Mayor",
-   "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)",
-   "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral",
-   "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes",
-   "https://en.wikipedia.org/wiki/Tlatelolco_(altepetl)",
-   "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas",
-   "https://en.wikipedia.org/wiki/Z%C3%B3calo",
-   "https://en.wikipedia.org/wiki/Tacos_al_pastor",
-   "https://en.wikipedia.org/wiki/Chiles_en_nogada",
-   "https://en.wikipedia.org/wiki/Mole_(sauce)",
-   "https://en.wikipedia.org/wiki/Tourism_in_Mexico",
-   "https://en.wikipedia.org/wiki/Aztecs",
-   "https://en.wikipedia.org/wiki/Maya_civilization"
-  ]
- },
- {
-  "id": "teo",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Teotihuacan",
-   "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun",
-   "https://en.wikipedia.org/wiki/Pyramid_of_the_Moon",
-   "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan"
-  ]
- },
- {
-  "id": "chichen",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Chichen_Itza",
-   "https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza",
-   "https://en.wikipedia.org/wiki/Great_Ball_Court",
-   "https://en.wikipedia.org/wiki/Temple_of_the_Warriors",
-   "https://en.wikipedia.org/wiki/El_Caracol,_Chichen_Itza",
-   "https://en.wikipedia.org/wiki/Sacred_Cenote"
-  ]
- },
- {
-  "id": "palenque",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Palenque",
-   "https://en.wikipedia.org/wiki/Temple_of_the_Inscriptions",
-   "https://en.wikipedia.org/wiki/Palace_(Palenque)",
-   "https://en.wikipedia.org/wiki/K%CA%BCinich_Janaab%CA%BC_Pakal"
-  ]
- },
- {
-  "id": "uxmal",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Uxmal",
-   "https://en.wikipedia.org/wiki/Pyramid_of_the_Magician",
-   "https://en.wikipedia.org/wiki/Nunnery_Quadrangle"
-  ]
- },
- {
-  "id": "tulum",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Tulum_(Maya_site)"
-  ]
- },
- {
-  "id": "tikal",
-  "pages": [
-   "https://en.wikipedia.org/wiki/Tikal",
-   "https://en.wikipedia.org/wiki/Tikal_Temple_I",
-   "https://en.wikipedia.org/wiki/Tikal_Temple_IV",
-   "https://en.wikipedia.org/wiki/Tourism_in_Guatemala"
+   "https://en.wikipedia.org/wiki/Machu_Picchu",
+   "https://en.wikipedia.org/wiki/Intihuatana_(Machu_Picchu)",
+   "https://en.wikipedia.org/wiki/Temple_of_the_Sun_(Machu_Picchu)",
+   "https://en.wikipedia.org/wiki/Huayna_Picchu",
+   "https://en.wikipedia.org/wiki/Inca_Trail_to_Machu_Picchu",
+   "https://en.wikipedia.org/wiki/Peru",
+   "https://en.wikipedia.org/wiki/Tourism_in_Peru",
+   "https://en.wikipedia.org/wiki/Cusco",
+   "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru",
+   "https://en.wikipedia.org/wiki/Pachacuti",
+   "https://en.wikipedia.org/wiki/Hiram_Bingham_III",
+   "https://en.wikipedia.org/wiki/New7Wonders_of_the_World"
   ]
  }
 ]
