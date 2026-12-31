@@ -759,7 +759,15 @@
    },
    "cities": [
     "gt/tikal"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/gt.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Tikal_Temple1_2006_08_11.JPG",
+    "artist": "Raymond Ostertag",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
