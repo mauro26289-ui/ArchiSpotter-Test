@@ -203,6 +203,7 @@
      ]
     },
     "sources": [
+     "https://www.inah.gob.mx/zonas/zona-arqueologica-templo-mayor",
      "https://en.wikipedia.org/wiki/Templo_Mayor"
     ]
    },
@@ -264,9 +265,9 @@
    "by": "manual",
    "editorial": {
     "history": {
-     "es": "Estás ante el Museo Nacional de Antropología, el más grande y el más visitado de México: en 2024 recibió unos 3,7 millones de personas. Está en el Bosque de Chapultepec, un parque donde ya pasaban tiempo los emperadores aztecas. Lo inauguró el presidente Adolfo López Mateos en 1964, y lo diseñaron los arquitectos Pedro Ramírez Vázquez, Jorge Campuzano y Rafael Mijares. Sus 23 salas rodean un gran patio con un estanque y el famoso paraguas: un enorme techo cuadrado de concreto que se apoya en una sola columna esbelta. La arquitectura toma ideas del mundo maya, como la disposición en cuadrángulo alrededor del patio. Guarda tesoros del México antiguo, como la Piedra del Sol, el llamado calendario azteca, la estatua de Xochipilli, las cabezas colosales de los olmecas, objetos rescatados del Cenote Sagrado de Chichén Itzá y una réplica de la lápida de la tumba de Pakal, en Palenque. También muestra la vida actual de los pueblos indígenas de México. La sala mexica ocupa el lugar central del museo.",
-     "en": "You are in front of the National Museum of Anthropology, the largest and most visited museum in Mexico: in 2024 it welcomed some 3.7 million people. It stands in Chapultepec Park, where the Aztec emperors already spent time. President Adolfo López Mateos opened it in 1964, and it was designed by the architects Pedro Ramírez Vázquez, Jorge Campuzano and Rafael Mijares. Its 23 halls surround a large courtyard with a pond and the famous umbrella: a huge square concrete roof resting on a single slender pillar. The architecture borrows ideas from the Maya world, such as the quadrangle layout around the courtyard. It holds treasures of ancient Mexico, such as the Sun Stone, the so-called Aztec calendar, the statue of Xochipilli, the colossal Olmec heads, objects recovered from the Sacred Cenote of Chichen Itza and a replica of the lid of Pakal's tomb at Palenque. It also shows present-day life among Mexico's Indigenous peoples. The Mexica hall takes the central place in the museum.",
-     "it": "Sei davanti al Museo nazionale di antropologia, il più grande e il più visitato del Messico: nel 2024 ha accolto circa 3,7 milioni di persone. Si trova nel Bosco di Chapultepec, un parco dove già passavano il tempo gli imperatori aztechi. Lo inaugurò il presidente Adolfo López Mateos nel 1964, e lo progettarono gli architetti Pedro Ramírez Vázquez, Jorge Campuzano e Rafael Mijares. Le sue 23 sale circondano un grande cortile con una vasca e il famoso ombrello: un enorme tetto quadrato di cemento che poggia su una sola colonna sottile. L'architettura prende idee dal mondo maya, come la disposizione a quadrilatero intorno al cortile. Custodisce tesori del Messico antico, come la Pietra del Sole, il cosiddetto calendario azteco, la statua di Xochipilli, le teste colossali degli olmechi, oggetti recuperati dal Cenote sacro di Chichén Itzá e una replica della lastra della tomba di Pakal, a Palenque. Mostra anche la vita attuale dei popoli indigeni del Messico. La sala mexica occupa il posto centrale del museo."
+     "es": "Estás ante el Museo Nacional de Antropología, el más grande y el más visitado de México: en 2024 recibió unos 3,7 millones de personas. Está en el Bosque de Chapultepec, un parque donde ya pasaban tiempo los emperadores aztecas. Lo inauguró el presidente Adolfo López Mateos en 1964, y lo diseñaron los arquitectos Pedro Ramírez Vázquez, Jorge Campuzano y Rafael Mijares. Sus 22 salas permanentes rodean un gran patio con un estanque y el famoso paraguas: un enorme techo cuadrado de concreto que se apoya en una sola columna esbelta. La arquitectura toma ideas del mundo maya, como la disposición en cuadrángulo alrededor del patio. Guarda tesoros del México antiguo, como la Piedra del Sol, el llamado calendario azteca, la estatua de Xochipilli, las cabezas colosales de los olmecas, objetos rescatados del Cenote Sagrado de Chichén Itzá y una réplica de la lápida de la tumba de Pakal, en Palenque. También muestra la vida actual de los pueblos indígenas de México. La sala mexica ocupa el lugar central del museo.",
+     "en": "You are in front of the National Museum of Anthropology, the largest and most visited museum in Mexico: in 2024 it welcomed some 3.7 million people. It stands in Chapultepec Park, where the Aztec emperors already spent time. President Adolfo López Mateos opened it in 1964, and it was designed by the architects Pedro Ramírez Vázquez, Jorge Campuzano and Rafael Mijares. Its 22 permanent halls surround a large courtyard with a pond and the famous umbrella: a huge square concrete roof resting on a single slender pillar. The architecture borrows ideas from the Maya world, such as the quadrangle layout around the courtyard. It holds treasures of ancient Mexico, such as the Sun Stone, the so-called Aztec calendar, the statue of Xochipilli, the colossal Olmec heads, objects recovered from the Sacred Cenote of Chichen Itza and a replica of the lid of Pakal's tomb at Palenque. It also shows present-day life among Mexico's Indigenous peoples. The Mexica hall takes the central place in the museum.",
+     "it": "Sei davanti al Museo nazionale di antropologia, il più grande e il più visitato del Messico: nel 2024 ha accolto circa 3,7 milioni di persone. Si trova nel Bosco di Chapultepec, un parco dove già passavano il tempo gli imperatori aztechi. Lo inaugurò il presidente Adolfo López Mateos nel 1964, e lo progettarono gli architetti Pedro Ramírez Vázquez, Jorge Campuzano e Rafael Mijares. Le sue 22 sale permanenti circondano un grande cortile con una vasca e il famoso ombrello: un enorme tetto quadrato di cemento che poggia su una sola colonna sottile. L'architettura prende idee dal mondo maya, come la disposizione a quadrilatero intorno al cortile. Custodisce tesori del Messico antico, come la Pietra del Sole, il cosiddetto calendario azteco, la statua di Xochipilli, le teste colossali degli olmechi, oggetti recuperati dal Cenote sacro di Chichén Itzá e una replica della lastra della tomba di Pakal, a Palenque. Mostra anche la vita attuale dei popoli indigeni del Messico. La sala mexica occupa il posto centrale del museo."
     },
     "curiosity": {
      "es": "El escritor Octavio Paz criticó que la sala mexica fuera el centro del museo: decía que lo convertía en un templo.",
@@ -276,21 +277,22 @@
     "architecture": {
      "es": [
       "Arquitectura moderna de Pedro Ramírez Vázquez, 1964.",
-      "23 salas alrededor de un patio con un estanque.",
+      "22 salas permanentes alrededor de un patio con un estanque.",
       "El paraguas: un gran techo de concreto sobre una sola columna."
      ],
      "en": [
       "Modern architecture by Pedro Ramírez Vázquez, 1964.",
-      "23 halls around a courtyard with a pond.",
+      "22 permanent halls around a courtyard with a pond.",
       "The umbrella: a great concrete roof on a single pillar."
      ],
      "it": [
       "Architettura moderna di Pedro Ramírez Vázquez, 1964.",
-      "23 sale intorno a un cortile con una vasca.",
+      "22 sale permanenti intorno a un cortile con una vasca.",
       "L'ombrello: un grande tetto di cemento su una sola colonna."
      ]
     },
     "sources": [
+     "https://www.inah.gob.mx/museos/museo-nacional-de-antropologia",
      "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"
     ]
    },
@@ -549,6 +551,7 @@
      ]
     },
     "sources": [
+     "https://www.inah.gob.mx/zonas/zona-arqueologica-tlatelolco",
      "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas",
      "https://en.wikipedia.org/wiki/Tlatelolco_(altepetl)"
     ]
