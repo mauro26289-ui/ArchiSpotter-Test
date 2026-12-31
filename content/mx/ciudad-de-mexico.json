@@ -268,7 +268,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/museo-nacional-de-antropologia-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Museo_Nacional_de_Antropolog%C3%ADa_-_Wiki_takes_Antropolog%C3%ADa_095.jpg",
+     "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/museo-nacional-de-antropologia-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Piedra_del_Sol_-_Sala_Mexica_del_Museo_Nacional_de_Antropolog%C3%ADa.jpg",
+     "artist": "Juan Carlos Fonseca Mata",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "catedral-metropolitana-de-mexico",
