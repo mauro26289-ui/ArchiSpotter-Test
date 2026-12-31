@@ -354,7 +354,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Mexico_City_Metropolitan_Cathedral"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/catedral-metropolitana-de-mexico-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico_1.jpg",
+     "artist": "ProtoplasmaKid",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/catedral-metropolitana-de-mexico-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Mexico_City_Metropolitan_Cathedral1.jpg",
+     "artist": "Nan Palmero",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-de-bellas-artes",
