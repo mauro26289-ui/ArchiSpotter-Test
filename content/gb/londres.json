@@ -776,7 +776,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "torre-de-londres"
+   }
   },
   {
    "id": "palacio-de-buckingham",
@@ -1141,7 +1144,10 @@
       "modifications": "Resized and converted to WebP"
      }
     }
-   ]
+   ],
+   "audio": {
+    "id": "museo-britanico"
+   }
   },
   {
    "id": "national-gallery",
