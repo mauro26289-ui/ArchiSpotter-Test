@@ -217,7 +217,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "montana-de-la-mesa"
+   }
   },
   {
    "id": "robben-island",

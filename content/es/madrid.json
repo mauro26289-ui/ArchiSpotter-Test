@@ -756,7 +756,10 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "modifications": "Resized and converted to WebP"
     }
-   ]
+   ],
+   "audio": {
+    "id": "museo-del-prado"
+   }
   },
   {
    "id": "museo-reina-sofia",
