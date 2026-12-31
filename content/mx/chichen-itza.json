@@ -256,7 +256,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/El_Caracol,_Chichen_Itza"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/chichen-itza/el-caracol-chichen-itza-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:El_Caracol_Chichen_Itza_03_2011_1488.jpg",
+     "artist": "Mariordo (Mario Roberto Durán Ortiz)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/chichen-itza/el-caracol-chichen-itza-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_Observatory_2_1.jpg",
+     "artist": "Fcb981",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "cenote-sagrado",
