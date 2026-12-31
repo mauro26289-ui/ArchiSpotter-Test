@@ -274,7 +274,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Temple_of_the_Feathered_Serpent,_Teotihuacan"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/teotihuacan/templo-de-la-serpiente-emplumada-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Detail_showing_stairs_and_taluds_at_the_Temple_of_the_Feathered_Serpent.jpg",
+     "artist": "Peachseltzer",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/teotihuacan/templo-de-la-serpiente-emplumada-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Teotihuacan-Temple_of_the_Feathered_Serpent-3035.jpg",
+     "artist": "jschmeling",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
