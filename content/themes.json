@@ -381,5 +381,63 @@
    "galeria de arte",
    "art gallery"
   ]
+ },
+ {
+  "id": "precolumbian",
+  "names": {
+   "es": "Precolombino",
+   "en": "Pre-Columbian",
+   "it": "Precolombiano"
+  },
+  "words": [
+   "precolombino",
+   "precolombina",
+   "prehispanico",
+   "prehispanica",
+   "mesoamerica",
+   "pre-columbian",
+   "precolumbian",
+   "pre-hispanic",
+   "mesoamerican",
+   "precolombiano",
+   "preispanico"
+  ]
+ },
+ {
+  "id": "mayas",
+  "names": {
+   "es": "Mayas",
+   "en": "Maya",
+   "it": "Maya"
+  },
+  "words": [
+   "maya",
+   "mayas",
+   "civilizacion maya",
+   "ruinas mayas",
+   "maya civilization",
+   "maya ruins",
+   "civilta maya",
+   "rovine maya"
+  ]
+ },
+ {
+  "id": "aztecs",
+  "names": {
+   "es": "Aztecas",
+   "en": "Aztecs",
+   "it": "Aztechi"
+  },
+  "words": [
+   "azteca",
+   "aztecas",
+   "mexica",
+   "mexicas",
+   "tenochtitlan",
+   "aztec",
+   "aztecs",
+   "aztechi",
+   "azteco"
+  ]
  }
 ]

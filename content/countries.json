@@ -699,6 +699,83 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "br",
+   "names": {
+    "es": "Brasil",
+    "en": "Brazil",
+    "it": "Brasile"
+   },
+   "intro": {
+    "es": "Brasil es el país más grande de América del Sur y el segundo destino turístico de América Latina, después de México. Sus grandes atractivos son la naturaleza, las playas y la cultura: las playas de Río de Janeiro, las cataratas del Iguazú, el Pantanal y las ciudades históricas de Minas Gerais. Río, entre el mar y las montañas, guarda el Cristo Redentor y el Pan de Azúcar.",
+    "en": "Brazil is the largest country in South America and the second tourist destination in Latin America, after Mexico. Its great draws are nature, beaches and culture: the beaches of Rio de Janeiro, the Iguazu Falls, the Pantanal and the historic towns of Minas Gerais. Rio, between the sea and the mountains, is home to Christ the Redeemer and Sugarloaf Mountain.",
+    "it": "Il Brasile è il paese più grande del Sud America e la seconda meta turistica dell'America Latina, dopo il Messico. Le sue grandi attrattive sono la natura, le spiagge e la cultura: le spiagge di Rio de Janeiro, le cascate dell'Iguazú, il Pantanal e le città storiche del Minas Gerais. Rio, tra il mare e le montagne, custodisce il Cristo Redentore e il Pan di Zucchero."
+   },
+   "cities": [
+    "br/rio-de-janeiro"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/br.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sugarloaf_Sunrise_2.jpg",
+    "artist": "Donatas Dabravolskas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  },
+  {
+   "code": "mx",
+   "names": {
+    "es": "México",
+    "en": "Mexico",
+    "it": "Messico"
+   },
+   "intro": {
+    "es": "México es uno de los países más visitados del mundo y une la herencia de las grandes culturas de Mesoamérica con ciudades coloniales y playas. En Ciudad de México, la antigua Tenochtitlan de los aztecas, se visitan el Templo Mayor y el Museo de Antropología; muy cerca está Teotihuacán, y en el sur, las grandes ciudades mayas: Chichén Itzá, Uxmal, Palenque y Tulum.",
+    "en": "Mexico is one of the most visited countries in the world, combining the legacy of the great cultures of Mesoamerica with colonial cities and beaches. In Mexico City, the Aztecs' ancient Tenochtitlan, you can visit the Templo Mayor and the Museum of Anthropology; Teotihuacan is close by, and in the south lie the great Maya cities: Chichen Itza, Uxmal, Palenque and Tulum.",
+    "it": "Il Messico è uno dei paesi più visitati del mondo e unisce l'eredità delle grandi culture della Mesoamerica a città coloniali e spiagge. A Città del Messico, l'antica Tenochtitlan degli aztechi, si visitano il Templo Mayor e il Museo di antropologia; poco lontano c'è Teotihuacan, e nel sud le grandi città maya: Chichén Itzá, Uxmal, Palenque e Tulum."
+   },
+   "cities": [
+    "mx/ciudad-de-mexico",
+    "mx/teotihuacan",
+    "mx/chichen-itza",
+    "mx/uxmal",
+    "mx/tulum",
+    "mx/palenque"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/mx.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_2.jpg",
+    "artist": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  },
+  {
+   "code": "gt",
+   "names": {
+    "es": "Guatemala",
+    "en": "Guatemala",
+    "it": "Guatemala"
+   },
+   "intro": {
+    "es": "Guatemala guarda grandes centros mayas, como Tikal y El Mirador en la selva del Petén, además del lago de Atitlán, rodeado de volcanes, y la ciudad colonial de Antigua Guatemala. Tikal, una de las mayores ciudades mayas, se alza en medio de un parque nacional de selva.",
+    "en": "Guatemala is home to great Maya centres, such as Tikal and El Mirador in the Petén forest, as well as Lake Atitlán, ringed by volcanoes, and the colonial city of Antigua Guatemala. Tikal, one of the largest Maya cities, rises in the middle of a forest national park.",
+    "it": "Il Guatemala custodisce grandi centri maya, come Tikal ed El Mirador nella foresta del Petén, oltre al lago Atitlán, circondato da vulcani, e alla città coloniale di Antigua Guatemala. Tikal, una delle più grandi città maya, sorge in mezzo a un parco nazionale di foresta."
+   },
+   "cities": [
+    "gt/tikal"
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/gt.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Tikal_Temple1_2006_08_11.JPG",
+    "artist": "Raymond Ostertag",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
@@ -729,6 +806,9 @@
   "au",
   "th",
   "in",
-  "za"
+  "za",
+  "br",
+  "mx",
+  "gt"
  ]
 }
