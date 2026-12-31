@@ -343,7 +343,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Sacred_Cenote"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/chichen-itza/cenote-sagrado-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_Sacred_Cenote_%26_Site_of_Human_Sacrifice_%2810510854545%29.jpg",
+     "artist": "Gary Todd from Xinzheng, China",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/chichen-itza/cenote-sagrado-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Offering_from_Sacred_Cenote_of_Chichen_Itza_%289758006973%29.jpg",
+     "artist": "Gary Todd from Xinzheng, China",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ]
 }
