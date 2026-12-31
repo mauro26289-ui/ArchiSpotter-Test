@@ -70,5 +70,13 @@
  {"city": "Chiang Mai", "page": "https://commons.wikimedia.org/wiki/File:Wat_Chedi_Luang_-_Chedi_-_Dawn.jpg"},
  {"city": "Hamburgo", "page": "https://commons.wikimedia.org/wiki/File:Speicherstadt_abends.jpg"},
  {"city": "Zúrich", "page": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_view_Quaibr%C3%BCcke_20200702.jpg"},
- {"city": "Ciudad del Cabo", "page": "https://commons.wikimedia.org/wiki/File:Stolov%C3%A1_hora_ze_Signal_Hill%2C_Kapsk%C3%A9_m%C4%9Bsto_-_Table_Mountain_from_Signal_Hill_-_panoramio.jpg"}
+ {"city": "Ciudad del Cabo", "page": "https://commons.wikimedia.org/wiki/File:Stolov%C3%A1_hora_ze_Signal_Hill%2C_Kapsk%C3%A9_m%C4%9Bsto_-_Table_Mountain_from_Signal_Hill_-_panoramio.jpg"},
+ {"city": "Río de Janeiro", "page": "https://commons.wikimedia.org/wiki/File:Boca_da_Ba%C3%ADa_de_Guanabara_e_orlas_artificiais_-_Parque_do_Flamengo%2C_Fortes_Hist%C3%B3ricos_de_Niter%C3%B3i%2C_Monumento_Natural_do_P%C3%A3o_de_A%C3%A7%C3%BAcar%2C_orla_mar%C3%ADtima_de_Copacabana_-_Rio_de_Janeiro_-_20240623064031.jpg"},
+ {"city": "Ciudad de México", "page": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico_1.jpg"},
+ {"city": "Teotihuacán", "page": "https://commons.wikimedia.org/wiki/File:Teotihuacan%2C_Pyramid_of_the_Moon_%2820686684795%29.jpg"},
+ {"city": "Chichén Itzá", "page": "https://commons.wikimedia.org/wiki/File:Kukulcan%2C_Chichen_Itza.jpg"},
+ {"city": "Palenque", "page": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Inscriptions%2C_view_from_The_Palace_-_Palenque_Maya_Site%2C_Feb_2020.jpg"},
+ {"city": "Uxmal", "page": "https://commons.wikimedia.org/wiki/File:Uxmal_Pyramid_of_the_Magician_%289785167162%29.jpg"},
+ {"city": "Tulum", "page": "https://commons.wikimedia.org/wiki/File:Tulum_Maya_Ruins_%28213574097%29.jpeg"},
+ {"city": "Tikal", "page": "https://commons.wikimedia.org/wiki/File:Tikal-Plaza-Mayor-Panorama.jpg"}
 ]
