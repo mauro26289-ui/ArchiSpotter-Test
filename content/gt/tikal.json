@@ -209,5 +209,12 @@
     }
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/tikal.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Tikal-Plaza-Mayor-Panorama.jpg",
+  "artist": "Bjørn Christian Tørrissen",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ }
 }

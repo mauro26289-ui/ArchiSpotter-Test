@@ -340,5 +340,12 @@
    12,
    6
   ]
+ },
+ "cover": {
+  "url": "./assets/images/cities/teotihuacan.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Teotihuacan%2C_Pyramid_of_the_Moon_%2820686684795%29.jpg",
+  "artist": "Arian Zwegers from Brussels, Belgium",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
  }
 }

@@ -163,5 +163,12 @@
    122,
    107
   ]
+ },
+ "cover": {
+  "url": "./assets/images/cities/tulum.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Tulum_Maya_Ruins_%28213574097%29.jpeg",
+  "artist": "Dronepicr",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
  }
 }

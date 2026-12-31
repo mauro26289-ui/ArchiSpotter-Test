@@ -166,5 +166,12 @@
    61,
    48
   ]
+ },
+ "cover": {
+  "url": "./assets/images/cities/uxmal.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Uxmal_Pyramid_of_the_Magician_%289785167162%29.jpg",
+  "artist": "Gary Todd from Xinzheng, China",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
  }
 }

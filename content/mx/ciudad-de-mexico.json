@@ -618,5 +618,12 @@
    12,
    6
   ]
+ },
+ "cover": {
+  "url": "./assets/images/cities/ciudad-de-mexico.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico_1.jpg",
+  "artist": "ProtoplasmaKid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  }
 }

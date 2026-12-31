@@ -381,5 +381,12 @@
     }
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/chichen-itza.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Kukulcan%2C_Chichen_Itza.jpg",
+  "artist": "C13m3n7",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ }
 }

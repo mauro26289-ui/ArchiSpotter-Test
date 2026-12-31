@@ -705,5 +705,12 @@
    368
   ],
   "https://traveldeals.com/prices/rio-de-janeiro"
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/rio-de-janeiro.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Boca_da_Ba%C3%ADa_de_Guanabara_e_orlas_artificiais_-_Parque_do_Flamengo%2C_Fortes_Hist%C3%B3ricos_de_Niter%C3%B3i%2C_Monumento_Natural_do_P%C3%A3o_de_A%C3%A7%C3%BAcar%2C_orla_mar%C3%ADtima_de_Copacabana_-_Rio_de_Janeiro_-_20240623064031.jpg",
+  "artist": "Donatas Dabravolskas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }

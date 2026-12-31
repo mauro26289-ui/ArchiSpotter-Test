@@ -208,5 +208,12 @@
     }
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/palenque.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Inscriptions%2C_view_from_The_Palace_-_Palenque_Maya_Site%2C_Feb_2020.jpg",
+  "artist": "Bernard DUPONT",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ }
 }
