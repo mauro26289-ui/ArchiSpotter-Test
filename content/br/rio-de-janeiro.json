@@ -77,7 +77,32 @@
     "Dolcetti di latte condensato, cacao e burro, ricoperti di codette di cioccolato. Li creò nel 1945 una pasticciera di Rio per la campagna presidenziale del brigadiere Eduardo Gomes, da cui il nome. Non mancano mai alle feste di compleanno brasiliane."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/rio-de-janeiro/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Feijoada_completa.jpg",
+    "author": "Andre Rebeiro",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/rio-de-janeiro/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Cheesebread.jpg",
+    "author": "Murilo manzini",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/rio-de-janeiro/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Brigadeiro.jpg",
+    "author": "User Mayra (Maych) on Flickr",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Feijoada"
