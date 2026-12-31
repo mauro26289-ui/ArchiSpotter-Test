@@ -491,7 +491,25 @@
      "https://en.wikipedia.org/wiki/Plaza_de_las_Tres_Culturas",
      "https://en.wikipedia.org/wiki/Tlatelolco_(altepetl)"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/plaza-de-las-tres-culturas-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Danzantes_en_la_Plaza_de_las_Tres_Culturas%2C_Tlatelolco.jpg",
+     "artist": "Juan Carlos Fonseca Mata",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/plaza-de-las-tres-culturas-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Explanada_de_la_Plaza_de_las_Tres_Culturas_02.jpg",
+     "artist": "Luis Alvaz",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
