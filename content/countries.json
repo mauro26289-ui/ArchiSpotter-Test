@@ -791,7 +791,15 @@
    },
    "cities": [
     "jo/petra"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/jo.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Jordan%2C_Petra%2C_Panorama%2C_High_Sacrifice.jpg",
+    "artist": "filmrausch.com",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modifications": "Resized and converted to WebP"
+   }
   },
   {
    "code": "pe",
