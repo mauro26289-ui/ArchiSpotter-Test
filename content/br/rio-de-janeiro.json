@@ -345,7 +345,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Escadaria_Selar%C3%B3n"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/escalera-selaron-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Colorful_Selaron_Stairs_3.jpg",
+     "artist": "Donatas Dabravolskas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/escalera-selaron-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Escadaria_Selar%C3%B3n_-_Rio_de_Janeiro_-_20240417062601.jpg",
+     "artist": "Donatas Dabravolskas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "theatro-municipal-rio",
