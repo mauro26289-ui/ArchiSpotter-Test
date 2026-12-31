@@ -100,7 +100,25 @@
      "https://en.wikipedia.org/wiki/Temple_of_the_Inscriptions",
      "https://en.wikipedia.org/wiki/Palenque"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/palenque/templo-de-las-inscripciones-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palenque_temple_1.jpg",
+     "artist": "Jan Harenburg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/palenque/templo-de-las-inscripciones-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Inscriptions%2C_Palenque_%282088170629%29.jpg",
+     "artist": "Antony Stanley from Gloucester, UK",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-de-palenque",
