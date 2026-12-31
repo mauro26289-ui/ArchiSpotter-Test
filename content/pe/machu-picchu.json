@@ -98,7 +98,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Machu_Picchu"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/machu-picchu/machu-picchu-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:MACHU_PICCHU%E2%80%A6before_the_crowds_%288444713927%29.jpg",
+     "artist": "Murray Foubister",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/machu-picchu/machu-picchu-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:MACHU_PICCHU%E2%80%A6before_the_crowds_%288445804572%29.jpg",
+     "artist": "Murray Foubister",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "intihuatana",
