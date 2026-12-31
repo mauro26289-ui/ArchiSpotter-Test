@@ -270,7 +270,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Huayna_Picchu"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/machu-picchu/huayna-picchu-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Haunya_Picchu_%28Machu_Picchu%29_P%C3%A9rou_%282%29.jpg",
+     "artist": "PIERRE ANDRE LECLERCQ",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/machu-picchu/huayna-picchu-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_The_Inka_Monument.jpg",
+     "artist": "Efeui",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ]
 }
