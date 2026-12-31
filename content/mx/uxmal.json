@@ -100,7 +100,25 @@
      "https://en.wikipedia.org/wiki/Uxmal",
      "https://en.wikipedia.org/wiki/Pyramid_of_the_Magician"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/uxmal/uxmal-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Uxmal_Pyramid_of_the_Magician_%2816462202846%29.jpg",
+     "artist": "Gary Todd from Xinzheng, China",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/uxmal/uxmal-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Uxmal_Nunnery_Quadrangle_%2816300771420%29.jpg",
+     "artist": "Gary Todd from Xinzheng, China",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
