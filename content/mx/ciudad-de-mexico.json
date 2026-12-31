@@ -180,7 +180,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Templo_Mayor"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/templo-mayor-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Templo_Mayor_2015_019.jpg",
+     "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/templo-mayor-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Templo_Mayor_2015_020.jpg",
+     "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "museo-nacional-de-antropologia",
