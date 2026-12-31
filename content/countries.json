@@ -840,7 +840,15 @@
    "cities": [
     "wm/siete-maravillas-modernas"
    ],
-   "collection": true
+   "collection": true,
+   "cardPhoto": {
+    "url": "./assets/images/countries/wm.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+    "artist": "Yann; edited by Jim Carter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
