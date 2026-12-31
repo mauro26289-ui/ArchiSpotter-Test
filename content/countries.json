@@ -735,7 +735,15 @@
     "mx/uxmal",
     "mx/tulum",
     "mx/palenque"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/mx.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_2.jpg",
+    "artist": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   },
   {
    "code": "gt",
