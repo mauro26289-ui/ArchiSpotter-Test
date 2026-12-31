@@ -99,7 +99,25 @@
      "https://en.wikipedia.org/wiki/Pyramid_of_the_Sun",
      "https://en.wikipedia.org/wiki/Teotihuacan"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/teotihuacan/piramide-del-sol-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Pyramid_of_the_Sun%2C_Teotihuacan%2C_from_path_to_parking_lot.jpg",
+     "artist": "Daniel Case",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/teotihuacan/piramide-del-sol-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:View_along_terrace_of_Pyramid_of_the_Sun%2C_Teotihuacan.jpg",
+     "artist": "Daniel Case",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "piramide-de-la-luna",
