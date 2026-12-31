@@ -186,7 +186,25 @@
      "https://en.wikipedia.org/wiki/Ad_Deir",
      "https://en.wikipedia.org/wiki/Petra"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/petra/ad-deir-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Monastery%2C_Petra%2C_Jordan8.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/petra/ad-deir-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ad_Deir_-_Monastery_-_Petra_-_Jordan_-_Jordanien.jpg",
+     "artist": "flashpacker-travelguide.de",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "gran-templo-de-petra",
