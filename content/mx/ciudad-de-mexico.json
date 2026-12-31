@@ -404,7 +404,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/palacio-de-bellas-artes-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_Palacio_de_Bellas_Artes_at_night.jpg",
+     "artist": "Daniel Case",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/ciudad-de-mexico/palacio-de-bellas-artes-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Bellas_Artes_00_%282%29.JPG",
+     "artist": "لا روسا",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "plaza-de-las-tres-culturas",
