@@ -293,5 +293,12 @@
     }
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/petra.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Siq_%28d%C3%A9fil%C3%A9%29_%26_El_Khazneh.jpg",
+  "artist": "Mikolalain",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }

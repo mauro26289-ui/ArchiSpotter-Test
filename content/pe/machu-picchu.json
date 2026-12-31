@@ -290,5 +290,12 @@
     }
    ]
   }
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/machu-picchu.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Urubamba_Jewel_-_Machu_Picchu-2_%288444768793%29.jpg",
+  "artist": "Murray Foubister",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ }
 }
