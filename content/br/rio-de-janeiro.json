@@ -178,7 +178,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/cristo-redentor-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_-_Cristo_Redentor_01.jpg",
+     "artist": "Arturdiasr",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/cristo-redentor-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Redentor_Over_Clouds_1.jpg",
+     "artist": "Donatas Dabravolskas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "pan-de-azucar",
