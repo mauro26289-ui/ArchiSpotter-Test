@@ -623,25 +623,19 @@
    "photos": [
     {
      "url": "./assets/images/monuments/commons/buenos-aires/congreso-de-la-nacion-argentina-1.webp",
-     "file": "File:Congreso de la Nación Argentina - National Congress of Argentina (24825135872).jpg",
-     "source": "https://commons.wikimedia.org/wiki/File:Congreso_de_la_Naci%C3%B3n_Argentina_-_National_Congress_of_Argentina_(24825135872).jpg",
-     "artist": "Nicolas Solop",
-     "license": "CC BY-SA 2.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "width": 6000,
-     "height": 4000,
-     "sha1": "2930b76e63a802dc8c9b1f8a33de631a3e7eac5d"
+     "source": "https://commons.wikimedia.org/wiki/File:2019_Buenos_Aires_-_Palacio_del_Congreso_de_la_Naci%C3%B3n_Argentina.jpg",
+     "artist": "Felipe Restrepo Acosta",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
     },
     {
      "url": "./assets/images/monuments/commons/buenos-aires/congreso-de-la-nacion-argentina-2.webp",
-     "file": "File:Palacio del Congreso de la Nación Argentina (2014).JPG",
-     "source": "https://commons.wikimedia.org/wiki/File:Palacio_del_Congreso_de_la_Naci%C3%B3n_Argentina_(2014).JPG",
-     "artist": "Lars Curfs  ( Grashoofd )",
-     "license": "CC BY-SA 3.0 nl",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
-     "width": 5184,
-     "height": 3456,
-     "sha1": "d9ef0d9c2f08e21e70c442046fc4ee40ff680d28"
+     "source": "https://commons.wikimedia.org/wiki/File:Atardecer_en_el_Congreso_de_la_Naci%C3%B3n_Argentina.jpg",
+     "artist": "Miguel César",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
     }
    ],
    "photoTitle": "Palace of the Argentine National Congress",
