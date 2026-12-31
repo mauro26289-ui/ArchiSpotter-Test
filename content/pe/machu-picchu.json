@@ -184,7 +184,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Intihuatana_(Machu_Picchu)"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/machu-picchu/intihuatana-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Peru_-_Machu_Picchu_123_-_Intihuatana_%287181950605%29.jpg",
+     "artist": "McKay Savage from London, UK",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/machu-picchu/intihuatana-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Intihuatana_in_Machu_Picchu.jpg",
+     "artist": "Alesegura",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "huayna-picchu",
