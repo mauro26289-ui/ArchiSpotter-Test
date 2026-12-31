@@ -273,7 +273,25 @@
      "https://en.wikipedia.org/wiki/Petra_Great_Temple",
      "https://en.wikipedia.org/wiki/Petra"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/petra/gran-templo-de-petra-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Great_Temple_of_Petra_01.jpg",
+     "artist": "Bernard Gagnon",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/petra/gran-templo-de-petra-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Great_Temple_of_Petra_02.jpg",
+     "artist": "Bernard Gagnon",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ]
 }
