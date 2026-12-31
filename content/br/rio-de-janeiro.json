@@ -263,7 +263,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Sugarloaf_Mountain"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/pan-de-azucar-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Sugarloaf_Mountain%2C_Rio_de_Janeiro%2C_Brazil.jpg",
+     "artist": "Wilfredo Rodríguez (Wilfredor)",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/pan-de-azucar-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_-_P%C3%A3o_de_A%C3%A7ucar_-_Cablecar.jpg",
+     "artist": "Wutzofant.",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "escalera-selaron",
