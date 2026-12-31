@@ -515,7 +515,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Royal_Portuguese_Cabinet_of_Reading"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/real-gabinete-portugues-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Real_Gabinete_Portugu%C3%AAs_de_Leitura_02.jpg",
+     "artist": "Donatas Dabravolskas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/rio-de-janeiro/real-gabinete-portugues-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Real_Gabinete_Portugu%C3%AAs_de_Leitura_08.jpg",
+     "artist": "Donatas Dabravolskas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "playa-de-copacabana",
