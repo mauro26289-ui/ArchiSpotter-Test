@@ -546,23 +546,19 @@
    "photos": [
     {
      "url": "./assets/images/monuments/commons/buenos-aires/palacio-barolo-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Barolo_Av._de_Mayo.JPG",
+     "artist": "Mgropius",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/commons/buenos-aires/palacio-barolo-2.webp",
      "source": "https://commons.wikimedia.org/wiki/File:C%C3%BApulas%2C_Palacio_Barolo_-_Edificio_La_Inmobiliaria.jpg",
      "artist": "Lorena Cacciola",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP",
-     "width": 2048,
-     "height": 1264
-    },
-    {
-     "url": "./assets/images/monuments/commons/buenos-aires/palacio-barolo-2.webp",
-     "source": "https://commons.wikimedia.org/wiki/File:Invierno_del_2017_en_Buenos_Aires_14.jpg",
-     "artist": "JonySniuk",
-     "license": "CC BY-SA 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP",
-     "width": 4128,
-     "height": 2322
+     "modifications": "Resized and converted to WebP"
     }
    ],
    "photoTitle": "Palacio Barolo",
