@@ -888,7 +888,15 @@
    },
    "cities": [
     "ru/moscu"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/ru.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Moscow._Saint_Basil%27s_Cathedral_P5162637_3360.jpg",
+    "artist": "Alexxx1979",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   },
   {
    "code": "be",
