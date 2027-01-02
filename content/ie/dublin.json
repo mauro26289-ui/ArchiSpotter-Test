@@ -264,7 +264,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Dublin"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dublin/catedral-de-san-patricio-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Cathedral_Exterior%2C_Dublin%2C_Ireland_-_Diliff.jpg",
+     "artist": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dublin/catedral-de-san-patricio-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:St_Patrick%27s_Cathedral_Nave_3%2C_Dublin%2C_Ireland_-_Diliff.jpg",
+     "artist": "Diliff",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "catedral-de-christ-church",
