@@ -580,7 +580,25 @@
      "https://en.wikipedia.org/wiki/Royal_Palace_of_Brussels",
      "https://en.wikipedia.org/wiki/Magritte_Museum"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/bruselas/palacio-real-de-bruselas-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Royal_Palace_in_Brussels.JPG",
+     "artist": "Martin Falbisoner",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/bruselas/palacio-real-de-bruselas-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Royal_Palace_of_Brussels_%28facade%29.jpg",
+     "artist": "Daniel Huet",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
