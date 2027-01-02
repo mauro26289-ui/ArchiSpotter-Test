@@ -77,7 +77,32 @@
     "Frittelle di pastella lievitata, di grano o di grano saraceno e latte. Si servono con la smetana, la panna acida russa, con ricotta o caviale, o semplicemente con burro. Sono un piatto tradizionale della cucina russa."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/moscow/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Borscht_with_bread.jpg",
+    "author": "Juerg Vollmer from Zürich, Schweiz",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/moscow/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Pelmeni_Russian.jpg",
+    "author": "Eugene Kim @ Flickr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/moscow/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BB%D0%B8%D0%BD%D1%8B_%D0%BD%D0%B0_%D1%81%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D1%82%D0%B8.jpg",
+    "author": "Игорь Улитин",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Borscht"
