@@ -551,7 +551,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Ha'penny_Bridge"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dublin/puente-hapenny-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ha%27penny_bridge_00209.jpg",
+     "artist": "Chris Light",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dublin/puente-hapenny-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Ha%27penny_Bridge%2C_Dublin_-_2022-07-20.jpg",
+     "artist": "The wub",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
