@@ -60,7 +60,7 @@ window.ArchiSpotterPracticalView = (function () {
     if (data.visit) row(card, 'visit', t.visit, duration(data.visit, t));
     if (data.entry) { row(card, 'entry', t.entry, t.kinds[data.entry] || ''); card.lastChild.classList.add('practical-entry-' + data.entry); }
     if (data.go) row(card, 'go', t.go, words(data.go, l));
-    if (data.tip) { var p = document.createElement('p'); p.className = 'practical-tip'; p.textContent = data.tip[i] || data.tip[0]; card.appendChild(p); }
+    if (data.tip) { var p = document.createElement('p'); p.className = 'practical-tip'; p.textContent = Array.isArray(data.tip) ? (data.tip[i] || data.tip[0]) : (data.tip[l] || data.tip.es || ''); card.appendChild(p); }
     var n = document.createElement('p'); n.className = 'practical-note'; var site = document.getElementById('monument-official-site'); n.textContent = site && !site.hidden ? t.note : t.noteNoSite; card.appendChild(n);
   }
   return {update: update, duration: duration};
