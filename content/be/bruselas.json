@@ -688,5 +688,12 @@
    192
   ],
   "https://traveldeals.com/prices/brussels"
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/bruselas.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg",
+  "artist": "Celuici",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
 }

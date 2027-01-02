@@ -677,5 +677,12 @@
    237
   ],
   "https://traveldeals.com/prices/dublin"
- ]
+ ],
+ "cover": {
+  "url": "./assets/images/cities/dublin.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubln_-_River_Liffey_with_Ha%27Penny_Bridge_in_distance.jpg",
+  "artist": "P. Hughes",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ }
 }

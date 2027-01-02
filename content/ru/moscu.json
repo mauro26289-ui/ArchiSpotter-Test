@@ -711,5 +711,12 @@
    58,
    56
   ]
+ },
+ "cover": {
+  "url": "./assets/images/cities/moscu.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Moscow_-_2026_-_A_summer_view_of_the_Kremlin_from_the_Bolshoy_Kamenny_Bridge.jpg",
+  "artist": "Юрий Д.К.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
  }
 }
