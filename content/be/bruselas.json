@@ -494,7 +494,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Royal_Galleries_of_Saint-Hubert"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/bruselas/galerias-reales-saint-hubert-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:BEL_Brussels%2C_Galerie_de_la_Reine_003.jpg",
+     "artist": "-wuppertaler",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/bruselas/galerias-reales-saint-hubert-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Galerie_de_la_Reine_de_nuit_en_d%C3%A9cembre_2019_%282%29.jpg",
+     "artist": "Benoît Prieur",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "palacio-real-de-bruselas",
