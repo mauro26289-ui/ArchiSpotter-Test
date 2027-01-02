@@ -242,7 +242,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Manneken_Pis"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/bruselas/manneken-pis-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Manneken_Pis%2C_Brussels_%28DSCF4466%29.jpg",
+     "artist": "Trougnouf",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/bruselas/manneken-pis-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Manneken-Pis_Brussels.jpg",
+     "artist": "acediscovery",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "atomium",
