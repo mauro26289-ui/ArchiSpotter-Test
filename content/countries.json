@@ -912,7 +912,15 @@
    },
    "cities": [
     "be/bruselas"
-   ]
+   ],
+   "cardPhoto": {
+    "url": "./assets/images/countries/be.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand-Place_Flower_Carpet_2018_%2818mm%29.jpg",
+    "artist": "Trougnouf",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "modifications": "Resized and converted to WebP"
+   }
   }
  ],
  "listOrder": [
