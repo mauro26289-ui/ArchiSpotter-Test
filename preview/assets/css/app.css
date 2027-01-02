@@ -110,7 +110,7 @@
       transition: opacity .4s ease .22s, visibility 0s linear 0s;
     }
     @media (prefers-reduced-motion: reduce) {
-      .screen, .screen.is-active, #auth .btn-primary, #auth.is-active .btn-primary { transition: none; }
+      .screen, .screen.is-active { transition: none; }
     }
 
     /* Splash */
@@ -146,79 +146,6 @@
     }
 
     /* Auth */
-    #auth { justify-content: flex-end; }
-    #auth .brand {
-      text-align: center;
-      margin-bottom: auto;
-      padding-top: max(4vh, 8px);
-    }
-    #auth .brand h1 {
-      font-family: Fraunces, Georgia, serif;
-      font-size: clamp(2rem, 8vw, 2.5rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 0;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-    #auth .brand .line {
-      width: 40px;
-      height: 2px;
-      background: var(--accent);
-      margin: 14px auto 12px;
-      border-radius: 2px;
-    }
-    #auth .brand .tag {
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .panel {
-      width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-.field {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 52px;
-      padding: 0 14px;
-      background: var(--field-bg);
-      border: 1px solid var(--field-border);
-      border-radius: 12px;
-      box-shadow: 0 1px 2px rgba(26,26,26,.04);
-    }
-    .field:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(47,93,80,.18);
-    }
-    .field svg {
-      flex: none;
-      width: 20px;
-      height: 20px;
-      stroke: var(--muted);
-      fill: none;
-      stroke-width: 1.6;
-    }
-    .field input {
-      flex: 1;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      font-size: 16px;
-      color: var(--ink);
-      padding: 12px 0;
-      font-family: Inter, sans-serif;
-    }
-    .field input::placeholder { color: #8a857c; }
 
     .btn {
       display: flex;
@@ -240,23 +167,13 @@
     }
     /* Evita el bloque gris aislado durante el fundido: el botón entra oscuro
        (como los campos) y se ilumina cuando la pantalla ya es opaca. */
-    #auth .btn-primary {
-      background: var(--field-bg);
-      color: var(--ink);
-      transition: none;
-    }
-    #auth.is-active .btn-primary {
-      background: var(--accent);
-      color: var(--accent-contrast);
-      transition: background-color .3s ease .62s, color .3s ease .62s;
-    }
+
+
     .btn-secondary {
       background: rgba(13,17,18,.65);
       color: var(--ink);
       border: 1.5px solid var(--field-border);
     }
-.auth-error { min-height: 1.2em; margin: 0; color: #ffb6b6; font: 500 12px Inter, sans-serif; text-align: center; }
-    .auth-error:empty { display: none; }
     .session-actions { margin-top: auto; width: 100%; max-width: 400px; align-self: center; }
     #home { align-items: center; text-align: center; justify-content: center; }
     #home .mark { font: 600 clamp(2.1rem, 9vw, 2.75rem)/1.15 Fraunces, Georgia, serif; margin: 0 0 14px; }
@@ -384,7 +301,6 @@
 .scene-picker{top:calc(env(safe-area-inset-top,0px) + 9px);left:14px;transform:none;z-index:3;display:block;gap:0;padding:0;border:0;border-radius:0;background:none;pointer-events:none}
 .scene-picker .scene-label{display:block;padding:0;color:rgba(243,247,247,.78);font:400 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.025em;text-shadow:0 1px 5px rgba(0,0,0,.8)}
 .scene-credit{bottom:calc(env(safe-area-inset-bottom,0px) + 2px);right:12px;left:auto;z-index:9;font-size:9px;line-height:1.2;opacity:.8}
-#auth{padding-bottom:max(58px,calc(env(safe-area-inset-bottom,0px) + 43px))}
 
 /* Stage 17: image stays sharp behind the top status-bar area; avoid extra shading at the very top. */
 #backdrop .veil{background:linear-gradient(to bottom,rgba(9,13,15,.10) 0%,rgba(9,13,15,.24) 18%,rgba(9,13,15,.56) 48%,rgba(9,13,15,.88) 77%,rgb(11,14,16) 100%)}
@@ -433,14 +349,6 @@
 #city-detail .city-guide-audio:focus-visible{outline:3px solid var(--ln-8aa7a8);outline-offset:3px}
 
 /* Travel Mate: access-only Mediterranean palette; layout and transitions unchanged. */
-#auth .field { background: #fff8ef; border-color: #626c43; }
-#auth .field svg { stroke: #626c43; }
-#auth .field input { color: #543b2b; caret-color: #626c43; }
-#auth .field input::placeholder { color: #75634f; }
-#auth .field:focus-within { border-color: #626c43; box-shadow: 0 0 0 3px rgba(98,108,67,.35); }
-#auth .btn-primary { background: #fff8ef; color: #543b2b; }
-#auth.is-active .btn-primary { background: #a84e30; color: #ffffff; }
-#auth .btn-primary:focus-visible { outline: 2px solid #fff8ef; outline-offset: 3px; }
 
 /* Travel Mate welcome: scoped to country overview; no viewport or splash changes. */
 #country-overview {background:var(--bg-f5ebdd);color:var(--fg-543b2b);border-radius:18px;padding:0 12px 16px;}
@@ -557,7 +465,6 @@ html.is-in-app:has(#view-settings:not([hidden])),html.is-in-app:has(#view-settin
 #view-settings>h2{font:600 30px/1.2 Fraunces,Georgia,serif;color:var(--fg-543b2b);margin:10px 0 16px;}
 #view-settings .app-panel{background:var(--bg-fff8ef);border-color:var(--ln-e5d5c2);box-shadow:0 2px 6px rgba(var(--shadow-rgb),.06);}
 #view-settings .app-panel h3{color:var(--fg-543b2b);}
-#view-settings #welcome-user{color:var(--fg-75634f);font:13px/1.5 Inter,sans-serif;overflow-wrap:anywhere;}
 #view-settings .lang-choices button{background:var(--bg-fff8ef);color:var(--fg-626c43);border-color:var(--ln-b7bda6);min-height:44px;cursor:pointer;}
 #view-settings .lang-choices button[aria-pressed="true"]{background:#626c43;color:#fff;border-color:var(--ln-626c43);}
 #view-settings #logout-btn{background:var(--bg-fff8ef);color:var(--fg-a84e30);border:1px solid var(--ln-c9a18c);min-height:44px;}
@@ -618,7 +525,6 @@ html.is-in-app:has(#view-travel:not([hidden])),html.is-in-app:has(#view-travel:n
 #view-travel #travel-preview{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:var(--fg-543b2b);} #view-travel #travel-preview-title{font:600 30px/1.2 Fraunces,Georgia,serif;color:var(--fg-543b2b);margin:0 0 12px;} #view-travel .food-intro{color:var(--fg-75634f);font:14px/1.55 Inter,sans-serif;margin:0 0 12px;} #view-travel .food-choice{background:var(--bg-fff8ef);} #view-travel #travel-preview-close.travel-back{display:block;border:0;background:transparent;color:var(--fg-626c43);padding:8px 0 14px;margin:0;font:500 14px Inter,sans-serif;cursor:pointer;}
 .country-photo-credit{font-size:11px;margin:6px 16px 0}
 .country-photo-credit a{color:inherit}
-#city-detail .city-cover-credit {position:absolute;z-index:1;top:8px;right:10px;max-width:70%;padding:2px 7px;border-radius:9px;background:rgba(10,12,14,.45);color:#f4efe6;font:500 10px/1.4 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #city-detail .city-cover-credit[hidden] {display:none;}
 /* Home search: results right under the search box. */
 .travel-welcome.is-searching .travel-shortcuts {display:none;}
@@ -1219,3 +1125,25 @@ body.journal-open{overflow:hidden}
 .secret-links a{font:600 13.5px Inter,sans-serif;text-decoration:none}
 .secret-go{color:var(--fg-626c43)}
 .secret-source{color:var(--fg-6b5646);text-decoration:underline!important;font-weight:500!important}
+#monument-detail .monument-actions .audio-action.is-voice{background:transparent;color:var(--fg-a84e30);border:1.5px solid var(--ln-a84e30)}
+#monument-detail .monument-actions .audio-action.is-voice:disabled{opacity:.7;border-style:dashed}
+#monument-more{margin:26px 0 8px}
+#monument-more h3{font:600 22px/1.2 Fraunces,Georgia,serif;margin:0 0 12px;color:var(--ink)}
+#monument-more .more-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 12px) / 1.7);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:4px}
+#monument-more .more-row::-webkit-scrollbar{display:none}
+#monument-more .more-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;text-align:left;scroll-snap-align:start;background:var(--bg-fff8ef);border:1px solid var(--ln-e5d5c2);border-radius:14px;overflow:hidden;cursor:pointer;color:inherit;font:inherit}
+#monument-more .more-card img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover;background:#263033}
+#monument-more .more-text{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px}
+#monument-more .more-kicker{font:600 11px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-a84e30)}
+#monument-more .more-name{font:600 16px/1.25 Fraunces,Georgia,serif;color:var(--ink)}
+#monument-more .more-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#city-detail .city-cover-credit{display:block;margin:6px 16px 0;font:400 11px/1.45 Inter,system-ui,sans-serif;color:var(--fg-75634f);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+/* Touch targets: at least 44px for buttons; text links in lists get room around them. The chips keep their
+   size and get an invisible margin that also takes the tap. */
+.country-back,#city-detail .city-back,#monument-detail .monument-back{min-height:44px}
+#country-detail .city-open{min-height:44px;align-items:center}
+#city-detail .city-guide-more{min-height:44px}
+.home-sources summary{padding:14px 0}
+.home-sources a,#city-detail .city-cover-credit,.country-photo-credit a{display:inline-block;padding:6px 0}
+#monument-detail .monument-tag,#view-map .map-theme{position:relative}
+#monument-detail .monument-tag::after,#view-map .map-theme::after{content:'';position:absolute;inset:-9px -2px}
