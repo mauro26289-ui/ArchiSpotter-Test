@@ -179,7 +179,25 @@
      "https://en.wikipedia.org/wiki/Book_of_Kells",
      "https://en.wikipedia.org/wiki/Old_Library,_Trinity_College_Dublin"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dublin/trinity-college-libro-de-kells-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Long_Room_Interior%2C_Trinity_College_Dublin%2C_Ireland_-_Diliff.jpg",
+     "artist": "Diliff",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dublin/trinity-college-libro-de-kells-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:County_Dublin_-_Long_Room-Trinity_College_-_20161209101035.jpg",
+     "artist": "Beyourbest2",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "catedral-de-san-patricio",
