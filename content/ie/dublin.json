@@ -460,7 +460,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Dublin_Castle"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dublin/castillo-de-dublin-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Dublin_-_Dublin_Castle_-_20180925052322.jpg",
+     "artist": "Jowaria",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dublin/castillo-de-dublin-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Dublin_-_Dublin_Castle_-_20180925052318.jpg",
+     "artist": "Jowaria",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "carcel-de-kilmainham",
