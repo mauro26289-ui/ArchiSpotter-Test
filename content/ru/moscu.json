@@ -532,7 +532,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Bolshoi_Theatre"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/moscu/teatro-bolshoi-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Moscow_-_2025_-_Facade_of_Big_Theatre_%281%29.jpg",
+     "artist": "Юрий Д.К.",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/moscu/teatro-bolshoi-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Teatro_Bolsh%C3%B3i%2C_Mosc%C3%BA%2C_Rusia%2C_2016-10-03%2C_DD_42-43_HDR.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "metro-de-moscu",
