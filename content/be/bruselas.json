@@ -77,7 +77,32 @@
     "Stufato di manzo, o di maiale, cotto con birra e senape; la salsa a volte si addensa con il pane. Si insaporisce con alloro, timo o chiodi di garofano, e ogni regione e ogni casa ha la sua ricetta. Spesso si accompagna con patatine fritte, patate lesse o purea di mele."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/brussels/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Moules-frites_at_Chez_Leon_in_Brussels.jpg",
+    "author": "Edward",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/brussels/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Gaufre_de_Brussel.001_-_Brussel.jpg",
+    "author": "Fernando Losada Rodríguez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/brussels/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Carbonade_flamande_2023.jpg",
+    "author": "René Hourdry",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Moules-frites"
