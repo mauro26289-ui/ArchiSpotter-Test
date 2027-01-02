@@ -245,7 +245,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Red_Square"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/moscu/plaza-roja-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Moscow_-_Red_Square_in_May_2026.jpg",
+     "artist": "Юрий Д.К.",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/moscu/plaza-roja-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Red_Square_in_Moscow_%28general_view_in_2025%29.jpg",
+     "artist": "Юрий Д.К.",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "catedral-de-san-basilio",
