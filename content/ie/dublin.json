@@ -545,7 +545,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Kilmainham_Gaol"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dublin/carcel-de-kilmainham-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kilmainham_Gaol_interior..jpg",
+     "artist": "GrimsbyT",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dublin/carcel-de-kilmainham-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Kilmainham_Gaol_2.jpg",
+     "artist": "GrimsbyT",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "puente-hapenny",
