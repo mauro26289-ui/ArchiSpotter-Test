@@ -528,7 +528,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Moscow_Metro"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/moscu/metro-de-moscu-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Komsomolskaya-KL_MosMetro_station_02-2015_platform.jpg",
+     "artist": "A.Savin",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/moscu/metro-de-moscu-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Vestibule_of_Komsomolskaya_Metro_Station_Moscow_2023-09-05_8487.jpg",
+     "artist": "Mike1979 Russia",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "catedral-de-cristo-salvador",
