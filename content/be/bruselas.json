@@ -327,7 +327,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Atomium"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/bruselas/atomium-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Atomium%2C_Bruselas%2C_B%C3%A9lgica%2C_2021-12-15%2C_DD_163-165_HDR.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/bruselas/atomium-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Atomium_sphere_%28DSCF1211%29.jpg",
+     "artist": "Trougnouf (Benoit Brummer)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "catedral-de-san-miguel-y-santa-gudula",
