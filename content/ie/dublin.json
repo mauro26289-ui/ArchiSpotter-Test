@@ -349,7 +349,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Dublin"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/dublin/catedral-de-christ-church-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Dublin_Christ_Church_Cathedral_Exterior_Choir_4.jpg",
+     "artist": "Zairon",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/dublin/catedral-de-christ-church-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Dublin_Christ_Church_Cathedral_Exterior_Facade_2.jpg",
+     "artist": "Zairon",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "castillo-de-dublin",
