@@ -77,7 +77,32 @@
     "Pane fatto con farina, bicarbonato, sale e latticello, senza lievito: l'acido del latticello reagisce con il bicarbonato e fa lievitare l'impasto. In Irlanda la farina di grano tenero non lievitava bene con il lievito, e per questo questo pane è diventato tipico."
    ]
   ],
-  "photos": [],
+  "photos": [
+   {
+    "src": "./assets/images/food/dublin/1.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Irish_Beef_Stew_%2834046928633%29.jpg",
+    "author": "A Healthier Michigan from Detroit, United States",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/dublin/2.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Full_Irish_Breakfast_%284758138078%29.jpg",
+    "author": "IrishFireside from Ishpeming, MI, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   },
+   {
+    "src": "./assets/images/food/dublin/3.webp",
+    "original": "https://commons.wikimedia.org/wiki/File:Irish_soda_bread_%2825292114472%29.jpg",
+    "author": "Jim Lukach",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "modifications": "Resized and converted to WebP"
+   }
+  ],
   "sources": [
    [
     "https://en.wikipedia.org/wiki/Irish_stew"
