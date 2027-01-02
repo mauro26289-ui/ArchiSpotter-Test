@@ -849,6 +849,54 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "modifications": "Resized and converted to WebP"
    }
+  },
+  {
+   "code": "ie",
+   "names": {
+    "es": "Irlanda",
+    "en": "Ireland",
+    "it": "Irlanda"
+   },
+   "intro": {
+    "es": "Irlanda ocupa veintiséis de los treinta y dos condados de la isla del mismo nombre, en el noroeste de Europa, y tiene unos 5,5 millones de habitantes. El turismo es uno de los grandes motores de su economía: en 2017 la visitaron nueve millones de personas, casi el doble de su población. Su capital, Dublín, reúne el Trinity College con el Libro de Kells, dos catedrales medievales y la memoria de la lucha por la independencia.",
+    "en": "Ireland covers twenty-six of the thirty-two counties of the island of the same name, in north-western Europe, and has about 5.5 million people. Tourism is one of the great engines of its economy: in 2017 nine million people visited, almost twice its population. Its capital, Dublin, brings together Trinity College with the Book of Kells, two medieval cathedrals and the memory of the struggle for independence.",
+    "it": "L'Irlanda occupa ventisei delle trentadue contee dell'isola omonima, nel nord-ovest dell'Europa, e ha circa 5,5 milioni di abitanti. Il turismo è uno dei grandi motori della sua economia: nel 2017 l'hanno visitata nove milioni di persone, quasi il doppio della sua popolazione. La sua capitale, Dublino, riunisce il Trinity College con il Libro di Kells, due cattedrali medievali e la memoria della lotta per l'indipendenza."
+   },
+   "cities": [
+    "ie/dublin"
+   ]
+  },
+  {
+   "code": "ru",
+   "names": {
+    "es": "Rusia",
+    "en": "Russia",
+    "it": "Russia"
+   },
+   "intro": {
+    "es": "Rusia es el país más grande del mundo: se extiende por Europa del Este y el norte de Asia, abarca once husos horarios y tiene más de 140 millones de habitantes. Tiene más de veinte sitios Patrimonio de la Humanidad, y sus grandes destinos son Moscú y San Petersburgo, el Anillo de Oro, los cruceros por el Volga y el Transiberiano. Antes de planear un viaje, revisa las recomendaciones oficiales de tu país: varios gobiernos desaconsejan hoy viajar a Rusia.",
+    "en": "Russia is the largest country in the world: it stretches across Eastern Europe and northern Asia, spans eleven time zones and has more than 140 million people. It has more than twenty World Heritage Sites, and its great destinations are Moscow and Saint Petersburg, the Golden Ring, cruises on the Volga and the Trans-Siberian Railway. Before planning a trip, check your country's official travel advice: several governments currently advise against travel to Russia.",
+    "it": "La Russia è il paese più grande del mondo: si estende tra l'Europa dell'Est e l'Asia settentrionale, copre undici fusi orari e ha più di 140 milioni di abitanti. Ha più di venti siti Patrimonio dell'Umanità, e le sue grandi mete sono Mosca e San Pietroburgo, l'Anello d'Oro, le crociere sul Volga e la Transiberiana. Prima di organizzare un viaggio, controlla le indicazioni ufficiali del tuo paese: diversi governi oggi sconsigliano di viaggiare in Russia."
+   },
+   "cities": [
+    "ru/moscu"
+   ]
+  },
+  {
+   "code": "be",
+   "names": {
+    "es": "Bélgica",
+    "en": "Belgium",
+    "it": "Belgio"
+   },
+   "intro": {
+    "es": "Bélgica es un país pequeño del noroeste de Europa, entre los Países Bajos, Alemania, Luxemburgo, Francia y el mar del Norte, con casi doce millones de habitantes. Se divide en tres regiones, Flandes, Valonia y Bruselas, y en comunidades de habla neerlandesa, francesa y alemana. Además de Bruselas, sus grandes destinos son las ciudades flamencas de Brujas, Gante y Amberes, la costa y las Ardenas.",
+    "en": "Belgium is a small country in north-western Europe, between the Netherlands, Germany, Luxembourg, France and the North Sea, with almost twelve million people. It is divided into three regions, Flanders, Wallonia and Brussels, and into Dutch-, French- and German-speaking communities. Besides Brussels, its great destinations are the Flemish cities of Bruges, Ghent and Antwerp, the coast and the Ardennes.",
+    "it": "Il Belgio è un piccolo paese del nord-ovest dell'Europa, tra i Paesi Bassi, la Germania, il Lussemburgo, la Francia e il mare del Nord, con quasi dodici milioni di abitanti. È diviso in tre regioni, Fiandre, Vallonia e Bruxelles, e in comunità di lingua neerlandese, francese e tedesca. Oltre a Bruxelles, le sue grandi mete sono le città fiamminghe di Bruges, Gand e Anversa, la costa e le Ardenne."
+   },
+   "cities": [
+    "be/bruselas"
+   ]
   }
  ],
  "listOrder": [
@@ -885,6 +933,9 @@
   "gt",
   "jo",
   "pe",
-  "wm"
+  "wm",
+  "ie",
+  "ru",
+  "be"
  ]
 }
