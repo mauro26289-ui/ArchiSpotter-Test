@@ -211,7 +211,9 @@
      "artist": "Celuici",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 10946,
+     "height": 6226
     },
     {
      "url": "./assets/images/monuments/manual/bruselas/grand-place-2.webp",
@@ -219,7 +221,9 @@
      "artist": "Trougnouf (Benoit Brummer)",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4122,
+     "height": 3068
     }
    ]
   },
@@ -293,7 +297,9 @@
      "artist": "Trougnouf",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4552,
+     "height": 3234
     },
     {
      "url": "./assets/images/monuments/manual/bruselas/manneken-pis-2.webp",
@@ -301,7 +307,9 @@
      "artist": "acediscovery",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 2800,
+     "height": 2381
     }
    ]
   },
@@ -378,7 +386,9 @@
      "artist": "Diego Delso",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 8105,
+     "height": 5669
     },
     {
      "url": "./assets/images/monuments/manual/bruselas/atomium-2.webp",
@@ -386,7 +396,9 @@
      "artist": "Trougnouf (Benoit Brummer)",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4768,
+     "height": 3228
     }
    ]
   },
@@ -463,7 +475,9 @@
      "artist": "Danny William Wilson",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4080,
+     "height": 3060
     },
     {
      "url": "./assets/images/monuments/manual/bruselas/catedral-de-san-miguel-y-santa-gudula-2.webp",
@@ -471,7 +485,9 @@
      "artist": "Diego Delso",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 6266,
+     "height": 4577
     }
    ]
   },
@@ -545,7 +561,9 @@
      "artist": "-wuppertaler",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 3897,
+     "height": 2923
     },
     {
      "url": "./assets/images/monuments/manual/bruselas/galerias-reales-saint-hubert-2.webp",
@@ -553,7 +571,9 @@
      "artist": "Benoît Prieur",
      "license": "CC0",
      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 3669,
+     "height": 2427
     }
    ]
   },
@@ -631,7 +651,9 @@
      "artist": "Martin Falbisoner",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4886,
+     "height": 3730
     },
     {
      "url": "./assets/images/monuments/manual/bruselas/palacio-real-de-bruselas-2.webp",
@@ -639,7 +661,9 @@
      "artist": "Daniel Huet",
      "license": "CC0",
      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4128,
+     "height": 3096
     }
    ]
   }

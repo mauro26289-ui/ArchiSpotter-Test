@@ -211,7 +211,9 @@
      "artist": "Юрий Д.К.",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 8256,
+     "height": 5504
     },
     {
      "url": "./assets/images/monuments/manual/moscu/kremlin-de-moscu-2.webp",
@@ -219,7 +221,9 @@
      "artist": "Pedro Szekely",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 7954,
+     "height": 4880
     }
    ]
   },
@@ -296,7 +300,9 @@
      "artist": "Юрий Д.К.",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 8256,
+     "height": 5504
     },
     {
      "url": "./assets/images/monuments/manual/moscu/plaza-roja-2.webp",
@@ -304,7 +310,9 @@
      "artist": "Юрий Д.К.",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 8205,
+     "height": 5206
     }
    ]
   },
@@ -381,7 +389,9 @@
      "artist": "Alexxx1979",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 3904,
+     "height": 3360
     },
     {
      "url": "./assets/images/monuments/manual/moscu/catedral-de-san-basilio-2.webp",
@@ -389,7 +399,9 @@
      "artist": "Alexxx1979",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4126,
+     "height": 2750
     }
    ]
   },
@@ -466,7 +478,9 @@
      "artist": "A.Savin",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4433,
+     "height": 2280
     }
    ]
   },
@@ -540,7 +554,9 @@
      "artist": "Юрий Д.К.",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 8256,
+     "height": 5504
     },
     {
      "url": "./assets/images/monuments/manual/moscu/teatro-bolshoi-2.webp",
@@ -548,7 +564,9 @@
      "artist": "Diego Delso",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 7397,
+     "height": 4931
     }
    ]
   },
@@ -625,7 +643,9 @@
      "artist": "A.Savin",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 3993,
+     "height": 2496
     },
     {
      "url": "./assets/images/monuments/manual/moscu/metro-de-moscu-2.webp",
@@ -633,7 +653,9 @@
      "artist": "Mike1979 Russia",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 5172,
+     "height": 3448
     }
    ]
   },
@@ -707,7 +729,9 @@
      "artist": "Юрий Д.К.",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 5868,
+     "height": 4000
     },
     {
      "url": "./assets/images/monuments/manual/moscu/catedral-de-cristo-salvador-2.webp",
@@ -715,7 +739,9 @@
      "artist": "Юрий Д.К.",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 5496,
+     "height": 4120
     }
    ]
   }

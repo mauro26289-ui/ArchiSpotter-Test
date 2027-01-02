@@ -212,7 +212,9 @@
      "artist": "Diliff",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 9000,
+     "height": 6796
     },
     {
      "url": "./assets/images/monuments/manual/dublin/trinity-college-libro-de-kells-2.webp",
@@ -220,7 +222,9 @@
      "artist": "Beyourbest2",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4898,
+     "height": 3265
     }
    ]
   },
@@ -297,7 +301,9 @@
      "artist": "Diliff",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 9000,
+     "height": 5423
     },
     {
      "url": "./assets/images/monuments/manual/dublin/catedral-de-san-patricio-2.webp",
@@ -305,7 +311,9 @@
      "artist": "Diliff",
      "license": "CC BY-SA 3.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 9000,
+     "height": 6474
     }
    ]
   },
@@ -382,7 +390,9 @@
      "artist": "Zairon",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4530,
+     "height": 3362
     },
     {
      "url": "./assets/images/monuments/manual/dublin/catedral-de-christ-church-2.webp",
@@ -390,7 +400,9 @@
      "artist": "Zairon",
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4590,
+     "height": 3446
     }
    ]
   },
@@ -468,7 +480,9 @@
      "artist": "Jowaria",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 2048,
+     "height": 1362
     },
     {
      "url": "./assets/images/monuments/manual/dublin/castillo-de-dublin-2.webp",
@@ -476,7 +490,9 @@
      "artist": "Jowaria",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 2048,
+     "height": 1362
     }
    ]
   },
@@ -553,7 +569,9 @@
      "artist": "GrimsbyT",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4624,
+     "height": 3472
     },
     {
      "url": "./assets/images/monuments/manual/dublin/carcel-de-kilmainham-2.webp",
@@ -561,7 +579,9 @@
      "artist": "GrimsbyT",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4624,
+     "height": 3472
     }
    ]
   },
@@ -638,7 +658,9 @@
      "artist": "Chris Light",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 3520,
+     "height": 2328
     },
     {
      "url": "./assets/images/monuments/manual/dublin/puente-hapenny-2.webp",
@@ -646,7 +668,9 @@
      "artist": "The wub",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "modifications": "Resized and converted to WebP"
+     "modifications": "Resized and converted to WebP",
+     "width": 4032,
+     "height": 3024
     }
    ]
   }
