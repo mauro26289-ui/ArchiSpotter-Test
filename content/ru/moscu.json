@@ -203,7 +203,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Moscow_Kremlin"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/moscu/kremlin-de-moscu-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Moscow_-_2026_-_A_summer_view_of_the_Kremlin_from_the_Bolshoy_Kamenny_Bridge.jpg",
+     "artist": "Юрий Д.К.",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/moscu/kremlin-de-moscu-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cathedral_square_inside_the_Kremlin.jpg",
+     "artist": "Pedro Szekely",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "plaza-roja",
