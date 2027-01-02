@@ -1,37 +1,58 @@
 [
  {
-  "id": "petra",
+  "id": "dublin",
   "pages": [
-   "https://en.wikipedia.org/wiki/Petra",
-   "https://en.wikipedia.org/wiki/Al-Khazneh",
-   "https://en.wikipedia.org/wiki/Ad_Deir",
-   "https://en.wikipedia.org/wiki/Siq_(Petra)",
-   "https://en.wikipedia.org/wiki/Petra_Great_Temple",
-   "https://en.wikipedia.org/wiki/Royal_Tombs_(Petra)",
-   "https://en.wikipedia.org/wiki/Nabataeans",
-   "https://en.wikipedia.org/wiki/Jordan",
-   "https://en.wikipedia.org/wiki/Tourism_in_Jordan",
-   "https://en.wikipedia.org/wiki/Wadi_Musa",
-   "https://en.wikipedia.org/wiki/Mansaf",
-   "https://en.wikipedia.org/wiki/Maqluba",
-   "https://en.wikipedia.org/wiki/Knafeh"
+   "https://en.wikipedia.org/wiki/Dublin",
+   "https://en.wikipedia.org/wiki/Tourism_in_the_Republic_of_Ireland",
+   "https://en.wikipedia.org/wiki/Trinity_College_Dublin",
+   "https://en.wikipedia.org/wiki/Book_of_Kells",
+   "https://en.wikipedia.org/wiki/Old_Library,_Trinity_College_Dublin",
+   "https://en.wikipedia.org/wiki/St_Patrick's_Cathedral,_Dublin",
+   "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Dublin",
+   "https://en.wikipedia.org/wiki/Dublin_Castle",
+   "https://en.wikipedia.org/wiki/Kilmainham_Gaol",
+   "https://en.wikipedia.org/wiki/Ha'penny_Bridge",
+   "https://en.wikipedia.org/wiki/Guinness_Storehouse",
+   "https://en.wikipedia.org/wiki/Irish_stew",
+   "https://en.wikipedia.org/wiki/Full_breakfast",
+   "https://en.wikipedia.org/wiki/Soda_bread",
+   "https://en.wikipedia.org/wiki/Republic_of_Ireland"
   ]
  },
  {
-  "id": "machu",
+  "id": "moscu",
   "pages": [
-   "https://en.wikipedia.org/wiki/Machu_Picchu",
-   "https://en.wikipedia.org/wiki/Intihuatana_(Machu_Picchu)",
-   "https://en.wikipedia.org/wiki/Temple_of_the_Sun_(Machu_Picchu)",
-   "https://en.wikipedia.org/wiki/Huayna_Picchu",
-   "https://en.wikipedia.org/wiki/Inca_Trail_to_Machu_Picchu",
-   "https://en.wikipedia.org/wiki/Peru",
-   "https://en.wikipedia.org/wiki/Tourism_in_Peru",
-   "https://en.wikipedia.org/wiki/Cusco",
-   "https://en.wikipedia.org/wiki/Aguas_Calientes,_Peru",
-   "https://en.wikipedia.org/wiki/Pachacuti",
-   "https://en.wikipedia.org/wiki/Hiram_Bingham_III",
-   "https://en.wikipedia.org/wiki/New7Wonders_of_the_World"
+   "https://en.wikipedia.org/wiki/Moscow",
+   "https://en.wikipedia.org/wiki/Tourism_in_Russia",
+   "https://en.wikipedia.org/wiki/Moscow_Kremlin",
+   "https://en.wikipedia.org/wiki/Red_Square",
+   "https://en.wikipedia.org/wiki/Saint_Basil's_Cathedral",
+   "https://en.wikipedia.org/wiki/Tretyakov_Gallery",
+   "https://en.wikipedia.org/wiki/Bolshoi_Theatre",
+   "https://en.wikipedia.org/wiki/Moscow_Metro",
+   "https://en.wikipedia.org/wiki/Cathedral_of_Christ_the_Saviour",
+   "https://en.wikipedia.org/wiki/Borscht",
+   "https://en.wikipedia.org/wiki/Pelmeni",
+   "https://en.wikipedia.org/wiki/Blini",
+   "https://en.wikipedia.org/wiki/Russia"
+  ]
+ },
+ {
+  "id": "bruselas",
+  "pages": [
+   "https://en.wikipedia.org/wiki/Brussels",
+   "https://en.wikipedia.org/wiki/Tourism_in_Belgium",
+   "https://en.wikipedia.org/wiki/Grand-Place",
+   "https://en.wikipedia.org/wiki/Manneken_Pis",
+   "https://en.wikipedia.org/wiki/Atomium",
+   "https://en.wikipedia.org/wiki/St._Michael_and_St._Gudula_Cathedral",
+   "https://en.wikipedia.org/wiki/Royal_Galleries_of_Saint-Hubert",
+   "https://en.wikipedia.org/wiki/Royal_Palace_of_Brussels",
+   "https://en.wikipedia.org/wiki/Magritte_Museum",
+   "https://en.wikipedia.org/wiki/Moules-frites",
+   "https://en.wikipedia.org/wiki/Brussels_waffle",
+   "https://en.wikipedia.org/wiki/Carbonade_flamande",
+   "https://en.wikipedia.org/wiki/Belgium"
   ]
  }
 ]
