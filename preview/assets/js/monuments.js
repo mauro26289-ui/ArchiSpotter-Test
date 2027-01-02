@@ -56,7 +56,45 @@ window.ArchiSpotterMonuments = (function () {
       }
       ['timeupdate','loadedmetadata','durationchange','seeking','seeked','emptied','ended','pause'].forEach(function(event){narrationAudio.addEventListener(event,syncAudioProgress);});
       narrationAudio.addEventListener('play',function(){progressStarted=true;syncAudioProgress();});
+      /* No recording yet: the phone's own voice reads the story (free, and it works without internet).
+         Long texts go sentence by sentence, because some browsers cut a single long utterance. */
+      var voiceLabels={
+        es:{play:'Leer en voz alta',pause:'Pausar lectura',resume:'Continuar lectura',none:'Audioguía · próximamente'},
+        en:{play:'Read aloud',pause:'Pause reading',resume:'Resume reading',none:'Audio guide · coming soon'},
+        it:{play:'Leggi ad alta voce',pause:'Pausa lettura',resume:'Riprendi lettura',none:'Audioguida · prossimamente'}};
+      var voiceState='idle', voiceKey='';
+      var synth=window.speechSynthesis||null;
+      var voiceLocales={es:'es',en:'en',it:'it'};
+      function voiceFor(language){
+        if(!synth)return null;
+        var all=synth.getVoices()||[];
+        return all.filter(function(v){return (v.lang||'').toLowerCase().indexOf(voiceLocales[language])===0;})[0]||null;
+      }
+      if(synth&&synth.addEventListener)synth.addEventListener('voiceschanged',function(){if(audioButton&&audioButton.classList.contains('is-voice')&&selectedMonument)renderVoiceControl(selectedMonument,currentLang());});
+      function stopVoice(){if(synth&&voiceState!=='idle')synth.cancel();voiceState='idle';}
+      function voiceLabel(){var l=voiceLabels[currentLang()];return voiceState==='playing'?l.pause:voiceState==='paused'?l.resume:l.play;}
+      function renderVoiceControl(place,language){
+        var key=place[0]+'|'+language;
+        if(voiceKey!==key){stopVoice();voiceKey=key;}
+        var voice=voiceFor(language), labels=voiceLabels[language];
+        audioButton.classList.add('is-voice');
+        audioButton.disabled=!voice;
+        audioButton.textContent=voice?voiceLabel():labels.none;
+        audioButton.onclick=function(){
+          if(voiceState==='playing'){synth.pause();voiceState='paused';audioButton.textContent=voiceLabel();return;}
+          if(voiceState==='paused'){synth.resume();voiceState='playing';audioButton.textContent=voiceLabel();return;}
+          var text=[document.getElementById('monument-story-text'),document.getElementById('monument-curiosity-text')].map(function(e){return e?e.textContent.trim():'';}).filter(Boolean).join(' ');
+          var parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text];
+          synth.cancel();voiceState='playing';audioButton.textContent=voiceLabel();
+          parts.forEach(function(part,n){
+            var u=new SpeechSynthesisUtterance(part.trim());u.voice=voice;u.lang=voice.lang;u.rate=1.05;
+            if(n===parts.length-1)u.onend=function(){if(voiceKey===key){voiceState='idle';if(audioButton)audioButton.textContent=voiceLabel();}};
+            synth.speak(u);
+          });
+        };
+      }
       function stopNarration(){
+        stopVoice();
         progressStarted=false;
         narrationAudio.pause();
         narrationAudio.removeAttribute('src');
@@ -84,8 +122,9 @@ window.ArchiSpotterMonuments = (function () {
         ensureAudioProgress();
         var id=existingAudioIds[place[0]];
         audioButton.hidden=false;
-        audioButton.disabled=!id || (audioAvailability[id] && !audioAvailability[id][language]);
-        if(audioButton.disabled){stopNarration();return;}
+        var noRecording=!id || (audioAvailability[id] && !audioAvailability[id][language]);
+        if(noRecording){stopNarration();renderVoiceControl(place,language);return;}
+        audioButton.disabled=false;audioButton.classList.remove('is-voice');
         var key=id+'-'+language;
         if(activeAudioKey!==key){
           stopNarration();
@@ -333,6 +372,7 @@ window.ArchiSpotterMonuments = (function () {
         if(window.ArchiSpotterSplendor)window.ArchiSpotterSplendor.update(place[0]);
         if(window.ArchiSpotterPracticalView)window.ArchiSpotterPracticalView.update(place[0]);
         if(window.DimmiHighlights)window.DimmiHighlights.update(place[0]);
+        if(window.DimmiMore)window.DimmiMore.update(place,city);
         updateMonumentActions();
         if(!ready&&!detailsFailed)A.load(city[0]).then(function(ok){
           if(!ok)detailsFailed=true;
