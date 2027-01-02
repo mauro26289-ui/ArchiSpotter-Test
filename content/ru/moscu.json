@@ -397,7 +397,17 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Tretyakov_Gallery"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/moscu/galeria-tretiakov-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Moscow_05-2012_TretyakovGallery.jpg",
+     "artist": "A.Savin",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "teatro-bolshoi",
