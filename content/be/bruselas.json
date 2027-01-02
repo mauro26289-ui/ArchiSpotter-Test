@@ -412,7 +412,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/St._Michael_and_St._Gudula_Cathedral"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/bruselas/catedral-de-san-miguel-y-santa-gudula-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Cathedral_of_St._Michael_and_St._Gudula_%28Brussels%29_%282%29.jpg",
+     "artist": "Danny William Wilson",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/bruselas/catedral-de-san-miguel-y-santa-gudula-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Catedral_de_San_Miguel_y_Santa_G%C3%BAdula_de_Bruselas%2C_B%C3%A9lgica%2C_2021-12-15%2C_DD_19-21_HDR.jpg",
+     "artist": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "galerias-reales-saint-hubert",
