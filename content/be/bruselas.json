@@ -203,7 +203,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Grand-Place"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/bruselas/grand-place-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg",
+     "artist": "Celuici",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/bruselas/grand-place-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Grand_Place_1-7_during_civil_twilight%2C_Brussels_%28DSCF1982%29.jpg",
+     "artist": "Trougnouf (Benoit Brummer)",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   },
   {
    "id": "manneken-pis",
