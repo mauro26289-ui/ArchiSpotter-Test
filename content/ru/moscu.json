@@ -610,7 +610,25 @@
     "sources": [
      "https://en.wikipedia.org/wiki/Cathedral_of_Christ_the_Saviour"
     ]
-   }
+   },
+   "photos": [
+    {
+     "url": "./assets/images/monuments/manual/moscu/catedral-de-cristo-salvador-1.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Christ_the_Saviour_from_Bolshoy_Kamenny_Bridge.jpg",
+     "artist": "Юрий Д.К.",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    },
+    {
+     "url": "./assets/images/monuments/manual/moscu/catedral-de-cristo-salvador-2.webp",
+     "source": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Christ_the_Saviour_2024.jpg",
+     "artist": "Юрий Д.К.",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "modifications": "Resized and converted to WebP"
+    }
+   ]
   }
  ],
  "climate": {
